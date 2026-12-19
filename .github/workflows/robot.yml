@@ -1,0 +1,22 @@
+name: WGMR robot
+
+on:
+  schedule:
+    # Every 5 minutes, 11am to 1am Eastern, January and February (times are UTC)
+    - cron: '*/5 0-6,15-23 * 1,2 *'
+  workflow_dispatch: {}   # lets you press "Run workflow" by hand to test
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix robot --no-audit --no-fund
+      - run: node robot/update.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SEASON: '2026'
