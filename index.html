@@ -433,15 +433,20 @@ button.go:hover,a.go:hover,a.cta:hover{filter:brightness(1.12);transform:transla
 .tk-live i{background:#0b0c10}
 .more{font-family:var(--tagf);font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .more::after{content:" ›";color:#a78bfa}
-.hero h1.hero-bug{display:flex;flex-direction:column;align-items:stretch;width:calc(100% - 26px);max-width:780px;transform:skewX(-10deg);margin:12px 0 34px 12px;padding:0;line-height:1;letter-spacing:0;filter:drop-shadow(0 16px 40px rgba(52,224,161,.22))}
-.hero h1.hero-bug::after{display:none}.hero h1.hero-bug b{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor}.hero h1.hero-bug .bug-k b{color:#0b0c10}.hero h1.hero-bug .bug-n b{color:#fff}
-.hero-bug .bug-k{justify-content:center;padding:.06em .2em 0;font-size:clamp(64px,23vw,184px)}.hero-bug .bug-k b{font-size:1em;line-height:1.05;letter-spacing:.01em}
-.hero-bug .bug-n{align-items:center;text-align:center;padding:.55em .6em .65em;border-top-width:4px;font-size:clamp(19px,6.1vw,50px)}.hero-bug .bug-n b{font-size:1em;letter-spacing:.03em}.hero-bug .bug-n i{display:block;font-size:max(10px,.34em);margin-top:.55em;letter-spacing:.4em}
+.hero h1.hero-c{position:relative;display:block;margin:2cqi 6cqi 9cqi 4cqi;padding:0;transform:skewX(-10deg);line-height:1;letter-spacing:0;font-size:16px}.hero h1.hero-c::after{display:none}
+.hero-c .p1,.hero-c .p2{position:absolute;left:0;right:0;top:0;height:40cqi}.hero-c .p1{background:#a78bfa;opacity:.9;transform:translate(3.6cqi,3.6cqi)}.hero-c .p2{background:#34e0a1;transform:translate(1.8cqi,1.8cqi)}
+.hero-c .main{position:relative;display:flex;height:40cqi;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#1e2230,#0f1118);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05),0 18px 40px rgba(0,0,0,.45)}.hero-c .main::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3cqi;background:linear-gradient(180deg,#34e0a1,#a78bfa)}
+.hero h1.hero-c .main b{display:block;transform:skewX(10deg);font-family:'Russo One',sans-serif;font-weight:400;font-size:28cqi;line-height:1;background:linear-gradient(180deg,#fff 0%,#dffbef 40%,#34e0a1 62%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.hero-c .chev{position:absolute;right:4cqi;top:3.6cqi;font:700 max(11px,4.2cqi) Inter,sans-serif;font-style:normal;letter-spacing:-.1em;color:#34e0a1;transform:skewX(10deg);opacity:.9}
+.hero-c .sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero-c .sweep::before{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:hsweep 5.5s ease-in-out infinite}
+@keyframes hsweep{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(380%) skewX(-20deg)}}@media (prefers-reduced-motion:reduce){.hero-c .sweep::before{display:none}}
+.hero-c .n{display:block;position:relative;margin:8cqi 0 0 5.5cqi}.hero h1.hero-c .n b{display:block;transform:skewX(10deg);font-family:'Russo One',sans-serif;font-weight:400;font-size:7cqi;letter-spacing:.05em;line-height:1;background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hero-c .n i{display:block;transform:skewX(10deg);font-style:normal;font-family:Inter,sans-serif;font-weight:700;font-size:max(10px,3.1cqi);letter-spacing:.42em;color:#a78bfa;margin-top:2.4cqi}
 body.home:not(.scrolled) .site .brand.bug{opacity:0;pointer-events:none}.site .brand.bug{transition:opacity .3s,filter .2s}
 .site .menu{display:inline-flex;align-items:center}.site .mainnav{display:none;flex-direction:column;max-width:420px;margin-left:auto;padding:0 18px 12px}.site .mainnav.open{display:flex}
 .site .mainnav a{font-family:var(--tagf);font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:0;border-left:4px solid transparent;padding:12px 14px;min-height:44px}
 .site .mainnav a.on{border-left-color:var(--turf);background:rgba(255,255,255,.04);color:#fff}.site .mainnav a:hover{background:rgba(255,255,255,.05)}
-a.hero-link{display:block;text-decoration:none;color:inherit;border-radius:4px}a.hero-link:hover .hero-bug{filter:drop-shadow(0 16px 40px rgba(52,224,161,.32)) brightness(1.08)}a.hero-link:focus-visible{outline:3px solid var(--turf);outline-offset:6px}
+a.hero-link{display:block;max-width:760px;container-type:inline-size;text-decoration:none;color:inherit;border-radius:4px}a.hero-link:hover .hero-c{filter:brightness(1.1)}.hero-c{transition:filter .2s}a.hero-link:focus-visible{outline:3px solid var(--turf);outline-offset:6px}
 @media(max-width:520px){.bug-k{padding:6px 9px}.bug-k b{font-size:18px}.bug-n{padding:5px 10px}.bug-n b{font-size:12.5px}.bug-n i{display:none}}.you-tag{color:var(--turf);font-weight:700}
 
 
@@ -468,7 +473,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
-    <a class="hero-link" href="#playoffs" aria-label="Open the Playoff Challenge"><h1 class="hero-bug" aria-label="WGMR: We Get Mad Respect. Playoff Challenge"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE ›</i></span></h1></a>
+    <a class="hero-link" href="#playoffs" aria-label="Open the Playoff Challenge"><h1 class="hero-c" aria-label="WGMR: We Get Mad Respect. Playoff Challenge"><span class="p1"></span><span class="p2"></span><span class="main"><b>WGMR</b><i class="chev" aria-hidden="true">›››</i><span class="sweep"></span></span><span class="n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE ›</i></span></h1></a>
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
     <form id="hm" class="card cm" hidden style="margin-top:12px;max-width:560px">
