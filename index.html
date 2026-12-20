@@ -376,6 +376,30 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .bdg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
 .bdg-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .bdg-r{font-size:12px;font-weight:700;color:var(--turf);text-transform:uppercase;letter-spacing:.06em}
+/* ===== accounts & social ===== */
+.smack{padding-bottom:40px}.smack-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.smack-h h2{margin:0}
+.cmf{display:flex;gap:8px;margin:0 0 14px}.cmf input{flex:1}
+.cmt-list{display:flex;flex-direction:column;gap:8px}
+.cmt{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.av.sm{width:36px;height:36px;font-size:14px;box-shadow:0 0 0 2px var(--gold)}
+.cmt-b{flex:1;min-width:0}.cmt-h{display:flex;gap:8px;align-items:baseline;font-size:14px}.cmt-h .mut{font-size:12px}
+.cmt-t{white-space:pre-wrap;overflow-wrap:anywhere}.cmt-x{margin-left:auto;min-height:32px;width:32px;padding:0;border:0;color:var(--mut)}
+.cmt-note{margin:0 0 12px}
+.pc-cm{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.pc-cm summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:44px;display:flex;align-items:center}
+.pc-cm .cmf{margin-top:10px}
+.rx{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:4px}
+.rx-b{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:15px;display:inline-flex;align-items:center;gap:5px}
+.rx-b span{font-size:12px;font-weight:700;color:var(--mut)}.rx-b.on{border-color:var(--turf);background:rgba(52,224,161,.14)}.rx-b.on span{color:var(--turf)}
+.rx-b:hover{transform:scale(1.06)}.awc{flex-wrap:wrap}.aw-hero{flex-wrap:wrap}.aw-hero .rx{position:relative;z-index:1}
+.bdg-list .rx{margin-top:6px}
+.claim{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.acct>div{flex:1;min-width:180px}
+.pill-s{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(167,139,250,.15);color:var(--gold)}.pill-s.approved{background:rgba(52,224,161,.14);color:var(--turf)}
+.hc.you{border-color:rgba(52,224,161,.45);background:linear-gradient(135deg,rgba(52,224,161,.10),rgba(167,139,250,.08))}
+.you-row{display:flex;justify-content:space-between;align-items:baseline}.you-rk{font-family:Sora,Inter,sans-serif;font-size:40px;font-weight:800}
+.you-pts{font-family:Sora,Inter,sans-serif;font-size:34px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.you-pts span{font-size:14px}
+.you-l{display:flex;gap:18px;margin-top:auto}.you-tag{color:var(--turf);font-weight:700}
+
 
 @media(max-width:600px){.aw-hero{flex-wrap:wrap;padding:20px}.aw-pts{text-align:left}.awc{flex-wrap:wrap}.awc .stat{margin-left:62px}}
 body.enter .page.on .aw-hero,body.enter .page.on .awc{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
@@ -395,7 +419,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 <path d="M70 92 Q74 80 80 74 M170 92 Q166 80 160 74" stroke="#0b0c0f" stroke-width="4" fill="none" stroke-linecap="round" opacity=".0"/>
 <path transform="translate(35.7 196) scale(0.74)" d="M15.4 -1.1 1.8 -68.7 1.7000000000000002 -69.10000000000001Q1.7000000000000002 -70.0 2.8000000000000003 -70.0H17.5Q18.7 -70.0 18.8 -68.9L23.3 -36.0Q23.400000000000002 -35.7 23.6 -35.7Q23.8 -35.7 23.900000000000002 -36.0L28.400000000000002 -68.9Q28.5 -70.0 29.700000000000003 -70.0H41.400000000000006Q42.6 -70.0 42.7 -68.9L47.7 -36.0Q47.800000000000004 -35.7 48.0 -35.7Q48.2 -35.7 48.2 -36.0L52.300000000000004 -68.9Q52.400000000000006 -70.0 53.5 -70.0H67.9Q69.2 -70.0 69.0 -68.7L56.1 -1.1Q56.0 0.0 54.800000000000004 0.0H42.0Q40.800000000000004 0.0 40.7 -1.1L35.7 -35.300000000000004Q35.6 -35.6 35.35 -35.6Q35.1 -35.6 35.1 -35.300000000000004L30.700000000000003 -1.1Q30.6 0.0 29.5 0.0H16.7Q15.600000000000001 0.0 15.4 -1.1ZM75.4 -18.900000000000002V-51.2Q75.4 -60.2 81.10000000000001 -65.5Q86.80000000000001 -70.8 96.30000000000001 -70.8Q105.80000000000001 -70.8 111.55000000000001 -65.4Q117.30000000000001 -60.0 117.30000000000001 -51.0V-47.300000000000004Q117.30000000000001 -46.800000000000004 116.95000000000002 -46.45Q116.60000000000001 -46.1 116.10000000000001 -46.1H101.9Q101.4 -46.1 101.05000000000001 -46.45Q100.7 -46.800000000000004 100.7 -47.300000000000004V-51.2Q100.7 -53.6 99.5 -55.1Q98.30000000000001 -56.6 96.30000000000001 -56.6Q94.4 -56.6 93.2 -55.1Q92.0 -53.6 92.0 -51.2V-18.8Q92.0 -16.400000000000002 93.2 -14.900000000000002Q94.4 -13.4 96.30000000000001 -13.4Q98.30000000000001 -13.4 99.5 -14.900000000000002Q100.7 -16.400000000000002 100.7 -18.8V-25.200000000000003Q100.7 -25.700000000000003 100.2 -25.700000000000003H97.60000000000001Q97.10000000000001 -25.700000000000003 96.75 -26.050000000000004Q96.4 -26.400000000000002 96.4 -26.900000000000002V-37.5Q96.4 -38.0 96.75 -38.35Q97.10000000000001 -38.7 97.60000000000001 -38.7H116.10000000000001Q116.60000000000001 -38.7 116.95000000000002 -38.35Q117.30000000000001 -38.0 117.30000000000001 -37.5V-18.900000000000002Q117.30000000000001 -9.9 111.55000000000001 -4.55Q105.80000000000001 0.8 96.30000000000001 0.8Q86.80000000000001 0.8 81.10000000000001 -4.55Q75.4 -9.9 75.4 -18.900000000000002ZM159.6 -70.0H173.5Q174.0 -70.0 174.35 -69.65Q174.7 -69.3 174.7 -68.8V-1.2000000000000002Q174.7 -0.7000000000000001 174.35 -0.35000000000000003Q174.0 0.0 173.5 0.0H159.3Q158.8 0.0 158.45 -0.35000000000000003Q158.1 -0.7000000000000001 158.1 -1.2000000000000002V-44.1Q158.1 -44.5 157.89999999999998 -44.55Q157.7 -44.6 157.5 -44.300000000000004L150.5 -32.1Q150.1 -31.3 149.9 -31.3Q149.7 -31.3 149.2 -32.1L142.2 -44.300000000000004Q142.0 -44.6 141.8 -44.6Q141.6 -44.6 141.6 -44.2V-1.2000000000000002Q141.6 -0.7000000000000001 141.25 -0.35000000000000003Q140.9 0.0 140.4 0.0H126.2Q125.7 0.0 125.35 -0.35000000000000003Q125.0 -0.7000000000000001 125.0 -1.2000000000000002V-68.8Q125.0 -69.3 125.35 -69.65Q125.7 -70.0 126.2 -70.0H140.2Q141.2 -70.0 141.7 -69.2L149.7 -54.7Q150.0 -54.300000000000004 150.3 -54.7L158.1 -69.2Q158.5 -70.0 159.6 -70.0ZM209.20000000000002 -1.0 202.4 -27.5Q202.3 -27.900000000000002 201.9 -27.900000000000002H200.4Q199.9 -27.900000000000002 199.9 -27.400000000000002V-1.2000000000000002Q199.9 -0.7000000000000001 199.55 -0.35000000000000003Q199.20000000000002 0.0 198.70000000000002 0.0H184.5Q184.0 0.0 183.65 -0.35000000000000003Q183.3 -0.7000000000000001 183.3 -1.2000000000000002V-68.8Q183.3 -69.3 183.65 -69.65Q184.0 -70.0 184.5 -70.0H206.0Q211.8 -70.0 216.3 -67.25Q220.8 -64.5 223.25 -59.55Q225.70000000000002 -54.6 225.70000000000002 -48.300000000000004Q225.70000000000002 -42.7 223.65000000000003 -38.25Q221.60000000000002 -33.800000000000004 217.9 -31.1Q217.70000000000002 -31.0 217.60000000000002 -30.85Q217.5 -30.700000000000003 217.60000000000002 -30.5L226.20000000000002 -1.4000000000000001L226.3 -1.0Q226.3 0.0 225.20000000000002 0.0H210.60000000000002Q209.5 0.0 209.20000000000002 -1.0ZM199.9 -55.300000000000004V-41.1Q199.9 -40.6 200.4 -40.6H203.20000000000002Q205.9 -40.6 207.5 -42.6Q209.10000000000002 -44.6 209.10000000000002 -48.1Q209.10000000000002 -51.800000000000004 207.5 -53.800000000000004Q205.9 -55.800000000000004 203.20000000000002 -55.800000000000004H200.4Q199.9 -55.800000000000004 199.9 -55.300000000000004Z" fill="#ffffff"/>
 <rect x="86" y="214" width="68" height="6" rx="3" fill="#34e0a1"/></svg><span>WGMR</span></a>
-    <div class="tr"><button class="auth" id="auth">Commish sign in</button><button class="menu" id="menu" hidden aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+    <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" hidden aria-expanded="false" aria-controls="mainnav">Menu</button></div>
   </div>
   <div class="wrap mainnav" id="mainnav" hidden></div>
 </header>
@@ -420,6 +444,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
     </form>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
+  <section class="wrap smack" id="smack"></section>
 </div>
 
 <div class="page" id="pg-rules">
@@ -606,11 +631,13 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
     <p class="mut" style="margin:6px 0 0">Only in practice mode. "Set up a practice draft" picks 14 random playoff teams and a random draft order, with made-up players on every team, so you can drag the picks in yourself. "Auto-draft every pick" fills the whole draft for you.</p>
     <div class="acts"><button class="go" type="button" id="sim-setup">Set up a practice draft</button><button type="button" id="sim-draft">Auto-draft every pick</button><button type="button" id="sim-pts">Add random Wild Card points</button><button type="button" id="sim-rest">Play out the rest of the playoffs</button><button type="button" id="sim-reset">Reset practice</button></div>
+    <div style="margin-top:6px"><label for="sim-me">Pretend to be a signed-in member (to try profiles, smack talk and reactions)</label><select id="sim-me"><option value="">Nobody</option></select></div>
   </div>
 </section>
 
@@ -618,7 +645,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 </div>
 
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -661,7 +688,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={};
+let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -783,12 +810,12 @@ function rAwards(){
   if(!rs.length){$('aw').innerHTML='<div class="aw-empty">'+hexB('baller',{size:72,faded:true})+'<h3>No awards yet</h3><p class="mut">Awards and badges show up here once the first round\'s points are in.</p></div>';return}
   if(awR!==5&&!rs.includes(awR))awR=rs[rs.length-1];
   const chips=`<div class="chips aw-rounds">${[1,2,3,4].map(r=>`<button class="chip${r===awR?' on':''}" data-awr="${r}" ${rs.includes(r)?'':'disabled'}>${RN[r-1]} · ${r}x</button>`).join('')}<button class="chip${awR===5?' on':''}" data-awr="5">Season</button></div>`;
-  const card=(a,tag)=>`<div class="awc ${BM[a.k].c==='bad'?'bad':a.k==='crown'?'mgr':BM[a.k].c==='s'?'gold':'good'}">${hexB(a.k,{size:58})}<div class="awc-b"><div class="lbl">${BM[a.k].n}</div><div class="who">${esc(a.w)}</div><div class="sm">${a.sub}${a.w!==a.m?'':''}</div></div><div class="stat">${a.b}</div></div>`;
+  const card=(a,tag)=>`<div class="awc ${BM[a.k].c==='bad'?'bad':a.k==='crown'?'mgr':BM[a.k].c==='s'?'gold':'good'}">${hexB(a.k,{size:58})}<div class="awc-b"><div class="lbl">${BM[a.k].n}</div><div class="who">${esc(a.w)}</div><div class="sm">${a.sub}${a.w!==a.m?'':''}</div></div><div class="stat">${a.b}</div>${rxBar(`aw-${SEASON}-${awR===5?0:awR}-${a.k}`)}</div>`;
   if(awR===5){const sa=seasonAwards();
     $('aw').innerHTML=chips+`<p class="mut" style="margin:0 0 14px">${sa.fin?`Final ${SEASON} season awards. These badges are in everyone's trophy case.`:`Season leaders so far. The badges are handed out after the Super Bowl.`}</p><div class="aw-grid">${sa.A.map(a=>card(a)).join('')}</div>`;return}
   const A=awards(awR),top=A[0],rest=A.slice(1),hasProj=A.some(a=>a.k==='up'||a.k==='down'),hasSt=A.some(a=>['rush','air','gun','pay'].includes(a.k));
   const wait=(k,t)=>`<div class="awc wait">${hexB(k,{size:58,faded:true})}<div class="awc-b"><div class="lbl">${BM[k].n}</div><div class="who">${t}</div></div></div>`;
-  $('aw').innerHTML=chips+`<div class="aw-hero">${hexB('baller',{size:96,tag:RN[awR-1]})}<div class="aw-hb"><div class="lbl">${RN[awR-1]} · Baller of the Week</div><div class="who">${esc(top.w)}</div><div class="sm">${top.sub}</div></div><div class="aw-pts"><b>${top.b.replace(' pts','')}</b><span>pts</span></div></div>
+  $('aw').innerHTML=chips+`<div class="aw-hero">${hexB('baller',{size:96,tag:RN[awR-1]})}<div class="aw-hb"><div class="lbl">${RN[awR-1]} · Baller of the Week</div><div class="who">${esc(top.w)}</div><div class="sm">${top.sub}</div></div><div class="aw-pts"><b>${top.b.replace(' pts','')}</b><span>pts</span></div>${rxBar(`aw-${SEASON}-${awR}-baller`)}</div>
   <div class="aw-grid">${rest.map(a=>card(a)).join('')}${hasSt?'':['rush','air','gun','pay'].map(k=>wait(k,'Waiting on stats')).join('')}${hasProj?'':wait('up','Waiting on projections')+wait('down','Waiting on projections')}</div>`;
 }
 $('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b&&!b.disabled){awR=+b.dataset.awr;rAwards()}});
@@ -856,7 +883,7 @@ function rPlay(){
 }
 function rRost(){
   if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML='<tr><td class="empty">No managers yet.</td></tr>';return}
-  if(!S.order.includes(roM))roM=S.order[0];
+  if(!S.order.includes(roM)){const me=myName();roM=me&&S.order.find(o=>o.toLowerCase()===me.toLowerCase())||S.order[0]}
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(o)}</button>`).join('');
   const mine=picks().filter(p=>p.m===roM);let tot=0;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
@@ -885,6 +912,7 @@ function rSetup(){
   $('tm-count').textContent=`${selT.length} of 14 teams`;
   $('order').innerHTML=S.order.length?S.order.map(o=>`<li>${esc(o)}</li>`).join(''):'<p class="mut">Not drawn yet. Save setup, then randomize.</p>';
   $('shuffle').disabled=!S.managers.length||picks().length>0;
+  $('acct-card').hidden=TEST;if(!TEST)rAccts();
 }
 function rTicker(){
   const it=[],st=stand(),ps=picks();
@@ -930,7 +958,7 @@ function route(){
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 const avatar=(m,cls='')=>m.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(m.photo)?`<div class="av ${cls}" style="background-image:url('${m.photo}')" role="img" aria-label="${esc(m.name)}"></div>`:`<div class="av ${cls}">${esc(initials(m.name||'?'))}</div>`;
 function people(){const L=MB.map(m=>({...m})),have=new Set(L.map(m=>m.name.toLowerCase()));
-  (S.managers||[]).forEach(n=>{if(!have.has(n.toLowerCase())){L.push({name:n,id:null});have.add(n.toLowerCase())}});return L.sort((a,b)=>a.name.localeCompare(b.name))}
+  (S.managers||[]).forEach(n=>{if(!have.has(n.toLowerCase())){L.push({name:n,id:null});have.add(n.toLowerCase())}});const me=(myName()||'').toLowerCase();return L.sort((a,b)=>(b.name.toLowerCase()===me)-(a.name.toLowerCase()===me)||a.name.localeCompare(b.name))}
 function badgesOf(name){const n=name.toLowerCase();return allBadges().filter(b=>(b.m||'').toLowerCase()===n)}
 function rBios(){
   const L=people();
@@ -938,19 +966,20 @@ function rBios(){
   $('bios').innerHTML=L.map(m=>{const f=[m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`Since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
     const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...WK].filter(k=>cnt(k)),miss=[...SK,...WK].filter(k=>!cnt(k));
     const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(m.name)}" aria-label="${BM[k].n}${off?' (not won yet)':`, won ${cnt(k)} time${cnt(k)>1?'s':''}`}">${hexB(k,{size:50,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
-    return`<article class="bio"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}</div></div></div>
+    return`<article class="bio"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}${myName()&&myName().toLowerCase()===m.name.toLowerCase()?' · <span class="you-tag">You</span>':''}</div></div></div>
     ${f.length?`<div class="facts">${f.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
     ${m.bio?`<p>${esc(m.bio)}</p>`:''}
     <div class="tc"><div class="tc-h">Trophy case</div><div class="tc-g">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div></div>
-    ${isC&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit</button>`:''}</article>`}).join('');
+    ${isC&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit</button>`:myName()&&myName().toLowerCase()===m.name.toLowerCase()?`<button class="edit" data-mine="1">Edit my profile</button>`:''}</article>`}).join('');
 }
-function openBadge(k,who){const B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r),m=BM[k];
+function openBadge(k,who){lastBadge=[k,who];const B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r),m=BM[k];
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
   <div class="bdg-who">${esc(who)} · ${B.length?`won ${B.length} time${B.length>1?'s':''}`:'not won yet'}</div>
-  ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span></li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
-  $('bdg').showModal()}
+  ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span>${rxBar(`aw-${b.season}-${b.r}-${b.k}`)}</li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
+  if(!$('bdg').open)$('bdg').showModal()}
 $('bios').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b)openBadge(b.dataset.bk,b.dataset.who)});
-$('bdg').addEventListener('click',e=>{if(e.target.id==='bdg'||e.target.closest('#bdg-x'))$('bdg').close()});
+$('bdg').addEventListener('click',e=>{if(e.target.id==='bdg'||e.target.closest('#bdg-x')){$('bdg').close();lastBadge=null}});
+$('bdg').addEventListener('close',()=>{lastBadge=null});
 $('arch').addEventListener('click',async()=>{const B=seasonBadges(),m=$('arch-msg');if(!B.length){m.textContent='No badges to save yet.';return}
   if(await w(()=>setDoc(doc(db,'history',SEASON),{badges:B,at:Date.now()})))m.textContent=`Saved ${B.length} badges for the ${SEASON} season.`});
 function biPrev(){$('bi-prev').outerHTML=avatar({name:$('bi-name').value||'?',photo:biPhoto},'big').replace('class="av big"','class="av big" id="bi-prev"')}
@@ -995,6 +1024,9 @@ function rCd(){
 function rHome(){
   rCd();
   const C=[],st=stand(),n=picks().length;
+  const me=myName(),mi=me?st.findIndex(x=>x.m.toLowerCase()===me.toLowerCase()):-1;
+  if(me){const x=st[mi],bc=badgesOf(me).length;
+    C.push(`<div class="hc you"><div class="k">Your team · ${esc(me)}</div>${x?`<div class="you-row"><div><b class="you-rk">#${mi+1}</b><span class="mut"> of ${st.length}</span></div><div class="you-pts">${fmt(x.tot)}<span> pts</span></div></div><div class="mut" style="font-size:14px">${x.alive} of ${x.n} players still playing · ${bc} badge${bc===1?'':'s'}</div>`:`<p class="mut" style="margin:0">You'll show up here once the league is set up. ${bc} badge${bc===1?'':'s'} so far.</p>`}<div class="you-l"><a class="more" href="#playoffs-rosters">My roster</a><a class="more" href="#bios">My profile</a></div></div>`)}
   // playoff challenge
   let pc='';
   if(!M()||!T())pc='<p class="mut">The league is being set up.</p>';
@@ -1010,7 +1042,7 @@ function rHome(){
     C.push(`<div class="hc"><div class="k">${RN[ar-1]} awards</div><div style="display:flex;gap:14px;align-items:center">${hexB('baller',{size:52})}<div><h3>${esc(tp.w)}</h3><div class="mut" style="font-size:14px">Baller of the Week · ${tp.b}</div></div></div><p style="margin:0">${mr?`Manager of the Round: <b>${esc(mr.w)}</b> (${mr.b}).`:''}</p><a class="more" href="#playoffs-awards">See all awards</a></div>`)}
   // league
   if(CFG.showBios)C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">See profiles and badges</a></div>`);
-  $('hgrid').innerHTML=C.join('');
+  $('hgrid').innerHTML=C.join('');rSmack();
 }
 /* ---------- rules ---------- */
 const lk=x=>esc(x).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<]+)/g,(m,txt,u,bare)=>`<a href="${u||bare}" target="_blank" rel="noopener">${txt||bare}</a>`);
@@ -1041,12 +1073,53 @@ function fmtBody(t){return esc(t).split(/\n\s*\n/).map(p=>'<p>'+p.replace(/\n/g,
 function rNews(){
   if(!POSTS.length){$('posts').innerHTML='<div class="empty">No issues yet. Check back soon.</div>';return}
   $('posts').innerHTML=POSTS.map(p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="date">${new Date(p.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><div class="body">${fmtBody(p.body)}</div>
-  ${isC?`<div class="acts"><button data-ed="${esc(p.id)}">Edit</button><button data-del="${esc(p.id)}">${delArm===p.id?'Tap again to delete':'Delete'}</button></div>`:''}</article>`).join('');
+  ${isC?`<div class="acts"><button data-ed="${esc(p.id)}">Edit</button><button data-del="${esc(p.id)}">${delArm===p.id?'Tap again to delete':'Delete'}</button></div>`:''}
+  <details class="pc-cm"${CMT.some(c=>c.target==='post:'+p.id)?' open':''}><summary>Comments · ${CMT.filter(c=>c.target==='post:'+p.id).length}</summary><div class="cmt-list">${cmtList('post:'+p.id,false)}</div>${cmtForm('post:'+p.id,'Add a comment…')}</details></article>`).join('');
 }
 function openNw(p){editId=p?p.id:null;$('nw-title').value=p?p.title:'';$('nw-body').value=p?p.body:'';$('nw-err').textContent='';$('nw-save').textContent=p?'Save changes':'Post issue';$('nw').hidden=false;$('nw-title').focus()}
 addEventListener('hashchange',route);
 
 async function w(fn){if(!isC){banner('Sign in as the commissioner to make changes.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: the database rules don\'t allow this account. Check the two emails in Firestore > Rules match commishEmails in index.html.':'Could not save: '+(e.message||e));return false}}
+
+
+const myName=()=>ME&&ME.status==='approved'?ME.name:null;
+const canSocial=()=>!!(myName()||(isC&&AU));
+const whoName=()=>myName()||(isC?(ME?.name||'Commish'):'');
+async function mw(fn){if(!canSocial()){toast('Sign in and get approved by the commish first.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: your account isn\'t allowed to do that yet.':'Could not save: '+(e.message||e));return false}}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+function cmtList(target,newestFirst){const L=CMT.filter(c=>c.target===target).sort((a,b)=>newestFirst?b.at-a.at:a.at-b.at);
+  return L.map(c=>`<div class="cmt"><div class="av sm">${esc(initials(c.name||'?'))}</div><div class="cmt-b"><div class="cmt-h"><b>${esc(c.name)}</b><span class="mut">${ago(c.at)}</span>${(AU&&c.uid===AU.uid)||isC?`<button class="cmt-x" data-cdel="${esc(c.id)}" aria-label="Delete comment">✕</button>`:''}</div><div class="cmt-t">${esc(c.text)}</div></div></div>`).join('')}
+function cmtForm(target,ph){return canSocial()?`<form class="cmf" data-target="${esc(target)}"><input name="t" maxlength="500" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off"><button class="go">Post</button></form>`
+  :AU?`<p class="mut cmt-note">${ME?.status==='pending'?'Waiting on the commish to approve your account.':'Pick your name to join in.'}</p>`:`<p class="mut cmt-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to join the conversation.</p>`}
+function rSmack(){const el=$('smack');if(!el)return;const n=CMT.filter(c=>c.target==='wall').length;
+  el.innerHTML=`<div class="smack-h"><h2>Smack talk</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>`}
+const RXE=['🔥','😂','🤡','💀'];
+function rxBar(target){const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
+  return`<div class="rx">${RXE.map(e=>{const n=RX.filter(r=>r.target===target&&r.emoji===e).length;return`<button class="rx-b${mine&&mine.emoji===e?' on':''}" data-rx="${esc(target)}" data-e="${e}" aria-label="React ${e}${n?`, ${n}`:''}">${e}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>`}
+async function react(target,e){if(!canSocial()){toast(AU?'Waiting on the commish to approve your account.':'Sign in to react.');return}
+  const id=target+'__'+AU.uid,mine=RX.find(r=>r.id===id);
+  await mw(()=>mine&&mine.emoji===e?deleteDoc(doc(db,'reactions',id)):setDoc(doc(db,'reactions',id),{uid:AU.uid,name:whoName(),target,emoji:e,at:Date.now()}))}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rx]');if(r){react(r.dataset.rx,r.dataset.e);return}
+  const d=e.target.closest('[data-cdel]');if(d){mw(()=>deleteDoc(doc(db,'comments',d.dataset.cdel)));return}
+  if(e.target.closest('[data-signin]'))$('auth').click()});
+document.addEventListener('submit',async e=>{const f=e.target.closest('.cmf');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;
+  if(await mw(()=>setDoc(doc(db,'comments','c'+Date.now()+Math.random().toString(36).slice(2,6)),{uid:AU.uid,name:whoName(),target:f.dataset.target,text:t.slice(0,500),at:Date.now()})))f.t.value=''});
+function openClaim(){const L=people().map(m=>m.name);
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Welcome to WGMR</h3><p class="mut" style="margin:0 0 16px">Which one are you? The commish approves it once, then you can edit your profile, post smack talk and react.</p>
+  <div class="claim">${L.map(n=>`<button type="button" data-claim="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+$('bdg').addEventListener('click',async e=>{const b=e.target.closest('[data-claim]');if(!b||!AU)return;
+  try{await setDoc(doc(db,'users',AU.uid),{name:b.dataset.claim,email:AU.email||'',status:'pending',at:Date.now()});$('bdg').close();toast(`Thanks! The commish will approve you as ${b.dataset.claim}.`)}catch(err){banner('Could not save: '+(err.message||err))}});
+function meWatch(u,ok){meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;AU=u?{uid:u.uid,email:u.email}:null;ME=null;
+  if(!u){render();return}
+  meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
+    if(ME===false&&first)openClaim();if(ME&&ME.status==='pending')banner(`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
+  if(ok)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts()},()=>{})}
+function rAccts(){const el=$('accts');if(!el)return;
+  el.innerHTML=USERS.length?USERS.map(u=>`<div class="acct"><div><b>${esc(u.name)}</b> <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':'Waiting'}</span>${u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}<button data-unappr="${esc(u.uid)}">Remove</button></div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>'}
+$('accts').addEventListener('click',async e=>{const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]');
+  if(a)await w(()=>updateDoc(doc(db,'users',a.dataset.appr),{status:'approved'}));
+  if(r)await w(()=>deleteDoc(doc(db,'users',r.dataset.unappr)))});
 
 /* ---------- events ---------- */
 $('menu').addEventListener('click',()=>{const o=$('mainnav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
@@ -1076,7 +1149,10 @@ $('rp-del').addEventListener('click',async()=>{if(!rpId)return;
   if(await w(()=>deleteDoc(doc(db,'alumni',rpId)))){$('rp').hidden=true;rpId=null}});
 $('graves').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b)openRp(RIP.find(m=>m.id===b.dataset.rp))});
 $('bi-new').addEventListener('click',()=>openBi(null));
-$('bi-cancel').addEventListener('click',()=>{$('bi').hidden=true;biId=null});
+function endMine(){if(biMine){biMine=false;$('bi').classList.add('cm');$('bi-name').disabled=false}}
+$('bi-cancel').addEventListener('click',()=>{$('bi').hidden=true;biId=null;endMine()});
+$('bios').addEventListener('click',e=>{if(!e.target.closest('[data-mine]'))return;const me=myName();if(!me)return;
+  const m=MB.find(x=>x.name.toLowerCase()===me.toLowerCase());openBi(m||{name:me});biId=m?m.id:null;biMine=true;$('bi').classList.remove('cm');$('bi-name').disabled=true;$('bi-del').hidden=true});
 $('bi-name').addEventListener('input',biPrev);
 $('bi-photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
   try{biPhoto=await shrink(f);biPrev()}catch{$('bi-err').textContent="That picture couldn't be read. Try a JPG or PNG."}e.target.value=''});
@@ -1084,7 +1160,9 @@ $('bi-rmph').addEventListener('click',()=>{biPhoto=null;biPrev()});
 $('bi').addEventListener('submit',async e=>{e.preventDefault();
   const d={};for(const k of['name','nick','team','since','titles','bio'])d[k]=$('bi-'+k).value.trim();
   if(!d.name){$('bi-err').textContent='Add a name.';return}
-  d.photo=biPhoto||null;const id=biId||('m'+Date.now());
+  d.photo=biPhoto||null;
+  if(biMine){d.name=myName();const id=biId||AU.uid;if(await mw(()=>setDoc(doc(db,'members',id),d))){$('bi').hidden=true;biId=null;endMine()}return}
+  const id=biId||('m'+Date.now());
   if(await w(()=>setDoc(doc(db,'members',id),d))){$('bi').hidden=true;biId=null}});
 $('bi-del').addEventListener('click',async()=>{if(!biId)return;
   if(!biDel){biDel=true;$('bi-del').textContent='Tap again to delete';return}
@@ -1132,7 +1210,7 @@ $('cu-add').addEventListener('click',()=>{const name=$('cu-name').value.trim();i
 $('mg').addEventListener('click',e=>{const c=e.target.closest('.mc');if(c&&selP&&!drag)assign(selP,c.dataset.m)});
 let drag=null,ghost=null,overEl=null;
 const mcAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.mc');
-function endDrag(){ghost?.remove();ghost=null;overEl?.classList.remove('over');overEl=null;setTimeout(()=>drag=null,0)}
+function endDrag(){if(drag)drag.id=-1;ghost?.remove();ghost=null;overEl?.classList.remove('over');overEl=null;setTimeout(()=>drag=null,0)}
 $('pl').addEventListener('pointerdown',e=>{const c=e.target.closest('.pc:not(.taken)');if(!c||e.button>0)return;drag={p:TL[+c.dataset.i],x:e.clientX,y:e.clientY,id:e.pointerId,moving:false}});
 addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
@@ -1281,7 +1359,10 @@ if(TEST){
     :'Test mode: Firebase isn\'t connected yet. Tap "Commish sign in" to try every commissioner tool. Changes save only in this browser.');
   setAuthLabel('Commish sign in (test)');
   $('auth').addEventListener('click',()=>{commish(!isC);setAuthLabel(isC?'Leave commish mode':'Commish sign in (test)')});
-  if(PRACTICE){$('sim').hidden=false;commish(true);setAuthLabel('Leave commish mode')}
+  if(PRACTICE){$('sim').hidden=false;commish(true);setAuthLabel('Leave commish mode');
+    const fill=()=>{const v=$('sim-me').value;$('sim-me').innerHTML='<option value="">Nobody</option>'+people().map(m=>`<option${m.name===v?' selected':''}>${esc(m.name)}</option>`).join('')};
+    $('sim-me').addEventListener('focus',fill);fill();
+    $('sim-me').addEventListener('change',()=>{const n=$('sim-me').value;AU=n?{uid:'practice-'+n.toLowerCase(),email:''}:null;ME=n?{name:n,status:'approved',uid:AU.uid}:null;toast(n?`You're now signed in as ${n} (practice only).`:'Signed out (practice).');render()})}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
@@ -1298,9 +1379,8 @@ if(TEST){
   });
   onAuthStateChanged(auth,u=>{
     const ok=!!u&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
-    setAuthLabel(u?'Sign out':'Commish sign in');
-    if(u&&!ok)banner(`${u.email} isn't on the commissioner list (commishEmails in index.html), so this is view-only.`);
-    commish(ok);
+    setAuthLabel(u?'Sign out':'Sign in');
+    commish(ok);meWatch(u,ok);
   });
 }
 {
@@ -1309,6 +1389,8 @@ if(TEST){
   onSnapshot(doc(db,'site','home'),s=>{HOME=s.exists()?s.data():{};if(site==='home')rHome()},fail);
   onSnapshot(doc(db,'site','rules'),s=>{RULES=s.exists()?s.data():null;if(site==='rules'&&$('ru').hidden)rRules()},fail);
   onSnapshot(collection(db,'alumni'),s=>{RIP=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>lastYr(b.years)-lastYr(a.years)||a.name.localeCompare(b.name));if(site==='memoriam'&&!(document.activeElement?.closest?.('#rp')))rRip()},fail);
+  onSnapshot(collection(db,'comments'),s=>{CMT=s.docs.map(x=>({...x.data(),id:x.id}));if(document.activeElement?.closest?.('.cmf'))return;if(site==='home')rSmack();if(site==='newsletter')rNews()},fail);
+  onSnapshot(collection(db,'reactions'),s=>{RX=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='playoffs'&&view==='awards')rAwards();if(lastBadge&&$('bdg').open)openBadge(...lastBadge)},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
