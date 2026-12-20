@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0c10">
 <meta name="description" content="We Get Mad Respect: the WGMR league's home for the newsletter, the WGMR Playoff Challenge, member bios and more.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>We Get Mad Respect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 /* ======================= YOUR SETTINGS (edit these) ======================= */
 window.LEAGUE_CONFIG = {
@@ -41,10 +41,10 @@ window.LEAGUE_CONFIG = {
 /* ========================================================================== */
 </script>
 <style>
-:root{color-scheme:dark;--bg:#0b0c0f;--ink:#eef1f5;--mut:#8d96a3;--line:#2b3038;--chalk:#16191e;--turf:#38bdf8;--gold:#93dcff;--on:#04121c;--red:#ff6b6b}
+:root{color-scheme:dark;--bg:#0b0c10;--ink:#eef0f5;--mut:#9399ab;--line:rgba(255,255,255,.1);--chalk:rgba(255,255,255,.045);--turf:#34e0a1;--gold:#a78bfa;--on:#0b0c10;--red:#ff6b81;--glass:rgba(255,255,255,.04);--grad:linear-gradient(90deg,#34e0a1,#a78bfa)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:Sora,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--turf);background:transparent;padding:0 16px;font-weight:600}
 button.go{background:var(--turf);color:var(--on)}button.y{background:var(--gold);border-color:var(--gold);color:var(--on)}
@@ -73,7 +73,7 @@ body.selecting .mc:not(.full){border-style:dashed;border-color:var(--turf)}
 .mc .used{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .mc .used span{font-size:12px;line-height:1.6;padding:0 6px;border-radius:6px;background:#24303b;color:var(--turf)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-bottom:10px}
-.tgrid button{padding:0 4px;font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.tgrid button{padding:0 4px;font-weight:800;font-family:Sora,Inter,sans-serif;font-size:19px}
 .tgrid button.on{background:var(--turf);color:var(--on)}
 .tp-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .tp-h b{font-size:24px;flex:1 1 auto}
@@ -99,8 +99,8 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .aw{background:var(--chalk);border-radius:14px;padding:14px 16px;border-top:4px solid var(--turf)}
 .aw.bad{border-top-color:var(--red)}.aw.mgr{border-top-color:#8d96a3}
 .aw .lbl{font-size:13px;font-weight:600;color:var(--mut)}
-.aw .who{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1.1;margin:4px 0;color:var(--ink)}
-.aw .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--turf)}
+.aw .who{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:28px;line-height:1.1;margin:4px 0;color:var(--ink)}
+.aw .big{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--turf)}
 .aw.bad .big{color:var(--red)}
 .aw .sm{font-size:14px;color:var(--mut)}
 .pl .pj{display:block;font-size:12px;color:var(--mut)}
@@ -108,7 +108,7 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .bios{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .bio{background:var(--chalk);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .bio-top{display:flex;gap:14px;align-items:center}
-.av{width:84px;height:84px;border-radius:50%;flex:none;background:#232830 center/cover no-repeat;border:3px solid var(--turf);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:32px;color:var(--turf)}
+.av{width:84px;height:84px;border-radius:50%;flex:none;background:#232830 center/cover no-repeat;border:3px solid var(--turf);display:grid;place-items:center;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:32px;color:var(--turf)}
 .av.big{width:140px;height:140px;font-size:52px}
 .bio h3{font-size:28px}.bio .nick{color:var(--turf);font-weight:600}
 .bio .facts{display:flex;flex-wrap:wrap;gap:6px}
@@ -122,10 +122,10 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .up input{position:absolute;opacity:0;width:1px;height:1px}
 .graves{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:8px}
 .stone{background:linear-gradient(#3b4048,#262a30);border:2px solid #4c525c;border-radius:130px 130px 14px 14px;padding:34px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:inset 0 -10px 0 #1d2025}
-.stone .rest{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:15px;color:#a9b0ba;letter-spacing:.3em}
+.stone .rest{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:15px;color:#a9b0ba;letter-spacing:.3em}
 .av.rip{filter:grayscale(1) contrast(1.05);border-color:#8d96a3;color:#c7cdd4}
 .stone h3{font-size:30px;color:#e6e9ed}
-.stone .yrs{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:19px;color:#c7cdd4}
+.stone .yrs{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:19px;color:#c7cdd4}
 .stone .lbl{font-size:12px;font-weight:600;color:#a9b0ba;margin-top:8px}
 .stone .txt{color:#e6e9ed;font-size:15px}
 .stone .ep{font-style:italic;color:#d3d8de;margin-top:10px;padding-top:10px;border-top:1px solid #4c525c;white-space:pre-line}
@@ -137,13 +137,13 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .cd{margin-top:20px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
 .cd .what{flex-basis:100%;font-weight:600;color:var(--mut)}.cd .what b{color:var(--ink)}
 .cd .u{display:flex;flex-direction:column;align-items:center;background:var(--chalk);border:1px solid var(--line);border-radius:12px;min-width:78px;padding:8px 10px}
-.cd .u b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--turf)}.cd .u span{font-size:13px;color:var(--mut)}
+.cd .u b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--turf)}.cd .u span{font-size:13px;color:var(--mut)}
 .hgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));padding-top:22px;padding-bottom:60px}
 .hc{background:var(--chalk);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .hc h3{font-size:24px}.hc .k{font-size:13px;font-weight:600;color:var(--turf)}
 .hc .more{margin-top:auto;color:var(--turf);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .mini{display:flex;flex-direction:column;gap:6px}.mini div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg)}
-.mini div:first-child{outline:2px solid var(--turf)}.mini b{font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.mini div:first-child{outline:2px solid var(--turf)}.mini b{font-family:Sora,Inter,sans-serif;font-size:22px}
 .faces{display:flex;flex-wrap:wrap;gap:6px}.faces .av{width:44px;height:44px;font-size:17px;border-width:2px}
 .rules{max-width:760px;padding-top:24px;padding-bottom:60px}
 .rules h3{font-size:28px;margin:26px 0 8px;color:var(--turf)}.rules ul{margin:0;padding-left:22px}.rules li{margin:6px 0;font-size:17px}.rules p{font-size:17px}
@@ -157,7 +157,7 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:14px;padding-bottom:8px}
 .brand{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none;flex-wrap:wrap}
 .brand{align-items:center}.brand svg{height:52px;width:auto;flex:none}
-.brand span{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:27px;line-height:1;color:#fff}
+.brand span{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:27px;line-height:1;color:#fff}
 .tr{display:flex;gap:8px;align-items:center}.menu{display:none;border-color:var(--turf);color:var(--turf);min-height:40px;font-size:14px}
 .site .auth{border-color:#fff;color:#fff;flex:none;min-height:40px;font-size:14px}
 .mainnav{display:flex;gap:4px;overflow-x:auto}
@@ -178,7 +178,7 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 #status{font-size:18px;margin:6px 0 18px;opacity:.95}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
 .step{background:#232830;border-radius:8px 8px 0 0;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end}
-.step.on b,.step.on span{color:var(--on)}.band h1{color:#fff}.step b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1}
+.step.on b,.step.on span{color:var(--on)}.band h1{color:#fff}.step b{font-family:Sora,Inter,sans-serif;font-size:30px;line-height:1}
 .step span{font-size:13px}
 .step.on{background:var(--gold);color:var(--on)}
 
@@ -195,10 +195,10 @@ h2{font-size:32px;margin-bottom:12px}
 
 .lb{display:flex;flex-direction:column;gap:10px}
 .row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--chalk)}
-.row .rk{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:800;color:var(--mut)}
+.row .rk{font-family:Sora,Inter,sans-serif;font-size:28px;font-weight:800;color:var(--mut)}
 .row:first-child .rk{color:var(--turf)}
 .row .nm{font-weight:600;font-size:18px}
-.row .tot{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:800;text-align:end}
+.row .tot{font-family:Sora,Inter,sans-serif;font-size:30px;font-weight:800;text-align:end}
 .row .bar{grid-column:2/4;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .row .bar i{display:block;height:100%;background:var(--turf)}
 .row:first-child .bar i{background:var(--gold)}
@@ -226,16 +226,17 @@ table.ro{border-collapse:collapse;width:100%;font-size:15px}
 .ro th,.ro td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}
 .ro th:first-child,.ro td:first-child{text-align:start;white-space:normal}
 .ro th{font-size:13px;color:var(--mut);font-weight:600}
-.ro td.t{font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.ro td.t{font-weight:800;font-family:Sora,Inter,sans-serif;font-size:20px}
 .ro tr.out td{opacity:.5}
-.ro tfoot td{font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:22px;border:0}
+.py th[data-k]{cursor:pointer;user-select:none}.py th.on{color:var(--turf)}.py td.mg{text-align:start;color:var(--mut)}
+.ro tfoot td{font-weight:800;font-family:Sora,Inter,sans-serif;font-size:22px;border:0}
 
 .tm{border-top:2px solid var(--line);padding:14px 0}
 .tm-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .tm-h h3{font-size:24px}
-.tm-h .out{color:var(--red);font-weight:600}
+.tm.out>*:not(.tm-h){opacity:.45}.tm.out h3{opacity:.45}
 .tm-h button{min-height:40px;padding:0 12px}
-.tm-h button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tm-h button.on{background:var(--line);border-color:var(--line);color:var(--mut)}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:4px 0}
 .pl input{text-align:end}
 .pl small{color:var(--mut)}
@@ -246,35 +247,85 @@ textarea{min-height:240px;resize:vertical}
 .conf{font-size:14px;font-weight:600;color:var(--mut);margin:6px 0}
 .order{margin:8px 0 0;padding-left:28px}
 .order li{font-weight:600;padding:2px 0}
+
+/* ===== Premium sleek theme ===== */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 600px at -5% -15%,rgba(52,224,161,.14),transparent 70%),radial-gradient(650px 600px at 105% 20%,rgba(139,92,246,.16),transparent 70%)}
+h1,h2,h3,.cond{font-family:Sora,Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+button{border-radius:999px;border:1px solid rgba(255,255,255,.18);font-weight:600}
+button.go{background:var(--turf);border-color:var(--turf);color:var(--on)}
+button.y{background:var(--gold);border-color:var(--gold);color:var(--on)}
+input,select,textarea{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+input:focus,select:focus,textarea:focus{border-color:var(--turf);outline:none}
+.site{background:rgba(11,12,16,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{padding-top:16px;padding-bottom:16px}
+.brand svg{height:40px}.brand span{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.site .auth{border-color:rgba(255,255,255,.2)}
+.hero{background:none;border-bottom:0;padding:56px 0 20px}
+.hero .pill{display:inline-flex;font-size:13px;font-weight:600;color:var(--turf);background:rgba(52,224,161,.1);border:1px solid rgba(52,224,161,.28);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(46px,9vw,84px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.hero .tag{font-size:18px;color:var(--mut);max-width:560px;margin:16px 0 22px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--turf);color:var(--on);font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(52,224,161,.25)}
+.cta:hover{filter:brightness(1.08)}
+.cd .u{background:var(--glass);border:1px solid var(--line);border-radius:16px;min-width:86px;padding:10px 12px}
+.cd .u b{color:var(--ink);font-size:40px}
+.hc,.card,.bio,.aw,.half,.row{background:var(--glass);border:1px solid var(--line);border-radius:20px}
+.hc{padding:22px}.hc .k{color:var(--gold)}.hc .more{color:var(--turf)}
+.mini div{background:rgba(255,255,255,.03);border-radius:12px}.mini div:first-child{outline:1px solid rgba(52,224,161,.5)}
+.aw{border-top:1px solid var(--line);position:relative;overflow:hidden}.aw::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.aw.bad::before{background:var(--red)}.aw.mgr::before{background:#8b91a3}
+.av{border:2px solid transparent;background-color:#1a1c24;background-image:none;box-shadow:0 0 0 2px var(--turf)}
+.av[style*="background-image"]{background-size:cover;background-position:center}
+.bio .facts span{background:rgba(255,255,255,.06);border-radius:999px;padding:3px 10px}
+.band{background:none;border-bottom:1px solid var(--line);padding:40px 0 26px}
+.band h1{font-size:clamp(36px,7vw,58px);font-weight:800;letter-spacing:-.035em}
+.step{background:rgba(255,255,255,.05);border-radius:12px 12px 0 0}
+.step.on{background:var(--grad)}
+nav{background:rgba(11,12,16,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);top:0}
+nav .wrap{gap:6px;padding-top:10px;padding-bottom:10px}
+nav a{border:0;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center}
+nav a.on{background:var(--ink);color:var(--on)}
+.row .bar{background:rgba(255,255,255,.08)}.row .bar i{background:rgba(255,255,255,.3)}
+.row:first-child .bar i{background:var(--grad)}.row:first-child .rk{color:var(--turf)}
+.chip{border:1px solid var(--line)}.chip.on{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.board th{background:#14161c}
+.mc{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px}
+.pc{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.tgrid button{border-radius:12px}
+.post{border-top:1px solid var(--line)}
+.rules h3{color:var(--ink)}.rules a,.post .body a{color:var(--turf)}
+.foot{margin-top:30px}
+.foot .flinks{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
+.foot .flinks a{color:var(--mut);text-decoration:none;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.foot .flinks a:hover{color:var(--ink)}
+#toast{background:#16181f;border:1px solid var(--turf)}
+#banner{background:var(--gold);color:var(--on)}
 </style>
 </head>
 <body class="ro">
 
 <header class="site">
   <div class="wrap top">
-    <a href="#home" class="brand" aria-label="We Get Mad Respect home"><svg viewBox="0 0 240 280" aria-hidden="true"><path d="M120 8 L226 40 V138 C226 204 182 248 120 272 C58 248 14 204 14 138 V40 Z" fill="#0b0c0f" stroke="#38bdf8" stroke-width="10" stroke-linejoin="round"/>
-<path d="M58 92 Q120 34 182 92 Q120 150 58 92 Z" fill="#38bdf8"/>
+    <a href="#home" class="brand" aria-label="We Get Mad Respect home"><svg viewBox="0 0 240 280" aria-hidden="true"><path d="M120 8 L226 40 V138 C226 204 182 248 120 272 C58 248 14 204 14 138 V40 Z" fill="#0b0c0f" stroke="#34e0a1" stroke-width="10" stroke-linejoin="round"/>
+<path d="M58 92 Q120 34 182 92 Q120 150 58 92 Z" fill="#34e0a1"/>
 <g fill="#0b0c0f"><rect x="92" y="89.5" width="56" height="5" rx="2.5"/><rect x="100" y="83" width="5" height="18" rx="2"/><rect x="111" y="83" width="5" height="18" rx="2"/><rect x="122" y="83" width="5" height="18" rx="2"/><rect x="133" y="83" width="5" height="18" rx="2"/></g>
 <path d="M70 92 Q74 80 80 74 M170 92 Q166 80 160 74" stroke="#0b0c0f" stroke-width="4" fill="none" stroke-linecap="round" opacity=".0"/>
 <path transform="translate(35.7 196) scale(0.74)" d="M15.4 -1.1 1.8 -68.7 1.7000000000000002 -69.10000000000001Q1.7000000000000002 -70.0 2.8000000000000003 -70.0H17.5Q18.7 -70.0 18.8 -68.9L23.3 -36.0Q23.400000000000002 -35.7 23.6 -35.7Q23.8 -35.7 23.900000000000002 -36.0L28.400000000000002 -68.9Q28.5 -70.0 29.700000000000003 -70.0H41.400000000000006Q42.6 -70.0 42.7 -68.9L47.7 -36.0Q47.800000000000004 -35.7 48.0 -35.7Q48.2 -35.7 48.2 -36.0L52.300000000000004 -68.9Q52.400000000000006 -70.0 53.5 -70.0H67.9Q69.2 -70.0 69.0 -68.7L56.1 -1.1Q56.0 0.0 54.800000000000004 0.0H42.0Q40.800000000000004 0.0 40.7 -1.1L35.7 -35.300000000000004Q35.6 -35.6 35.35 -35.6Q35.1 -35.6 35.1 -35.300000000000004L30.700000000000003 -1.1Q30.6 0.0 29.5 0.0H16.7Q15.600000000000001 0.0 15.4 -1.1ZM75.4 -18.900000000000002V-51.2Q75.4 -60.2 81.10000000000001 -65.5Q86.80000000000001 -70.8 96.30000000000001 -70.8Q105.80000000000001 -70.8 111.55000000000001 -65.4Q117.30000000000001 -60.0 117.30000000000001 -51.0V-47.300000000000004Q117.30000000000001 -46.800000000000004 116.95000000000002 -46.45Q116.60000000000001 -46.1 116.10000000000001 -46.1H101.9Q101.4 -46.1 101.05000000000001 -46.45Q100.7 -46.800000000000004 100.7 -47.300000000000004V-51.2Q100.7 -53.6 99.5 -55.1Q98.30000000000001 -56.6 96.30000000000001 -56.6Q94.4 -56.6 93.2 -55.1Q92.0 -53.6 92.0 -51.2V-18.8Q92.0 -16.400000000000002 93.2 -14.900000000000002Q94.4 -13.4 96.30000000000001 -13.4Q98.30000000000001 -13.4 99.5 -14.900000000000002Q100.7 -16.400000000000002 100.7 -18.8V-25.200000000000003Q100.7 -25.700000000000003 100.2 -25.700000000000003H97.60000000000001Q97.10000000000001 -25.700000000000003 96.75 -26.050000000000004Q96.4 -26.400000000000002 96.4 -26.900000000000002V-37.5Q96.4 -38.0 96.75 -38.35Q97.10000000000001 -38.7 97.60000000000001 -38.7H116.10000000000001Q116.60000000000001 -38.7 116.95000000000002 -38.35Q117.30000000000001 -38.0 117.30000000000001 -37.5V-18.900000000000002Q117.30000000000001 -9.9 111.55000000000001 -4.55Q105.80000000000001 0.8 96.30000000000001 0.8Q86.80000000000001 0.8 81.10000000000001 -4.55Q75.4 -9.9 75.4 -18.900000000000002ZM159.6 -70.0H173.5Q174.0 -70.0 174.35 -69.65Q174.7 -69.3 174.7 -68.8V-1.2000000000000002Q174.7 -0.7000000000000001 174.35 -0.35000000000000003Q174.0 0.0 173.5 0.0H159.3Q158.8 0.0 158.45 -0.35000000000000003Q158.1 -0.7000000000000001 158.1 -1.2000000000000002V-44.1Q158.1 -44.5 157.89999999999998 -44.55Q157.7 -44.6 157.5 -44.300000000000004L150.5 -32.1Q150.1 -31.3 149.9 -31.3Q149.7 -31.3 149.2 -32.1L142.2 -44.300000000000004Q142.0 -44.6 141.8 -44.6Q141.6 -44.6 141.6 -44.2V-1.2000000000000002Q141.6 -0.7000000000000001 141.25 -0.35000000000000003Q140.9 0.0 140.4 0.0H126.2Q125.7 0.0 125.35 -0.35000000000000003Q125.0 -0.7000000000000001 125.0 -1.2000000000000002V-68.8Q125.0 -69.3 125.35 -69.65Q125.7 -70.0 126.2 -70.0H140.2Q141.2 -70.0 141.7 -69.2L149.7 -54.7Q150.0 -54.300000000000004 150.3 -54.7L158.1 -69.2Q158.5 -70.0 159.6 -70.0ZM209.20000000000002 -1.0 202.4 -27.5Q202.3 -27.900000000000002 201.9 -27.900000000000002H200.4Q199.9 -27.900000000000002 199.9 -27.400000000000002V-1.2000000000000002Q199.9 -0.7000000000000001 199.55 -0.35000000000000003Q199.20000000000002 0.0 198.70000000000002 0.0H184.5Q184.0 0.0 183.65 -0.35000000000000003Q183.3 -0.7000000000000001 183.3 -1.2000000000000002V-68.8Q183.3 -69.3 183.65 -69.65Q184.0 -70.0 184.5 -70.0H206.0Q211.8 -70.0 216.3 -67.25Q220.8 -64.5 223.25 -59.55Q225.70000000000002 -54.6 225.70000000000002 -48.300000000000004Q225.70000000000002 -42.7 223.65000000000003 -38.25Q221.60000000000002 -33.800000000000004 217.9 -31.1Q217.70000000000002 -31.0 217.60000000000002 -30.85Q217.5 -30.700000000000003 217.60000000000002 -30.5L226.20000000000002 -1.4000000000000001L226.3 -1.0Q226.3 0.0 225.20000000000002 0.0H210.60000000000002Q209.5 0.0 209.20000000000002 -1.0ZM199.9 -55.300000000000004V-41.1Q199.9 -40.6 200.4 -40.6H203.20000000000002Q205.9 -40.6 207.5 -42.6Q209.10000000000002 -44.6 209.10000000000002 -48.1Q209.10000000000002 -51.800000000000004 207.5 -53.800000000000004Q205.9 -55.800000000000004 203.20000000000002 -55.800000000000004H200.4Q199.9 -55.800000000000004 199.9 -55.300000000000004Z" fill="#ffffff"/>
-<rect x="86" y="214" width="68" height="6" rx="3" fill="#38bdf8"/></svg><span>We Get Mad Respect</span></a>
-    <div class="tr"><button class="auth" id="auth">Commish sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+<rect x="86" y="214" width="68" height="6" rx="3" fill="#34e0a1"/></svg><span>WGMR</span></a>
+    <div class="tr"><button class="auth" id="auth">Commish sign in</button><button class="menu" id="menu" hidden aria-expanded="false" aria-controls="mainnav">Menu</button></div>
   </div>
-  <div class="wrap mainnav" id="mainnav">
-    <a href="#home" data-s="home">Home</a>
-    <a href="#newsletter" data-s="newsletter">Newsletter</a>
-    <a href="#playoffs" data-s="playoffs">Playoff Challenge</a>
-    <a href="#bios" data-s="bios">Bios</a>
-    <a href="#memoriam" data-s="memoriam">In Memoriam</a>
-    <a href="#rules" data-s="rules">Rules</a>
-  </div>
+  <div class="wrap mainnav" id="mainnav" hidden></div>
 </header>
 <div id="banner"></div>
 <div id="toast" role="status"></div>
 
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
-    <h1>We Get <b>Mad Respect</b></h1>
+    <div class="pill">WGMR Playoff Challenge</div>
+    <h1>We Get<br><b>Mad Respect</b></h1>
+    <p class="tag">One player from every playoff team. Highest total after the Super Bowl wins.</p>
+    <a class="cta" href="#playoffs">Open the Playoff Challenge</a>
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
     <form id="hm" class="card cm" hidden style="margin-top:12px;max-width:560px">
@@ -377,6 +428,7 @@ textarea{min-height:240px;resize:vertical}
   <a href="#playoffs" data-n="standings">Standings</a>
   <a href="#playoffs-draft" data-n="draft">Draft</a>
   <a href="#playoffs-rosters" data-n="rosters">Rosters</a>
+  <a href="#playoffs-players" data-n="players">Players</a>
   <a href="#playoffs-points" data-n="points">Points</a>
   <a href="#playoffs-awards" data-n="awards">Awards</a>
   <a href="#playoffs-setup" data-n="setup" class="cm">Setup</a>
@@ -424,6 +476,13 @@ textarea{min-height:240px;resize:vertical}
   <p class="mut">Points shown already include the round multiplier. Faded rows are players whose team is out.</p>
 </section>
 
+<section data-v="players">
+  <h2>Players</h2>
+  <div class="chips" id="py-pos"></div>
+  <div class="scroll"><table class="ro py" id="py"></table></div>
+  <p class="mut">Tap a column to sort. Points include the round multiplier. Faded players' teams are done for the season.</p>
+</section>
+
 <section data-v="points">
   <h2>Points</h2>
   <div class="chips" id="pt-r"></div>
@@ -465,7 +524,7 @@ textarea{min-height:240px;resize:vertical}
 </main>
 </div>
 
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><button class="linkbtn" id="auth2">Commish sign in</button></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios">Bios</a><a href="#memoriam">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -505,7 +564,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false;
+let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All';
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -588,7 +647,7 @@ function rStand(){
   const mx=Math.max(1,st[0].tot);
   $('lb').innerHTML=st.map((x,i)=>`<div class="row"><div class="rk">${i+1}</div><div class="nm">${esc(x.m)}${i===0&&done()?' <span class="champ">Champion</span>':''}</div><div class="tot">${fmt(x.tot)}</div>
   <div class="bar"><i style="width:${x.tot/mx*100}%"></i></div>
-  <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}<span>${x.alive} of ${x.n} players alive</span></div></div>`).join('');
+  <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}<span>${x.alive} of ${x.n} players still playing</span></div></div>`).join('');
 }
 function rDraft(){
   const ps=picks(),n=ps.length,m=M(),ok=m&&T()&&n<total();
@@ -630,6 +689,16 @@ function rTeam(){
     h+=`<div class="pc${tb?' taken':''}${sel?' sel':''}" data-i="${i}"><span>${esc(p.name)}</span><small>${tb?esc(tb):p.pos}</small></div>`});
   $('pl').innerHTML=h||'<p class="mut">No players match.</p>';
 }
+function rPlay(){
+  const POS=['All','QB','RB','WR','TE','K','DEF'];
+  $('py-pos').innerHTML=POS.map(x=>`<button class="chip${x===pyPos?' on':''}" data-pos="${x}">${x==='DEF'?'D/ST':x}</button>`).join('');
+  let rows=picks().filter(p=>pyPos==='All'||p.pos===pyPos).map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r));return{p,v,r1:v[0],r2:v[1],r3:v[2],r4:v[3],tot:v.reduce((a,b)=>a+b,0)}});
+  const k=pyK,d=pyDir;
+  rows.sort((a,b)=>k==='player'?d*a.p.player.localeCompare(b.p.player):k==='m'?d*a.p.m.localeCompare(b.p.m)||b.tot-a.tot:d*(a[k]-b[k])||b.tot-a.tot);
+  const th=(key,label,cls='')=>`<th data-k="${key}" class="${cls}${pyK===key?' on':''}">${label}${pyK===key?(pyDir<0?' ▼':' ▲'):''}</th>`;
+  $('py').innerHTML=`<thead><tr>${th('player','Player')}${th('m','Manager')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${
+    rows.map(x=>`<tr class="${S.out[x.p.team]?'out':''}"><td>${esc(x.p.player)} <span class="mut">${esc(x.p.team)} · ${esc(x.p.pos)}</span></td><td class="mg">${esc(x.p.m)}</td>${x.v.map((y,i)=>`<td>${plays(x.p.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||'<tr><td class="mut" colspan="7">No players drafted yet.</td></tr>'}</tbody>`;
+}
 function rRost(){
   if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML='<tr><td class="empty">No managers yet.</td></tr>';return}
   if(!S.order.includes(roM))roM=S.order[0];
@@ -645,7 +714,7 @@ function rPts(){
   if(!T()){$('pt').innerHTML='<div class="empty">No playoff teams set yet.</div>';return}
   const live=S.teams.filter(t=>plays(t,r));
   let h=live.map(t=>{const mine=ps.filter(p=>p.team===t),lost=S.out[t]===r;
-    return`<div class="tm"><div class="tm-h"><h3>${t} ${TEAMS[t]}</h3>${isC?`<button data-t="${t}" class="${lost?'on':''}">${lost?'Lost (tap to undo)':'Lost'}</button>`:lost?'<span class="out">Eliminated</span>':''}</div>
+    return`<div class="tm${lost?' out':''}"><div class="tm-h"><h3>${t} ${TEAMS[t]}</h3>${isC?`<button data-t="${t}" class="${lost?'on':''}">${lost?'Season over (tap to undo)':'Season over'}</button>`:''}</div>
     ${mine.length?mine.map(p=>`<div class="pl"><div>${esc(p.player)} <small>${esc(p.pos)} · ${esc(p.m)}</small>${pj(p.id,r)!=null?`<span class="pj">Projected ${fmt(pj(p.id,r))}</span>`:''}</div><input id="pt-${p.id}-${r}" data-id="${p.id}" inputmode="decimal" placeholder="0" ${isC?'':'readonly'} aria-label="${esc(p.player)} points"></div>`).join(''):'<p class="mut">No one drafted from this team.</p>'}</div>`}).join('');
   $('pt').innerHTML=h||'<div class="empty">No teams left in this round.</div>';
   const rd=RD['r'+r]||{},lk=Object.keys(rd.locked||{}).filter(t=>S.teams.includes(t)),np=Object.keys(rd.proj||{}).length;
@@ -676,12 +745,12 @@ function render(){
   head();
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===view));
-  ({standings:rStand,draft:rDraft,rosters:rRost,points:rPts,setup:rSetup,awards:rAwards})[view]();
+  ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
 }
 function route(){
   const h=location.hash.slice(1);
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
-    view=['standings','draft','rosters','points','awards'].includes(v)||(v==='setup'&&isC)?v:'standings';if(view==='setup')dirty=false}
+    view=['standings','draft','rosters','players','points','awards'].includes(v)||(v==='setup'&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(['newsletter','bios','memoriam','rules'].includes(h))site=h;
   else site='home';
   $('mainnav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
@@ -712,14 +781,13 @@ async function shrink(file){
 const DEFAULT_RULES=`## WGMR Playoff Challenge
 - Every season has 8 to 14 managers.
 - Draft order is drawn at random, and the draft is a snake.
-- The draft is held in person. The commissioner enters every pick on the site.
 - Every roster gets exactly one player from each of the 14 playoff teams, kickers and team defenses included.
 - Once a player is drafted, nobody else can take him.
 
 ## Scoring
 - Scoring is PPR (one point per catch), using Sleeper's fantasy points.
 - Points multiply each round: Wild Card 1x, Divisional 2x, Conference Championships 3x, Super Bowl 4x.
-- Once a player's team is eliminated, he's done scoring.
+- Sleeper's standard PPR scoring explained: [how Sleeper scores fantasy points](https://sleeper.com/blog/how-fantasy-football-scoring-systems-work)
 
 ## Winning
 - There are no head-to-head matchups.
@@ -759,11 +827,12 @@ function rHome(){
   $('hgrid').innerHTML=C.join('');
 }
 /* ---------- rules ---------- */
+const lk=x=>esc(x).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<]+)/g,(m,txt,u,bare)=>`<a href="${u||bare}" target="_blank" rel="noopener">${txt||bare}</a>`);
 function mdLite(t){let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
   for(const line of t.split('\n')){const l=line.trim();
     if(l.startsWith('## ')){close();h+=`<h3>${esc(l.slice(3))}</h3>`}
-    else if(/^[-*] /.test(l)){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(l.slice(2))}</li>`}
-    else if(!l)close();else{close();h+=`<p>${esc(l)}</p>`}}
+    else if(/^[-*] /.test(l)){if(!ul){h+='<ul>';ul=true}h+=`<li>${lk(l.slice(2))}</li>`}
+    else if(!l)close();else{close();h+=`<p>${lk(l)}</p>`}}
   close();return h}
 function rRules(){const t=RULES?.text||DEFAULT_RULES;$('ru-body').innerHTML=mdLite(t);
   $('ru-upd').textContent=RULES?.updated?`Last updated ${new Date(RULES.updated).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}`:''}
@@ -897,6 +966,8 @@ $('undo').addEventListener('click',async()=>{
   undoArm=false;await w(async()=>{await deleteDoc(doc(db,'playoffs',SEASON,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',SEASON,'points',last.id))});
 });
 $('ro-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){roM=b.dataset.m;rRost()}});
+$('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;rPlay()}});
+$('py').addEventListener('click',e=>{const h=e.target.closest('th[data-k]');if(!h)return;const k=h.dataset.k;if(pyK===k)pyDir=-pyDir;else{pyK=k;pyDir=(k==='player'||k==='m')?1:-1}rPlay()});
 $('pt-r').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){ptRound=+b.dataset.r;$('pull-msg').textContent='';rPts()}});
 $('pt').addEventListener('change',e=>{const i=e.target.closest('input[data-id]');if(!i||!isC)return;
   const id=i.dataset.id,raw=i.value.trim(),v=raw===''?null:parseFloat(raw);
