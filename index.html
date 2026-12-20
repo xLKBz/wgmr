@@ -433,6 +433,11 @@ button.go:hover,a.go:hover,a.cta:hover{filter:brightness(1.12);transform:transla
 .tk-live i{background:#0b0c10}
 .more{font-family:var(--tagf);font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .more::after{content:" ›";color:#a78bfa}
+.hero h1.hero-bug{display:inline-flex;align-items:stretch;transform:skewX(-12deg);margin:4px 0 28px 12px;padding:0;font-size:clamp(7px,2.1vw,19px);line-height:1;letter-spacing:0;filter:drop-shadow(0 12px 34px rgba(52,224,161,.2))}
+.hero h1.hero-bug::after{display:none}
+.hero-bug .bug-k{padding:.55em 1.1em}.hero-bug .bug-k b{font-size:3.4em}
+.hero-bug .bug-n{padding:.6em 1.5em .7em;border-top-width:.28em}.hero-bug .bug-n b{font-size:2.3em}.hero-bug .bug-n i{display:block;font-size:1em;margin-top:.6em}
+body.home:not(.scrolled) .site .brand.bug{opacity:0;pointer-events:none}.site .brand.bug{transition:opacity .3s,filter .2s}
 @media(max-width:520px){.bug-k{padding:6px 9px}.bug-k b{font-size:18px}.bug-n{padding:5px 10px}.bug-n b{font-size:12.5px}.bug-n i{display:none}}.you-tag{color:var(--turf);font-weight:700}
 
 
@@ -459,9 +464,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
-    <div class="pill">WGMR Playoff Challenge</div>
-    <h1>We Get<br><b>Mad Respect</b></h1>
-    <p class="tag">One player from every playoff team. Highest total after the Super Bowl wins.</p>
+    <h1 class="hero-bug" aria-label="WGMR: We Get Mad Respect. Playoff Challenge"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></h1>
     <a class="cta" href="#playoffs">Open the Playoff Challenge</a>
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
@@ -959,7 +962,7 @@ function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)ret
     const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(v*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function render(){
   rTicker();
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   document.querySelectorAll('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.s===site));
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
@@ -1120,7 +1123,7 @@ function rNews(){
   <details class="pc-cm"${CMT.some(c=>c.target==='post:'+p.id)?' open':''}><summary>Comments · ${CMT.filter(c=>c.target==='post:'+p.id).length}</summary><div class="cmt-list">${cmtList('post:'+p.id,false)}</div>${cmtForm('post:'+p.id,'Add a comment…')}</details></article>`).join('');
 }
 function openNw(p){editId=p?p.id:null;$('nw-title').value=p?p.title:'';$('nw-body').value=p?p.body:'';$('nw-err').textContent='';$('nw-save').textContent=p?'Save changes':'Post issue';$('nw').hidden=false;$('nw-title').focus()}
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>160),{passive:true});
 
 async function w(fn){if(!isC){banner('Sign in as the commissioner to make changes.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: the database rules don\'t allow this account. Check the two emails in Firestore > Rules match commishEmails in index.html.':'Could not save: '+(e.message||e));return false}}
 
