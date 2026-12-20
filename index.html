@@ -519,6 +519,8 @@ nav a.on{background:var(--ink);color:var(--on)}
     <div class="card">
       <label>Playoff teams</label>
       <p class="mut" style="margin:0 0 8px">Tap a team to add it to the playoffs, tap again to remove it. <b id="tm-count"></b></p>
+      <div class="acts" style="margin:0 0 10px"><button type="button" class="go" id="tm-load">Load playoff teams</button></div>
+      <p class="mut" id="tm-msg" style="margin:0 0 8px;font-size:14px"></p>
       <div id="tm-pick"></div>
     </div>
   </div>
@@ -999,6 +1001,16 @@ $('pull').addEventListener('click',async()=>{
   msg.className=miss.length?'err':'ok';
   msg.textContent=`Filled ${filled} player${filled==1?'':'s'}.`+(miss.length?` No Sleeper points for: ${miss.join(', ')}. Check those by hand (it's 0 if they didn't play).`:'');
 });
+$('tm-load').addEventListener('click',async()=>{const b=$('tm-load'),m=$('tm-msg');b.disabled=true;m.textContent='Checking ESPN…';
+  try{const j=await (await fetch(`https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=${SEASON}&seasontype=2`)).json();
+    const fix={WSH:'WAS'},T=[];let cl=0;
+    for(const c of j.children||[]){const top=(c.standings?.entries||[]).map(e=>({t:fix[e.team.abbreviation]||e.team.abbreviation,seed:+((e.stats||[]).find(s=>s.name==='playoffSeed')||{}).value||99,c:((e.stats||[]).find(s=>s.name==='clincher')||{}).displayValue||''})).filter(x=>x.seed<=7).sort((a,b)=>a.seed-b.seed);
+      top.forEach(x=>{if(TEAMS[x.t]){T.push(x.t);if(/[xyz*]/i.test(x.c))cl++}})}
+    if(T.length!==14)throw new Error(`ESPN returned ${T.length} teams`);
+    selT=T;dirty=true;rSetup();
+    m.textContent=cl===14?'All 14 playoff teams are set. Check them, then press Save setup.':`Loaded the current top 7 in each conference (${cl} of 14 have clinched). The field isn't final until the regular season ends, so load again after Week 18, then press Save setup.`;
+  }catch(e){m.textContent="Couldn't load teams from ESPN right now. Tap them by hand instead."}
+  b.disabled=false});
 $('tm-pick').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const t=b.dataset.tm;dirty=true;
   if(selT.includes(t))selT=selT.filter(x=>x!==t);
   else if(selT.length<14)selT.push(t);
@@ -1018,7 +1030,6 @@ $('save').addEventListener('click',async()=>{
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
   if(mg.length<2)return err('Add at least two managers (your league runs 8 to 14).');
   if(mg.length>14)return err('That is more than 14 managers.');
-  if(!selT.length)return err('Pick the playoff teams.');
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
