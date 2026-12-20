@@ -34,7 +34,7 @@ window.LEAGUE_CONFIG = {
   // (must match the two emails in firestore.rules)
   commishEmails: ["nicholas.lentz1@gmail.com"],  // add the co-commish's Gmail here later (and in firestore.rules)
   // League members so far: used to pre-fill Setup and the Bios page. Add names as people join.
-  members: ["Lentz", "Frank", "Corey", "Phil", "Casey", "Ryan"],
+  members: ["Lentz", "Frank", "Corey", "Phil", "Casey", "Ryan", "Bobby", "TJ"],
   // NFL season the playoffs belong to (January 2027 playoffs = 2026 season)
   sleeperSeason: 2026,
   // Bios and In Memoriam pages: set to true to turn them back on
@@ -304,6 +304,7 @@ nav a.on{background:var(--ink);color:var(--on)}
 .foot .flinks a:hover{color:var(--ink)}.foot .flinks a[hidden]{display:none}
 #toast{background:#16181f;border:1px solid var(--turf)}
 #banner{background:var(--gold);color:var(--on)}
+.mgb{display:flex;flex-direction:column;gap:8px}.mgr{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center}.mgn{color:var(--mut);font-weight:600;text-align:center}.mgx{padding:0;min-height:44px;color:var(--mut)}.mgx:hover{color:var(--red);border-color:var(--red)}
 </style>
 </head>
 <body class="ro">
@@ -510,8 +511,10 @@ nav a.on{background:var(--ink);color:var(--on)}
       <label for="lg-name">League name</label>
       <input id="lg-name" placeholder="WGMR Playoff Challenge">
       <p></p>
-      <label for="mgrs">Managers, one per line (8 to 14)</label>
-      <textarea id="mgrs" placeholder="One name per line"></textarea>
+      <label>Managers (8 to 14) <span class="mut" id="mg-count"></span></label>
+      <div id="mg-boxes" class="mgb"></div>
+      <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button>
+      <textarea id="mgrs" hidden aria-hidden="true"></textarea>
     </div>
     <div class="card">
       <label>Playoff teams</label>
@@ -729,7 +732,7 @@ function rPts(){
 }
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
 function rSetup(){
-  if(!dirty){$('lg-name').value=S.name||'';$('mgrs').value=(S.managers?.length?S.managers:(CFG.members||[])).join('\n');selT=[...S.teams];selB=[]}
+  if(!dirty){$('lg-name').value=S.name||'';$('mgrs').value=(S.managers?.length?S.managers:(CFG.members||[])).join('\n');drawMg();selT=[...S.teams];selB=[]}
   const chip=t=>`<button class="chip${selB.includes(t)?' bye':selT.includes(t)?' on':''}" data-tm="${t}">${t}</button>`;
   $('tm-pick').innerHTML=`<div class="conf">AFC</div><div class="chips">${AFC.map(chip).join('')}</div><div class="conf">NFC</div><div class="chips">${NFC.map(chip).join('')}</div>`;
   $('tm-count').textContent=`${selT.length} of 14 teams`;
@@ -1002,6 +1005,14 @@ $('tm-pick').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');
   rSetup();
 });
 ['lg-name','mgrs'].forEach(i=>$(i).addEventListener('input',()=>dirty=true));
+function mgList(){return $('mgrs').value.split('\n')}
+function syncMg(){$('mgrs').value=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value).join('\n');const n=[...new Set(mgList().map(x=>x.trim()).filter(Boolean))].length;$('mg-count').textContent=`· ${n} added`;$('mg-add').disabled=document.querySelectorAll('#mg-boxes input').length>=14}
+function drawMg(){let L=mgList().map(x=>x.trim()).filter(Boolean);if(!L.length)L=[''];
+  $('mg-boxes').innerHTML=L.map((m,i)=>`<div class="mgr"><span class="mgn">${i+1}</span><input value="${esc(m)}" placeholder="Manager name" aria-label="Manager ${i+1}" autocomplete="off"><button type="button" class="mgx" data-x="${i}" aria-label="Remove manager ${i+1}">✕</button></div>`).join('');syncMg()}
+$('mg-boxes').addEventListener('input',()=>{dirty=true;syncMg()});
+$('mg-boxes').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.closest('.mgr').remove();dirty=true;syncMg();drawMg()});
+$('mg-boxes').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('mg-add').click()}});
+$('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value);if(L.length>=14)return;$('mg-boxes').insertAdjacentHTML('beforeend',`<div class="mgr"><span class="mgn">${L.length+1}</span><input placeholder="Manager name" aria-label="Manager ${L.length+1}" autocomplete="off"><button type="button" class="mgx" data-x="${L.length}" aria-label="Remove manager ${L.length+1}">✕</button></div>`);dirty=true;syncMg();$('mg-boxes').lastElementChild.querySelector('input').focus()});
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
