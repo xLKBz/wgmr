@@ -333,8 +333,35 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .cd .u b{font-variant-numeric:tabular-nums}
 .mc.clock{animation:clockglow 2s ease-in-out infinite}
 @keyframes clockglow{50%{box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(167,139,250,.45)}}
+/* ===== awards ===== */
+.aw-rounds{margin-bottom:18px}
+.aw-ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(52,224,161,.12);color:var(--turf)}
+.aw-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aw-ic.big{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,rgba(52,224,161,.25),rgba(167,139,250,.25));color:#fff}.aw-ic.big svg{width:40px;height:40px}
+.aw-hero{position:relative;display:flex;align-items:center;gap:22px;padding:26px 28px;border-radius:24px;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box;border:1px solid transparent;overflow:hidden;margin-bottom:16px}
+.aw-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 90% 0%,rgba(167,139,250,.18),transparent 70%),radial-gradient(400px 200px at 0% 100%,rgba(52,224,161,.14),transparent 70%);pointer-events:none}
+.aw-hb{flex:1;min-width:0;position:relative;z-index:1}.aw-hb .lbl{font-size:13px;font-weight:600;color:var(--turf);letter-spacing:.04em}
+.aw-hb .who{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.03em;margin:4px 0}
+.aw-hb .sm{color:var(--mut)}
+.aw-pts{position:relative;z-index:1;text-align:right}.aw-pts b{display:block;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.aw-pts span{color:var(--mut);font-size:14px}
+.aw-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.awc{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease}
+.awc:hover{transform:translateY(-3px)}
+.awc-b{flex:1;min-width:0}.awc .lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.awc .who{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:22px;line-height:1.15;margin:2px 0;overflow-wrap:anywhere}
+.awc .sm{font-size:13px;color:var(--mut)}
+.awc .stat{flex:none;font-family:Sora,Inter,sans-serif;font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px;background:rgba(52,224,161,.12);color:var(--turf);white-space:nowrap}
+.awc.mgr .aw-ic,.awc.mgr .stat{background:rgba(167,139,250,.14);color:var(--gold)}
+.awc.bad .aw-ic,.awc.bad .stat{background:rgba(255,107,129,.12);color:var(--red)}.awc.bad:hover{border-color:rgba(255,107,129,.35)}
+.awc.good:hover{border-color:rgba(52,224,161,.35)}.awc.mgr:hover{border-color:rgba(167,139,250,.4)}
+.awc.wait{opacity:.55}.awc.wait .who{font-size:17px;color:var(--mut)}.awc.wait .aw-ic{background:rgba(255,255,255,.06);color:var(--mut)}
+.aw-empty{text-align:center;padding:40px 16px}.aw-empty .aw-ic{margin:0 auto 12px}
+@media(max-width:600px){.aw-hero{flex-wrap:wrap;padding:20px}.aw-pts{text-align:left}.awc{flex-wrap:wrap}.awc .stat{margin-left:62px}}
+body.enter .page.on .aw-hero,body.enter .page.on .awc{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .awc:nth-child(3){animation-delay:.16s}body.enter .page.on .awc:nth-child(4){animation-delay:.24s}
 
-.mgb{display:flex;flex-direction:column;gap:8px}.mgr{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center}.mgn{color:var(--mut);font-weight:600;text-align:center}.mgx{padding:0;min-height:44px;color:var(--mut)}.mgx:hover{color:var(--red);border-color:var(--red)}
+
+.mgb{display:flex;flex-direction:column;gap:8px}.mgrow{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center}.mgn{color:var(--mut);font-weight:600;text-align:center}.mgx{padding:0;min-height:44px;color:var(--mut)}.mgx:hover{color:var(--red);border-color:var(--red)}
 </style>
 </head>
 <body class="ro">
@@ -531,7 +558,7 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 </section>
 
 <section data-v="awards">
-  <h2>Round awards</h2>
+  <h2>Awards</h2>
   <div id="aw"></div>
 </section>
 
@@ -672,23 +699,34 @@ function awards(r){
   if(!got.length)return null;
   const raw=p=>+PT[p.id]['r'+r],A=[];
   const top=[...got].sort((a,b)=>raw(b)-raw(a))[0];
-  A.push({c:'',l:'Top Performer',w:top.player,s:`${esc(top.m)}'s pick · ${esc(top.team)} ${esc(top.pos)}`,b:`${fmt(raw(top))} pts`});
+  A.push({k:'top',c:'',l:'Top Performer',w:top.player,s:`${esc(top.m)}'s pick · ${esc(top.team)} ${esc(top.pos)}`,b:`${fmt(raw(top))} pts`});
   const wp=got.filter(p=>pj(p.id,r)!=null).map(p=>({p,d:raw(p)-pj(p.id,r)}));
   if(wp.length){const u=[...wp].sort((a,b)=>b.d-a.d)[0],d=[...wp].filter(x=>pj(x.p.id,r)>=8).sort((a,b)=>a.d-b.d)[0];
-    if(u&&u.d>0)A.push({c:'',l:'The Underdog',w:u.p.player,s:`${esc(u.p.m)}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} over projection`});
-    if(d&&d.d<0)A.push({c:'bad',l:'The Disappointment',w:d.p.player,s:`${esc(d.p.m)}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} under projection`});}
+    if(u&&u.d>0)A.push({k:'up',c:'',l:'The Underdog',w:u.p.player,s:`${esc(u.p.m)}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} over projection`});
+    if(d&&d.d<0)A.push({k:'down',c:'bad',l:'The Disappointment',w:d.p.player,s:`${esc(d.p.m)}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} under projection`});}
   const ms=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((s,p)=>s+rp(p.id,r),0)})).sort((a,b)=>b.v-a.v);
-  if(ms.length>1){A.push({c:'mgr',l:'Manager of the Round',w:ms[0].m,s:`Best ${RN[r-1]} score`,b:`${fmt(ms[0].v)} pts`});
-    const lo=ms[ms.length-1];A.push({c:'bad mgr',l:'Toilet Bowl',w:lo.m,s:`Lowest ${RN[r-1]} score`,b:`${fmt(lo.v)} pts`})}
+  if(ms.length>1){A.push({k:'crown',c:'mgr',l:'Manager of the Round',w:ms[0].m,s:`Best ${RN[r-1]} score`,b:`${fmt(ms[0].v)} pts`});
+    const lo=ms[ms.length-1];A.push({k:'flush',c:'bad mgr',l:'Toilet Bowl',w:lo.m,s:`Lowest ${RN[r-1]} score`,b:`${fmt(lo.v)} pts`})}
   return A;
 }
+const AWI={top:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+  flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>'};
+const awIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${AWI[k]||AWI.top}</svg>`;
+let awR=0;
 function rAwards(){
-  let h='';
-  for(let r=4;r>=1;r--){const A=awards(r);if(!A)continue;
-    h+=`<div class="awr"><h3>${RN[r-1]} <span>${r}x</span></h3><div class="awg">${A.map(a=>`<div class="aw ${a.c}"><div class="lbl">${a.l}</div><div class="who">${esc(a.w)}</div><div class="big">${a.b}</div><div class="sm">${a.s}</div></div>`).join('')}</div></div>`}
-  $('aw').innerHTML=h||'<div class="empty">Awards show up here once the first round\'s points are in.</div>';
-  if(h&&!Object.keys(RD).some(k=>Object.keys(RD[k].proj||{}).length))$('aw').insertAdjacentHTML('beforeend','<p class="mut">Underdog and Disappointment need Sleeper projections, which the robot saves before kickoff.</p>');
+  const rs=[1,2,3,4].filter(r=>awards(r));
+  if(!rs.length){$('aw').innerHTML='<div class="aw-empty"><div class="aw-ic">'+awIcon('top')+'</div><h3>No awards yet</h3><p class="mut">Awards show up here once the first round\'s points are in.</p></div>';return}
+  if(!rs.includes(awR))awR=rs[rs.length-1];
+  const A=awards(awR),top=A.find(a=>a.k==='top'),rest=A.filter(a=>a.k!=='top');
+  const hasProj=A.some(a=>a.k==='up'||a.k==='down');
+  const card=a=>`<div class="awc ${a.c.includes('bad')?'bad':a.k==='crown'?'mgr':'good'}"><div class="aw-ic">${awIcon(a.k)}</div><div class="awc-b"><div class="lbl">${a.l}</div><div class="who">${esc(a.w)}</div><div class="sm">${a.s}</div></div><div class="stat">${a.b}</div></div>`;
+  const wait=l=>`<div class="awc wait"><div class="aw-ic">${awIcon(l==='The Underdog'?'up':'down')}</div><div class="awc-b"><div class="lbl">${l}</div><div class="who">Waiting on projections</div><div class="sm">Needs Sleeper projections, saved by the robot before kickoff.</div></div></div>`;
+  $('aw').innerHTML=`<div class="chips aw-rounds">${[1,2,3,4].map(r=>`<button class="chip${r===awR?' on':''}" data-awr="${r}" ${rs.includes(r)?'':'disabled'}>${RN[r-1]} · ${r}x</button>`).join('')}</div>
+  <div class="aw-hero"><div class="aw-ic big">${awIcon('top')}</div><div class="aw-hb"><div class="lbl">${RN[awR-1]} · Top Performer</div><div class="who">${esc(top.w)}</div><div class="sm">${top.s}</div></div><div class="aw-pts"><b data-v="${parseFloat(top.b)}">${top.b.replace(' pts','')}</b><span>pts</span></div></div>
+  <div class="aw-grid">${rest.filter(a=>a.k==='crown'||a.k==='flush').map(card).join('')}${hasProj?rest.filter(a=>a.k==='up'||a.k==='down').map(card).join(''):wait('The Underdog')+wait('The Disappointment')}</div>`;
 }
+$('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b&&!b.disabled){awR=+b.dataset.awr;rAwards()}});
 const done=()=>T()>1&&S.teams.filter(t=>!S.out[t]).length===1&&Object.values(S.out).includes(4);
 function rStand(){
   const st=stand();
@@ -1078,11 +1116,11 @@ $('tm-pick').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');
 function mgList(){return $('mgrs').value.split('\n')}
 function syncMg(){$('mgrs').value=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value).join('\n');const n=[...new Set(mgList().map(x=>x.trim()).filter(Boolean))].length;$('mg-count').textContent=`· ${n} added`;$('mg-add').disabled=document.querySelectorAll('#mg-boxes input').length>=14}
 function drawMg(){let L=mgList().map(x=>x.trim()).filter(Boolean);if(!L.length)L=[''];
-  $('mg-boxes').innerHTML=L.map((m,i)=>`<div class="mgr"><span class="mgn">${i+1}</span><input value="${esc(m)}" placeholder="Manager name" aria-label="Manager ${i+1}" autocomplete="off"><button type="button" class="mgx" data-x="${i}" aria-label="Remove manager ${i+1}">✕</button></div>`).join('');syncMg()}
+  $('mg-boxes').innerHTML=L.map((m,i)=>`<div class="mgrow"><span class="mgn">${i+1}</span><input value="${esc(m)}" placeholder="Manager name" aria-label="Manager ${i+1}" autocomplete="off"><button type="button" class="mgx" data-x="${i}" aria-label="Remove manager ${i+1}">✕</button></div>`).join('');syncMg()}
 $('mg-boxes').addEventListener('input',()=>{dirty=true;syncMg()});
-$('mg-boxes').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.closest('.mgr').remove();dirty=true;syncMg();drawMg()});
+$('mg-boxes').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.closest('.mgrow').remove();dirty=true;syncMg();drawMg()});
 $('mg-boxes').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('mg-add').click()}});
-$('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value);if(L.length>=14)return;$('mg-boxes').insertAdjacentHTML('beforeend',`<div class="mgr"><span class="mgn">${L.length+1}</span><input placeholder="Manager name" aria-label="Manager ${L.length+1}" autocomplete="off"><button type="button" class="mgx" data-x="${L.length}" aria-label="Remove manager ${L.length+1}">✕</button></div>`);dirty=true;syncMg();$('mg-boxes').lastElementChild.querySelector('input').focus()});
+$('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value);if(L.length>=14)return;$('mg-boxes').insertAdjacentHTML('beforeend',`<div class="mgrow"><span class="mgn">${L.length+1}</span><input placeholder="Manager name" aria-label="Manager ${L.length+1}" autocomplete="off"><button type="button" class="mgx" data-x="${L.length}" aria-label="Remove manager ${L.length+1}">✕</button></div>`);dirty=true;syncMg();$('mg-boxes').lastElementChild.querySelector('input').focus()});
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
