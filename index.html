@@ -36,7 +36,10 @@ window.LEAGUE_CONFIG = {
   // League members so far: used to pre-fill Setup and the Bios page. Add names as people join.
   members: ["Lentz", "Frank", "Corey", "Phil", "Casey", "Ryan"],
   // NFL season the playoffs belong to (January 2027 playoffs = 2026 season)
-  sleeperSeason: 2026
+  sleeperSeason: 2026,
+  // Bios and In Memoriam pages: set to true to turn them back on
+  showBios: false,
+  showMemoriam: false
 };
 /* ========================================================================== */
 </script>
@@ -298,7 +301,7 @@ nav a.on{background:var(--ink);color:var(--on)}
 .foot{margin-top:30px}
 .foot .flinks{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
 .foot .flinks a{color:var(--mut);text-decoration:none;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-.foot .flinks a:hover{color:var(--ink)}
+.foot .flinks a:hover{color:var(--ink)}.foot .flinks a[hidden]{display:none}
 #toast{background:#16181f;border:1px solid var(--turf)}
 #banner{background:var(--gold);color:var(--on)}
 </style>
@@ -524,7 +527,7 @@ nav a.on{background:var(--ink);color:var(--on)}
 </main>
 </div>
 
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios">Bios</a><a href="#memoriam">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Bios</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -557,6 +560,8 @@ const FAKE=(()=>{
 const {doc,collection,onSnapshot,setDoc,updateDoc,deleteDoc,writeBatch}=TEST?FAKE:FS;
 
 const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
+if(!CFG.showBios)document.getElementById('ft-bios').hidden=true;
+if(!CFG.showMemoriam)document.getElementById('ft-rip').hidden=true;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RN=['Wild Card','Divisional','Conference','Super Bowl'],RS=['WC','DIV','CONF','SB'];
@@ -751,7 +756,7 @@ function route(){
   const h=location.hash.slice(1);
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','points','awards'].includes(v)||(v==='setup'&&isC)?v:'standings';if(view==='setup')dirty=false}
-  else if(['newsletter','bios','memoriam','rules'].includes(h))site=h;
+  else if(['newsletter','bios','memoriam','rules'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   $('mainnav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
   render();scrollTo(0,0);
@@ -823,7 +828,7 @@ function rHome(){
   if(A){const tp=A.find(a=>a.l==='Top Performer'),mr=A.find(a=>a.l==='Manager of the Round');
     C.push(`<div class="hc"><div class="k">${RN[ar-1]} awards</div><h3>${esc(tp.w)}</h3><p style="margin:0">Top Performer with ${tp.b}. ${mr?`Manager of the Round: <b>${esc(mr.w)}</b> (${mr.b}).`:''}</p><a class="more" href="#playoffs-awards">See all awards</a></div>`)}
   // league
-  C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">Read the bios</a></div>`);
+  if(CFG.showBios)C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">Read the bios</a></div>`);
   $('hgrid').innerHTML=C.join('');
 }
 /* ---------- rules ---------- */
