@@ -69,7 +69,7 @@ body.ro .cm{display:none!important}
 .mc.clock{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .mc.over{background:var(--gold);color:var(--on);border-color:var(--gold)}
 .mc.full{opacity:.55}
-body.selecting .mc:not(.full){border-style:dashed;border-color:var(--turf)}
+body.selecting .mc.clock{border-style:dashed;border-color:var(--turf)}body.selecting .mc:not(.clock){opacity:.4}
 .mc .nm{display:flex;justify-content:space-between;gap:6px;font-weight:600}
 .mc .nm small{font-weight:400;color:var(--mut)}
 .mc.over .nm small{color:var(--on)}
@@ -946,6 +946,7 @@ function select(p){selP=p;document.body.classList.toggle('selecting',!!p);rTeam(
 async function assign(p,m){
   const ps=picks(),n=ps.length,mine=ps.filter(x=>x.m===m);
   if(n>=total())return toast('The draft is complete.');
+  if(slot(n).mgr!==m)return toast(`It's ${slot(n).mgr}'s pick, not ${m}'s.`);
   if(mine.length>=T())return toast(`${m}'s roster is full.`);
   if(mine.some(x=>x.team===p.team))return toast(`${m} already has a ${TEAMS[p.team]} player.`);
   if(takenBy(p))return toast(`${p.name} was already drafted by ${takenBy(p)}.`);
@@ -953,7 +954,7 @@ async function assign(p,m){
   select(null);
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),d))){
     CU=CU.filter(c=>c!==p);$('ps').value='';
-    toast(`${p.name} to ${m}`+(exp!==m?` (heads up: ${exp} was on the clock)`:'')+(p.id?'':'. No Sleeper match, so enter his points by hand.'));
+    toast(`${p.name} to ${m}`+(p.id?'':'. No Sleeper match, so enter his points by hand.'));
   }
 }
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;curTeam=b.dataset.team;$('ps').value='';select(null);rTeams(picks())});
