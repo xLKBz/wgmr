@@ -295,7 +295,7 @@ nav a.on{background:var(--ink);color:var(--on)}
 .board th{background:#14161c}
 .mc{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px}
 .pc{border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.tgrid button{border-radius:12px}
+.tgrid button{border-radius:12px}.tgrid button.used{opacity:.25;text-decoration:line-through;cursor:not-allowed}
 .post{border-top:1px solid var(--line)}
 .rules h3{color:var(--ink)}.rules a,.post .body a{color:var(--turf)}
 .foot{margin-top:30px}
@@ -688,7 +688,9 @@ function rMgrs(ps,x){
 }
 function rTeams(ps){
   const left=t=>ps.filter(p=>p.team===t).length;
-  $('tg').innerHTML=S.teams.map(t=>`<button class="${t===curTeam?'on':''}" data-team="${t}" title="${TEAMS[t]}: ${left(t)} drafted">${t}</button>`).join('');
+  const up=ps.length<total()?slot(ps.length).mgr:null,has=new Set(ps.filter(p=>p.m===up).map(p=>p.team));
+  if(curTeam&&has.has(curTeam)){curTeam=null;if(typeof rTeam==='function')setTimeout(rTeam,0)}
+  $('tg').innerHTML=S.teams.map(t=>`<button class="${t===curTeam?'on':''}${has.has(t)?' used':''}" data-team="${t}" ${has.has(t)?`disabled title="${esc(up)} already has a ${TEAMS[t]} player"`:`title="${TEAMS[t]}: ${left(t)} drafted"`}>${t}</button>`).join('');
 }
 const PO=['QB','RB','WR','TE','K','DEF'];
 function teamList(t){
