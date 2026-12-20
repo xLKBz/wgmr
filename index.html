@@ -38,7 +38,7 @@ window.LEAGUE_CONFIG = {
   // NFL season the playoffs belong to (January 2027 playoffs = 2026 season)
   sleeperSeason: 2026,
   // Bios and In Memoriam pages: set to true to turn them back on
-  showBios: false,
+  showBios: true,
   showMemoriam: false
 };
 /* ========================================================================== */
@@ -356,6 +356,27 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .awc.good:hover{border-color:rgba(52,224,161,.35)}.awc.mgr:hover{border-color:rgba(167,139,250,.4)}
 .awc.wait{opacity:.55}.awc.wait .who{font-size:17px;color:var(--mut)}.awc.wait .aw-ic{background:rgba(255,255,255,.06);color:var(--mut)}
 .aw-empty{text-align:center;padding:40px 16px}.aw-empty .aw-ic{margin:0 auto 12px}
+/* ===== badges & profiles ===== */
+.hx{position:relative;display:inline-block;flex:none}.hx svg{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.hx.off svg{filter:none;opacity:.55}
+.hx-tag{position:absolute;right:-10px;top:0;background:#0b0c10;border:2px solid;font-style:normal;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:10px;line-height:1;padding:3px 6px;border-radius:999px;white-space:nowrap}
+.hx-n{position:absolute;right:-6px;bottom:2px;background:var(--ink);color:var(--on);font-family:Sora,Inter,sans-serif;font-size:12px;font-weight:800;padding:2px 7px;border-radius:999px}
+.awc .hx{margin:-4px 0}.awc.gold:hover{border-color:rgba(255,215,106,.4)}.awc.gold .stat{background:rgba(255,215,106,.14);color:#ffd76a}
+.aw-empty .hx{margin:0 auto 12px;display:block}
+.tc{border-top:1px solid var(--line);padding-top:12px}.tc-h{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.tc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 6px}
+.tc-b{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:4px 0;min-height:44px;border-radius:12px;font-weight:600}
+.tc-b span{font-size:11px;line-height:1.2;text-align:center;color:var(--ink)}.tc-b:has(.off) span{color:var(--mut)}
+.tc-b:hover .hx{transform:translateY(-3px) scale(1.05)}.tc-b .hx{transition:transform .2s ease}
+#bdg{border:1px solid var(--line);border-radius:24px;background:#111319;color:var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
+#bdg::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.bdg-in{position:relative;padding:24px}.bdg-x{position:absolute;right:14px;top:14px;width:44px;padding:0}
+.bdg-top{display:flex;gap:18px;align-items:center;padding-right:40px}.bdg-top h3{font-size:28px;margin:2px 0 4px}.bdg-top p{margin:0}.bdg-top .lbl{font-size:13px;font-weight:600;color:var(--turf)}
+.bdg-who{margin:18px 0 8px;font-weight:700}
+.bdg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
+.bdg-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.bdg-r{font-size:12px;font-weight:700;color:var(--turf);text-transform:uppercase;letter-spacing:.06em}
+
 @media(max-width:600px){.aw-hero{flex-wrap:wrap;padding:20px}.aw-pts{text-align:left}.awc{flex-wrap:wrap}.awc .stat{margin-left:62px}}
 body.enter .page.on .aw-hero,body.enter .page.on .awc{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .awc:nth-child(3){animation-delay:.16s}body.enter .page.on .awc:nth-child(4){animation-delay:.24s}
@@ -432,7 +453,7 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 
 <div class="page" id="pg-bios">
   <section class="wrap" style="padding-top:24px;padding-bottom:60px">
-    <div class="news-h"><h2>Meet the league</h2>
+    <div class="news-h"><h2>Profiles</h2>
       <div class="acts cm" style="margin:0"><button class="go" id="bi-new">Add a member</button><button id="bi-seed">Add everyone from the league</button></div></div>
     <form id="bi" class="card cm" hidden>
       <div class="bi-form">
@@ -585,17 +606,19 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
     <p class="mut" style="margin:6px 0 0">Only in practice mode. "Set up a practice draft" picks 14 random playoff teams and a random draft order, with made-up players on every team, so you can drag the picks in yourself. "Auto-draft every pick" fills the whole draft for you.</p>
-    <div class="acts"><button class="go" type="button" id="sim-setup">Set up a practice draft</button><button type="button" id="sim-draft">Auto-draft every pick</button><button type="button" id="sim-pts">Add random Wild Card points</button><button type="button" id="sim-reset">Reset practice</button></div>
+    <div class="acts"><button class="go" type="button" id="sim-setup">Set up a practice draft</button><button type="button" id="sim-draft">Auto-draft every pick</button><button type="button" id="sim-pts">Add random Wild Card points</button><button type="button" id="sim-rest">Play out the rest of the playoffs</button><button type="button" id="sim-reset">Reset practice</button></div>
   </div>
 </section>
 
 </main>
 </div>
 
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Bios</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
+<dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Commish sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -638,7 +661,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All';
+let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={};
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -694,37 +717,79 @@ function stand(){
     return{m,per,tot:per.reduce((a,b)=>a+b,0),alive:mine.filter(p=>!S.out[p.team]).length,n:mine.length}}).sort((a,b)=>b.tot-a.tot||a.m.localeCompare(b.m));
 }
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
+/* ---------- awards & badges ---------- */
+const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});return o};
+const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
+const BM={baller:{n:'Baller of the Week',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.'},
+  crown:{n:'Manager of the Round',i:'crown',c:'w',d:'Highest total score of the round.'},
+  rush:{n:'Ground Game',i:'rush',c:'w',d:'Roster with the most rushing yards in the round.'},
+  air:{n:'Air Raid',i:'air',c:'w',d:'Roster with the most receiving yards in the round.'},
+  gun:{n:'Gunslinger',i:'gun',c:'w',d:'Roster with the most passing touchdowns in the round.'},
+  pay:{n:'Paydirt',i:'pay',c:'w',d:'Roster with the most rushing and receiving touchdowns in the round.'},
+  up:{n:'The Underdog',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
+  down:{n:'The Disappointment',i:'down',c:'bad',d:'Drafted the player (projected 8+) who missed his projection by the most.'},
+  flush:{n:'Toilet Bowl',i:'flush',c:'bad',d:'Lowest total score of the round.'},
+  champ:{n:'Champion',i:'champ',c:'s',d:'Highest total after the Super Bowl. The big one.'},
+  mvp:{n:'Season MVP',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
+  srush:{n:'Ground Game',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
+  sair:{n:'Air Raid',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
+  sgun:{n:'Gunslinger',i:'gun',c:'s',d:'Most passing touchdowns over the whole playoffs.'},
+  spay:{n:'Paydirt',i:'pay',c:'s',d:'Most rushing and receiving touchdowns over the whole playoffs.'}};
+const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','srush','sair','sgun','spay'];
+const BI={baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  air:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',gun:'<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14zM9 15l6-6M10 11l3 3M12 9l3 3"/>',
+  pay:'<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  champ:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'};
+const BC={w:['#34e0a1','#1f9e74'],s:['#ffd76a','#e09a2b'],bad:['#ff8597','#b33a50']};let hxN=0;
+function hexB(k,{size=64,tag='',count=0,faded=false}={}){const m=BM[k],g=faded?['#3a3f4c','#2a2e38']:BC[m.c],id='hx'+(++hxN),h=Math.round(size*142/128);
+  return`<span class="hx${faded?' off':''}" style="width:${size}px;height:${h}px"><svg viewBox="0 0 128 142" width="${size}" height="${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><path d="M64 4 L120 36 V106 L64 138 L8 106 V36 Z" fill="url(#${id})"/><path d="M64 16 L110 42 V100 L64 126 L18 100 V42 Z" fill="#101117"/><g transform="translate(34 41) scale(2.5)" fill="none" stroke="${g[0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BI[m.i]}</g></svg>${tag?`<i class="hx-tag" style="color:${g[0]};border-color:${g[0]}">${esc(tag)}</i>`:''}${count>1?`<b class="hx-n">×${count}</b>`:''}</span>`}
 function awards(r){
   const ps=picks(),got=ps.filter(p=>(PT[p.id]||{})['r'+r]!=null&&plays(p.team,r));
   if(!got.length)return null;
-  const raw=p=>+PT[p.id]['r'+r],A=[];
-  const top=[...got].sort((a,b)=>raw(b)-raw(a))[0];
-  A.push({k:'top',c:'',l:'Top Performer',w:top.player,s:`${esc(top.m)}'s pick · ${esc(top.team)} ${esc(top.pos)}`,b:`${fmt(raw(top))} pts`});
+  const raw=p=>+PT[p.id]['r'+r],sx=p=>(PT[p.id]||{})['s'+r]||null,A=[],rn=RN[r-1];
+  const top=[...got].sort((a,b)=>raw(b)-raw(a))[0],ts=stTxt(sx(top));
+  A.push({k:'baller',m:top.m,w:top.player,sub:`${esc(top.m)}'s pick · ${esc(top.team)} ${esc(top.pos)}${ts?' · '+ts:''}`,b:`${fmt(raw(top))} pts`,det:`${top.player} (${top.team} ${top.pos}) · ${fmt(raw(top))} pts${ts?' · '+ts:''}`});
+  const ms=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((s,p)=>s+rp(p.id,r),0)})).sort((a,b)=>b.v-a.v);
+  if(ms.length>1)A.push({k:'crown',m:ms[0].m,w:ms[0].m,sub:`Best ${rn} score`,b:`${fmt(ms[0].v)} pts`,det:`${fmt(ms[0].v)} pts in the ${rn} round`});
+  if(got.some(sx))for(const [k,f,u] of [['rush',o=>o.ryd||0,'rush yds'],['air',o=>o.cyd||0,'rec yds'],['gun',o=>o.ptd||0,'pass TD'],['pay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD']]){
+    const t=S.order.map(m=>{const mine=got.filter(p=>p.m===m);const per=mine.map(p=>({p,v:f(sx(p)||{})}));return{m,v:per.reduce((a,x)=>a+x.v,0),best:per.sort((a,b)=>b.v-a.v)[0]}}).sort((a,b)=>b.v-a.v)[0];
+    if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:t.best&&t.best.v?`Led by ${esc(t.best.p.player)} (${fmt(t.best.v)})`:'',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u}${t.best&&t.best.v?` · led by ${t.best.p.player} (${fmt(t.best.v)})`:''}`})}
   const wp=got.filter(p=>pj(p.id,r)!=null).map(p=>({p,d:raw(p)-pj(p.id,r)}));
   if(wp.length){const u=[...wp].sort((a,b)=>b.d-a.d)[0],d=[...wp].filter(x=>pj(x.p.id,r)>=8).sort((a,b)=>a.d-b.d)[0];
-    if(u&&u.d>0)A.push({k:'up',c:'',l:'The Underdog',w:u.p.player,s:`${esc(u.p.m)}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} over projection`});
-    if(d&&d.d<0)A.push({k:'down',c:'bad',l:'The Disappointment',w:d.p.player,s:`${esc(d.p.m)}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} under projection`});}
-  const ms=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((s,p)=>s+rp(p.id,r),0)})).sort((a,b)=>b.v-a.v);
-  if(ms.length>1){A.push({k:'crown',c:'mgr',l:'Manager of the Round',w:ms[0].m,s:`Best ${RN[r-1]} score`,b:`${fmt(ms[0].v)} pts`});
-    const lo=ms[ms.length-1];A.push({k:'flush',c:'bad mgr',l:'Toilet Bowl',w:lo.m,s:`Lowest ${RN[r-1]} score`,b:`${fmt(lo.v)} pts`})}
+    if(u&&u.d>0)A.push({k:'up',m:u.p.m,w:u.p.player,sub:`${esc(u.p.m)}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} vs proj`,det:`${u.p.player} (${u.p.team} ${u.p.pos}) · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`});
+    if(d&&d.d<0)A.push({k:'down',m:d.p.m,w:d.p.player,sub:`${esc(d.p.m)}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} vs proj`,det:`${d.p.player} (${d.p.team} ${d.p.pos}) · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`});}
+  if(ms.length>1){const lo=ms[ms.length-1];A.push({k:'flush',m:lo.m,w:lo.m,sub:`Lowest ${rn} score`,b:`${fmt(lo.v)} pts`,det:`${fmt(lo.v)} pts in the ${rn} round`})}
   return A;
 }
-const AWI={top:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
-  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
-  flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>'};
-const awIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${AWI[k]||AWI.top}</svg>`;
+function seasonAwards(){
+  const rs=[1,2,3,4].filter(r=>awards(r));if(!rs.length)return null;
+  const ps=picks(),A=[],fin=done();
+  if(fin){const t=stand()[0];A.push({k:'champ',m:t.m,w:t.m,sub:`${SEASON} WGMR Playoff Challenge champion`,b:`${fmt(t.tot)} pts`,det:`Won the ${SEASON} title with ${fmt(t.tot)} pts`})}
+  const tot=p=>[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0),mv=[...ps].sort((a,b)=>tot(b)-tot(a))[0];
+  if(mv&&tot(mv)>0)A.push({k:'mvp',m:mv.m,w:mv.player,sub:`${esc(mv.m)}'s pick · ${esc(mv.team)} ${esc(mv.pos)}`,b:`${fmt(tot(mv))} pts`,det:`${mv.player} (${mv.team} ${mv.pos}) · ${fmt(tot(mv))} pts with multipliers`});
+  for(const [k,f,u] of [['srush',o=>o.ryd||0,'rush yds'],['sair',o=>o.cyd||0,'rec yds'],['sgun',o=>o.ptd||0,'pass TD'],['spay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD']]){
+    const t=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((a,p)=>a+[1,2,3,4].reduce((b,r)=>b+f((PT[p.id]||{})['s'+r]||{}),0),0)})).sort((a,b)=>b.v-a.v)[0];
+    if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:'All playoff rounds',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u} over the ${SEASON} playoffs`})}
+  return{A,fin};
+}
+function seasonBadges(){const B=[];for(const r of [1,2,3,4]){const A=awards(r);if(A)A.forEach(a=>B.push({k:a.k,r,season:SEASON,m:a.m,det:a.det}))}
+  const sa=seasonAwards();if(sa&&sa.fin)sa.A.forEach(a=>B.push({k:a.k,r:0,season:SEASON,m:a.m,det:a.det}));return B}
+function allBadges(){const B=[...seasonBadges()];for(const [y,h] of Object.entries(HIST))if(y!==SEASON)(h.badges||[]).forEach(b=>B.push(b));return B}
 let awR=0;
 function rAwards(){
   const rs=[1,2,3,4].filter(r=>awards(r));
-  if(!rs.length){$('aw').innerHTML='<div class="aw-empty"><div class="aw-ic">'+awIcon('top')+'</div><h3>No awards yet</h3><p class="mut">Awards show up here once the first round\'s points are in.</p></div>';return}
-  if(!rs.includes(awR))awR=rs[rs.length-1];
-  const A=awards(awR),top=A.find(a=>a.k==='top'),rest=A.filter(a=>a.k!=='top');
-  const hasProj=A.some(a=>a.k==='up'||a.k==='down');
-  const card=a=>`<div class="awc ${a.c.includes('bad')?'bad':a.k==='crown'?'mgr':'good'}"><div class="aw-ic">${awIcon(a.k)}</div><div class="awc-b"><div class="lbl">${a.l}</div><div class="who">${esc(a.w)}</div><div class="sm">${a.s}</div></div><div class="stat">${a.b}</div></div>`;
-  const wait=l=>`<div class="awc wait"><div class="aw-ic">${awIcon(l==='The Underdog'?'up':'down')}</div><div class="awc-b"><div class="lbl">${l}</div><div class="who">Waiting on projections</div><div class="sm">Needs Sleeper projections, saved by the robot before kickoff.</div></div></div>`;
-  $('aw').innerHTML=`<div class="chips aw-rounds">${[1,2,3,4].map(r=>`<button class="chip${r===awR?' on':''}" data-awr="${r}" ${rs.includes(r)?'':'disabled'}>${RN[r-1]} · ${r}x</button>`).join('')}</div>
-  <div class="aw-hero"><div class="aw-ic big">${awIcon('top')}</div><div class="aw-hb"><div class="lbl">${RN[awR-1]} · Top Performer</div><div class="who">${esc(top.w)}</div><div class="sm">${top.s}</div></div><div class="aw-pts"><b data-v="${parseFloat(top.b)}">${top.b.replace(' pts','')}</b><span>pts</span></div></div>
-  <div class="aw-grid">${rest.filter(a=>a.k==='crown'||a.k==='flush').map(card).join('')}${hasProj?rest.filter(a=>a.k==='up'||a.k==='down').map(card).join(''):wait('The Underdog')+wait('The Disappointment')}</div>`;
+  if(!rs.length){$('aw').innerHTML='<div class="aw-empty">'+hexB('baller',{size:72,faded:true})+'<h3>No awards yet</h3><p class="mut">Awards and badges show up here once the first round\'s points are in.</p></div>';return}
+  if(awR!==5&&!rs.includes(awR))awR=rs[rs.length-1];
+  const chips=`<div class="chips aw-rounds">${[1,2,3,4].map(r=>`<button class="chip${r===awR?' on':''}" data-awr="${r}" ${rs.includes(r)?'':'disabled'}>${RN[r-1]} · ${r}x</button>`).join('')}<button class="chip${awR===5?' on':''}" data-awr="5">Season</button></div>`;
+  const card=(a,tag)=>`<div class="awc ${BM[a.k].c==='bad'?'bad':a.k==='crown'?'mgr':BM[a.k].c==='s'?'gold':'good'}">${hexB(a.k,{size:58})}<div class="awc-b"><div class="lbl">${BM[a.k].n}</div><div class="who">${esc(a.w)}</div><div class="sm">${a.sub}${a.w!==a.m?'':''}</div></div><div class="stat">${a.b}</div></div>`;
+  if(awR===5){const sa=seasonAwards();
+    $('aw').innerHTML=chips+`<p class="mut" style="margin:0 0 14px">${sa.fin?`Final ${SEASON} season awards. These badges are in everyone's trophy case.`:`Season leaders so far. The badges are handed out after the Super Bowl.`}</p><div class="aw-grid">${sa.A.map(a=>card(a)).join('')}</div>`;return}
+  const A=awards(awR),top=A[0],rest=A.slice(1),hasProj=A.some(a=>a.k==='up'||a.k==='down'),hasSt=A.some(a=>['rush','air','gun','pay'].includes(a.k));
+  const wait=(k,t)=>`<div class="awc wait">${hexB(k,{size:58,faded:true})}<div class="awc-b"><div class="lbl">${BM[k].n}</div><div class="who">${t}</div></div></div>`;
+  $('aw').innerHTML=chips+`<div class="aw-hero">${hexB('baller',{size:96,tag:RN[awR-1]})}<div class="aw-hb"><div class="lbl">${RN[awR-1]} · Baller of the Week</div><div class="who">${esc(top.w)}</div><div class="sm">${top.sub}</div></div><div class="aw-pts"><b>${top.b.replace(' pts','')}</b><span>pts</span></div></div>
+  <div class="aw-grid">${rest.map(a=>card(a)).join('')}${hasSt?'':['rush','air','gun','pay'].map(k=>wait(k,'Waiting on stats')).join('')}${hasProj?'':wait('up','Waiting on projections')+wait('down','Waiting on projections')}</div>`;
 }
 $('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b&&!b.disabled){awR=+b.dataset.awr;rAwards()}});
 const done=()=>T()>1&&S.teams.filter(t=>!S.out[t]).length===1&&Object.values(S.out).includes(4);
@@ -864,14 +929,30 @@ function route(){
 /* ---------- bios ---------- */
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 const avatar=(m,cls='')=>m.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(m.photo)?`<div class="av ${cls}" style="background-image:url('${m.photo}')" role="img" aria-label="${esc(m.name)}"></div>`:`<div class="av ${cls}">${esc(initials(m.name||'?'))}</div>`;
+function people(){const L=MB.map(m=>({...m})),have=new Set(L.map(m=>m.name.toLowerCase()));
+  (S.managers||[]).forEach(n=>{if(!have.has(n.toLowerCase())){L.push({name:n,id:null});have.add(n.toLowerCase())}});return L.sort((a,b)=>a.name.localeCompare(b.name))}
+function badgesOf(name){const n=name.toLowerCase();return allBadges().filter(b=>(b.m||'').toLowerCase()===n)}
 function rBios(){
-  if(!MB.length){$('bios').innerHTML=`<div class="empty">No bios yet.${isC?' Tap "Add everyone from the league" to start.':''}</div>`;return}
-  $('bios').innerHTML=MB.map(m=>{const f=[m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`Since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
-    return`<article class="bio"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}</div></div>
+  const L=people();
+  if(!L.length){$('bios').innerHTML=`<div class="empty">No profiles yet.${isC?' Tap "Add everyone from the league" to start.':''}</div>`;return}
+  $('bios').innerHTML=L.map(m=>{const f=[m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`Since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
+    const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...WK].filter(k=>cnt(k)),miss=[...SK,...WK].filter(k=>!cnt(k));
+    const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(m.name)}" aria-label="${BM[k].n}${off?' (not won yet)':`, won ${cnt(k)} time${cnt(k)>1?'s':''}`}">${hexB(k,{size:50,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
+    return`<article class="bio"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}</div></div></div>
     ${f.length?`<div class="facts">${f.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
-    ${m.bio?`<p>${esc(m.bio)}</p>`:'<p class="mut">Bio coming soon.</p>'}
-    ${isC?`<button class="edit" data-bi="${esc(m.id)}">Edit</button>`:''}</article>`}).join('');
+    ${m.bio?`<p>${esc(m.bio)}</p>`:''}
+    <div class="tc"><div class="tc-h">Trophy case</div><div class="tc-g">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div></div>
+    ${isC&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit</button>`:''}</article>`}).join('');
 }
+function openBadge(k,who){const B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r),m=BM[k];
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
+  <div class="bdg-who">${esc(who)} · ${B.length?`won ${B.length} time${B.length>1?'s':''}`:'not won yet'}</div>
+  ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span></li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
+  $('bdg').showModal()}
+$('bios').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b)openBadge(b.dataset.bk,b.dataset.who)});
+$('bdg').addEventListener('click',e=>{if(e.target.id==='bdg'||e.target.closest('#bdg-x'))$('bdg').close()});
+$('arch').addEventListener('click',async()=>{const B=seasonBadges(),m=$('arch-msg');if(!B.length){m.textContent='No badges to save yet.';return}
+  if(await w(()=>setDoc(doc(db,'history',SEASON),{badges:B,at:Date.now()})))m.textContent=`Saved ${B.length} badges for the ${SEASON} season.`});
 function biPrev(){$('bi-prev').outerHTML=avatar({name:$('bi-name').value||'?',photo:biPhoto},'big').replace('class="av big"','class="av big" id="bi-prev"')}
 function openBi(m){biId=m?m.id:null;biPhoto=m?.photo||null;biDel=false;
   $('bi-team').innerHTML='<option value="">None</option>'+Object.keys(TEAMS).sort((a,b)=>TEAMS[a].localeCompare(TEAMS[b])).map(t=>`<option value="${t}">${TEAMS[t]}</option>`).join('');
@@ -925,10 +1006,10 @@ function rHome(){
   C.push(`<div class="hc"><div class="k">Latest newsletter</div>${p?`<h3>${esc(p.title)}</h3><div class="mut" style="font-size:14px">${new Date(p.at).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}</div><p style="margin:0">${esc(p.body.length>220?p.body.slice(0,220).replace(/\s+\S*$/,'')+'…':p.body)}</p>`:'<h3>No issues yet</h3>'}<a class="more" href="#newsletter">Read the newsletter</a></div>`);
   // awards
   let ar=null,A=null;for(let r=4;r>=1&&!A;r--){A=awards(r);if(A)ar=r}
-  if(A){const tp=A.find(a=>a.l==='Top Performer'),mr=A.find(a=>a.l==='Manager of the Round');
-    C.push(`<div class="hc"><div class="k">${RN[ar-1]} awards</div><h3>${esc(tp.w)}</h3><p style="margin:0">Top Performer with ${tp.b}. ${mr?`Manager of the Round: <b>${esc(mr.w)}</b> (${mr.b}).`:''}</p><a class="more" href="#playoffs-awards">See all awards</a></div>`)}
+  if(A){const tp=A.find(a=>a.k==='baller'),mr=A.find(a=>a.k==='crown');
+    C.push(`<div class="hc"><div class="k">${RN[ar-1]} awards</div><div style="display:flex;gap:14px;align-items:center">${hexB('baller',{size:52})}<div><h3>${esc(tp.w)}</h3><div class="mut" style="font-size:14px">Baller of the Week · ${tp.b}</div></div></div><p style="margin:0">${mr?`Manager of the Round: <b>${esc(mr.w)}</b> (${mr.b}).`:''}</p><a class="more" href="#playoffs-awards">See all awards</a></div>`)}
   // league
-  if(CFG.showBios)C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">Read the bios</a></div>`);
+  if(CFG.showBios)C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">See profiles and badges</a></div>`);
   $('hgrid').innerHTML=C.join('');
 }
 /* ---------- rules ---------- */
@@ -1092,7 +1173,7 @@ $('pull').addEventListener('click',async()=>{
   const todo=picks().filter(p=>plays(p.team,r)),miss=[];let filled=0;const b=writeBatch(db);
   for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?Math.round(s.pts_ppr*100)/100:null;
     if(v==null){miss.push(p.player);continue}
-    const cur={...(PT[p.id]||{}),['r'+r]:v};b.set(doc(db,'playoffs',SEASON,'points',p.id),cur);filled++}
+    const cur={...(PT[p.id]||{}),['r'+r]:v,['s'+r]:STK(s)};b.set(doc(db,'playoffs',SEASON,'points',p.id),cur);filled++}
   if(filled&&!(await w(()=>b.commit())))return;
   msg.className=miss.length?'err':'ok';
   msg.textContent=`Filled ${filled} player${filled==1?'':'s'}.`+(miss.length?` No Sleeper points for: ${miss.join(', ')}. Check those by hand (it's 0 if they didn't play).`:'');
@@ -1171,13 +1252,20 @@ $('sim-draft').addEventListener('click',async()=>{
   await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams,byes:[],order,out:{}});
   await b.commit();dirty=false;toast(`Draft simulated: ${m*14} picks.`);location.hash='playoffs-draft';
 });
-$('sim-pts').addEventListener('click',async()=>{
-  if(!picks().length)return toast('Simulate the draft first.');
-  const R={QB:[8,32],RB:[2,28],WR:[1,30],TE:[0,20],K:[2,15],DEF:[-2,18]},b=writeBatch(db);
-  for(const p of picks()){const[a,z]=R[p.pos]||[0,20];b.set(doc(db,'playoffs',SEASON,'points',p.id),{r1:Math.round((a+Math.random()*(z-a))*10)/10})}
-  await b.commit();const losers=shuf(S.teams).slice(0,6),out={};losers.forEach(t=>out[t]=1);
-  await updateDoc(doc(db,'playoffs',SEASON),{out});toast('Wild Card points added. 6 random teams lost.');location.hash='playoffs';
-});
+const rr=(a,z)=>a+Math.random()*(z-a),r1=x=>Math.round(x*10)/10;
+function fakeStats(pos){const o={};
+  if(pos==='QB'){o.pyd=Math.round(rr(150,380));o.ptd=rnd(4);o.int=rnd(3)>1?1:0;o.ryd=Math.round(rr(0,45));if(rnd(5)===0)o.rtd=1}
+  else if(pos==='RB'){o.ryd=Math.round(rr(15,140));o.rtd=rnd(3)===0?1+rnd(2):0;o.rec=rnd(6);o.cyd=Math.round(o.rec*rr(4,10))}
+  else if(pos==='WR'||pos==='TE'){o.rec=1+rnd(pos==='WR'?9:7);o.cyd=Math.round(o.rec*rr(8,16));o.ctd=rnd(3)===0?1:0}
+  Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});return o}
+const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1((o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6);
+async function simRound(r){const b=writeBatch(db);
+  for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',SEASON,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
+  await b.commit();const alive=S.teams.filter(t=>!S.out[t]),n={1:6,2:4,3:2,4:1}[r],out={...S.out};shuf(alive).slice(0,n).forEach(t=>out[t]=r);
+  await updateDoc(doc(db,'playoffs',SEASON),{out})}
+$('sim-pts').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');await simRound(1);toast('Wild Card points and stats added. 6 random teams lost.');location.hash='playoffs-awards'});
+$('sim-rest').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');
+  if(!Object.keys(PT).length)await simRound(1);for(const r of [2,3,4])await simRound(r);toast('Playoffs played out. Check the Season awards and Profiles.');location.hash='playoffs-awards'});
 $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Practice league cleared.')});
 
 /* ---------- start ---------- */
@@ -1221,6 +1309,7 @@ if(TEST){
   onSnapshot(doc(db,'site','home'),s=>{HOME=s.exists()?s.data():{};if(site==='home')rHome()},fail);
   onSnapshot(doc(db,'site','rules'),s=>{RULES=s.exists()?s.data():null;if(site==='rules'&&$('ru').hidden)rRules()},fail);
   onSnapshot(collection(db,'alumni'),s=>{RIP=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>lastYr(b.years)-lastYr(a.years)||a.name.localeCompare(b.name));if(site==='memoriam'&&!(document.activeElement?.closest?.('#rp')))rRip()},fail);
+  onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
   onSnapshot(doc(db,'playoffs',SEASON),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();render()},fail);
