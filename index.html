@@ -447,7 +447,20 @@ body.home:not(.scrolled) .site .brand.bug{opacity:0;pointer-events:none}.site .b
 .site .mainnav a{font-family:var(--tagf);font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:0;border-left:4px solid transparent;padding:12px 14px;min-height:44px}
 .site .mainnav a.on{border-left-color:var(--turf);background:rgba(255,255,255,.04);color:#fff}.site .mainnav a:hover{background:rgba(255,255,255,.05)}
 a.hero-link{display:block;max-width:760px;container-type:inline-size;text-decoration:none;color:inherit;border-radius:4px}a.hero-link:hover .hero-c{filter:brightness(1.1)}.hero-c{transition:filter .2s}a.hero-link:focus-visible{outline:3px solid var(--turf);outline-offset:6px}
-.hgrid.one{display:block;}#cd:empty{display:none}.hgrid.one{max-width:760px;padding-top:6px}
+.hgrid.one{display:block;}#cd:empty{display:none}.hgrid.one{max-width:680px;padding-top:6px;padding-bottom:0}
+/* ---------- centered home layout ---------- */
+body.home .hero{padding:30px 0 6px}
+body.home .hero .wrap{max-width:680px;display:flex;flex-direction:column;align-items:center;text-align:center}
+body.home a.hero-link{width:100%;max-width:600px}
+body.home .hero-c .n{margin-left:0;margin-right:-3cqi;text-align:center}
+body.home .cd{justify-content:center}body.home .hero .acts{justify-content:center}
+.smack{width:calc(100% - 32px);max-width:648px;margin:28px auto 56px;padding:16px 16px 18px!important;background:linear-gradient(180deg,#161922,#0e1016);border:1px solid var(--line);border-top:3px solid #a78bfa;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.smack .smack-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.smack .smack-h h2{font-family:var(--tagf);font-weight:400;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0b0c10;background:var(--bug);padding:6px 16px 5px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);margin:0}
+.smack .smack-h h2::after{display:none}.smack .smack-h .mut{font-size:13px}
+.site .tr{margin-left:auto}
+@media(max-width:520px){.site .tr{gap:6px}.site .tr>*{flex:none}.site .tr button{padding:0 11px;font-size:13px;min-height:38px}.site .tr .menu{min-width:64px;justify-content:center}
+ body.home:not(.scrolled) .site .brand.bug{display:none}.site .brand.bug .bug-n{display:none}.smack{margin-top:22px}.bd-r .pr{display:none}}
 .board{background:linear-gradient(180deg,#161922,#0e1016);border:1px solid var(--line);border-top:3px solid #a78bfa;box-shadow:0 22px 50px rgba(0,0,0,.45)}
 .bd-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 14px 12px}
 .bd-h .tg{font-family:var(--tagf);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0b0c10;background:var(--bug);padding:6px 16px 5px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
@@ -1101,7 +1114,7 @@ function rHome(){
   if(set&&!drafted)status=n?`Draft is live · ${n} of ${total()} picks`:'Draft coming up';
   else if(drafted)status=done()?'Final':(()=>{const r=[1,2,3,4].filter(r=>Object.values(S.out).includes(r)).length;return r?`After the ${RN[r-1]} round`:'Wild Card round'})();
   const sub=x=>{if(!drafted)return set?`${x.n} of ${T()} picks made`:'Waiting on the draft';
-    const pr=x.per.map((v,j)=>v?`${RS[j]} ${fmt(v)}`:'').filter(Boolean).join(' · ');return`${pr?pr+' · ':''}${x.alive} of ${x.n} still playing`};
+    const pr=x.per.map((v,j)=>v?`${RS[j]} ${fmt(v)}`:'').filter(Boolean).join(' · ');return`${pr?`<span class="pr">${pr} · </span>`:''}${x.alive} of ${x.n} still playing`};
   const R=rows.map((x,i)=>`<a class="bd-r${i===0&&drafted?' lead':''}${x.m.toLowerCase()===me?' me':''}" href="#playoffs-rosters"><span class="rk">${drafted?i+1:'–'}</span><span class="nm"><b>${esc(x.m)}${i===0&&done()?' 🏆':''}${x.m.toLowerCase()===me?'<span class="you">YOU</span>':''}</b><small>${sub(x)}</small></span><span class="pt">${drafted?fmt(x.tot):'—'}</span></a>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="board" aria-label="Standings"><div class="bd-h"><span class="tg">${done()?'Final standings':'Standings'}</span><span class="st">${status}</span></div><div class="bd-c"><span>#</span><span>Member</span><span>Pts</span></div>${R||'<div class="empty" style="padding:20px">No members yet.</div>'}<div class="bd-f"><a class="more" href="#playoffs">Rosters, players and awards</a></div></section>`;
