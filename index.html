@@ -527,6 +527,11 @@ nav a.on{background:var(--ink);color:var(--on)}
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="sim" hidden>
+    <h3 class="cond" style="font-size:24px">Practice tools</h3>
+    <p class="mut" style="margin:6px 0 0">Only in practice mode. Picks 14 random playoff teams, a random draft order and made-up players, then drafts every pick.</p>
+    <div class="acts"><button class="go" type="button" id="sim-draft">Simulate the whole draft</button><button type="button" id="sim-pts">Add random Wild Card points</button><button type="button" id="sim-reset">Reset practice</button></div>
+  </div>
 </section>
 
 </main>
@@ -544,10 +549,11 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirec
    (Google sign-in only works on the live site). Everything works, including all commissioner
    tools, but data is saved only in this browser on this computer. */
 const CONFIGURED=!!window.LEAGUE_CONFIG.firebase.apiKey&&window.LEAGUE_CONFIG.firebase.apiKey!=='PASTE_HERE';
-const TEST=!CONFIGURED||location.protocol==='file:';
+const PRACTICE=new URLSearchParams(location.search).has('practice');
+const TEST=!CONFIGURED||location.protocol==='file:'||PRACTICE;
 const FAKE=(()=>{
-  let st={};try{st=JSON.parse(localStorage.getItem('wgmr-test')||'{}')}catch{}
-  const subs=[],save=()=>{try{localStorage.setItem('wgmr-test',JSON.stringify(st))}catch{}};
+  const KEY=PRACTICE?'wgmr-practice':'wgmr-test';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+  const subs=[],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
   const depth=p=>p.split('/').length;
   const fire=()=>subs.forEach(([r,cb])=>{if(r.coll){cb({docs:Object.keys(st).filter(k=>k.startsWith(r.path+'/')&&depth(k)===depth(r.path)+1).map(k=>({id:k.split('/').pop(),data:()=>st[k]}))})}else cb({exists:()=>r.path in st,data:()=>st[r.path]})});
   const clone=d=>JSON.parse(JSON.stringify(d));
@@ -1042,6 +1048,37 @@ $('shuffle').addEventListener('click',async()=>{
   await w(()=>updateDoc(doc(db,'playoffs',SEASON),{order:a}));
 });
 
+
+/* ---------- practice simulation ---------- */
+const rnd=n=>{const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const FN=['Jalen','Marcus','Tyrell','Cody','Bryce','Devonte','Jake','Luke','Isaiah','Trey','Malik','Drew','Cam','Jordan','Tanner','Zay','Austin','Kyler','Darius','Mason','Rashod','Brock','Nico','Quinton','Garrett','Elijah','Hunter','Dante','Colby','Reggie'];
+const LN=['Walker','Brooks','Hayes','Coleman','Price','Bishop','Mercer','Vaughn','Dawson','Fletcher','Graves','Holloway','Kendrick','Lockett','Monroe','Nash','Pryor','Ramsey','Sutton','Tate','Upshaw','Whitlock','Yates','Barrow','Carver','Dunlap','Ellison','Fowler','Gentry','Hollins'];
+$('sim-draft').addEventListener('click',async()=>{
+  const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
+  const teams=shuf(Object.keys(TEAMS)).slice(0,14),order=shuf(mgrs),m=order.length;
+  for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
+  for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
+  const used=new Set(),pool={};
+  for(const t of teams){pool[t]=[];for(const pos of ['QB','QB','RB','RB','RB','WR','WR','WR','WR','WR','TE','TE','TE','K','DEF']){
+    if(pos==='DEF'){pool[t].push({name:`${TEAMS[t]} D/ST`,pos});continue}
+    let nm;do{nm=FN[rnd(FN.length)]+' '+LN[rnd(LN.length)]}while(used.has(nm));used.add(nm);pool[t].push({name:nm,pos})}}
+  const has={};order.forEach(o=>has[o]=new Set());const b=writeBatch(db);
+  for(let n=0;n<m*14;n++){const r=Math.floor(n/m),i=n%m,mgr=order[r%2?m-1-i:i];
+    const open=teams.filter(t=>!has[mgr].has(t)),t=open[rnd(open.length)],pl=pool[t].splice(rnd(pool[t].length),1)[0];has[mgr].add(t);
+    b.set(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n})}
+  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams,byes:[],order,out:{}});
+  await b.commit();dirty=false;toast(`Draft simulated: ${m*14} picks.`);location.hash='playoffs-draft';
+});
+$('sim-pts').addEventListener('click',async()=>{
+  if(!picks().length)return toast('Simulate the draft first.');
+  const R={QB:[8,32],RB:[2,28],WR:[1,30],TE:[0,20],K:[2,15],DEF:[-2,18]},b=writeBatch(db);
+  for(const p of picks()){const[a,z]=R[p.pos]||[0,20];b.set(doc(db,'playoffs',SEASON,'points',p.id),{r1:Math.round((a+Math.random()*(z-a))*10)/10})}
+  await b.commit();const losers=shuf(S.teams).slice(0,6),out={};losers.forEach(t=>out[t]=1);
+  await updateDoc(doc(db,'playoffs',SEASON),{out});toast('Wild Card points added. 6 random teams lost.');location.hash='playoffs';
+});
+$('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Practice league cleared.')});
+
 /* ---------- start ---------- */
 route();
 $('auth2').addEventListener('click',()=>$('auth').click());
@@ -1050,10 +1087,12 @@ const commish=on=>{isC=on;document.body.classList.toggle('ro',!isC);route()};
 if(TEST){
   // Test mode: no Google sign-in; the button switches commissioner tools on and off.
   db={};
-  banner(CONFIGURED?'Test mode: you opened the file from your computer, so Google sign-in is off. Commish tools work, but changes save only on this computer. Use the live site for the real league.'
+  if(PRACTICE)banner('Practice mode: nothing here touches the real league. Everything stays in this browser. To leave, go to wegetmadrespect.com without ?practice.');
+  else banner(CONFIGURED?'Test mode: you opened the file from your computer, so Google sign-in is off. Commish tools work, but changes save only on this computer. Use the live site for the real league.'
     :'Test mode: Firebase isn\'t connected yet. Tap "Commish sign in" to try every commissioner tool. Changes save only in this browser.');
   setAuthLabel('Commish sign in (test)');
   $('auth').addEventListener('click',()=>{commish(!isC);setAuthLabel(isC?'Leave commish mode':'Commish sign in (test)')});
+  if(PRACTICE){$('sim').hidden=false;commish(true);setAuthLabel('Leave commish mode')}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
