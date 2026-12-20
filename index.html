@@ -433,7 +433,7 @@ nav a.on{background:var(--ink);color:var(--on)}
   <a href="#playoffs-draft" data-n="draft">Draft</a>
   <a href="#playoffs-rosters" data-n="rosters">Rosters</a>
   <a href="#playoffs-players" data-n="players">Players</a>
-  <a href="#playoffs-points" data-n="points">Points</a>
+  <a href="#playoffs-points" data-n="points" class="cm">Points</a>
   <a href="#playoffs-awards" data-n="awards">Awards</a>
   <a href="#playoffs-setup" data-n="setup" class="cm">Setup</a>
 </div></nav>
@@ -771,7 +771,7 @@ function render(){
 function route(){
   const h=location.hash.slice(1);
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
-    view=['standings','draft','rosters','players','points','awards'].includes(v)||(v==='setup'&&isC)?v:'standings';if(view==='setup')dirty=false}
+    view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(['newsletter','bios','memoriam','rules'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   $('mainnav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
