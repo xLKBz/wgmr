@@ -690,7 +690,7 @@ function rTeams(ps){
   const left=t=>ps.filter(p=>p.team===t).length;
   const up=ps.length<total()?slot(ps.length).mgr:null,has=new Set(ps.filter(p=>p.m===up).map(p=>p.team));
   if(curTeam&&has.has(curTeam)){curTeam=null;if(typeof rTeam==='function')setTimeout(rTeam,0)}
-  $('tg').innerHTML=S.teams.map(t=>`<button class="${t===curTeam?'on':''}${has.has(t)?' used':''}" data-team="${t}" ${has.has(t)?`disabled title="${esc(up)} already has a ${TEAMS[t]} player"`:`title="${TEAMS[t]}: ${left(t)} drafted"`}>${t}</button>`).join('');
+  $('tg').innerHTML=[...S.teams].sort((a,b)=>(has.has(a)-has.has(b))||a.localeCompare(b)).map(t=>`<button class="${t===curTeam?'on':''}${has.has(t)?' used':''}" data-team="${t}" ${has.has(t)?`disabled title="${esc(up)} already has a ${TEAMS[t]} player"`:`title="${TEAMS[t]}: ${left(t)} drafted"`}>${t}</button>`).join('');
 }
 const PO=['QB','RB','WR','TE','K','DEF'];
 function teamList(t){
@@ -702,9 +702,10 @@ function takenBy(p){const x=picks().find(k=>(p.id&&k.sid===p.id)||(k.team===p.te
 function rTeam(){
   $('tp').hidden=!curTeam;$('tp-empty').hidden=!!curTeam;if(!curTeam)return;
   $('tp-name').textContent=`${curTeam} ${TEAMS[curTeam]}`;
-  const q=norm($('ps').value);TL=teamList(curTeam).filter(p=>!q||norm(p.name).includes(q));
+  const q=norm($('ps').value),all=teamList(curTeam).filter(p=>!q||norm(p.name).includes(q));
+  const av=all.filter(p=>!takenBy(p)),tk=all.filter(p=>takenBy(p)).sort((a,b)=>a.name.localeCompare(b.name));TL=[...av,...tk];
   let h='',last='';
-  TL.forEach((p,i)=>{if(p.pos!==last){h+=`<div class="pos">${p.pos==='DEF'?'Defense':p.pos}</div>`;last=p.pos}
+  TL.forEach((p,i)=>{const hd=i>=av.length?'Already drafted':p.pos==='DEF'?'Defense':p.pos;if(hd!==last){h+=`<div class="pos">${hd}</div>`;last=hd}
     const tb=takenBy(p),sel=selP&&selP.team===p.team&&selP.name===p.name;
     h+=`<div class="pc${tb?' taken':''}${sel?' sel':''}" data-i="${i}"><span>${esc(p.name)}</span><small>${tb?esc(tb):p.pos}</small></div>`});
   $('pl').innerHTML=h||'<p class="mut">No players match.</p>';
