@@ -1109,15 +1109,15 @@ function openClaim(){const L=people().map(m=>m.name);
   <div class="claim">${L.map(n=>`<button type="button" data-claim="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
   if(!$('bdg').open)$('bdg').showModal()}
 $('bdg').addEventListener('click',async e=>{const b=e.target.closest('[data-claim]');if(!b||!AU)return;
-  try{await setDoc(doc(db,'users',AU.uid),{name:b.dataset.claim,email:AU.email||'',status:'pending',at:Date.now()});$('bdg').close();toast(`Thanks! The commish will approve you as ${b.dataset.claim}.`)}catch(err){banner('Could not save: '+(err.message||err))}});
+  try{await setDoc(doc(db,'users',AU.uid),{name:b.dataset.claim,email:AU.email||'',status:'pending',at:Date.now()});if(isC)await updateDoc(doc(db,'users',AU.uid),{status:'approved'});$('bdg').close();toast(isC?`You're linked as ${b.dataset.claim}.`:`Thanks! The commish will approve you as ${b.dataset.claim}.`)}catch(err){banner('Could not save: '+(err.message||err))}});
 function meWatch(u,ok){meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;AU=u?{uid:u.uid,email:u.email}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
-    if(ME===false&&first)openClaim();if(ME&&ME.status==='pending')banner(`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
+    if(ME===false&&first&&!ok)openClaim();if(ME&&ME.status==='pending')banner(ok?`Approve yourself as ${ME.name} in Playoff Challenge > Setup > Member accounts.`:`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
   if(ok)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts()},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
-  el.innerHTML=USERS.length?USERS.map(u=>`<div class="acct"><div><b>${esc(u.name)}</b> <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':'Waiting'}</span>${u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}<button data-unappr="${esc(u.uid)}">Remove</button></div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>'}
-$('accts').addEventListener('click',async e=>{const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]');
+  el.innerHTML=(AU&&!ME?`<div class="acct"><div><b>Your account isn't linked to a team yet.</b></div><button class="go" data-linkme>Link my account to my team</button></div>`:'')+(USERS.length?USERS.map(u=>`<div class="acct"><div><b>${esc(u.name)}</b> <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':'Waiting'}</span>${u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}<button data-unappr="${esc(u.uid)}">Remove</button></div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>')}
+$('accts').addEventListener('click',async e=>{if(e.target.closest('[data-linkme]')){openClaim();return}const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]');
   if(a)await w(()=>updateDoc(doc(db,'users',a.dataset.appr),{status:'approved'}));
   if(r)await w(()=>deleteDoc(doc(db,'users',r.dataset.unappr)))});
 
