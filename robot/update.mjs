@@ -14,6 +14,9 @@ admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.F
 const db = admin.firestore();
 const now = Date.now();
 const round2 = x => Math.round(x * 100) / 100;
+// The stat lines the site uses for badges (Ground Game, Air Raid, Gunslinger, Paydirt) and badge details
+const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td']];
+const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; return o; };
 
 async function getJSON(url) {
   const r = await fetch(url, { headers: { 'user-agent': 'wgmr-robot' } });
@@ -107,10 +110,14 @@ for (const r of [1, 2, 3, 4]) {
   for (const p of picks) {
     if (!finalTeams.has(p.team) || !p.sid) continue;
     const cur = pts[p.id] || {};
-    if (cur['m' + r]) continue; // typed in by hand: leave it alone
+    const line = statLine(st[p.sid]);
+    if (cur['m' + r]) { // points typed in by hand: leave them alone, but still save the stat line
+      if (!cur['s' + r] && Object.keys(line).length) { batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['s' + r]: line }); n++; }
+      continue;
+    }
     const v = round2(st[p.sid]?.pts_ppr ?? 0);
-    if (cur['r' + r] === v) continue;
-    batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['r' + r]: v });
+    if (cur['r' + r] === v && cur['s' + r]) continue;
+    batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['r' + r]: v, ['s' + r]: line });
     n++;
   }
   if (n) await batch.commit();
