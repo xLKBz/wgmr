@@ -441,12 +441,29 @@ button.go:hover,a.go:hover,a.cta:hover{filter:brightness(1.12);transform:transla
 .hero-c .sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero-c .sweep::before{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:hsweep 5.5s ease-in-out infinite}
 @keyframes hsweep{0%,62%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(380%) skewX(-20deg)}}@media (prefers-reduced-motion:reduce){.hero-c .sweep::before{display:none}}
 .hero-c .n{display:block;position:relative;margin:8cqi 0 0 5.5cqi}.hero h1.hero-c .n b{display:block;transform:skewX(10deg);font-family:'Russo One',sans-serif;font-weight:400;font-size:6.3cqi;white-space:nowrap;letter-spacing:.05em;line-height:1;background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.hero-c .n i{display:block;transform:skewX(10deg);font-style:normal;font-family:Inter,sans-serif;font-weight:700;font-size:max(10px,3.1cqi);letter-spacing:.42em;color:#a78bfa;margin-top:2.4cqi}
+.hero-c .n i{display:block;transform:skewX(10deg);font-style:normal;font-family:'Russo One',sans-serif;font-weight:400;font-size:9.2cqi;white-space:nowrap;letter-spacing:.03em;line-height:1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);margin-top:2.6cqi}
 body.home:not(.scrolled) .site .brand.bug{opacity:0;pointer-events:none}.site .brand.bug{transition:opacity .3s,filter .2s}
 .site .menu{display:inline-flex;align-items:center}.site .mainnav{display:none;flex-direction:column;max-width:420px;margin-left:auto;padding:0 18px 12px}.site .mainnav.open{display:flex}
 .site .mainnav a{font-family:var(--tagf);font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:0;border-left:4px solid transparent;padding:12px 14px;min-height:44px}
 .site .mainnav a.on{border-left-color:var(--turf);background:rgba(255,255,255,.04);color:#fff}.site .mainnav a:hover{background:rgba(255,255,255,.05)}
 a.hero-link{display:block;max-width:760px;container-type:inline-size;text-decoration:none;color:inherit;border-radius:4px}a.hero-link:hover .hero-c{filter:brightness(1.1)}.hero-c{transition:filter .2s}a.hero-link:focus-visible{outline:3px solid var(--turf);outline-offset:6px}
+.hgrid.one{display:block;max-width:760px;padding-top:6px}
+.board{background:linear-gradient(180deg,#161922,#0e1016);border:1px solid var(--line);border-top:3px solid #a78bfa;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.bd-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 14px 12px}
+.bd-h .tg{font-family:var(--tagf);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0b0c10;background:var(--bug);padding:6px 16px 5px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.bd-h .st{font-size:13px;color:var(--mut);text-align:right}
+.bd-c,.bd-r{display:grid;grid-template-columns:52px 1fr auto;align-items:center;padding:0 14px}
+.bd-c{font-family:var(--tagf);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-top:8px;padding-bottom:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.bd-c span:last-child{text-align:right}
+.bd-r{min-height:66px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .2s}
+.bd-r:last-of-type{border-bottom:0}.bd-r:hover{background:rgba(255,255,255,.04)}
+.bd-r .rk{width:38px;height:34px;display:grid;place-items:center;font-family:var(--tagf);font-size:18px;color:#fff;background:#262b39;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.bd-r.lead .rk{background:var(--bug);color:#0b0c10}
+.bd-r .nm{min-width:0;padding:10px 8px 10px 0}.bd-r .nm b{display:block;font-family:var(--tagf);font-weight:400;font-size:19px;line-height:1.15;letter-spacing:.02em}
+.bd-r .nm small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-r .pt{font-family:var(--tagf);font-size:24px;text-align:right}.bd-r.lead .pt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bd-r.me{background:rgba(52,224,161,.06);box-shadow:inset 4px 0 0 #34e0a1}.bd-r .you{color:var(--turf);font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;margin-left:6px;vertical-align:middle}
+.bd-f{display:flex;justify-content:flex-end;padding:12px 14px;border-top:1px solid var(--line)}
 @media(max-width:520px){.bug-k{padding:6px 9px}.bug-k b{font-size:18px}.bug-n{padding:5px 10px}.bug-n b{font-size:12.5px}.bug-n i{display:none}}.you-tag{color:var(--turf);font-weight:700}
 
 
@@ -1071,32 +1088,24 @@ const nextDate=()=>{const now=Date.now(),c=[];
   return c.sort((a,b)=>a.at-b.at)[0]};
 function rCd(){
   const n=nextDate();
-  if(!n){$('cd').innerHTML='<div class="what">Nothing on the calendar yet.</div>';return}
+  if(!n){$('cd').innerHTML='';return}
   let d=Math.max(0,n.at-Date.now());const u=[['days',864e5],['hours',36e5],['min',6e4],['sec',1e3]].map(([l,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return[l,v]});
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 function rHome(){
   rCd();
-  const C=[],st=stand(),n=picks().length;
-  const me=myName(),mi=me?st.findIndex(x=>x.m.toLowerCase()===me.toLowerCase()):-1;
-  if(me){const x=st[mi],bc=badgesOf(me).length;
-    C.push(`<div class="hc you"><div class="k">Your team · ${esc(me)}</div>${x?`<div class="you-row"><div><b class="you-rk">#${mi+1}</b><span class="mut"> of ${st.length}</span></div><div class="you-pts">${fmt(x.tot)}<span> pts</span></div></div><div class="mut" style="font-size:14px">${x.alive} of ${x.n} players still playing · ${bc} badge${bc===1?'':'s'}</div>`:`<p class="mut" style="margin:0">You'll show up here once the league is set up. ${bc} badge${bc===1?'':'s'} so far.</p>`}<div class="you-l"><a class="more" href="#playoffs-rosters">My roster</a><a class="more" href="#bios-me">My profile</a></div></div>`)}
-  // playoff challenge
-  let pc='';
-  if(!M()||!T())pc='<p class="mut">The league is being set up.</p>';
-  else if(n<total())pc=`<p>Draft is ${n?'live':'coming up'}: ${n} of ${total()} picks made.</p>`;
-  else pc=`<div class="mini">${st.slice(0,3).map((x,i)=>`<div><span>${i+1}. ${esc(x.m)}${i===0&&done()?' · Champion':''}</span><b>${fmt(x.tot)}</b></div>`).join('')}</div>`;
-  C.push(`<div class="hc"><div class="k">WGMR Playoff Challenge</div><h3>${done()?'Final standings':'Standings'}</h3>${pc}<a class="more" href="#playoffs">Go to the Playoff Challenge</a></div>`);
-  // newsletter
-  const p=POSTS[0];
-  C.push(`<div class="hc"><div class="k">Latest newsletter</div>${p?`<h3>${esc(p.title)}</h3><div class="mut" style="font-size:14px">${new Date(p.at).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}</div><p style="margin:0">${esc(p.body.length>220?p.body.slice(0,220).replace(/\s+\S*$/,'')+'…':p.body)}</p>`:'<h3>No issues yet</h3>'}<a class="more" href="#newsletter">Read the newsletter</a></div>`);
-  // awards
-  let ar=null,A=null;for(let r=4;r>=1&&!A;r--){A=awards(r);if(A)ar=r}
-  if(A){const tp=A.find(a=>a.k==='baller'),mr=A.find(a=>a.k==='crown');
-    C.push(`<div class="hc"><div class="k">${RN[ar-1]} awards</div><div style="display:flex;gap:14px;align-items:center">${hexB('baller',{size:52})}<div><h3>${esc(tp.w)}</h3><div class="mut" style="font-size:14px">Baller of the Week · ${tp.b}</div></div></div><p style="margin:0">${mr?`Manager of the Round: <b>${esc(mr.w)}</b> (${mr.b}).`:''}</p><a class="more" href="#playoffs-awards">See all awards</a></div>`)}
-  // league
-  if(CFG.showBios)C.push(`<div class="hc"><div class="k">The league</div><h3>${MB.length?`${MB.length} members`:'Meet the league'}</h3>${MB.length?`<div class="faces">${MB.map(m=>avatar(m)).join('')}</div>`:''}<a class="more" href="#bios">See profiles and badges</a></div>`);
-  $('hgrid').innerHTML=C.join('');rSmack();
+  const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
+  const set=M()&&T(),drafted=set&&n>=total();
+  const rows=st.length?st:(S.managers?.length?S.managers:(CFG.members||[])).map(m=>({m,per:[0,0,0,0],tot:0,alive:0,n:0}));
+  let status='The league is being set up';
+  if(set&&!drafted)status=n?`Draft is live · ${n} of ${total()} picks`:'Draft coming up';
+  else if(drafted)status=done()?'Final':(()=>{const r=[1,2,3,4].filter(r=>Object.values(S.out).includes(r)).length;return r?`After the ${RN[r-1]} round`:'Wild Card round'})();
+  const sub=x=>{if(!drafted)return set?`${x.n} of ${T()} picks made`:'Waiting on the draft';
+    const pr=x.per.map((v,j)=>v?`${RS[j]} ${fmt(v)}`:'').filter(Boolean).join(' · ');return`${pr?pr+' · ':''}${x.alive} of ${x.n} still playing`};
+  const R=rows.map((x,i)=>`<a class="bd-r${i===0&&drafted?' lead':''}${x.m.toLowerCase()===me?' me':''}" href="#playoffs-rosters"><span class="rk">${drafted?i+1:'–'}</span><span class="nm"><b>${esc(x.m)}${i===0&&done()?' 🏆':''}${x.m.toLowerCase()===me?'<span class="you">YOU</span>':''}</b><small>${sub(x)}</small></span><span class="pt">${drafted?fmt(x.tot):'—'}</span></a>`).join('');
+  $('hgrid').classList.add('one');
+  $('hgrid').innerHTML=`<section class="board" aria-label="Standings"><div class="bd-h"><span class="tg">${done()?'Final standings':'Standings'}</span><span class="st">${status}</span></div><div class="bd-c"><span>#</span><span>Member</span><span>Pts</span></div>${R||'<div class="empty" style="padding:20px">No members yet.</div>'}<div class="bd-f"><a class="more" href="#playoffs">Rosters, players and awards</a></div></section>`;
+  rSmack();
 }
 /* ---------- rules ---------- */
 const lk=x=>esc(x).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<]+)/g,(m,txt,u,bare)=>`<a href="${u||bare}" target="_blank" rel="noopener">${txt||bare}</a>`);
