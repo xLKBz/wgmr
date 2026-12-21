@@ -1259,7 +1259,8 @@ function rBeef(){const el=$('beef');if(!el)return;
   const head=`<div class="bh">BEEF<span>${cr?RN[cr-1].toUpperCase()+' ROUND OPEN':r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}</span></div>`;
   const grp=x=>{const L=LL(x),tag=x===cr?'CALL-OUTS OPEN':rFinal(x)?'FINAL':'LIVE';return`<div class="bf-g"><div class="bf-gh">${RN[x-1].toUpperCase()} ROUND<span class="${tag==='LIVE'?'live':''}">${tag}</span></div>${x===cr?ctl:''}${L.map(row).join('')||(x===cr?'<p class="bf-note">No beef yet this round. Somebody say something.</p>':'')}</div>`};
   el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${rs.length?[...rs].reverse().map(grp).join(''):'<p class="bf-note">Beef opens once the draft is done.</p>'}</div>`;
-  if(isC)for(const b of BEEF)if(!b.res&&b.season===SEASON){const x=beefRes(b);if(x&&(x.duck||rFinal(b.r)))updateDoc(doc(db,'beef',b.id),{res:x}).catch(()=>{})}}
+  if(isC)for(const b of BEEF)if(!b.res&&b.season===SEASON&&!BEEFW.has(b.id)){const x=beefRes(b);if(x&&(x.duck||rFinal(b.r))){BEEFW.add(b.id);setTimeout(()=>updateDoc(doc(db,'beef',b.id),{res:x}).catch(()=>BEEFW.delete(b.id)),0)}}}
+const BEEFW=new Set();
 document.addEventListener('submit',async e=>{if(e.target.id!=='bf-f')return;e.preventDefault();const to=$('bf-who').value,cr=beefRound(),me=myName();if(!to||!cr||!me)return;
   const id=`${SEASON}-r${cr}-${norm(me)}`;if(await mw(()=>setDoc(doc(db,'beef',id),{season:SEASON,r:cr,from:me,to,uid:AU.uid,status:'pending',at:Date.now()})))toast(`Beef sent. ${to} has until the ${RN[cr-1]} games start.`)});
 document.addEventListener('click',async e=>{const ok=e.target.closest('[data-bf-ok]');if(ok){const id=ok.dataset.bfOk,b=BEEF.find(x=>x.id===id),me=myName();
