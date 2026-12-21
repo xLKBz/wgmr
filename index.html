@@ -533,7 +533,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .brk{font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0;width:30px;text-align:center}.bt tr.lead .brk{color:#34e0a1}
 .bt td.bnm,.bt th:nth-child(2){text-align:left}.bnm a{color:#fff;text-decoration:none}.bnm a:hover b{color:#34e0a1}.bnm b{font:700 18px 'Saira Condensed',sans-serif;letter-spacing:.04em}
 .bnm em{font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.08em;color:#0b0c10;background:#34e0a1;padding:1px 5px;margin-left:7px;vertical-align:3px}
-.bbds{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px;min-height:24px}.bbd{position:relative;display:inline-flex}.bbd svg{display:block;width:22px;height:auto}
+.bbds{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:6px;min-height:24px}.bbd{position:relative;display:inline-flex}.bbd svg{display:block;width:22px;height:auto}
 .bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
 .bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}
 .bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
@@ -1266,7 +1266,7 @@ function rHome(){
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<span class="bbd" title="${BM[k].n}${c>1?' ×'+c:''}">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</span>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
-  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a><div class="bbds">${badges(x.m)}</div>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}</td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
