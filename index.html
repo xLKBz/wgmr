@@ -528,7 +528,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .bh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;color:#000;font:800 16px 'Saira Condensed',sans-serif;letter-spacing:.06em}.bh span{font-size:12px;color:#555;letter-spacing:.08em}
 .bboard{background:rgba(10,11,14,.75);margin-top:12px}
 .bt{width:100%;border-collapse:collapse;font-size:13px}
-.bt th{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0;text-align:left;padding:9px 6px;border-bottom:1px solid #2a2d36}.bt th:nth-child(3),.bt th:nth-child(4){text-align:right}
+.bt th{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0;text-align:left;padding:9px 6px;border-bottom:1px solid #2a2d36}.bt th:nth-child(3){text-align:right}
 .bt td{padding:10px 6px;border-bottom:1px solid #1d2027;vertical-align:middle}.bt tr.lead td{background:rgba(52,224,161,.08)}.bt tr.me td{background:rgba(167,139,250,.11)}
 .brk{font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0;width:30px;text-align:center}.bt tr.lead .brk{color:#34e0a1}
 .bt td.bnm,.bt th:nth-child(2){text-align:left}.bnm a{color:#fff;text-decoration:none}.bnm a:hover b{color:#34e0a1}.bnm b{font:700 18px 'Saira Condensed',sans-serif;letter-spacing:.04em}
@@ -1033,7 +1033,7 @@ function rStand(){
   const mx=Math.max(1,st[0].tot);
   $('lb').innerHTML=st.map((x,i)=>`<div class="row"><div class="rk">${i+1}</div><div class="nm">${esc(x.m)}${i===0&&done()?' <span class="champ">Champion</span>':''}</div><div class="tot" data-v="${x.tot}">${fmt(x.tot)}</div>
   <div class="bar"><i style="width:${x.tot/mx*100}%"></i></div>
-  <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}<span>${x.alive} of ${x.n} players still playing</span></div></div>`).join('');
+  <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}</div></div>`).join('');
 }
 function rDraft(){
   const ps=picks(),n=ps.length,m=M(),ok=m&&T()&&n<total();
@@ -1259,17 +1259,17 @@ function rHome(){
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
   if(drafted&&lastR>=0){const A=awards(lastR+1),tp=A&&A.find(x=>x.k==='baller'),al=rows.reduce((s,x)=>s+x.alive,0);
-    strip=cell('LEADER',fmt(L.tot),esc(L.m))+(tp?cell('BALLER OF WK',fmt(parseFloat(tp.b)),esc(tp.w.split(' ').slice(-1)[0])):cell('ROUND',rn.split(' ')[0],'COMPLETE'))+cell('PLAYERS ALIVE',al,'OF '+n)}
+    strip=cell('LEADER',fmt(L.tot),esc(L.m))+(tp?cell('BALLER OF WK',fmt(parseFloat(tp.b)),esc(tp.w.split(' ').slice(-1)[0])):cell('ROUND',rn.split(' ')[0],'COMPLETE'))+(L2?cell('LEAD',fmt(L.tot-L2.tot),'OVER '+esc(L2.m)):'')}
   else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<span class="bbd" title="${BM[k].n}${c>1?' ×'+c:''}">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</span>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
-  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a><div class="bbds">${badges(x.m)}</div></td><td class="bal">${drafted?x.alive:'—'}</td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a><div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
-  <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>LIVE</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
+  <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
   <a class="bmore" href="#playoffs">FULL STANDINGS &amp; ROSTERS ›</a></section>`;
   rBeef();rSmack();
 }
