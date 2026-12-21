@@ -1345,7 +1345,7 @@ function cmtForm(target,ph){return canSocial()?`<form class="cmf" data-target="$
 function rSmack(){const el=$('smack');if(!el)return;const n=CMT.filter(c=>c.target==='wall').length;
   el.innerHTML=`<div class="smack-h"><h2>Smack talk</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>`}
 const RXE=['🔥','😂','🤡','💀'];
-function rxBar(target){const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
+function rxBar(target){return"";const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
   return`<div class="rx">${RXE.map(e=>{const n=RX.filter(r=>r.target===target&&r.emoji===e).length;return`<button class="rx-b${mine&&mine.emoji===e?' on':''}" data-rx="${esc(target)}" data-e="${e}" aria-label="React ${e}${n?`, ${n}`:''}">${e}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>`}
 async function react(target,e){if(!canSocial()){toast(AU?'Waiting on the commish to approve your account.':'Sign in to react.');return}
   const id=target+'__'+AU.uid,mine=RX.find(r=>r.id===id);
