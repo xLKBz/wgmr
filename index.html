@@ -826,7 +826,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       <label for="lg-name">League name</label>
       <input id="lg-name" placeholder="WGMR Playoff Challenge">
       <p></p>
-      <label>Managers (8 to 14) <span class="mut" id="mg-count"></span></label>
+      <label>Managers (up to 14) <span class="mut" id="mg-count"></span></label>
       <div id="mg-boxes" class="mgb"></div>
       <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button>
       <textarea id="mgrs" hidden aria-hidden="true"></textarea>
@@ -1287,7 +1287,7 @@ async function shrink(file){
 }
 /* ---------- home ---------- */
 const DEFAULT_RULES=`## WGMR Playoff Challenge
-- Every season has 8 to 14 managers.
+- Every season has up to 14 managers.
 - Draft order is drawn at random, and the draft is a snake.
 - Every roster gets exactly one player from each of the 14 playoff teams, kickers and team defenses included.
 - Once a player is drafted, nobody else can take him.
@@ -1643,8 +1643,8 @@ $('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll(
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
-  if(mg.length<2)return err('Add at least two managers (your league runs 8 to 14).');
-  if(mg.length>14)return err('That is more than 14 managers.');
+  if(mg.length<1)return err('Add at least one manager.');
+  if(mg.length>14)return err('The limit is 14 managers.');
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
