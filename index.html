@@ -1638,7 +1638,11 @@ if(TEST){
   if(PRACTICE){$('sim').hidden=false;commish(true);setAuthLabel('Leave commish mode');
     const fill=()=>{const v=$('sim-me').value;$('sim-me').innerHTML='<option value="">Nobody</option>'+people().map(m=>`<option${m.name===v?' selected':''}>${esc(m.name)}</option>`).join('')};
     $('sim-me').addEventListener('focus',fill);fill();
-    $('sim-me').addEventListener('change',()=>{const n=$('sim-me').value;AU=n?{uid:'practice-'+n.toLowerCase(),email:''}:null;ME=n?{name:n,status:'approved',uid:AU.uid}:null;toast(n?`You're now signed in as ${n} (practice only).`:'Signed out (practice).');render()})}
+    $('sim-me').addEventListener('change',()=>{const n=$('sim-me').value;AU=n?{uid:'practice-'+n.toLowerCase(),email:''}:null;ME=n?{name:n,status:'approved',uid:AU.uid}:null;toast(n?`You're now signed in as ${n} (practice only).`:'Signed out (practice).');render()})
+    setTimeout(async()=>{let st={};try{st=JSON.parse(localStorage.getItem('wgmr-practice')||'{}')}catch{}
+      if(Object.keys(st).some(k=>k.startsWith('playoffs/')))return;
+      $('sim-draft').click();for(let i=0;i<50&&!picks().length;i++)await new Promise(r=>setTimeout(r,100));
+      if(picks().length){await simRound(1);location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
