@@ -553,6 +553,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .bf-n{font:800 19px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#c4c9d4;display:flex;align-items:center;gap:8px}.bf-n.r{justify-content:flex-end;text-align:right}.bf-n b{font:800 19px 'Saira Condensed',sans-serif;color:#8a90a0}
 .bf-n.w,.bf-n.w b{color:#34e0a1}.bf-vs{font:800 13px 'Saira Condensed',sans-serif;color:#0b0c10;background:linear-gradient(135deg,#34e0a1,#a78bfa);padding:3px 8px;transform:skewX(-12deg)}
 .bf-st{grid-column:1/-1;text-align:center;font:700 11.5px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#8a90a0}.bf-st.live{color:#ff6b81}.bf-r.duck .bf-st{color:#ff8597}
+.bf-g+.bf-g{margin-top:14px}.bf-gh{display:flex;justify-content:space-between;font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#fff;padding:4px 0 8px}.bf-gh span{color:#8a90a0}.bf-gh span.live{color:#ff6b81}
 .bf-act{grid-column:1/-1;display:flex;justify-content:center}.bf-act button{border-radius:0;font-family:'Saira Condensed',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;min-height:40px}
 @media(max-width:360px){.site .brand.bug .bug-n{display:none}}
 .bnav a.on,.bnav a{background:none!important;box-shadow:none}.site .menu[hidden]{display:none!important}
@@ -1219,8 +1220,9 @@ function rHome(){
   rBeef();rSmack();
 }
 /* ---------- beef ---------- */
-const rFinal=r=>Object.values(S.out||{}).includes(r);
-const rLocked=r=>rFinal(r)||Object.values(PT).some(d=>d['r'+r]!=null);
+const rHas=r=>Object.values(PT).some(d=>d['r'+r]!=null);
+const rFinal=r=>Object.values(S.out||{}).includes(r)||(r<4?rHas(r+1)||Object.values(S.out||{}).some(v=>v>r):done());
+const rLocked=r=>rFinal(r)||rHas(r);
 const beefRound=()=>{if(!(M()&&T()&&picks().length>=total()))return 0;for(const r of [1,2,3,4])if(!rLocked(r))return r;return 0};
 const mgrPts=(m,r)=>{const x=stand().find(z=>z.m===m);return x?x.per[r-1]:0};
 const isOn=(season,r,m)=>BEEF.some(b=>b.season===season&&b.r===r&&b.status==='on'&&(b.from===m||b.to===m));
@@ -1238,8 +1240,9 @@ function beefBadges(){const B=[],wins={},ducks=[];
 function rBeef(){const el=$('beef');if(!el)return;
   const set=M()&&T();if(!set){el.innerHTML='';el.hidden=true;return}el.hidden=false;
   const cr=beefRound(),me=myName(),meIn=me&&S.order.includes(me);
-  const lastR=[4,3,2,1].find(r=>BEEF.some(b=>b.season===SEASON&&b.r===r));const r=cr||lastR||0;
-  const L=r?BEEF.filter(b=>b.season===SEASON&&b.r===r).sort((a,c)=>(a.status==='on'?0:1)-(c.status==='on'?0:1)||a.at-c.at):[];
+  const has=r=>BEEF.some(b=>b.season===SEASON&&b.r===r),prev=[4,3,2,1].find(r=>(!cr||r<cr)&&has(r));
+  const rs=[prev,cr].filter(Boolean),r=cr||prev||0;
+  const LL=x=>BEEF.filter(b=>b.season===SEASON&&b.r===x).sort((a,c)=>(a.status==='on'?0:1)-(c.status==='on'?0:1)||a.at-c.at);
   const row=b=>{const x=beefRes(b),on=b.status==='on',live=on&&rLocked(b.r)&&!rFinal(b.r),pa=mgrPts(b.from,b.r),pb=mgrPts(b.to,b.r);
     let st=on?(x?(x.w==='tie'?'PUSH':`${esc(x.w).toUpperCase()} WINS`):live?'LIVE':'ON'):x&&x.duck?`${esc(b.to).toUpperCase()} DUCKED`:rLocked(b.r)?`${esc(b.to).toUpperCase()} ALREADY HAD BEEF`:`WAITING ON ${esc(b.to).toUpperCase()}`;
     const showPts=on&&rLocked(b.r),W=x&&x.w;
@@ -1253,8 +1256,9 @@ function rBeef(){const el=$('beef');if(!el)return;
       ctl=opts.length?`<form class="bf-f" id="bf-f"><label for="bf-who" class="sr-only">Who do you have beef with?</label><select id="bf-who" required><option value="">Who do you have beef with?</option>${opts.map(m=>`<option>${esc(m)}</option>`).join('')}</select><button class="go">Start beef</button></form>`:'<p class="bf-note">Everyone already has beef this round.</p>'}}
   else if(cr&&AU&&!meIn)ctl='<p class="bf-note">Link your account to your team to start beef.</p>';
   else if(cr&&!AU)ctl='<p class="bf-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to start beef.</p>';
-  const head=`<div class="bh">BEEF<span>${r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}${cr?' · OPEN':''}</span></div>`;
-  el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${ctl}${L.map(row).join('')||(r?'':'<p class="bf-note">Beef opens once the draft is done.</p>')}${!L.length&&cr?'<p class="bf-note">No beef yet this round. Somebody say something.</p>':''}</div>`;
+  const head=`<div class="bh">BEEF<span>${cr?RN[cr-1].toUpperCase()+' ROUND OPEN':r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}</span></div>`;
+  const grp=x=>{const L=LL(x),tag=x===cr?'CALL-OUTS OPEN':rFinal(x)?'FINAL':'LIVE';return`<div class="bf-g"><div class="bf-gh">${RN[x-1].toUpperCase()} ROUND<span class="${tag==='LIVE'?'live':''}">${tag}</span></div>${x===cr?ctl:''}${L.map(row).join('')||(x===cr?'<p class="bf-note">No beef yet this round. Somebody say something.</p>':'')}</div>`};
+  el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${rs.length?[...rs].reverse().map(grp).join(''):'<p class="bf-note">Beef opens once the draft is done.</p>'}</div>`;
   if(isC)for(const b of BEEF)if(!b.res&&b.season===SEASON){const x=beefRes(b);if(x&&(x.duck||rFinal(b.r)))updateDoc(doc(db,'beef',b.id),{res:x}).catch(()=>{})}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='bf-f')return;e.preventDefault();const to=$('bf-who').value,cr=beefRound(),me=myName();if(!to||!cr||!me)return;
   const id=`${SEASON}-r${cr}-${norm(me)}`;if(await mw(()=>setDoc(doc(db,'beef',id),{season:SEASON,r:cr,from:me,to,uid:AU.uid,status:'pending',at:Date.now()})))toast(`Beef sent. ${to} has until the ${RN[cr-1]} games start.`)});
