@@ -588,9 +588,27 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .news-h{padding-top:24px}.news-h h2{font:800 clamp(40px,11vw,60px)/.95 'Saira Condensed',sans-serif;text-transform:uppercase;color:#fff;padding-bottom:0}.news-h h2::after{display:none}
 .bio,.pf-top,.pf-box,.post{border-radius:0}.bio,.post{background:rgba(10,11,14,.75);border:1px solid #23262e;border-top:2px solid #a78bfa}
 .post h3{font:800 28px/1.05 'Saira Condensed',sans-serif;text-transform:uppercase}
+
+/* ---------- splash screen ---------- */
+#splash{position:fixed;inset:0;z-index:1000;background:radial-gradient(60% 45% at 50% 46%,rgba(167,139,250,.2),transparent 70%),radial-gradient(40% 30% at 50% 60%,rgba(52,224,161,.12),transparent 70%),#000;display:grid;place-items:center;cursor:pointer;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 16px}
+.sp-bug{display:flex;align-items:stretch;transform:skewX(-12deg);position:relative;overflow:hidden;animation:spIn .7s cubic-bezier(.2,.9,.2,1) both;box-shadow:0 20px 60px rgba(52,224,161,.18)}
+.sp-bug b{display:block;transform:skewX(12deg);font-family:'Saira Condensed',sans-serif;font-weight:800}
+.sp-k{background:linear-gradient(135deg,#34e0a1,#a78bfa);color:#000;padding:.1em .28em 0;font-size:clamp(46px,14vw,104px);line-height:1;letter-spacing:.02em;display:flex;align-items:center}
+.sp-n{background:#1f222b;color:#fff;border-top:3px solid #a78bfa;padding:0 .7em;font-size:clamp(15px,4.4vw,34px);letter-spacing:.06em;display:flex;align-items:center;white-space:nowrap}
+.sp-bug::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:spSw .9s .6s ease-in-out both}
+.sp-sub{font:700 clamp(11px,3.2vw,16px) 'Saira Condensed',sans-serif;letter-spacing:.42em;color:#34e0a1;animation:spUp .5s .5s both}
+@keyframes spIn{from{opacity:0;transform:skewX(-12deg) translateX(-60px) scale(.94)}to{opacity:1;transform:skewX(-12deg)}}
+@keyframes spSw{to{left:130%}}
+@keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-bug,.sp-sub{animation:none}.sp-bug::after{display:none}}
 </style>
 </head>
 <body class="ro">
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>WGMR</b></span><span class="sp-n"><b>WE GET MAD RESPECT</b></span></div><div class="sp-sub">PLAYOFF CHALLENGE</div></div></div>
+<script>(function(){var s=document.getElementById('splash'),force=/[?&]splash/.test(location.search);try{if(!force&&sessionStorage.getItem('wgmr-sp')){s.remove();return}sessionStorage.setItem('wgmr-sp','1')}catch(e){}
+var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){s.remove()},450)};s.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?900:2000)})();</script>
 
 <header class="site">
   <div class="wrap top">
