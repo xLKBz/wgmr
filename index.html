@@ -1228,7 +1228,7 @@ const mgrPts=(m,r)=>{const x=stand().find(z=>z.m===m);return x?x.per[r-1]:0};
 const isOn=(season,r,m)=>BEEF.some(b=>b.season===season&&b.r===r&&b.status==='on'&&(b.from===m||b.to===m));
 function beefRes(b){if(b.res)return b.res;if(b.season!==SEASON)return null;
   if(b.status==='pending'){if(rLocked(b.r)&&!isOn(b.season,b.r,b.to))return{duck:true};return null}
-  if(!rFinal(b.r)||!rHas(b.r)||!picks().length)return null;const a=mgrPts(b.from,b.r),c=mgrPts(b.to,b.r);return{w:a>c?b.from:c>a?b.to:'tie',a,b:c}}
+  if(!rFinal(b.r)||!rHas(b.r)||!picks().length)return null;const q=v=>Math.round(v*100)/100,a=q(mgrPts(b.from,b.r)),c=q(mgrPts(b.to,b.r));return{w:a>c?b.from:c>a?b.to:'tie',a,b:c}}
 function beefRec(name,vs){const o={w:0,l:0,t:0};for(const b of BEEF){if(b.status!=='on'||(b.from!==name&&b.to!==name))continue;const opp=b.from===name?b.to:b.from;if(vs&&opp!==vs)continue;const x=beefRes(b);if(!x||x.duck)continue;if(x.w==='tie')o.t++;else if(x.w===name)o.w++;else o.l++}return o}
 function beefBadges(){const B=[],wins={},ducks=[];
   for(const b of [...BEEF].sort((a,c)=>(a.season+a.r).localeCompare(c.season+c.r))){const x=beefRes(b);if(!x)continue;
