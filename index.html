@@ -537,7 +537,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 #bpop{position:absolute;z-index:60;background:#14161c;border:1px solid #2a2d36;border-top:2px solid #34e0a1;box-shadow:0 12px 30px rgba(0,0,0,.6);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.35}#bpop[hidden]{display:none}
 .bp-n{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.bp-n i{font-style:normal;color:#34e0a1}.bp-d{color:#8a90a0}.bp-w{color:#d6dae2}.bp-w em{font-style:normal;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#34e0a1;margin-right:6px}
 .bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
-.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}
+.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
 .bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
 .bt tr.lead .bpt{color:#34e0a1}.bmv{width:34px;font-size:11px;font-weight:700;text-align:right}.bmv .up{color:#34e0a1}.bmv .dn{color:#ff6b81}.bmv .eq{color:#5f6573}
 .bmore{display:block;margin:14px 0 0;padding:12px;text-align:center;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bmore:hover{border-color:#a78bfa;color:#a78bfa}
@@ -943,8 +943,13 @@ function head(){
 }
 function stand(){
   const ps=picks();
-  return S.order.map(m=>{const mine=ps.filter(p=>p.m===m),per=[1,2,3,4].map(r=>mine.reduce((s,p)=>s+rp(p.id,r),0));
-    return{m,per,tot:per.reduce((a,b)=>a+b,0),alive:mine.filter(p=>!S.out[p.team]).length,n:mine.length}}).sort((a,b)=>b.tot-a.tot||a.m.localeCompare(b.m));
+  const rows=S.order.map(m=>{const mine=ps.filter(p=>p.m===m),per=[1,2,3,4].map(r=>mine.reduce((s,p)=>s+rp(p.id,r),0));
+    return{m,per,tot:per.reduce((a,b)=>a+b,0),alive:mine.filter(p=>!S.out[p.team]).length,n:mine.length}});
+  // Tiebreakers: 1) Super Bowl points, 2) coin flip (a fixed random order per season, the same for everyone)
+  const q=v=>Math.round(v*100)/100,flip=m=>{let h=2166136261;for(const c of SEASON+'|'+m.toLowerCase())h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+  const st=rows.sort((a,b)=>q(b.tot)-q(a.tot)||q(b.per[3])-q(a.per[3])||flip(b.m)-flip(a.m));
+  if(done())st.forEach((x,i)=>{const y=st[i+1];if(y&&q(x.tot)===q(y.tot)&&!st.some((z,k)=>k<i&&q(z.tot)===q(x.tot)))x.tb=q(x.per[3])!==q(y.per[3])?'Won tiebreaker: Super Bowl points':'Won tiebreaker: coin flip'});
+  return st;
 }
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
 /* ---------- awards & badges ---------- */
@@ -1242,7 +1247,8 @@ const DEFAULT_RULES=`## WGMR Playoff Challenge
 - The manager with the highest total after the Super Bowl wins the league.
 
 ## Tiebreakers
-- To be decided by the commissioner.`;
+- If two managers finish with the same total, the one who scored more points in the Super Bowl round wins.
+- If they're still tied, it's a coin flip. The site does the flip itself, so it's the same for everyone and nobody has to make the call.`;
 const nextDate=()=>{const now=Date.now(),c=[];
   if(HOME.at&&HOME.at>now)c.push({at:HOME.at,label:HOME.label||'Next big date'});
   const k={};for(const rd of Object.values(RD))for(const[t,at]of Object.entries(rd.kick||{}))if(at>now&&S.teams.includes(t))(k[at]=k[at]||[]).push(t);
@@ -1279,7 +1285,7 @@ function rHome(){
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
-  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}${x.tb?`<div class="btb">${x.tb}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
