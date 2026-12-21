@@ -369,6 +369,11 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .tc-b span{font-size:11px;line-height:1.2;text-align:center;color:var(--ink)}.tc-b:has(.off) span{color:var(--mut)}
 .tc-b:hover .hx{transform:translateY(-3px) scale(1.05)}.tc-b .hx{transition:transform .2s ease}
 #bdg{border:1px solid var(--line);border-radius:24px;background:#111319;color:var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
+#sgn{border:1px solid #23262e;border-top:3px solid #34e0a1;border-radius:0;background:#0d0f14;color:var(--ink);padding:0;max-width:min(400px,92vw);width:100%}#sgn::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.sgn-in{position:relative;padding:26px 24px 22px;display:flex;flex-direction:column;gap:6px}.sgn-in h3{font:800 30px 'Saira Condensed',sans-serif;letter-spacing:.02em;margin:0 0 10px;color:#fff}
+.sgn-g{width:100%;min-height:46px;background:#fff;color:#111;border:0;font-weight:700}.sgn-or{display:flex;align-items:center;gap:10px;margin:12px 0 6px;color:#8a90a0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.sgn-or:before,.sgn-or:after{content:'';flex:1;height:1px;background:#23262e}
+.sgn-in label{margin:6px 0 2px;font-size:13px;color:#c4c9d4}.sgn-msg{min-height:20px;margin:6px 0 2px;font-size:13.5px;color:#ff8597}.sgn-msg.ok{color:#34e0a1}.sgn-go{width:100%;margin-top:4px}
+.sgn-l{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}
 #bdg::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 .bdg-in{position:relative;padding:24px}.bdg-x{position:absolute;right:14px;top:14px;width:44px;padding:0}
 .bdg-top{display:flex;gap:18px;align-items:center;padding-right:40px}.bdg-top h3{font-size:28px;margin:2px 0 4px}.bdg-top p{margin:0}.bdg-top .lbl{font-size:13px;font-weight:600;color:var(--turf)}
@@ -850,13 +855,24 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 </main>
 </div>
 
+<dialog id="sgn" aria-labelledby="sgn-h"><form class="sgn-in" id="sgn-f" novalidate>
+  <button type="button" class="bdg-x" id="sgn-x" aria-label="Close">✕</button>
+  <h3 id="sgn-h">SIGN IN</h3>
+  <button type="button" class="sgn-g" id="sgn-g">Continue with Google</button>
+  <div class="sgn-or"><span>or use email</span></div>
+  <label for="sgn-e">Email</label><input id="sgn-e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+  <label for="sgn-p">Password</label><input id="sgn-p" type="password" autocomplete="current-password" minlength="8" required>
+  <p class="sgn-msg" id="sgn-m" role="status" aria-live="polite"></p>
+  <button type="submit" class="go sgn-go" id="sgn-s">Sign in</button>
+  <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
+</form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
 <footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import * as FS from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 /* ---------- test mode ----------
    Used when Firebase isn't set up yet, or when index.html is opened straight from the computer
@@ -1718,9 +1734,26 @@ if(TEST){
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
+  // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
+  let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
+  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
+  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
+  $('sgn-x').addEventListener('click',()=>sg.close());sg.addEventListener('click',e=>{if(e.target===sg)sg.close()});
+  $('sgn-t').addEventListener('click',()=>sgMode(!sgNew));
+  $('sgn-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('sgn-e').value.trim(),pw=$('sgn-p').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');if(pw.length<8)return sgM('Password needs at least 8 characters.');
+    $('sgn-s').disabled=true;sgM(sgNew?'Creating your account…':'Signing in…',1);
+    try{await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Now pick your name.':'Signed in.')}
+    catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}});
+  $('sgn-r').addEventListener('click',async()=>{const em=$('sgn-e').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){sgM('Type your email above, then tap Forgot password.');$('sgn-e').focus();return}
+    try{await sendPasswordResetEmail(auth,em)}catch(err){if(!['auth/user-not-found','auth/invalid-credential'].includes(err.code))return sgM(sgErr(err))}
+    sgM('If that email has an account, a reset link is on its way. Check your spam folder too.',1)});
   $('auth').addEventListener('click',async()=>{
     if(auth.currentUser){await signOut(auth);return}
-    const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    sgMode(false);sg.showModal();
+  });
+  $('sgn-g').addEventListener('click',async()=>{
+    sg.close();const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
     try{await signInWithPopup(auth,p)}
     catch(e){
       if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){try{await signInWithRedirect(auth,p)}catch(e2){banner('Sign-in failed: '+(e2.code||e2.message))}}
