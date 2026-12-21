@@ -57,5 +57,24 @@ service cloud.firestore {
         && id.matches('.*__' + request.auth.uid);
       allow delete: if isC() || (signedIn() && resource.data.uid == request.auth.uid);
     }
+
+    // Beef: one call-out per member per round; only the target can accept
+    match /beef/{id} {
+      allow read: if true;
+      allow create: if approved()
+        && request.resource.data.from == me().name
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.to is string
+        && request.resource.data.keys().hasOnly(['season', 'r', 'from', 'to', 'uid', 'status', 'at']);
+      allow update: if isC() || (approved()
+        && resource.data.to == me().name
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'on'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'acceptedAt']));
+      allow delete: if isC() || (signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'pending');
+    }
   }
 }

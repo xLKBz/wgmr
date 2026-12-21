@@ -544,6 +544,16 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .smack .smack-h{background:#fff;padding:8px 12px;margin:0 0 14px}.smack .smack-h h2{background:none;clip-path:none;padding:0;color:#000;font:800 16px 'Saira Condensed',sans-serif;letter-spacing:.06em}
 .smack .smack-h .mut{color:#555;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.smack>*:not(.smack-h){margin-left:12px;margin-right:12px}
 @media(max-width:520px){.bug-k b{font-size:18px}.bug-n b{font-size:12.5px}.bug-n{padding:5px 9px}.bstrip b{font-size:24px}.bnm b{font-size:16px}.bpt{font-size:18px;width:58px}}
+.beef{width:calc(100% - 32px);max-width:648px;margin:22px auto 0;background:rgba(10,11,14,.75)}
+.bf-in{padding:12px 12px 14px}.bf-how{margin:0 0 12px;font-size:13.5px;color:#a3aab8;line-height:1.45}.bf-note{margin:6px 0 10px;font-size:13.5px;color:#a3aab8}
+.bf-f{display:flex;gap:8px;margin:0 0 12px}.bf-f select{flex:1;min-width:0;min-height:44px;background:#14161c;color:#fff;border:1px solid #2a2d36;border-radius:0;padding:0 10px;font:600 15px 'Saira',sans-serif}
+.bf-f .go{border-radius:0;font-family:'Saira Condensed',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;min-height:44px}
+.bf-r{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;padding:12px 10px;border-top:1px solid #1d2027}
+.bf-r.on{background:linear-gradient(90deg,rgba(52,224,161,.07),rgba(167,139,250,.07))}.bf-r.duck{opacity:.75}
+.bf-n{font:800 19px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#c4c9d4;display:flex;align-items:center;gap:8px}.bf-n.r{justify-content:flex-end;text-align:right}.bf-n b{font:800 19px 'Saira Condensed',sans-serif;color:#8a90a0}
+.bf-n.w,.bf-n.w b{color:#34e0a1}.bf-vs{font:800 13px 'Saira Condensed',sans-serif;color:#0b0c10;background:linear-gradient(135deg,#34e0a1,#a78bfa);padding:3px 8px;transform:skewX(-12deg)}
+.bf-st{grid-column:1/-1;text-align:center;font:700 11.5px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#8a90a0}.bf-st.live{color:#ff6b81}.bf-r.duck .bf-st{color:#ff8597}
+.bf-act{grid-column:1/-1;display:flex;justify-content:center}.bf-act button{border-radius:0;font-family:'Saira Condensed',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;min-height:40px}
 @media(max-width:360px){.site .brand.bug .bug-n{display:none}}
 .bnav a.on,.bnav a{background:none!important;box-shadow:none}.site .menu[hidden]{display:none!important}
 .acts button,.acts a.go{border-radius:0;font-family:'Saira Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -578,6 +588,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
     </form>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
+  <section class="beef" id="beef" aria-label="Beef"></section>
   <section class="wrap smack" id="smack"></section>
 </div>
 
@@ -822,7 +833,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
+let BEEF=[],HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -895,15 +906,22 @@ const BM={baller:{n:'Baller of the Week',i:'baller',c:'w',d:'Drafted the highest
   srush:{n:'Ground Game',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
   sair:{n:'Air Raid',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
   sgun:{n:'Gunslinger',i:'gun',c:'s',d:'Most passing touchdowns over the whole playoffs.'},
-  spay:{n:'Paydirt',i:'pay',c:'s',d:'Most rushing and receiving touchdowns over the whole playoffs.'}};
+  spay:{n:'Paydirt',i:'pay',c:'s',d:'Most rushing and receiving touchdowns over the whole playoffs.'},
+  beef1:{n:'Beef · Bronze',i:'beef',c:'b1',t:'beef',d:'Won a beef: called someone out (or got called out), accepted, and outscored them that round. Levels up every 3 wins.'},
+  beef2:{n:'Beef · Silver',i:'beef',c:'b2',t:'beef',d:'3+ beef wins all-time. Levels up every 3 wins.'},
+  beef3:{n:'Beef · Gold',i:'beef',c:'b3',t:'beef',d:'6+ beef wins all-time. Levels up every 3 wins.'},
+  beef4:{n:'Beef · Platinum',i:'beef',c:'b4',t:'beef',d:'9+ beef wins all-time. One more level to go.'},
+  beef5:{n:'Beef · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ beef wins all-time. Nobody wants this smoke.'},
+  duck:{n:'Ducked',i:'duck',c:'bad',t:'beef',d:'Got called out and never accepted before the games started.'}};
+const BK=['beef5','beef4','beef3','beef2','beef1','duck'];
 const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','srush','sair','sgun','spay'];
-const BI={baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
+const BI={beef:'<path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M5 13l6 6M19 13l-6 6"/>',duck:'<path d="M9 4.5a3 3 0 0 1 5.6 1.5c0 1.3-.6 2.3-1.4 3 3.3.2 6.3 1.8 7.3 5-1.6 3.4-5 5-8.5 5S5 17.6 4 14.5c1-1 2.6-1.6 4.4-1.7C7.5 11.9 7 10.8 7 9.5 7 7.1 7.8 5.4 9 4.5z"/><path d="M14.5 6h3.5M11.5 6.5h.01"/>',baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>',
   up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   air:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',gun:'<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14zM9 15l6-6M10 11l3 3M12 9l3 3"/>',
   pay:'<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   champ:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'};
-const BC={w:['#34e0a1','#1f9e74'],s:['#ffd76a','#e09a2b'],bad:['#ff8597','#b33a50']};let hxN=0;
+const BC={w:['#34e0a1','#1f9e74'],s:['#ffd76a','#e09a2b'],bad:['#ff8597','#b33a50'],b1:['#e7a877','#9a5a2c'],b2:['#eef1f6','#8f97a6'],b3:['#ffd76a','#e09a2b'],b4:['#9ff5e4','#3aa99a'],b5:['#d3c6ff','#6d5cf0']};let hxN=0;
 function hexB(k,{size=64,tag='',count=0,faded=false}={}){const m=BM[k],g=faded?['#3a3f4c','#2a2e38']:BC[m.c],id='hx'+(++hxN),h=Math.round(size*142/128);
   return`<span class="hx${faded?' off':''}" style="width:${size}px;height:${h}px"><svg viewBox="0 0 128 142" width="${size}" height="${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><path d="M64 4 L120 36 V106 L64 138 L8 106 V36 Z" fill="url(#${id})"/><path d="M64 16 L110 42 V100 L64 126 L18 100 V42 Z" fill="#101117"/><g transform="translate(34 41) scale(2.5)" fill="none" stroke="${g[0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BI[m.i]}</g></svg>${tag?`<i class="hx-tag" style="color:${g[0]};border-color:${g[0]}">${esc(tag)}</i>`:''}${count>1?`<b class="hx-n">×${count}</b>`:''}</span>`}
 function awards(r){
@@ -937,7 +955,7 @@ function seasonAwards(){
 }
 function seasonBadges(){const B=[];for(const r of [1,2,3,4]){const A=awards(r);if(A)A.forEach(a=>B.push({k:a.k,r,season:SEASON,m:a.m,det:a.det}))}
   const sa=seasonAwards();if(sa&&sa.fin)sa.A.forEach(a=>B.push({k:a.k,r:0,season:SEASON,m:a.m,det:a.det}));return B}
-function allBadges(){const B=[...seasonBadges()];for(const [y,h] of Object.entries(HIST))if(y!==SEASON)(h.badges||[]).forEach(b=>B.push(b));return B}
+function allBadges(){const B=[...seasonBadges(),...beefBadges()];for(const [y,h] of Object.entries(HIST))if(y!==SEASON)(h.badges||[]).forEach(b=>B.push(b));return B}
 let awR=0;
 function rAwards(){
   const rs=[1,2,3,4].filter(r=>awards(r));
@@ -1102,7 +1120,7 @@ function rBios(){
   if(prof)return rProfile();
   const L=people();
   if(!L.length){$('bios').innerHTML=`<div class="empty">No profiles yet.${isC?' Tap "Add everyone from the league" to start.':''}</div>`;return}
-  $('bios').innerHTML=L.map(m=>{const B=badgesOf(m.name),won=[...SK,...WK].filter(k=>B.some(b=>b.k===k));
+  $('bios').innerHTML=L.map(m=>{const B=badgesOf(m.name),won=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));
     return`<a class="bio" href="#bios-${encodeURIComponent(m.name)}"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}${isMe(m.name)?' · <span class="you-tag">You</span>':''}</div></div></div>
     ${won.length?`<div class="mini">${won.slice(0,6).map(k=>hexB(k,{size:34,count:B.filter(b=>b.k===k).length})).join('')}</div>`:''}</a>`}).join('');
 }
@@ -1110,8 +1128,9 @@ function rProfile(){
   const name=prof==='me'?myName():prof;
   const m=name&&people().find(x=>x.name.toLowerCase()===name.toLowerCase());
   if(!m){$('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a><div class="empty">${prof==='me'?'Sign in and link your account to see your profile.':'No profile found.'}</div></div>`;return}
-  const f=[m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
-  const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...WK].filter(k=>cnt(k)),miss=[...SK,...WK].filter(k=>!cnt(k));
+  const br=beefRec(m.name);
+  const f=[br.w+br.l+br.t?`Beef record ${br.w}-${br.l}${br.t?'-'+br.t:''}`:'',m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
+  const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...BK,...WK].filter(k=>cnt(k)),miss=[...SK,...(BK.slice(0,5).some(k=>cnt(k))?[]:['beef1']),...WK].filter(k=>!cnt(k));
   const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(m.name)}" aria-label="${BM[k].n}${off?' (not won yet)':`, won ${cnt(k)} time${cnt(k)>1?'s':''}`}">${hexB(k,{size:72,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
   const ed=isMe(m.name)?`<button class="edit" data-mine="1">Edit profile</button>`:isC&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit profile</button>`:'';
   $('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a>
@@ -1120,7 +1139,7 @@ function rProfile(){
   <div class="pf-box pf-bd"><h3>Badges · ${won.length} of ${SK.length+WK.length} collected</h3><div class="tc-g">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div></div></div>`;
 }
 function openBadge(k,who){lastBadge=[k,who];const B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r),m=BM[k];
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.t==='beef'?'Beef badge':m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
   <div class="bdg-who">${esc(who)} · ${B.length?`won ${B.length} time${B.length>1?'s':''}`:'not won yet'}</div>
   ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span>${rxBar(`aw-${b.season}-${b.r}-${b.k}`)}</li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
   if(!$('bdg').open)$('bdg').showModal()}
@@ -1188,7 +1207,7 @@ function rHome(){
     strip=cell('LEADER',fmt(L.tot),esc(L.m))+(tp?cell('BALLER OF WK',fmt(parseFloat(tp.b)),esc(tp.w.split(' ').slice(-1)[0])):cell('ROUND',rn.split(' ')[0],'COMPLETE'))+cell('PLAYERS ALIVE',al,'OF '+n)}
   else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
   $('hh-s').innerHTML=strip;
-  const badges=m=>{const B=badgesOf(m),ks=[...SK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
+  const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<span class="bbd" title="${BM[k].n}${c>1?' ×'+c:''}">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</span>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
@@ -1197,8 +1216,51 @@ function rHome(){
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>LIVE</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
   <a class="bmore" href="#playoffs">FULL STANDINGS &amp; ROSTERS ›</a></section>`;
-  rSmack();
+  rBeef();rSmack();
 }
+/* ---------- beef ---------- */
+const rFinal=r=>Object.values(S.out||{}).includes(r);
+const rLocked=r=>rFinal(r)||Object.values(PT).some(d=>d['r'+r]!=null);
+const beefRound=()=>{if(!(M()&&T()&&picks().length>=total()))return 0;for(const r of [1,2,3,4])if(!rLocked(r))return r;return 0};
+const mgrPts=(m,r)=>{const x=stand().find(z=>z.m===m);return x?x.per[r-1]:0};
+const isOn=(season,r,m)=>BEEF.some(b=>b.season===season&&b.r===r&&b.status==='on'&&(b.from===m||b.to===m));
+function beefRes(b){if(b.res)return b.res;if(b.season!==SEASON)return null;
+  if(b.status==='pending'){if(rLocked(b.r)&&!isOn(b.season,b.r,b.to))return{duck:true};return null}
+  if(!rFinal(b.r))return null;const a=mgrPts(b.from,b.r),c=mgrPts(b.to,b.r);return{w:a>c?b.from:c>a?b.to:'tie',a,b:c}}
+function beefRec(name,vs){const o={w:0,l:0,t:0};for(const b of BEEF){if(b.status!=='on'||(b.from!==name&&b.to!==name))continue;const opp=b.from===name?b.to:b.from;if(vs&&opp!==vs)continue;const x=beefRes(b);if(!x||x.duck)continue;if(x.w==='tie')o.t++;else if(x.w===name)o.w++;else o.l++}return o}
+function beefBadges(){const B=[],wins={},ducks=[];
+  for(const b of [...BEEF].sort((a,c)=>(a.season+a.r).localeCompare(c.season+c.r))){const x=beefRes(b);if(!x)continue;
+    if(x.duck){ducks.push({k:'duck',r:b.r,season:b.season,m:b.to,det:`Ducked ${b.from}'s beef in the ${RN[b.r-1]} round`});continue}
+    if(x.w==='tie')continue;const lo=x.w===b.from?b.to:b.from,wp=x.w===b.from?x.a:x.b,lp=x.w===b.from?x.b:x.a;
+    (wins[x.w]=wins[x.w]||[]).push({r:b.r,season:b.season,m:x.w,det:`Beat ${lo} ${fmt(wp)} to ${fmt(lp)}`})}
+  for(const [m,L] of Object.entries(wins)){const lv=Math.min(5,1+Math.floor(L.length/3));L.forEach(b=>B.push({...b,k:'beef'+lv}))}
+  return[...B,...ducks]}
+function rBeef(){const el=$('beef');if(!el)return;
+  const set=M()&&T();if(!set){el.innerHTML='';el.hidden=true;return}el.hidden=false;
+  const cr=beefRound(),me=myName(),meIn=me&&S.order.includes(me);
+  const lastR=[4,3,2,1].find(r=>BEEF.some(b=>b.season===SEASON&&b.r===r));const r=cr||lastR||0;
+  const L=r?BEEF.filter(b=>b.season===SEASON&&b.r===r).sort((a,c)=>(a.status==='on'?0:1)-(c.status==='on'?0:1)||a.at-c.at):[];
+  const row=b=>{const x=beefRes(b),on=b.status==='on',live=on&&rLocked(b.r)&&!rFinal(b.r),pa=mgrPts(b.from,b.r),pb=mgrPts(b.to,b.r);
+    let st=on?(x?(x.w==='tie'?'PUSH':`${esc(x.w).toUpperCase()} WINS`):live?'LIVE':'ON'):x&&x.duck?`${esc(b.to).toUpperCase()} DUCKED`:rLocked(b.r)?`${esc(b.to).toUpperCase()} ALREADY HAD BEEF`:`WAITING ON ${esc(b.to).toUpperCase()}`;
+    const showPts=on&&rLocked(b.r),W=x&&x.w;
+    return`<div class="bf-r${on?' on':''}${x&&x.duck?' duck':''}"><span class="bf-n${W===b.from?' w':''}">${esc(b.from).toUpperCase()}${showPts?`<b>${fmt(pa)}</b>`:''}</span><span class="bf-vs">VS</span><span class="bf-n r${W===b.to?' w':''}">${showPts?`<b>${fmt(pb)}</b>`:''}${esc(b.to).toUpperCase()}</span><span class="bf-st${live?' live':''}">${st}</span>
+    ${!on&&!x&&me===b.to&&!isOn(SEASON,b.r,me)?`<span class="bf-act"><button class="go" data-bf-ok="${esc(b.id)}">Accept the beef</button></span>`:''}${!on&&!x&&AU&&b.uid===AU.uid?`<span class="bf-act"><button data-bf-x="${esc(b.id)}">Call it off</button></span>`:''}</div>`};
+  let ctl='';
+  if(cr&&meIn){const mine=BEEF.find(b=>b.season===SEASON&&b.r===cr&&b.from===me);
+    if(isOn(SEASON,cr,me))ctl='<p class="bf-note">Your beef is locked in for this round. Good luck.</p>';
+    else if(mine)ctl='';
+    else{const opts=S.order.filter(m=>m!==me&&!isOn(SEASON,cr,m));
+      ctl=opts.length?`<form class="bf-f" id="bf-f"><label for="bf-who" class="sr-only">Who do you have beef with?</label><select id="bf-who" required><option value="">Who do you have beef with?</option>${opts.map(m=>`<option>${esc(m)}</option>`).join('')}</select><button class="go">Start beef</button></form>`:'<p class="bf-note">Everyone already has beef this round.</p>'}}
+  else if(cr&&AU&&!meIn)ctl='<p class="bf-note">Link your account to your team to start beef.</p>';
+  else if(cr&&!AU)ctl='<p class="bf-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to start beef.</p>';
+  const head=`<div class="bh">BEEF<span>${r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}${cr?' · OPEN':''}</span></div>`;
+  el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${ctl}${L.map(row).join('')||(r?'':'<p class="bf-note">Beef opens once the draft is done.</p>')}${!L.length&&cr?'<p class="bf-note">No beef yet this round. Somebody say something.</p>':''}</div>`;
+  if(isC)for(const b of BEEF)if(!b.res&&b.season===SEASON){const x=beefRes(b);if(x&&(x.duck||rFinal(b.r)))updateDoc(doc(db,'beef',b.id),{res:x}).catch(()=>{})}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='bf-f')return;e.preventDefault();const to=$('bf-who').value,cr=beefRound(),me=myName();if(!to||!cr||!me)return;
+  const id=`${SEASON}-r${cr}-${norm(me)}`;if(await mw(()=>setDoc(doc(db,'beef',id),{season:SEASON,r:cr,from:me,to,uid:AU.uid,status:'pending',at:Date.now()})))toast(`Beef sent. ${to} has until the ${RN[cr-1]} games start.`)});
+document.addEventListener('click',async e=>{const ok=e.target.closest('[data-bf-ok]');if(ok){const id=ok.dataset.bfOk,b=BEEF.find(x=>x.id===id),me=myName();
+    if(await mw(()=>updateDoc(doc(db,'beef',id),{status:'on',acceptedAt:Date.now()}))){toast(`It's on. You vs ${b.from}.`);const mine=BEEF.find(x=>x.season===SEASON&&x.r===b.r&&x.from===me&&x.status==='pending');if(mine)mw(()=>deleteDoc(doc(db,'beef',mine.id)))}return}
+  const x=e.target.closest('[data-bf-x]');if(x)mw(()=>deleteDoc(doc(db,'beef',x.dataset.bfX)))});
 /* ---------- rules ---------- */
 const lk=x=>esc(x).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<]+)/g,(m,txt,u,bare)=>`<a href="${u||bare}" target="_blank" rel="noopener">${txt||bare}</a>`);
 function mdLite(t){let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
@@ -1546,6 +1608,7 @@ if(TEST){
   onSnapshot(collection(db,'alumni'),s=>{RIP=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>lastYr(b.years)-lastYr(a.years)||a.name.localeCompare(b.name));if(site==='memoriam'&&!(document.activeElement?.closest?.('#rp')))rRip()},fail);
   onSnapshot(collection(db,'comments'),s=>{CMT=s.docs.map(x=>({...x.data(),id:x.id}));if(document.activeElement?.closest?.('.cmf'))return;if(site==='home')rSmack();if(site==='newsletter')rNews()},fail);
   onSnapshot(collection(db,'reactions'),s=>{RX=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='playoffs'&&view==='awards')rAwards();if(lastBadge&&$('bdg').open)openBadge(...lastBadge)},fail);
+  onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='home'){rHome()}if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
