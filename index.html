@@ -1312,10 +1312,10 @@ function rHome(){
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
-  if(drafted&&lastR>=0){const A=awards(lastR+1),tp=A&&A.find(x=>x.k==='baller'),al=rows.reduce((s,x)=>s+x.alive,0);
-    const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
-    strip=cell2(esc(L.m),'LEADER',fmt(L.tot))+(tp?cell2(esc(tp.w),'BALLER OF THE WEEK',fmt(parseFloat(tp.b))):'')}
-  else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
+  // Always the same two boxes: Leader and Baller of the Week (dashes until there are points)
+  const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
+  {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
+    strip=cell2(has?esc(L.m):'—','LEADER',has?fmt(L.tot):'—')+cell2(tp?esc(tp.w):'—','BALLER OF THE WEEK',tp?fmt(parseFloat(tp.b)):'—')}
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
