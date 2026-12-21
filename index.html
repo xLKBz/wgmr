@@ -537,7 +537,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 #bpop{position:absolute;z-index:60;background:#14161c;border:1px solid #2a2d36;border-top:2px solid #34e0a1;box-shadow:0 12px 30px rgba(0,0,0,.6);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.35}#bpop[hidden]{display:none}
 .bp-n{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.bp-n i{font-style:normal;color:#34e0a1}.bp-d{color:#8a90a0}.bp-w{color:#d6dae2}.bp-w em{font-style:normal;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#34e0a1;margin-right:6px}
 .bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
-.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
+.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.lvt{margin-left:8px;font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.12em;color:#ff6b81;animation:pulse 1.8s ease-out infinite}.lvc{color:#ff6b81!important}.brd .lvs,.brd .lvs b{color:#ff6b81}.brd .lvs:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff6b81;margin-right:5px;vertical-align:middle;animation:pulse 1.8s ease-out infinite}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
 .bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
 .bt tr.lead .bpt{color:#34e0a1}.bmv{width:34px;font-size:11px;font-weight:700;text-align:right}.bmv .up{color:#34e0a1}.bmv .dn{color:#ff6b81}.bmv .eq{color:#5f6573}
 .bmore{display:block;margin:14px 0 0;padding:12px;text-align:center;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bmore:hover{border-color:#a78bfa;color:#a78bfa}
@@ -899,7 +899,10 @@ const pad=n=>String(n).padStart(3,'0');
 const slot=n=>{const m=M(),r=Math.floor(n/m),i=n%m;return{round:r+1,pick:i+1,mgr:S.order[r%2?m-1-i:i]}};
 const picks=()=>Object.entries(P).map(([id,d])=>({...d,id})).sort((a,b)=>a.n-b.n);
 const plays=(t,r)=>!(S.out[t]&&S.out[t]<r);
-const rp=(id,r)=>(+((PT[id]||{})['r'+r])||0)*r;
+let LV={r:0,pts:{},st:{},at:0},lvT=null;
+// Official points first; while games are on, Sleeper's live points fill in the rest
+const rp=(id,r)=>{const o=(PT[id]||{})['r'+r];return(o!=null&&o!==''?+o||0:LV.r===r?(LV.pts[id]||0):0)*r};
+const lvOn=(r,t)=>LV.r===r&&LV.st[t]==='in';
 const banner=t=>{const b=$('banner');b.textContent=t||'';b.style.display=t?'block':'none'};
 const curRound=()=>{let c=1;for(const d of Object.values(PT))for(let r=4;r>c;r--)if(d['r'+r]!=null){c=r;break}return c};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -1102,7 +1105,7 @@ function rRost(){
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(o)}</button>`).join('');
   const mine=picks().filter(p=>p.m===roM);let tot=0;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
-    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span></td>${v.map((x,i)=>`<td>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
+    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
   $('ro').innerHTML=`<thead><tr><th>Player</th>${RS.map((r,i)=>`<th>${r} ${i+1}x</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
 }
 function rPts(){
@@ -1142,6 +1145,39 @@ function rTicker(){
 function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.querySelectorAll('.page.on .tot[data-v]').forEach(el=>{const v=+el.dataset.v,t0=performance.now();if(!v)return;
     const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(v*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+/* ---------- live points (Sleeper stats + ESPN game status, fetched by each visitor's browser) ---------- */
+const LT=new URLSearchParams(location.search).has('livetest'),EW={1:1,2:2,3:3,4:5},EFX={WSH:'WAS'};
+const lvMgr=(m,r)=>picks().some(p=>p.m===m&&lvOn(r,p.team)&&plays(p.team,r));
+async function lvRound(){
+  if(LT&&PRACTICE)return{r:2,espn:'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',slp:async()=>{const s=await(await fetch('https://api.sleeper.app/v1/state/nfl')).json();return`https://api.sleeper.app/v1/stats/nfl/regular/${s.season}/${s.week}`}};
+  const now=Date.now();let r=0;
+  for(const k of[1,2,3,4]){const ks=Object.values((RD['r'+k]||{}).kick||{});if(ks.some(t=>t-15*6e4<=now&&now-t<8*36e5))r=k}
+  return r?{r,espn:`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=3&week=${EW[r]}`,slp:async()=>`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`}:null}
+async function lvTick(){
+  clearTimeout(lvT);let wait=5*6e4;
+  try{if(!document.hidden){const R=await lvRound();
+    if(R){const e=await(await fetch(R.espn)).json(),st={};
+      for(const ev of e.events||[]){const c=ev.competitions[0];for(const x of c.competitors)st[EFX[x.team.abbreviation]||x.team.abbreviation]=c.status.type.state}
+      const any=Object.values(st).includes('in');
+      if(any||Object.values(st).includes('post')){const d=await(await fetch(await R.slp())).json(),pts={};
+        for(const p of picks()){if(!p.sid||!st[p.team]||st[p.team]==='pre'||!plays(p.team,R.r))continue;const v=d[p.sid]?.pts_ppr;pts[p.id]=v!=null?Math.round(v*100)/100:0}
+        LV={r:R.r,pts,st,at:Date.now()};
+        if(!(site==='playoffs'&&view==='points')&&!document.activeElement?.matches?.('input,textarea,select'))render()}
+      if(any)wait=6e4}}}catch(err){console.log('live points:',err.message)}
+  lvT=setTimeout(lvTick,wait)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lvTick()});
+// ?practice&livetest: swap the practice picks for real players so this week's NFL games show up live
+async function lvSeed(){
+  if(!picks().length){setTimeout(lvSeed,1500);return}
+  if(!picks().every(p=>p.sid)){
+    const s=await(await fetch('https://api.sleeper.app/v1/state/nfl')).json();
+    const j=await(await fetch(`https://api.sleeper.com/projections/nfl/${s.season}/${s.week}?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K`)).json();
+    const by={},used={};for(const x of j){if(x.team&&x.player)(by[x.team]=by[x.team]||[]).push(x)}
+    for(const t in by)by[t].sort((a,b)=>(b.stats?.pts_ppr||0)-(a.stats?.pts_ppr||0));
+    for(const p of picks()){const x=(by[p.team]||[]).find(y=>!used[y.player_id]);if(!x)continue;used[x.player_id]=1;const{id,...d}=p;
+      await setDoc(doc(db,'playoffs',SEASON,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id})}
+    toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
+  lvTick()}
 function render(){
   rTicker();
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
@@ -1285,7 +1321,7 @@ function rHome(){
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
-  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}${x.tb?`<div class="btb">${x.tb}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span${lvMgr(x.m,j+1)?' class="lvs"':''}>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}${x.tb?`<div class="btb">${x.tb}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
@@ -1711,6 +1747,7 @@ if(TEST){
   onSnapshot(collection(db,'playoffs',SEASON,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render()},fail);
   onSnapshot(collection(db,'playoffs',SEASON,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
   onSnapshot(collection(db,'playoffs',SEASON,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
+  if(LT&&PRACTICE)setTimeout(lvSeed,2500);else setTimeout(lvTick,3000);
 }
 </script>
 <script>
