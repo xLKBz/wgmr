@@ -612,6 +612,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 @keyframes spSw{to{left:130%}}
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sp-bug,.sp-sub{animation:none}.sp-bug::after{display:none}}
+.post.draft{border:1px dashed #a78bfa;border-top:3px solid #a78bfa;background:rgba(167,139,250,.06)}.dr-tag{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa;margin-bottom:8px}
 </style>
 </head>
 <body class="ro">
@@ -890,7 +891,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let BEEF=[],HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
+let DRAFTS=[],drUnsub=null,BEEF=[],HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -1358,9 +1359,13 @@ function openRp(m){rpId=m?m.id:null;rpPhoto=m?.photo||null;rpDel=false;
   $('rp-del').hidden=!m;$('rp-del').textContent='Remove from memorial';$('rp-err').textContent='';$('rp').hidden=false;rpPrev();scrollTo(0,0)}
 /* ---------- newsletter ---------- */
 function fmtBody(t){return esc(t).split(/\n\s*\n/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+'</p>').join('')}
+function watchDrafts(){if(!isC||drUnsub)return;drUnsub=onSnapshot(collection(db,'drafts'),s=>{DRAFTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='newsletter')rNews()},()=>{drUnsub=null})}
 function rNews(){
-  if(!POSTS.length){$('posts').innerHTML='<div class="empty">No issues yet. Check back soon.</div>';return}
-  $('posts').innerHTML=POSTS.map(p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="date">${new Date(p.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><div class="body">${fmtBody(p.body)}</div>
+  watchDrafts();
+  const dr=isC?DRAFTS.map(d=>`<article class="post draft"><div class="dr-tag">DRAFT · ONLY YOU CAN SEE THIS${d.by==='robot'?' · WRITTEN BY THE ROBOT':''}</div><h3>${esc(d.title)}</h3><div class="body">${fmtBody(d.body)}</div>
+  <div class="acts"><button class="go" data-dpub="${esc(d.id)}">Publish</button><button data-ded="${esc(d.id)}">Edit first</button><button data-ddel="${esc(d.id)}">${delArm==='d:'+d.id?'Tap again to delete':'Delete'}</button></div></article>`).join(''):'';
+  if(!POSTS.length){$('posts').innerHTML=dr+'<div class="empty">No issues yet. Check back soon.</div>';return}
+  $('posts').innerHTML=dr+POSTS.map(p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="date">${new Date(p.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><div class="body">${fmtBody(p.body)}</div>
   ${isC?`<div class="acts"><button data-ed="${esc(p.id)}">Edit</button><button data-del="${esc(p.id)}">${delArm===p.id?'Tap again to delete':'Delete'}</button></div>`:''}
   <details class="pc-cm"${CMT.some(c=>c.target==='post:'+p.id)?' open':''}><summary>Comments · ${CMT.filter(c=>c.target==='post:'+p.id).length}</summary><div class="cmt-list">${cmtList('post:'+p.id,false)}</div>${cmtForm('post:'+p.id,'Add a comment…')}</details></article>`).join('');
 }
@@ -1462,14 +1467,19 @@ $('bi-seed').addEventListener('click',async()=>{
   const b=writeBatch(db);add.forEach((n,i)=>b.set(doc(db,'members','m'+(Date.now()+i)),{name:n,nick:'',team:'',since:'',titles:'',bio:'',photo:null}));
   if(await w(()=>b.commit()))toast(`Added ${add.length} bio${add.length==1?'':'s'}.`)});
 $('nw-new').addEventListener('click',()=>openNw(null));
-$('nw-cancel').addEventListener('click',()=>{$('nw').hidden=true;editId=null});
+let draftId=null;
+$('nw-cancel').addEventListener('click',()=>{$('nw').hidden=true;editId=null;draftId=null});
 $('nw').addEventListener('submit',async e=>{
   e.preventDefault();const title=$('nw-title').value.trim(),body=$('nw-body').value.trim();
   if(!title||!body){$('nw-err').textContent='Add a title and the issue text.';return}
   const old=POSTS.find(p=>p.id===editId),id=editId||('n'+Date.now());
-  if(await w(()=>setDoc(doc(db,'posts',id),{title,body,at:old?old.at:Date.now(),...(old?{edited:Date.now()}:{})}))){$('nw').hidden=true;editId=null}
+  if(await w(()=>setDoc(doc(db,'posts',id),{title,body,at:old?old.at:Date.now(),...(old?{edited:Date.now()}:{})}))){$('nw').hidden=true;editId=null;if(draftId){const d=draftId;draftId=null;w(()=>deleteDoc(doc(db,'drafts',d)))}}
 });
 $('posts').addEventListener('click',async e=>{
+  const dp=e.target.closest('[data-dpub]'),de=e.target.closest('[data-ded]'),dd=e.target.closest('[data-ddel]');
+  if(dp){const d=DRAFTS.find(x=>x.id===dp.dataset.dpub);if(d&&await w(()=>setDoc(doc(db,'posts','n'+Date.now()),{title:d.title,body:d.body,at:Date.now()}))){await w(()=>deleteDoc(doc(db,'drafts',d.id)));toast('Published to the newsletter.')}return}
+  if(de){const d=DRAFTS.find(x=>x.id===de.dataset.ded);if(d){openNw(null);draftId=d.id;$('nw-title').value=d.title;$('nw-body').value=d.body;$('nw-save').textContent='Publish';scrollTo(0,0)}return}
+  if(dd){const id='d:'+dd.dataset.ddel;if(delArm!==id){delArm=id;rNews();setTimeout(()=>{if(delArm===id){delArm=null;if(site==='newsletter')rNews()}},4000);return}delArm=null;await w(()=>deleteDoc(doc(db,'drafts',dd.dataset.ddel)));return}
   const ed=e.target.closest('[data-ed]'),dl=e.target.closest('[data-del]');
   if(ed){openNw(POSTS.find(p=>p.id===ed.dataset.ed));scrollTo(0,0)}
   if(dl){const id=dl.dataset.del;if(delArm!==id){delArm=id;rNews();setTimeout(()=>{if(delArm===id){delArm=null;if(site==='newsletter')rNews()}},4000);return}
@@ -1638,7 +1648,7 @@ $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Pra
 route();
 $('auth2').addEventListener('click',()=>$('auth').click());
 const setAuthLabel=t=>{$('auth').textContent=t;$('auth2').textContent=t};
-const commish=on=>{isC=on;document.body.classList.toggle('ro',!isC);route()};
+const commish=on=>{isC=on;if(!on){drUnsub?.();drUnsub=null;DRAFTS=[]}document.body.classList.toggle('ro',!isC);route()};
 if(TEST){
   // Test mode: no Google sign-in; the button switches commissioner tools on and off.
   db={};
@@ -1654,7 +1664,11 @@ if(TEST){
     setTimeout(async()=>{let st={};try{st=JSON.parse(localStorage.getItem('wgmr-practice')||'{}')}catch{}
       if(Object.keys(st).some(k=>k.startsWith('playoffs/')))return;
       $('sim-draft').click();for(let i=0;i<50&&!picks().length;i++)await new Promise(r=>setTimeout(r,100));
-      if(picks().length){await simRound(1);location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
+      if(picks().length){await simRound(1);
+        const st=stand(),A=awards(1)||[],b=A.find(x=>x.k==='baller'),lo=st[st.length-1];
+        await setDoc(doc(db,'drafts',SEASON+'-r1'),{title:`${st[0].m} Owns Wild Card Weekend`,by:'robot',r:1,season:SEASON,at:Date.now(),
+          body:`Wild Card weekend is in the books, and ${st[0].m} walked out of it on top with ${fmt(st[0].tot)} points, ${fmt(st[0].tot-st[1].tot)} clear of ${st[1].m}.\n\n${b?`The headliner was ${b.w}, who put up ${b.b} for ${b.m} and grabbed Baller of the Week.`:''} Meanwhile ${lo.m} brought up the rear with ${fmt(lo.tot)}, which means the Toilet Bowl badge has a new home.\n\nThis is a practice draft so you can see how the robot's recaps look. In the real playoffs it writes one after every round, and nothing goes out until you hit Publish.`});
+        location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));

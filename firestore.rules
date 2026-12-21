@@ -19,6 +19,8 @@ service cloud.firestore {
     match /posts/{id} { allow read: if true; allow write: if isC(); }
     match /alumni/{id} { allow read: if true; allow write: if isC(); }
     match /history/{id} { allow read: if true; allow write: if isC(); }
+    // Newsletter drafts the robot writes: only the commissioners can see or change them
+    match /drafts/{id} { allow read, write: if isC(); }
     match /playoffs/{rest=**} { allow read: if true; allow write: if isC(); }
 
     // Member accounts: private (email inside). A friend can claim a name; only a commissioner can approve it.
