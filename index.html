@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>We Get Mad Respect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600;700&family=Russo+One&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 /* ======================= YOUR SETTINGS (edit these) ======================= */
 window.LEAGUE_CONFIG = {
@@ -495,6 +495,56 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 
 
 .mgb{display:flex;flex-direction:column;gap:8px}.mgrow{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center}.mgn{color:var(--mut);font-weight:600;text-align:center}.mgx{padding:0;min-height:44px;color:var(--mut)}.mgx:hover{color:var(--red);border-color:var(--red)}
+
+/* ================= Broadcast (B) theme ================= */
+:root{--hf:'Saira Condensed',sans-serif;--bf:'Saira',system-ui,sans-serif;--tagf:'Saira Condensed',sans-serif}
+body{font-family:var(--bf)}
+h1,h2,h3,.cond{font-family:var(--hf);font-weight:800;letter-spacing:.01em}
+body::after{opacity:.45}body::before{opacity:.5}
+header.site{background:#000;border-bottom:3px solid #34e0a1}
+.site .wrap.top{padding-top:10px;padding-bottom:10px}
+.site .brand.bug,body.home:not(.scrolled) .site .brand.bug{opacity:1;pointer-events:auto;display:flex;transform:skewX(-12deg)}
+.site .brand.bug .bug-n{display:flex}.site .brand.bug .bug-n i{display:none}
+.bug-k b,.bug-n b{font-family:'Saira Condensed',sans-serif!important;font-weight:800!important}
+.bug-k{padding:4px 11px}.bug-k b{font-size:22px;letter-spacing:.02em}.bug-n{background:#1f222b;border-top:0;padding:6px 13px}.bug-n b{font-size:16px;letter-spacing:.05em}
+.site .tr button{font-family:'Saira Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:0}
+.bnav{background:#121419;border-bottom:1px solid #23262e;position:sticky;top:0;z-index:20}
+.bnav-in{max-width:1240px;margin:0 auto;display:flex;gap:20px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.bnav-in::-webkit-scrollbar{display:none}
+.bnav a{flex:none;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#8a90a0;text-decoration:none;padding:12px 0 10px;min-height:44px;border-bottom:3px solid transparent}
+.bnav a:hover{color:#fff}.bnav a.on{color:#fff;border-bottom-color:#a78bfa}
+.ticker,.tk-live{font-family:'Saira Condensed',sans-serif}
+/* home */
+body.home .hero{padding:0 0 4px}body.home .hero .wrap{display:block;text-align:left;max-width:680px;padding:0}
+.bhero{padding:26px 16px 22px;background:linear-gradient(180deg,rgba(167,139,250,.16),transparent),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 10px)}
+.bhero small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}
+.bhero h1{font:800 clamp(44px,12vw,72px)/.94 'Saira Condensed',sans-serif;margin:8px 0 12px;letter-spacing:.005em;color:#fff}
+.bhero h1::after{display:none}.bhero p{margin:0;font-size:15px;color:#c4c9d4;line-height:1.5;max-width:52ch}
+.bstrip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
+.bstrip>div{padding:12px 14px;border-right:1px solid #23262e;min-width:0}.bstrip>div:last-child{border-right:0}
+.bstrip small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0}
+.bstrip b{display:block;font:800 30px/1.1 'Saira Condensed',sans-serif;color:#fff}.bstrip span{display:block;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#34e0a1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{justify-content:flex-start;padding:0 16px}
+.hgrid.one{max-width:680px;padding:6px 16px 0}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;color:#000;font:800 16px 'Saira Condensed',sans-serif;letter-spacing:.06em}.bh span{font-size:12px;color:#555;letter-spacing:.08em}
+.bboard{background:rgba(10,11,14,.75);margin-top:12px}
+.bt{width:100%;border-collapse:collapse;font-size:13px}
+.bt th{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0;text-align:left;padding:9px 6px;border-bottom:1px solid #2a2d36}.bt th:nth-child(3),.bt th:nth-child(4){text-align:right}
+.bt td{padding:10px 6px;border-bottom:1px solid #1d2027;vertical-align:middle}.bt tr.lead td{background:rgba(52,224,161,.08)}.bt tr.me td{background:rgba(167,139,250,.11)}
+.brk{font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0;width:30px;text-align:center}.bt tr.lead .brk{color:#34e0a1}
+.bnm a{color:#fff;text-decoration:none}.bnm a:hover b{color:#34e0a1}.bnm b{font:700 18px 'Saira Condensed',sans-serif;letter-spacing:.04em}
+.bnm em{font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.08em;color:#0b0c10;background:#34e0a1;padding:1px 5px;margin-left:7px;vertical-align:3px}
+.bbds{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px;min-height:24px}.bbd{position:relative;display:inline-flex}.bbd svg{display:block;width:22px;height:auto}
+.bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
+.bnone{font-size:11.5px;color:#5f6573}
+.bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
+.bt tr.lead .bpt{color:#34e0a1}.bmv{width:34px;font-size:11px;font-weight:700;text-align:right}.bmv .up{color:#34e0a1}.bmv .dn{color:#ff6b81}.bmv .eq{color:#5f6573}
+.bmore{display:block;margin:14px 0 0;padding:12px;text-align:center;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bmore:hover{border-color:#a78bfa;color:#a78bfa}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.smack{border-radius:0;border:0;border-top:0;box-shadow:none;background:rgba(10,11,14,.75);padding:0 0 16px!important;width:calc(100% - 32px);max-width:648px}
+.smack .smack-h{background:#fff;padding:8px 12px;margin:0 0 14px}.smack .smack-h h2{background:none;clip-path:none;padding:0;color:#000;font:800 16px 'Saira Condensed',sans-serif;letter-spacing:.06em}
+.smack .smack-h .mut{color:#555;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.smack>*:not(.smack-h){margin-left:12px;margin-right:12px}
+@media(max-width:520px){.bug-k b{font-size:18px}.bug-n b{font-size:12.5px}.bug-n{padding:5px 9px}.bstrip b{font-size:24px}.bnm b{font-size:16px}.bpt{font-size:18px;width:58px}}
+@media(max-width:360px){.site .brand.bug .bug-n{display:none}}
 </style>
 </head>
 <body class="ro">
@@ -502,9 +552,9 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 <header class="site">
   <div class="wrap top">
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
-    <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav">Menu</button></div>
+    <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
   </div>
-  <nav class="wrap mainnav" id="mainnav" aria-label="Site"><a href="#home" data-s="home">Home</a><a href="#playoffs" data-s="playoffs">Playoff Challenge</a><a href="#newsletter" data-s="newsletter">Newsletter</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs" data-s="playoffs">Challenge</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#playoffs-awards" data-s="awards">Awards</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -512,7 +562,8 @@ body.enter .page.on .awc:nth-child(2){animation-delay:.08s}body.enter .page.on .
 
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
-    <a class="hero-link" href="#playoffs" aria-label="Open the Playoff Challenge"><h1 class="hero-c" aria-label="WGMR: We Get Mad Respect. Playoff Challenge"><span class="p1"></span><span class="p2"></span><span class="main"><b>WGMR</b><i class="chev" aria-hidden="true">›››</i><span class="sweep"></span></span><span class="n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE ›</i></span></h1></a>
+    <div class="bhero"><small id="hh-k">WGMR PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
+    <div class="bstrip" id="hh-s"></div>
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
     <form id="hm" class="card cm" hidden style="margin-top:12px;max-width:560px">
@@ -1010,7 +1061,7 @@ function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)ret
 function render(){
   rTicker();
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
-  document.querySelectorAll('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.s===site));
+  {const key=site==='playoffs'&&(view==='rosters'||view==='awards')?view:site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   clearInterval(cdTimer);
@@ -1119,14 +1170,30 @@ function rHome(){
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
   const rows=st.length?st:(S.managers?.length?S.managers:(CFG.members||[])).map(m=>({m,per:[0,0,0,0],tot:0,alive:0,n:0}));
-  let status='The league is being set up';
-  if(set&&!drafted)status=n?`Draft is live · ${n} of ${total()} picks`:'Draft coming up';
-  else if(drafted)status=done()?'Final':(()=>{const r=[1,2,3,4].filter(r=>Object.values(S.out).includes(r)).length;return r?`After the ${RN[r-1]} round`:'Wild Card round'})();
-  const sub=x=>{if(!drafted)return set?`${x.n} of ${T()} picks made`:'Waiting on the draft';
-    const pr=x.per.map((v,j)=>v?`${RS[j]} ${fmt(v)}`:'').filter(Boolean).join(' · ');return`${pr?`<span class="pr">${pr} · </span>`:''}${x.alive} of ${x.n} still playing`};
-  const R=rows.map((x,i)=>`<a class="bd-r${i===0&&drafted?' lead':''}${x.m.toLowerCase()===me?' me':''}" href="#playoffs-rosters"><span class="rk">${drafted?i+1:'–'}</span><span class="nm"><b>${esc(x.m)}${i===0&&done()?' 🏆':''}${x.m.toLowerCase()===me?'<span class="you">YOU</span>':''}</b><small>${sub(x)}</small></span><span class="pt">${drafted?fmt(x.tot):'—'}</span></a>`).join('');
+  const lastR=drafted?Math.max(-1,...rows.map(x=>x.per.reduce((k,v,j)=>v?j:k,-1))):-1;
+  const prevRank={};if(lastR>=1){[...rows].map(x=>({m:x.m,t:x.per.slice(0,lastR).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.t-a.t||a.m.localeCompare(b.m)).forEach((x,i)=>prevRank[x.m]=i)}
+  const L=rows[0],L2=rows[1],rn=lastR>=0?RN[lastR]:'';
+  let k='WGMR PLAYOFF CHALLENGE · '+(S.season||SEASON),t,pp,strip;
+  if(!set){t='THE LEAGUE IS<br>BEING SET UP';pp='Draft order, teams and rosters land here as soon as the commish locks them in.'}
+  else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n?`${n} of ${total()} picks are in. One player from every playoff team.`:`${M()} managers. ${T()} playoff teams. One player from every team.`}
+  else if(done()){k='WGMR PLAYOFF CHALLENGE · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
+  else if(lastR<0){t='ROSTERS ARE<br>LOCKED IN';pp='Wild Card weekend is next. Every point counts from here.'}
+  else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
+  $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
+  const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
+  if(drafted&&lastR>=0){const A=awards(lastR+1),tp=A&&A.find(x=>x.k==='baller'),al=rows.reduce((s,x)=>s+x.alive,0);
+    strip=cell('LEADER',fmt(L.tot),esc(L.m))+(tp?cell('BALLER OF WK',fmt(parseFloat(tp.b)),esc(tp.w.split(' ').slice(-1)[0])):cell('ROUND',rn.split(' ')[0],'COMPLETE'))+cell('PLAYERS ALIVE',al,'OF '+n)}
+  else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
+  $('hh-s').innerHTML=strip;
+  const badges=m=>{const B=badgesOf(m),ks=[...SK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
+    return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<span class="bbd" title="${BM[k].n}${c>1?' ×'+c:''}">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</span>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
+  const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
+  const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a><div class="bbds">${badges(x.m)}</div></td><td class="bal">${drafted?x.alive:'—'}</td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
-  $('hgrid').innerHTML=`<section class="board" aria-label="Standings"><div class="bd-h"><span class="tg">${done()?'Final standings':'Standings'}</span><span class="st">${status}</span></div><div class="bd-c"><span>#</span><span>Member</span><span>Pts</span></div>${R||'<div class="empty" style="padding:20px">No members yet.</div>'}<div class="bd-f"><a class="more" href="#playoffs">Rosters, players and awards</a></div></section>`;
+  $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
+  <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>LIVE</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
+  <a class="bmore" href="#playoffs">FULL STANDINGS &amp; ROSTERS ›</a></section>`;
   rSmack();
 }
 /* ---------- rules ---------- */
