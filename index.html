@@ -1135,7 +1135,7 @@ function rSetup(){
 function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(x.m)} <em>${fmt(x.tot)}</em></span>`));
-  else if(M()&&T())it.push(`<span>Draft · <em>${ps.length} of ${total()}</em> picks in${ps.length<total()?` · ${esc(slot(ps.length).mgr)} is up`:''}</span>`);
+  else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(slot(ps.length).mgr)}</em> is on the clock</span>`:'<span>WGMR Playoff Challenge · draft day is coming</span>');
   else it.push('<span>WGMR Playoff Challenge · league setup in progress</span>');
   const lp=ps[ps.length-1];if(lp)it.push(`<span>Latest pick: <b>${esc(lp.player)}</b> ${esc(lp.team)} → ${esc(lp.m)}</span>`);
   const nd=nextDate();if(nd)it.push(`<span>Next up: <b>${esc(nd.label)}</b> · ${new Date(nd.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>`);
@@ -1306,7 +1306,7 @@ function rHome(){
   const L=rows[0],L2=rows[1],rn=lastR>=0?RN[lastR]:'';
   let k='WGMR PLAYOFF CHALLENGE · '+(S.season||SEASON),t,pp,strip;
   if(!set){t='THE LEAGUE IS<br>BEING SET UP';pp='Draft order, teams and rosters land here as soon as the commish locks them in.'}
-  else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n?`${n} of ${total()} picks are in. One player from every playoff team.`:`${M()} managers. ${T()} playoff teams. One player from every team.`}
+  else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n&&n<total()?`${esc(slot(n).mgr)} is on the clock.`:'One player from every playoff team. Most points after the Super Bowl wins.'}
   else if(done()){k='WGMR PLAYOFF CHALLENGE · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
   else if(lastR<0){t='ROSTERS ARE<br>LOCKED IN';pp='Wild Card weekend is next. Every point counts from here.'}
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
