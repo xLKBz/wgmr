@@ -519,9 +519,9 @@ body.home .hero{padding:0 0 4px}body.home .hero .wrap{display:block;text-align:l
 .bhero small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}
 .bhero h1{font:800 clamp(44px,12vw,72px)/.94 'Saira Condensed',sans-serif;margin:8px 0 12px;letter-spacing:.005em;color:#fff}
 .bhero h1::after{display:none}.bhero p{margin:0;font-size:15px;color:#c4c9d4;line-height:1.5;max-width:52ch}
-.bstrip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
+.bstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
 .bstrip>div{padding:12px 14px;border-right:1px solid #23262e;min-width:0}.bstrip>div:last-child{border-right:0}
-.bstrip small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0}
+.bstrip .nf span{font-size:15px;margin-bottom:2px}.bstrip .nf small{margin-bottom:2px}.bstrip small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0}
 .bstrip b{display:block;font:800 30px/1.1 'Saira Condensed',sans-serif;color:#fff}.bstrip span{display:block;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#34e0a1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{justify-content:flex-start;padding:0 16px}
 .hgrid.one{max-width:680px;padding:6px 16px 0}
@@ -1259,7 +1259,8 @@ function rHome(){
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
   if(drafted&&lastR>=0){const A=awards(lastR+1),tp=A&&A.find(x=>x.k==='baller'),al=rows.reduce((s,x)=>s+x.alive,0);
-    strip=cell('LEADER',fmt(L.tot),esc(L.m))+(tp?cell('BALLER OF WK',fmt(parseFloat(tp.b)),esc(tp.w.split(' ').slice(-1)[0])):cell('ROUND',rn.split(' ')[0],'COMPLETE'))+(L2?cell('LEAD',fmt(L.tot-L2.tot),'OVER '+esc(L2.m)):'')}
+    const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
+    strip=cell2(esc(L.m),'LEADER',fmt(L.tot))+(tp?cell2(esc(tp.w),'BALLER OF THE WEEK',fmt(parseFloat(tp.b))):'')}
   else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
