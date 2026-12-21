@@ -522,6 +522,9 @@ body.home .hero{padding:0 0 4px}body.home .hero .wrap{display:block;text-align:l
 .bstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
 .bstrip>div{padding:12px 14px;border-right:1px solid #23262e;min-width:0}.bstrip>div:last-child{border-right:0}
 .bstrip .nf span{font-size:15px;margin-bottom:2px}.bstrip .nf small{margin-bottom:2px}.bstrip small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0}
+.bstrip:has(.bbt){grid-auto-flow:row;grid-template-columns:minmax(0,34%) minmax(0,1fr)}.bbt{overflow:hidden;display:flex;flex-direction:column;justify-content:center}.bbt-w{overflow:hidden;margin-top:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.bbt-t{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;animation:tick 40s linear infinite}.bbt:hover .bbt-t{animation-play-state:paused}.bbt .sep{color:#3a3f4b;font-style:normal}.bbt-e{font-size:13px;color:#8a90a0}
+.bstrip .btk{display:inline-flex;gap:7px;align-items:center;min-height:0;padding:0;white-space:nowrap}.bstrip .btk b{display:inline;font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase}.bstrip .btk span{display:inline;font:700 13px 'Saira Condensed',sans-serif;color:#34e0a1;overflow:visible}.bstrip .btk em{font:600 13px 'Saira Condensed',sans-serif;font-style:normal;color:#8a90a0}
+@media(prefers-reduced-motion:reduce){.bbt-t{animation:none}.bbt-w{overflow-x:auto}}
 .bstrip b{display:block;font:800 30px/1.1 'Saira Condensed',sans-serif;color:#fff}.bstrip span{display:block;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#34e0a1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{justify-content:flex-start;padding:0 16px}
 .hgrid.one{max-width:680px;padding:6px 16px 0}
@@ -1312,10 +1315,11 @@ function rHome(){
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
-  // Always the same two boxes: Leader and Baller of the Week (dashes until there are points)
+  // Baller of the Week, then a ticker of every badge earned in the latest round
   const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
   {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
-    strip=cell2(has?esc(L.m):'—','LEADER',has?fmt(L.tot):'—')+cell2(tp?esc(tp.w):'—','BALLER OF THE WEEK',tp?fmt(parseFloat(tp.b)):'—')}
+    const its=(A||[]).map(a=>`<button type="button" class="bbd btk" data-bk="${a.k}" data-who="${esc(a.m)}">${hexB(a.k,{size:20})}<b>${BM[a.k].n}</b><span>${esc(a.m)}</span><em>${esc(a.b)}</em></button>`).join('<i class="sep">•</i>');
+    strip=cell2(tp?esc(tp.w):'—','BALLER OF THE WEEK',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
