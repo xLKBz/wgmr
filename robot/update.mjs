@@ -15,8 +15,9 @@ const db = admin.firestore();
 const now = Date.now();
 const round2 = x => Math.round(x * 100) / 100;
 // The stat lines the site uses for badges (Ground Game, Air Raid, Gunslinger, Paydirt) and badge details
-const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td']];
-const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; return o; };
+const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td'],
+  ['fgm', 'fgm'], ['fgl', 'fgm_lng'], ['sk', 'sack'], ['dint', 'int'], ['frec', 'fum_rec'], ['dtd', 'def_td'], ['sttd', 'def_st_td']]; // kicker + defense lines for their badges
+const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; if (st.pts_allow != null) o.pa = st.pts_allow; return o; };
 
 async function getJSON(url) {
   const r = await fetch(url, { headers: { 'user-agent': 'wgmr-robot' } });
