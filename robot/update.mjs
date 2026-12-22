@@ -67,6 +67,9 @@ async function sleeper(kind, r) {
 const lgRef = db.doc(`playoffs/${SEASON}`);
 const lg = (await lgRef.get()).data();
 if (!lg) { console.log('No league set up yet.'); process.exit(0); }
+// League scoring: points are worked out from Sleeper's raw stats. With no custom scoring saved, Sleeper's PPR total is used.
+const SCV = lg.scoring?.v || null;
+const score = st => { if (!st) return null; if (!SCV) return st.pts_ppr != null ? round2(st.pts_ppr) : null; let a = 0; for (const k in SCV) if (st[k]) a += st[k] * SCV[k]; return round2(a); };
 const picks = (await db.collection(`playoffs/${SEASON}/picks`).get()).docs.map(d => ({ id: d.id, ...d.data() }));
 const pts = Object.fromEntries((await db.collection(`playoffs/${SEASON}/points`).get()).docs.map(d => [d.id, d.data()]));
 const out = { ...(lg.out || {}) };
@@ -91,8 +94,8 @@ for (const r of [1, 2, 3, 4]) {
     const pj = await sleeper('proj', r);
     if (pj) for (const p of picks) {
       if (!open.has(p.team) || !p.sid) continue;
-      const v = pj[p.sid]?.pts_ppr;
-      if (v != null) rd.proj[p.id] = round2(v);
+      const v = pj[p.sid]?.pts_ppr != null ? score(pj[p.sid]) : null;
+      if (v != null) rd.proj[p.id] = v;
     }
     console.log(`Round ${r}: projections ${pj ? 'updated' : 'not posted by Sleeper yet'} for ${[...open].join(', ')}`);
   }
@@ -115,7 +118,7 @@ for (const r of [1, 2, 3, 4]) {
       if (!cur['s' + r] && Object.keys(line).length) { batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['s' + r]: line }); n++; }
       continue;
     }
-    const v = round2(st[p.sid]?.pts_ppr ?? 0);
+    const v = score(st[p.sid]) ?? 0;
     if (cur['r' + r] === v && cur['s' + r]) continue;
     batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['r' + r]: v, ['s' + r]: line });
     n++;
@@ -146,7 +149,7 @@ async function writeRecap(r) {
   const beef = (await db.collection('beef').where('season', '==', SEASON).where('r', '==', r).get()).docs.map(d => d.data())
     .map(b => ({ from: b.from, to: b.to, accepted: b.status === 'on', fromPts: round2(round(b.from)), toPts: round2(round(b.to)) }));
   const facts = {
-    league: 'WGMR Playoff Challenge (a friends league: one player from every playoff team, PPR, round multipliers 1x/2x/3x/4x)',
+    league: `WGMR Playoff Challenge (a friends league: one player from every playoff team, ${lg.scoring?.name || 'PPR'} scoring, round multipliers 1x/2x/3x/4x)`,
     round: RN[r - 1], multiplier: r,
     standings: now_.map((m, i) => ({ rank: i + 1, manager: m, total: round2(tot(m, r)), thisRound: round2(round(m)), rankBefore: before ? before.indexOf(m) + 1 : null })),
     topPlayers: top, beatProjection: beat, missedProjection: bust,
