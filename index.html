@@ -1441,7 +1441,7 @@ async function p5Freeze(w,B){const me=p5Me();if(!me||p5Busy)return;const k=p5Key
 async function rP5(){await p5Init();const w=P5W;$('p5-wn').textContent='WEEK '+w;$('p5-prev').disabled=w<=1;$('p5-next').disabled=w>=18;
   const B=await p5Board(w);if(site!=='pick5'||w!==P5W)return;
   if(document.activeElement?.id==='p5-tb')return;p5Draw()}
-function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Key(w),L=P5L[k],me=p5Me(),docs=P5P.filter(d=>d.week===w&&d.season===SEASON),mine=me&&docs.find(d=>d.uid===me.uid);
+function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Key(w),L=P5L[k],me=p5Me(),docs=P5P.filter(d=>d.week===w&&d.season===SEASON&&(d.picks||[]).length),mine=me&&P5P.find(d=>d.week===w&&d.season===SEASON&&d.uid===me.uid);
   if(P5SELW!==w+'|'+(me?.uid||'')){P5SELW=w+'|'+(me?.uid||'');P5SEL=(mine?.picks||[]).map(x=>({...x}));P5TB=mine?.tb??''}
   if(me&&G.length&&(!L||G.some(x=>x.line!=null&&!p5Started(x)&&L.lines?.[x.id]==null)))p5Freeze(w,B);
   const sel=P5SEL||[],tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tbTot=tbG&&tbG.st!=='pre'?tbG.hs+tbG.as:null;
@@ -1470,8 +1470,8 @@ function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Ke
     return`<tr class="${win.includes(x)?'win':''} ${own?'me':''}"><td class="bnm"><b>${win.includes(x)?'👑 ':''}${esc(x.d.name)}</b></td><td class="p5-pks">${pc||'<span class="mut">—</span>'}</td><td class="tbg">${tbG&&(own||p5Started(tbG))&&x.d.tb!=null&&x.d.tb!==''?'TB '+esc(x.d.tb):''}</td><td class="num">${x.pts}${x.live?`<small class="mut"> +${x.live}</small>`:''}</td></tr>`}).join('');
   const lb=`<section class="bboard"><div class="bh">WEEK ${w} STANDINGS<span>${B.done?(win.length?'FINAL · WINNER'+(win.length>1?'S: ':': ')+win.map(x=>esc(x.d.name).toUpperCase()).join(', '):'FINAL'):G.some(x=>x.st==='in')?'LIVE':'COVERS'}</span></div>${wk.length?`<table class="bt"><thead><tr><th>PLAYER</th><th>PICKS</th><th class="r">TB</th><th class="r">PTS</th></tr></thead><tbody>${wr}</tbody></table>`:'<div class="p5-none">No picks in yet for this week.</div>'}</section>`;
   $('p5-body').innerHTML=my+gm+lb+'<div id="p5-season"></div>';p5Season()}
-async function p5Season(){const weeks=[...new Set(P5P.filter(d=>d.season===SEASON).map(d=>d.week))].sort((a,b)=>a-b);if(!weeks.length)return;
-  const T={};for(const w of weeks){const B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],docs=P5P.filter(d=>d.season===SEASON&&d.week===w);const tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tot=tbG&&tbG.st==='post'?tbG.hs+tbG.as:null;
+async function p5Season(){const weeks=[...new Set(P5P.filter(d=>d.season===SEASON&&(d.picks||[]).length).map(d=>d.week))].sort((a,b)=>a-b);if(!weeks.length)return;
+  const T={};for(const w of weeks){const B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],docs=P5P.filter(d=>d.season===SEASON&&d.week===w&&(d.picks||[]).length);const tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tot=tbG&&tbG.st==='post'?tbG.hs+tbG.as:null;
     const sc=docs.map(d=>({d,...p5Score(d,G,L),miss:tot!=null&&d.tb!=null&&d.tb!==''?Math.abs(+d.tb-tot):null}));
     let win=[];if(B.done&&sc.length){const mx=Math.max(...sc.map(x=>x.pts)),top=sc.filter(x=>x.pts===mx),mm=Math.min(...top.map(x=>x.miss??999));win=top.length>1?top.filter(x=>(x.miss??999)===mm):top}
     sc.forEach(x=>{const t=T[x.d.uid]||(T[x.d.uid]={name:x.d.name,pts:0,wk:0,won:0,miss:0});t.name=x.d.name;t.pts+=x.pts;t.wk++;t.miss+=x.miss??0;if(win.includes(x))t.won++})}
