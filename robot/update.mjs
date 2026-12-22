@@ -15,8 +15,9 @@ const db = admin.firestore();
 const now = Date.now();
 const round2 = x => Math.round(x * 100) / 100;
 // The stat lines the site uses for badges (Ground Game, Air Raid, Gunslinger, Paydirt) and badge details
-const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td']];
-const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; return o; };
+const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td'],
+  ['fgm', 'fgm'], ['fgl', 'fgm_lng'], ['sk', 'sack'], ['dint', 'int'], ['frec', 'fum_rec'], ['dtd', 'def_td'], ['sttd', 'def_st_td']]; // kicker + defense lines for their badges
+const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; if (st.pts_allow != null) o.pa = st.pts_allow; return o; };
 
 async function getJSON(url) {
   const r = await fetch(url, { headers: { 'user-agent': 'wgmr-robot' } });
@@ -156,7 +157,7 @@ async function writeRecap(r) {
     eliminatedTeams: Object.entries(out).filter(([, v]) => v === r).map(([t]) => t),
     beef,
   };
-  const prompt = `You write the WGMR newsletter, a fun sports-column recap for a group of friends in a fantasy playoff league. Write the ${RN[r - 1]} round recap from these facts (JSON):\n\n${JSON.stringify(facts)}\n\nRules:\n- 170 to 260 words, 3 to 5 short paragraphs, plain text (no markdown, no bullet points, no emojis).\n- Sound like a sharp, funny sports columnist. Light trash talk is good; nothing mean-spirited, no profanity.\n- Lead with the biggest story (who won the round, a big move in the standings, a player who went off).\n- Mention who beat or missed their projection, and any beef results (a beef that was not accepted means the other guy ducked it).\n- Use only the facts given. Never invent stats, quotes, injuries or events.\n- Points shown are already multiplied for the round.\nReply with only JSON: {"title": "short punchy headline", "body": "paragraphs separated by a blank line"}`;
+  const prompt = `You write the WGMR newsletter, a fun sports-column recap for a group of friends in a fantasy playoff league. Write the ${RN[r - 1]} round recap from these facts (JSON):\n\n${JSON.stringify(facts)}\n\nRules:\n- 170 to 260 words, 3 to 5 short paragraphs, plain text (no markdown, no bullet points, no emojis).\n- Sound like a sharp, funny sports columnist. Light trash talk is good; nothing mean-spirited, no profanity.\n- Lead with the biggest story (who won the round, a big move in the standings, a player who went off).\n- Mention who beat or missed their projection, and any showdown results (the league's one-on-one call-outs; a showdown that was not accepted means the other guy ducked it).\n- Use only the facts given. Never invent stats, quotes, injuries or events.\n- Points shown are already multiplied for the round.\nReply with only JSON: {"title": "short punchy headline", "body": "paragraphs separated by a blank line"}`;
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
