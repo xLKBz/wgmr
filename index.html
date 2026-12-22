@@ -1519,7 +1519,7 @@ function rHome(){
   // Live game-day box: shows while any drafted player's game is in progress
   let live='';{const R=LV.r,on=R?picks().filter(p=>lvOn(R,p.team)&&plays(p.team,R)):[];
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
-      live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span><span>${on.length} PLAYING NOW</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(x.m)}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
+      live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(x.m)}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=live+`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
