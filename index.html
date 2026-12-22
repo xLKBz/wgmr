@@ -1036,8 +1036,8 @@ function stand(){
 }
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
 /* ---------- awards & badges ---------- */
-const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});return o};
-const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
+const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td'],['fgm','fgm'],['fgl','fgm_lng'],['sk','sack'],['dint','int'],['frec','fum_rec'],['dtd','def_td'],['sttd','def_st_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});if(st.pts_allow!=null)o.pa=st.pts_allow;return o};
+const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD',fgm:'FG',sk:'sacks',dint:'INT',frec:'fum rec',dtd:'D TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
 const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.'},
   crown:{n:'King of the Hill',i:'crown',c:'w',d:'Highest total score of the round.'},
   rush:{n:'Bulldozer',i:'rush',c:'w',d:'Roster with the most rushing yards in the round.'},
@@ -1046,9 +1046,17 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   pay:{n:'Six Pack',i:'pay',c:'w',d:'Roster with the most rushing and receiving touchdowns in the round.'},
   up:{n:'Overachiever',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
   down:{n:'No-Show',i:'down',c:'bad',d:'Drafted the player (projected 8+) who missed his projection by the most.'},
+  leg:{n:'Leg Day',i:'leg',c:'w',d:'Roster whose kickers made the most field goals in the round.'},
+  moon:{n:'Moonshot',i:'moon',c:'w',d:'Drafted the kicker with the longest field goal of the round.'},
+  sack:{n:'Sack Lunch',i:'sack',c:'w',d:'Roster whose defenses had the most sacks in the round.'},
+  hawk:{n:'Ball Hawk',i:'hawk',c:'w',d:'Roster whose defenses had the most takeaways (interceptions + fumble recoveries) in the round.'},
+  house:{n:'House Call',i:'house',c:'w',d:'Roster whose defenses scored the most defensive or special teams touchdowns in the round.'},
+  wall:{n:'Brick Wall',i:'wall',c:'w',d:'Drafted the defense that allowed the fewest points in the round.'},
   flush:{n:'Flushed',i:'flush',c:'bad',d:'Lowest total score of the round.'},
   champ:{n:'Champion',i:'champ',c:'s',d:'Highest total after the Super Bowl. The big one.'},
   mvp:{n:'Braveheart',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
+  boot:{n:'Golden Boot',i:'boot',c:'s',d:'Drafted the highest-scoring kicker of the whole playoffs.'},
+  curtain:{n:'Steel Curtain',i:'curtain',c:'s',d:'Drafted the highest-scoring defense of the whole playoffs.'},
   brk:{n:'Breakout',i:'rook',c:'s',d:'Drafted the rookie with the best single-round score of the playoffs (before multipliers).'},
   srush:{n:'Moving the Chains',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
   sair:{n:'Frequent Flier',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
@@ -1061,10 +1069,10 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   beef5:{n:'Showdown · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ showdown wins all-time. Nobody wants this smoke.'},
   duck:{n:'Ducked',i:'duck',c:'bad',t:'beef',d:'Got called out and never accepted before the games started.'}};
 const BK=['beef5','beef4','beef3','beef2','beef1','duck'];
-const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','brk','srush','sair','sgun','spay'];
+const WK=['baller','crown','rush','air','gun','pay','leg','moon','sack','hawk','house','wall','up','down','flush'],SK=['champ','mvp','brk','boot','curtain','srush','sair','sgun','spay'];
 const BI={beef:'<path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M5 13l6 6M19 13l-6 6"/>',duck:'<path d="M9 4.5a3 3 0 0 1 5.6 1.5c0 1.3-.6 2.3-1.4 3 3.3.2 6.3 1.8 7.3 5-1.6 3.4-5 5-8.5 5S5 17.6 4 14.5c1-1 2.6-1.6 4.4-1.7C7.5 11.9 7 10.8 7 9.5 7 7.1 7.8 5.4 9 4.5z"/><path d="M14.5 6h3.5M11.5 6.5h.01"/>',baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>',
-  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',rook:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10zM9 16l-3 5M15 16l3 5M12 9.5v.5"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',leg:'<path d="M6 3v7h12V3M12 10v11"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sack:'<path d="M6 8h12l1.5 13h-15L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>',hawk:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',house:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',wall:'<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',boot:'<path d="M7 3h5v8l7 3a2 2 0 0 1 2 2v3H4v-6l3-2V3z"/>',curtain:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',rook:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10zM9 16l-3 5M15 16l3 5M12 9.5v.5"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   air:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',gun:'<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14zM9 15l6-6M10 11l3 3M12 9l3 3"/>',
   pay:'<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   champ:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'};
@@ -1082,6 +1090,14 @@ function awards(r){
   if(got.some(sx))for(const [k,f,u] of [['rush',o=>o.ryd||0,'rush yds'],['air',o=>o.cyd||0,'rec yds'],['gun',o=>o.ptd||0,'pass TD'],['pay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD']]){
     const t=S.order.map(m=>{const mine=got.filter(p=>p.m===m);const per=mine.map(p=>({p,v:f(sx(p)||{})}));return{m,v:per.reduce((a,x)=>a+x.v,0),best:per.sort((a,b)=>b.v-a.v)[0]}}).sort((a,b)=>b.v-a.v)[0];
     if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:t.best&&t.best.v?`Led by ${esc(t.best.p.player)} (${fmt(t.best.v)})`:'',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u}${t.best&&t.best.v?` · led by ${t.best.p.player} (${fmt(t.best.v)})`:''}`})}
+  // Kicker and defense badges
+  if(got.some(sx)){const sum=(f,pos)=>S.order.map(m=>{const per=got.filter(p=>p.m===m&&p.pos===pos).map(p=>({p,v:f(sx(p)||{})}));return{m,v:per.reduce((a,x)=>a+x.v,0),best:per.sort((a,b)=>b.v-a.v)[0]}}).sort((a,b)=>b.v-a.v)[0];
+    for(const [k,f,u,pos] of [['leg',o=>o.fgm||0,'FG made','K'],['sack',o=>o.sk||0,'sacks','DEF'],['hawk',o=>(o.dint||0)+(o.frec||0),'takeaways','DEF'],['house',o=>(o.dtd||0)+(o.sttd||0),'D/ST TD','DEF']]){const t=sum(f,pos);
+      if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:t.best&&t.best.v?`Led by ${esc(t.best.p.player)} (${fmt(t.best.v)})`:'',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u}${t.best&&t.best.v?` · led by ${t.best.p.player} (${fmt(t.best.v)})`:''}`})}
+    const lk=got.filter(p=>p.pos==='K'&&(sx(p)||{}).fgl).sort((a,b)=>sx(b).fgl-sx(a).fgl)[0];
+    if(lk)A.push({k:'moon',m:lk.m,w:lk.player,sub:`${esc(lk.m)}'s pick · ${esc(lk.team)} K`,b:`${fmt(sx(lk).fgl)}-yd FG`,det:`${lk.player} (${lk.team} K) · ${fmt(sx(lk).fgl)}-yard field goal`});
+    const wd=got.filter(p=>p.pos==='DEF'&&sx(p)&&sx(p).pa!=null).sort((a,b)=>sx(a).pa-sx(b).pa)[0];
+    if(wd)A.push({k:'wall',m:wd.m,w:wd.player,sub:`${esc(wd.m)}'s pick`,b:`${fmt(sx(wd).pa)} pts allowed`,det:`${wd.player} allowed ${fmt(sx(wd).pa)} pts`});}
   const wp=got.filter(p=>pj(p.id,r)!=null).map(p=>({p,d:raw(p)-pj(p.id,r)}));
   if(wp.length){const u=[...wp].sort((a,b)=>b.d-a.d)[0],d=[...wp].filter(x=>pj(x.p.id,r)>=8).sort((a,b)=>a.d-b.d)[0];
     if(u&&u.d>0)A.push({k:'up',m:u.p.m,w:u.p.player,sub:`${esc(u.p.m)}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} vs proj`,det:`${u.p.player} (${u.p.team} ${u.p.pos}) · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`});
@@ -1098,6 +1114,8 @@ function seasonAwards(){
   // Breakout: the rookie with the best single-round score (before multipliers)
   const rb=ps.filter(p=>p.rk).map(p=>{let br=0,v=-1;for(const r of[1,2,3,4]){const x=(PT[p.id]||{})['r'+r];if(x!=null&&x!==''&&+x>v){v=+x;br=r}}return{p,v,br}}).filter(x=>x.br).sort((a,b)=>b.v-a.v)[0];
   if(rb&&rb.v>0)A.push({k:'brk',m:rb.p.m,w:rb.p.player,sub:`${esc(rb.p.m)}'s pick · rookie ${esc(rb.p.team)} ${esc(rb.p.pos)}`,b:`${fmt(rb.v)} pts`,det:`${rb.p.player} (rookie, ${rb.p.team} ${rb.p.pos}) · ${fmt(rb.v)} pts in the ${RN[rb.br-1]} round, before multipliers`});
+  for(const [k,pos,lab] of [['boot','K','kicker'],['curtain','DEF','defense']]){const b=ps.filter(p=>p.pos===pos).sort((a,b)=>tot(b)-tot(a))[0];
+    if(b&&tot(b)>0)A.push({k,m:b.m,w:b.player,sub:`${esc(b.m)}'s pick · ${esc(b.team)} ${pos}`,b:`${fmt(tot(b))} pts`,det:`${b.player} (${b.team} ${pos}) · ${fmt(tot(b))} pts with multipliers, top ${lab} of the playoffs`})}
   for(const [k,f,u] of [['srush',o=>o.ryd||0,'rush yds'],['sair',o=>o.cyd||0,'rec yds'],['sgun',o=>o.ptd||0,'pass TD'],['spay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD']]){
     const t=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((a,p)=>a+[1,2,3,4].reduce((b,r)=>b+f((PT[p.id]||{})['s'+r]||{}),0),0)})).sort((a,b)=>b.v-a.v)[0];
     if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:'All playoff rounds',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u} over the ${SEASON} playoffs`})}
@@ -1783,7 +1801,9 @@ function fakeStats(pos){const o={};
   if(pos==='QB'){o.pyd=Math.round(rr(150,380));o.ptd=rnd(4);o.int=rnd(3)>1?1:0;o.ryd=Math.round(rr(0,45));if(rnd(5)===0)o.rtd=1}
   else if(pos==='RB'){o.ryd=Math.round(rr(15,140));o.rtd=rnd(3)===0?1+rnd(2):0;o.rec=rnd(6);o.cyd=Math.round(o.rec*rr(4,10))}
   else if(pos==='WR'||pos==='TE'){o.rec=1+rnd(pos==='WR'?9:7);o.cyd=Math.round(o.rec*rr(8,16));o.ctd=rnd(3)===0?1:0}
-  Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});return o}
+  else if(pos==='K'){o.fgm=rnd(5);if(o.fgm)o.fgl=24+rnd(34)}
+  else if(pos==='DEF'){o.sk=rnd(6);o.dint=rnd(3);o.frec=rnd(3)===0?1:0;if(rnd(7)===0)o.dtd=1;o.pa=3+rnd(36)}
+  Object.keys(o).forEach(k=>{if(!o[k]&&k!=='pa')delete o[k]});return o}
 const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1(scoreOf({pass_yd:o.pyd,pass_td:o.ptd,pass_int:o.int,rush_yd:o.ryd,rush_td:o.rtd,rec:o.rec,rec_yd:o.cyd,rec_td:o.ctd,pts_ppr:(o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6}));
 async function simRound(r){const b=writeBatch(db);
   for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',SEASON,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
