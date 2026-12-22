@@ -369,7 +369,9 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .tc-b span{font-size:11px;line-height:1.2;text-align:center;color:var(--ink)}.tc-b:has(.off) span{color:var(--mut)}
 .tc-b:hover .hx{transform:translateY(-3px) scale(1.05)}.tc-b .hx{transition:transform .2s ease}
 #bdg{border:1px solid var(--line);border-radius:24px;background:#111319;color:var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
-#sgn{border:1px solid #23262e;border-top:3px solid #34e0a1;border-radius:0;background:#0d0f14;color:var(--ink);padding:0;max-width:min(400px,92vw);width:100%}#sgn::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+#sgn{border:1px solid #23262e;border-top:3px solid #34e0a1;border-radius:0;background:#0d0f14;color:var(--ink);padding:0;max-width:min(400px,92vw);width:100%}#sc-card .chip{border-radius:0}.scg{border-top:1px solid #23262e}.scg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.scr{display:flex!important;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px!important;font-weight:500}.scr small{color:var(--mut);font-weight:400;margin-left:4px}.scr input{width:92px;flex:none;text-align:right;min-height:40px}
+#sgn::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .sgn-in{position:relative;padding:26px 24px 22px;display:flex;flex-direction:column;gap:6px}.sgn-in h3{font:800 30px 'Saira Condensed',sans-serif;letter-spacing:.02em;margin:0 0 10px;color:#fff}
 .sgn-g{width:100%;min-height:46px;background:#fff;color:#111;border:0;font-weight:700}.sgn-or{display:flex;align-items:center;gap:10px;margin:12px 0 6px;color:#8a90a0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.sgn-or:before,.sgn-or:after{content:'';flex:1;height:1px;background:#23262e}
 .sgn-in label{margin:6px 0 2px;font-size:13px;color:#c4c9d4}.sgn-msg{min-height:20px;margin:6px 0 2px;font-size:13.5px;color:#ff8597}.sgn-msg.ok{color:#34e0a1}.sgn-go{width:100%;margin-top:4px}
@@ -842,6 +844,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="sc-card"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
+    <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
+    <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
@@ -922,6 +927,29 @@ let LV={r:0,pts:{},st:{},at:0},lvT=null;
 // Official points first; while games are on, Sleeper's live points fill in the rest
 const rp=(id,r)=>{const o=(PT[id]||{})['r'+r];return(o!=null&&o!==''?+o||0:LV.r===r?(LV.pts[id]||0):0)*r};
 const lvOn=(r,t)=>LV.r===r&&LV.st[t]==='in';
+/* ---------- custom scoring (points worked out from Sleeper's raw stats) ---------- */
+// Matches Sleeper's own PPR numbers exactly when left at the PPR preset
+const SC_BASE={pass_yd:.04,pass_td:4,pass_int:-1,pass_2pt:2,pass_int_td:0,rush_yd:.1,rush_td:6,rush_2pt:2,rec:1,rec_yd:.1,rec_td:6,rec_2pt:2,bonus_rec_te:0,
+  bonus_pass_yd_300:0,bonus_rush_yd_100:0,bonus_rec_yd_100:0,bonus_rec_yd_200:0,fum_lost:-2,fum_rec_td:6,st_td:6,st_fum_rec:1,st_ff:1,
+  xpm:1,xpmiss:-1,fgm_0_19:3,fgm_20_29:3,fgm_30_39:3,fgm_40_49:4,fgm_50_59:5,fgm_60p:5,fgmiss:-1,
+  sack:1,int:2,fum_rec:2,ff:1,safe:2,blk_kick:2,def_td:6,def_st_td:6,def_st_fum_rec:1,def_st_ff:1,
+  pts_allow_0:10,pts_allow_1_6:7,pts_allow_7_13:4,pts_allow_14_20:1,pts_allow_21_27:0,pts_allow_28_34:-1,pts_allow_35p:-4};
+const SC_PRE={ppr:['PPR',{}],half:['Half-PPR',{rec:.5}],std:['Standard',{rec:0}]};
+const SC_ROWS=[['Passing',[['pass_yd','Passing yards','yd'],['pass_td','Passing TD'],['pass_int','Interception thrown'],['pass_int_td','Pick-six thrown (extra)'],['pass_2pt','2-pt pass']]],
+  ['Rushing',[['rush_yd','Rushing yards','yd'],['rush_td','Rushing TD'],['rush_2pt','2-pt run']]],
+  ['Receiving',[['rec','Catch'],['rec_yd','Receiving yards','yd'],['rec_td','Receiving TD'],['rec_2pt','2-pt catch'],['bonus_rec_te','Extra per TE catch']]],
+  ['Bonuses',[['bonus_pass_yd_300','300+ passing yards'],['bonus_rush_yd_100','100+ rushing yards'],['bonus_rec_yd_100','100+ receiving yards'],['bonus_rec_yd_200','200+ receiving yards']]],
+  ['Other',[['fum_lost','Fumble lost'],['fum_rec_td','Fumble return TD'],['st_td','Kick or punt return TD']]],
+  ['Kicking',[['xpm','Extra point'],['xpmiss','Missed extra point'],['fgm_0_19','FG 0–19 yds'],['fgm_20_29','FG 20–29 yds'],['fgm_30_39','FG 30–39 yds'],['fgm_40_49','FG 40–49 yds'],['fgm_50_59','FG 50–59 yds'],['fgm_60p','FG 60+ yds'],['fgmiss','Missed FG']]],
+  ['Defense',[['sack','Sack'],['int','Interception'],['fum_rec','Fumble recovery'],['ff','Forced fumble'],['safe','Safety'],['blk_kick','Blocked kick'],['def_td','Defensive TD'],['def_st_td','Special teams TD'],
+    ['pts_allow_0','0 points allowed'],['pts_allow_1_6','1–6 points allowed'],['pts_allow_7_13','7–13 points allowed'],['pts_allow_14_20','14–20 points allowed'],['pts_allow_21_27','21–27 points allowed'],['pts_allow_28_34','28–34 points allowed'],['pts_allow_35p','35+ points allowed']]]];
+const scV=()=>S.scoring?.v||null,scName=()=>S.scoring?.name||'PPR';
+const scoreOf=st=>{if(!st)return null;const v=scV();if(!v)return st.pts_ppr!=null?Math.round(st.pts_ppr*100)/100:null;let a=0;for(const k in v)if(st[k])a+=st[k]*v[k];return Math.round(a*100)/100};
+const scLocked=()=>!PRACTICE&&(Object.values(PT).some(d=>d.r1!=null)||Object.values(RD).some(rd=>Object.values(rd.kick||{}).some(t=>t<=Date.now())));
+const scFmt=(v,k,y)=>y?(v[k]?+(1/v[k]).toFixed(2):0):+v[k];
+const scMd=()=>{const v={...SC_BASE,...(scV()||{})};return`## Scoring: ${scName()}\n- Points come from Sleeper's stats, using the league's own scoring below.\n`+
+  SC_ROWS.map(([g,rows])=>{const L=rows.filter(([k])=>v[k]).map(([k,l,y])=>y?`${l} 1 pt per ${scFmt(v,k,1)} yds`:`${l} ${v[k]>0?'+':''}${+v[k]}`);return L.length?`- ${g}: ${L.join(' · ')}`:''}).filter(Boolean).join('\n')+
+  '\n- Points multiply each round: Wild Card 1x, Divisional 2x, Conference Championships 3x, Super Bowl 4x.\n'};
 const banner=t=>{const b=$('banner');b.textContent=t||'';b.style.display=t?'block':'none'};
 const curRound=()=>{let c=1;for(const d of Object.values(PT))for(let r=4;r>c;r--)if(d['r'+r]!=null){c=r;break}return c};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -1142,7 +1170,7 @@ function rPts(){
   patchPts();
 }
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
-function rSetup(){
+function rSetup(){rSc();
   if(!dirty){$('lg-name').value=S.name||'';$('mgrs').value=(S.managers?.length?S.managers:(CFG.members||[])).join('\n');drawMg();selT=[...S.teams];selB=[]}
   const chip=t=>`<button class="chip${selB.includes(t)?' bye':selT.includes(t)?' on':''}" data-tm="${t}">${t}</button>`;
   $('tm-pick').innerHTML=`<div class="conf">AFC</div><div class="chips">${AFC.map(chip).join('')}</div><div class="conf">NFC</div><div class="chips">${NFC.map(chip).join('')}</div>`;
@@ -1179,7 +1207,7 @@ async function lvTick(){
       for(const ev of e.events||[]){const c=ev.competitions[0];for(const x of c.competitors)st[EFX[x.team.abbreviation]||x.team.abbreviation]=c.status.type.state}
       const any=Object.values(st).includes('in');
       if(any||Object.values(st).includes('post')){const d=await(await fetch(await R.slp())).json(),pts={};
-        for(const p of picks()){if(!p.sid||!st[p.team]||st[p.team]==='pre'||!plays(p.team,R.r))continue;const v=d[p.sid]?.pts_ppr;pts[p.id]=v!=null?Math.round(v*100)/100:0}
+        for(const p of picks()){if(!p.sid||!st[p.team]||st[p.team]==='pre'||!plays(p.team,R.r))continue;pts[p.id]=scoreOf(d[p.sid])??0}
         LV={r:R.r,pts,st,at:Date.now()};
         if(!(site==='playoffs'&&view==='points')&&!document.activeElement?.matches?.('input,textarea,select'))render()}
       if(any)wait=6e4}}}catch(err){console.log('live points:',err.message)}
@@ -1403,7 +1431,7 @@ function mdLite(t){let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false
     else if(/^[-*] /.test(l)){if(!ul){h+='<ul>';ul=true}h+=`<li>${lk(l.slice(2))}</li>`}
     else if(!l)close();else{close();h+=`<p>${lk(l)}</p>`}}
   close();return h}
-function rRules(){const t=RULES?.text||DEFAULT_RULES;$('ru-body').innerHTML=mdLite(t);
+function rRules(){let t=RULES?.text||DEFAULT_RULES;if(S.scoring)t=t.replace(/## Scoring[\s\S]*?(?=\n## |$)/,scMd());$('ru-body').innerHTML=mdLite(t);
   $('ru-upd').textContent=RULES?.updated?`Last updated ${new Date(RULES.updated).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}`:''}
 /* ---------- in memoriam ---------- */
 const lastYr=y=>{const m=String(y||'').match(/\d{4}/g);return m?+m[m.length-1]:0};
@@ -1609,7 +1637,7 @@ $('pull').addEventListener('click',async()=>{
   const st=await fetchStats(r);$('pull').disabled=false;
   if(!st){msg.className='err';msg.textContent=`Sleeper has no ${RN[r-1]} stats yet (or couldn't be reached). Try again after the games, or type the points in.`;return}
   const todo=picks().filter(p=>plays(p.team,r)),miss=[];let filled=0;const b=writeBatch(db);
-  for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?Math.round(s.pts_ppr*100)/100:null;
+  for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?scoreOf(s):null;
     if(v==null){miss.push(p.player);continue}
     const cur={...(PT[p.id]||{}),['r'+r]:v,['s'+r]:STK(s)};b.set(doc(db,'playoffs',SEASON,'points',p.id),cur);filled++}
   if(filled&&!(await w(()=>b.commit())))return;
@@ -1640,6 +1668,22 @@ $('mg-boxes').addEventListener('input',()=>{dirty=true;syncMg()});
 $('mg-boxes').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.closest('.mgrow').remove();dirty=true;syncMg();drawMg()});
 $('mg-boxes').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('mg-add').click()}});
 $('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value);if(L.length>=14)return;$('mg-boxes').insertAdjacentHTML('beforeend',`<div class="mgrow"><span class="mgn">${L.length+1}</span><input placeholder="Manager name" aria-label="Manager ${L.length+1}" autocomplete="off"><button type="button" class="mgx" data-x="${L.length}" aria-label="Remove manager ${L.length+1}">✕</button></div>`);dirty=true;syncMg();$('mg-boxes').lastElementChild.querySelector('input').focus()});
+var scDirty=false;
+function rSc(){if(scDirty)return;const v={...SC_BASE,...(scV()||{})},lk=scLocked();
+  $('sc-note').innerHTML=lk?`Locked at <b>${esc(scName())}</b> because the playoffs have started.`:`Using <b>${esc(scName())}</b>. Start from a preset, change any number (negatives are fine), then save. Scoring locks at the first kickoff.`;
+  $('sc-pre').innerHTML=Object.entries(SC_PRE).map(([k,[n]])=>`<button type="button" class="chip" data-scp="${k}"${lk?' disabled':''}>${n}</button>`).join('');
+  $('sc-grid').innerHTML=SC_ROWS.map(([g,rows],gi)=>`<details class="scg"${gi<3?' open':''}><summary>${g}</summary>${rows.map(([k,l,y])=>`<label class="scr"><span>${l}${y?' <small>yards per 1 pt</small>':''}</span><input data-sk="${k}"${y?' data-yd':''} inputmode="decimal" value="${scFmt(v,k,y)}"${lk?' disabled':''}></label>`).join('')}</details>`).join('');
+  $('sc-save').hidden=lk;$('sc-err').textContent=''}
+$('sc-grid').addEventListener('input',()=>{scDirty=true});
+$('sc-pre').addEventListener('click',e=>{const b=e.target.closest('[data-scp]');if(!b||scLocked())return;const[n,o]=SC_PRE[b.dataset.scp],v={...SC_BASE,...o};
+  document.querySelectorAll('#sc-grid input[data-sk]').forEach(i=>i.value=scFmt(v,i.dataset.sk,i.hasAttribute('data-yd')));scDirty=true;$('sc-note').innerHTML=`<b>${n}</b> loaded. Press Save scoring to use it.`});
+$('sc-save').addEventListener('click',async()=>{if(scLocked())return;const v={...SC_BASE};let bad='';
+  document.querySelectorAll('#sc-grid input[data-sk]').forEach(i=>{const raw=i.value.trim(),x=raw===''?0:Number(raw);if(!isFinite(x)||Math.abs(x)>1000||(i.hasAttribute('data-yd')&&x<0)){bad=bad||i.closest('label').querySelector('span').firstChild.textContent;return}
+    v[i.dataset.sk]=i.hasAttribute('data-yd')?(x>0?1/x:0):x});
+  if(bad)return $('sc-err').textContent='Check the number for: '+bad;
+  if(!S.managers.length&&!S.teams.length)return $('sc-err').textContent='Save the league setup first, then the scoring.';
+  const ks=Object.keys(SC_BASE),hit=Object.values(SC_PRE).find(([,o])=>ks.every(k=>Math.abs(({...SC_BASE,...o})[k]-v[k])<1e-9)),name=hit?hit[0]:'Custom';
+  if(await w(()=>updateDoc(doc(db,'playoffs',SEASON),{scoring:{name,v,at:Date.now()}}))){scDirty=false;toast(`Scoring saved: ${name}.`);rSc()}});
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
@@ -1648,7 +1692,7 @@ $('save').addEventListener('click',async()=>{
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
-  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{}};
+  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{})};
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON),d))){dirty=false;banner('')}
 });
 $('shuffle').addEventListener('click',async()=>{
@@ -1696,7 +1740,7 @@ function fakeStats(pos){const o={};
   else if(pos==='RB'){o.ryd=Math.round(rr(15,140));o.rtd=rnd(3)===0?1+rnd(2):0;o.rec=rnd(6);o.cyd=Math.round(o.rec*rr(4,10))}
   else if(pos==='WR'||pos==='TE'){o.rec=1+rnd(pos==='WR'?9:7);o.cyd=Math.round(o.rec*rr(8,16));o.ctd=rnd(3)===0?1:0}
   Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});return o}
-const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1((o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6);
+const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1(scoreOf({pass_yd:o.pyd,pass_td:o.ptd,pass_int:o.int,rush_yd:o.ryd,rush_td:o.rtd,rec:o.rec,rec_yd:o.cyd,rec_td:o.ctd,pts_ppr:(o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6}));
 async function simRound(r){const b=writeBatch(db);
   for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',SEASON,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
   await b.commit();const alive=S.teams.filter(t=>!S.out[t]),n={1:6,2:4,3:2,4:1}[r],out={...S.out};shuf(alive).slice(0,n).forEach(t=>out[t]=r);
