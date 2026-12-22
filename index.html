@@ -669,7 +669,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     </form>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
-  <section class="beef" id="beef" aria-label="Beef"></section>
+  <section class="beef" id="beef" aria-label="Showdown"></section>
   <section class="wrap smack" id="smack"></section>
 </div>
 
@@ -1018,26 +1018,26 @@ const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v}
 /* ---------- awards & badges ---------- */
 const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});return o};
 const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
-const BM={baller:{n:'Baller of the Week',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.'},
-  crown:{n:'Manager of the Round',i:'crown',c:'w',d:'Highest total score of the round.'},
-  rush:{n:'Ground Game',i:'rush',c:'w',d:'Roster with the most rushing yards in the round.'},
-  air:{n:'Air Raid',i:'air',c:'w',d:'Roster with the most receiving yards in the round.'},
-  gun:{n:'Gunslinger',i:'gun',c:'w',d:'Roster with the most passing touchdowns in the round.'},
-  pay:{n:'Paydirt',i:'pay',c:'w',d:'Roster with the most rushing and receiving touchdowns in the round.'},
-  up:{n:'The Underdog',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
-  down:{n:'The Disappointment',i:'down',c:'bad',d:'Drafted the player (projected 8+) who missed his projection by the most.'},
-  flush:{n:'Toilet Bowl',i:'flush',c:'bad',d:'Lowest total score of the round.'},
+const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.'},
+  crown:{n:'King of the Hill',i:'crown',c:'w',d:'Highest total score of the round.'},
+  rush:{n:'Bulldozer',i:'rush',c:'w',d:'Roster with the most rushing yards in the round.'},
+  air:{n:'Sky Miles',i:'air',c:'w',d:'Roster with the most receiving yards in the round.'},
+  gun:{n:'Dime Dropper',i:'gun',c:'w',d:'Roster with the most passing touchdowns in the round.'},
+  pay:{n:'Six Pack',i:'pay',c:'w',d:'Roster with the most rushing and receiving touchdowns in the round.'},
+  up:{n:'Breakout',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
+  down:{n:'No-Show',i:'down',c:'bad',d:'Drafted the player (projected 8+) who missed his projection by the most.'},
+  flush:{n:'Flushed',i:'flush',c:'bad',d:'Lowest total score of the round.'},
   champ:{n:'Champion',i:'champ',c:'s',d:'Highest total after the Super Bowl. The big one.'},
-  mvp:{n:'Season MVP',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
-  srush:{n:'Ground Game',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
-  sair:{n:'Air Raid',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
-  sgun:{n:'Gunslinger',i:'gun',c:'s',d:'Most passing touchdowns over the whole playoffs.'},
-  spay:{n:'Paydirt',i:'pay',c:'s',d:'Most rushing and receiving touchdowns over the whole playoffs.'},
-  beef1:{n:'Beef · Bronze',i:'beef',c:'b1',t:'beef',d:'Won a beef: called someone out (or got called out), accepted, and outscored them that round. Levels up every 3 wins.'},
-  beef2:{n:'Beef · Silver',i:'beef',c:'b2',t:'beef',d:'3+ beef wins all-time. Levels up every 3 wins.'},
-  beef3:{n:'Beef · Gold',i:'beef',c:'b3',t:'beef',d:'6+ beef wins all-time. Levels up every 3 wins.'},
-  beef4:{n:'Beef · Platinum',i:'beef',c:'b4',t:'beef',d:'9+ beef wins all-time. One more level to go.'},
-  beef5:{n:'Beef · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ beef wins all-time. Nobody wants this smoke.'},
+  mvp:{n:'Braveheart',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
+  srush:{n:'Moving the Chains',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
+  sair:{n:'Frequent Flier',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
+  sgun:{n:'Air Marshal',i:'gun',c:'s',d:'Most passing touchdowns over the whole playoffs.'},
+  spay:{n:'TD Factory',i:'pay',c:'s',d:'Most rushing and receiving touchdowns over the whole playoffs.'},
+  beef1:{n:'Showdown · Bronze',i:'beef',c:'b1',t:'beef',d:'Won a showdown: called someone out (or got called out), it was accepted, and you outscored them that round. Levels up every 3 wins.'},
+  beef2:{n:'Showdown · Silver',i:'beef',c:'b2',t:'beef',d:'3+ showdown wins all-time. Levels up every 3 wins.'},
+  beef3:{n:'Showdown · Gold',i:'beef',c:'b3',t:'beef',d:'6+ showdown wins all-time. Levels up every 3 wins.'},
+  beef4:{n:'Showdown · Platinum',i:'beef',c:'b4',t:'beef',d:'9+ showdown wins all-time. One more level to go.'},
+  beef5:{n:'Showdown · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ showdown wins all-time. Nobody wants this smoke.'},
   duck:{n:'Ducked',i:'duck',c:'bad',t:'beef',d:'Got called out and never accepted before the games started.'}};
 const BK=['beef5','beef4','beef3','beef2','beef1','duck'];
 const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','srush','sair','sgun','spay'];
@@ -1093,7 +1093,7 @@ function rAwards(){
     $('aw').innerHTML=chips+`<p class="mut" style="margin:0 0 14px">${sa.fin?`Final ${SEASON} season awards. These badges are in everyone's trophy case.`:`Season leaders so far. The badges are handed out after the Super Bowl.`}</p><div class="aw-grid">${sa.A.map(a=>card(a)).join('')}</div>`;return}
   const A=awards(awR),top=A[0],rest=A.slice(1),hasProj=A.some(a=>a.k==='up'||a.k==='down'),hasSt=A.some(a=>['rush','air','gun','pay'].includes(a.k));
   const wait=(k,t)=>`<div class="awc wait">${hexB(k,{size:58,faded:true})}<div class="awc-b"><div class="lbl">${BM[k].n}</div><div class="who">${t}</div></div></div>`;
-  $('aw').innerHTML=chips+`<div class="aw-hero">${hexB('baller',{size:96,tag:RN[awR-1]})}<div class="aw-hb"><div class="lbl">${RN[awR-1]} · Baller of the Week</div><div class="who">${esc(top.w)}</div><div class="sm">${top.sub}</div></div><div class="aw-pts"><b>${top.b.replace(' pts','')}</b><span>pts</span></div>${rxBar(`aw-${SEASON}-${awR}-baller`)}</div>
+  $('aw').innerHTML=chips+`<div class="aw-hero">${hexB('baller',{size:96,tag:RN[awR-1]})}<div class="aw-hb"><div class="lbl">${RN[awR-1]} · Jackpot</div><div class="who">${esc(top.w)}</div><div class="sm">${top.sub}</div></div><div class="aw-pts"><b>${top.b.replace(' pts','')}</b><span>pts</span></div>${rxBar(`aw-${SEASON}-${awR}-baller`)}</div>
   <div class="aw-grid">${rest.map(a=>card(a)).join('')}${hasSt?'':['rush','air','gun','pay'].map(k=>wait(k,'Waiting on stats')).join('')}${hasProj?'':wait('up','Waiting on projections')+wait('down','Waiting on projections')}</div>`;
 }
 $('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b&&!b.disabled){awR=+b.dataset.awr;rAwards()}});
@@ -1288,7 +1288,7 @@ function rProfile(){
   const m=name&&people().find(x=>x.name.toLowerCase()===name.toLowerCase());
   if(!m){$('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a><div class="empty">${prof==='me'?'Sign in and link your account to see your profile.':'No profile found.'}</div></div>`;return}
   const br=beefRec(m.name);
-  const f=[br.w+br.l+br.t?`Beef record ${br.w}-${br.l}${br.t?'-'+br.t:''}`:'',m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
+  const f=[br.w+br.l+br.t?`Showdown record ${br.w}-${br.l}${br.t?'-'+br.t:''}`:'',m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
   const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...BK,...WK].filter(k=>cnt(k)),miss=[...SK,...(BK.slice(0,5).some(k=>cnt(k))?[]:['beef1']),...WK].filter(k=>!cnt(k));
   const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(m.name)}" aria-label="${BM[k].n}${off?' (not won yet)':`, won ${cnt(k)} time${cnt(k)>1?'s':''}`}">${hexB(k,{size:72,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
   const ed=isMe(m.name)?`<button class="edit" data-mine="1">Edit profile</button>`:isC&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit profile</button>`:'';
@@ -1298,7 +1298,7 @@ function rProfile(){
   <div class="pf-box pf-bd"><h3>Badges · ${won.length} of ${SK.length+WK.length} collected</h3><div class="tc-g">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div></div></div>`;
 }
 function openBadge(k,who){lastBadge=[k,who];const B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r),m=BM[k];
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.t==='beef'?'Beef badge':m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="bdg-top">${hexB(k,{size:96,count:B.length})}<div><div class="lbl">${m.t==='beef'?'Showdown badge':m.c==='s'?'Season badge':'Weekly badge'}</div><h3>${m.n}</h3><p class="mut">${m.d}</p></div></div>
   <div class="bdg-who">${esc(who)} · ${B.length?`won ${B.length} time${B.length>1?'s':''}`:'not won yet'}</div>
   ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span>${rxBar(`aw-${b.season}-${b.r}-${b.k}`)}</li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
   if(!$('bdg').open)$('bdg').showModal()}
@@ -1372,11 +1372,11 @@ function rHome(){
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
-  // Baller of the Week, then a ticker of every badge earned in the latest round
+  // Jackpot (top player), then a ticker of every badge earned in the latest round
   const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
   {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
     const its=(A||[]).map(a=>`<button type="button" class="bbd btk" data-bk="${a.k}" data-who="${esc(a.m)}">${hexB(a.k,{size:20})}<b>${BM[a.k].n}</b><span>${esc(a.m)}</span><em>${esc(a.b)}</em></button>`).join('<i class="sep">•</i>');
-    strip=cell2(tp?esc(tp.w):'—','BALLER OF THE WEEK',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
+    strip=cell2(tp?esc(tp.w):'—','JACKPOT · TOP PLAYER',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
@@ -1402,7 +1402,7 @@ function beefRes(b){if(b.res)return b.res;if(b.season!==SEASON)return null;
 function beefRec(name,vs){const o={w:0,l:0,t:0};for(const b of BEEF){if(b.status!=='on'||(b.from!==name&&b.to!==name))continue;const opp=b.from===name?b.to:b.from;if(vs&&opp!==vs)continue;const x=beefRes(b);if(!x||x.duck)continue;if(x.w==='tie')o.t++;else if(x.w===name)o.w++;else o.l++}return o}
 function beefBadges(){const B=[],wins={},ducks=[];
   for(const b of [...BEEF].sort((a,c)=>(a.season+a.r).localeCompare(c.season+c.r))){const x=beefRes(b);if(!x)continue;
-    if(x.duck){ducks.push({k:'duck',r:b.r,season:b.season,m:b.to,det:`Ducked ${b.from}'s beef in the ${RN[b.r-1]} round`});continue}
+    if(x.duck){ducks.push({k:'duck',r:b.r,season:b.season,m:b.to,det:`Ducked ${b.from}'s showdown in the ${RN[b.r-1]} round`});continue}
     if(x.w==='tie')continue;const lo=x.w===b.from?b.to:b.from,wp=x.w===b.from?x.a:x.b,lp=x.w===b.from?x.b:x.a;
     (wins[x.w]=wins[x.w]||[]).push({r:b.r,season:b.season,m:x.w,det:`Beat ${lo} ${fmt(wp)} to ${fmt(lp)}`})}
   for(const [m,L] of Object.entries(wins)){const lv=Math.min(5,1+Math.floor(L.length/3));L.forEach(b=>B.push({...b,k:'beef'+lv}))}
@@ -1414,25 +1414,25 @@ function rBeef(){const el=$('beef');if(!el)return;
   const rs=[prev,cr].filter(Boolean),r=cr||prev||0;
   const LL=x=>BEEF.filter(b=>b.season===SEASON&&b.r===x).sort((a,c)=>(a.status==='on'?0:1)-(c.status==='on'?0:1)||a.at-c.at);
   const row=b=>{const x=beefRes(b),on=b.status==='on',live=on&&rLocked(b.r)&&!rFinal(b.r),pa=mgrPts(b.from,b.r),pb=mgrPts(b.to,b.r);
-    let st=on?(x?(x.w==='tie'?'PUSH':`${esc(x.w).toUpperCase()} WINS`):live?'LIVE':'ON'):x&&x.duck?`${esc(b.to).toUpperCase()} DUCKED`:rLocked(b.r)?`${esc(b.to).toUpperCase()} ALREADY HAD BEEF`:`WAITING ON ${esc(b.to).toUpperCase()}`;
+    let st=on?(x?(x.w==='tie'?'PUSH':`${esc(x.w).toUpperCase()} WINS`):live?'LIVE':'ON'):x&&x.duck?`${esc(b.to).toUpperCase()} DUCKED`:rLocked(b.r)?`${esc(b.to).toUpperCase()} ALREADY HAS A SHOWDOWN`:`WAITING ON ${esc(b.to).toUpperCase()}`;
     const showPts=on&&rLocked(b.r),W=x&&x.w;
     return`<div class="bf-r${on?' on':''}${x&&x.duck?' duck':''}"><span class="bf-n${W===b.from?' w':''}">${esc(b.from).toUpperCase()}${showPts?`<b>${fmt(pa)}</b>`:''}</span><span class="bf-vs">VS</span><span class="bf-n r${W===b.to?' w':''}">${showPts?`<b>${fmt(pb)}</b>`:''}${esc(b.to).toUpperCase()}</span><span class="bf-st${live?' live':''}">${st}</span>
-    ${!on&&!x&&me===b.to&&!isOn(SEASON,b.r,me)?`<span class="bf-act"><button class="go" data-bf-ok="${esc(b.id)}">Accept the beef</button></span>`:''}${!on&&!x&&AU&&b.uid===AU.uid?`<span class="bf-act"><button data-bf-x="${esc(b.id)}">Call it off</button></span>`:''}</div>`};
+    ${!on&&!x&&me===b.to&&!isOn(SEASON,b.r,me)?`<span class="bf-act"><button class="go" data-bf-ok="${esc(b.id)}">Accept the showdown</button></span>`:''}${!on&&!x&&AU&&b.uid===AU.uid?`<span class="bf-act"><button data-bf-x="${esc(b.id)}">Call it off</button></span>`:''}</div>`};
   let ctl='';
   if(cr&&meIn){const mine=BEEF.find(b=>b.season===SEASON&&b.r===cr&&b.from===me);
-    if(isOn(SEASON,cr,me))ctl='<p class="bf-note">Your beef is locked in for this round. Good luck.</p>';
+    if(isOn(SEASON,cr,me))ctl='<p class="bf-note">Your showdown is locked in for this round. Good luck.</p>';
     else if(mine)ctl='';
     else{const opts=S.order.filter(m=>m!==me&&!isOn(SEASON,cr,m));
-      ctl=opts.length?`<form class="bf-f" id="bf-f"><label for="bf-who" class="sr-only">Who do you have beef with?</label><select id="bf-who" required><option value="">Who do you have beef with?</option>${opts.map(m=>`<option>${esc(m)}</option>`).join('')}</select><button class="go">Start beef</button></form>`:'<p class="bf-note">Everyone already has beef this round.</p>'}}
-  else if(cr&&AU&&!meIn)ctl='<p class="bf-note">Link your account to your team to start beef.</p>';
-  else if(cr&&!AU)ctl='<p class="bf-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to start beef.</p>';
-  const head=`<div class="bh">BEEF<span>${cr?RN[cr-1].toUpperCase()+' ROUND OPEN':r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}</span></div>`;
-  const grp=x=>{const L=LL(x),tag=x===cr?'CALL-OUTS OPEN':rFinal(x)?'FINAL':'LIVE';return`<div class="bf-g"><div class="bf-gh">${RN[x-1].toUpperCase()} ROUND<span class="${tag==='LIVE'?'live':''}">${tag}</span></div>${x===cr?ctl:''}${L.map(row).join('')||(x===cr?'<p class="bf-note">No beef yet this round. Somebody say something.</p>':'')}</div>`};
-  el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${rs.length?[...rs].reverse().map(grp).join(''):'<p class="bf-note">Beef opens once the draft is done.</p>'}</div>`;
+      ctl=opts.length?`<form class="bf-f" id="bf-f"><label for="bf-who" class="sr-only">Who are you calling out?</label><select id="bf-who" required><option value="">Who are you calling out?</option>${opts.map(m=>`<option>${esc(m)}</option>`).join('')}</select><button class="go">Call them out</button></form>`:'<p class="bf-note">Everyone already has a showdown this round.</p>'}}
+  else if(cr&&AU&&!meIn)ctl='<p class="bf-note">Link your account to your team to start a showdown.</p>';
+  else if(cr&&!AU)ctl='<p class="bf-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to start a showdown.</p>';
+  const head=`<div class="bh">SHOWDOWN<span>${cr?RN[cr-1].toUpperCase()+' ROUND OPEN':r?RN[r-1].toUpperCase()+' ROUND':'OPENS AFTER THE DRAFT'}</span></div>`;
+  const grp=x=>{const L=LL(x),tag=x===cr?'CALL-OUTS OPEN':rFinal(x)?'FINAL':'LIVE';return`<div class="bf-g"><div class="bf-gh">${RN[x-1].toUpperCase()} ROUND<span class="${tag==='LIVE'?'live':''}">${tag}</span></div>${x===cr?ctl:''}${L.map(row).join('')||(x===cr?'<p class="bf-note">No showdowns yet this round. Somebody say something.</p>':'')}</div>`};
+  el.innerHTML=head+`<div class="bf-in">${cr?`<p class="bf-how">Call someone out for the ${RN[cr-1]} round. If they accept before the games start, whoever scores more wins. Don't accept in time and you get the Ducked badge.</p>`:''}${rs.length?[...rs].reverse().map(grp).join(''):'<p class="bf-note">Showdowns open once the draft is done.</p>'}</div>`;
   if(isC)for(const b of BEEF)if(!b.res&&b.season===SEASON&&!BEEFW.has(b.id)){const x=beefRes(b);if(x&&(x.duck||rFinal(b.r))){BEEFW.add(b.id);setTimeout(()=>updateDoc(doc(db,'beef',b.id),{res:x}).catch(()=>BEEFW.delete(b.id)),0)}}}
 const BEEFW=new Set();
 document.addEventListener('submit',async e=>{if(e.target.id!=='bf-f')return;e.preventDefault();const to=$('bf-who').value,cr=beefRound(),me=myName();if(!to||!cr||!me)return;
-  const id=`${SEASON}-r${cr}-${norm(me)}`;if(await mw(()=>setDoc(doc(db,'beef',id),{season:SEASON,r:cr,from:me,to,uid:AU.uid,status:'pending',at:Date.now()})))toast(`Beef sent. ${to} has until the ${RN[cr-1]} games start.`)});
+  const id=`${SEASON}-r${cr}-${norm(me)}`;if(await mw(()=>setDoc(doc(db,'beef',id),{season:SEASON,r:cr,from:me,to,uid:AU.uid,status:'pending',at:Date.now()})))toast(`Showdown sent. ${to} has until the ${RN[cr-1]} games start.`)});
 document.addEventListener('click',async e=>{const ok=e.target.closest('[data-bf-ok]');if(ok){const id=ok.dataset.bfOk,b=BEEF.find(x=>x.id===id),me=myName();
     if(await mw(()=>updateDoc(doc(db,'beef',id),{status:'on',acceptedAt:Date.now()}))){toast(`It's on. You vs ${b.from}.`);const mine=BEEF.find(x=>x.season===SEASON&&x.r===b.r&&x.from===me&&x.status==='pending');if(mine)mw(()=>deleteDoc(doc(db,'beef',mine.id)))}return}
   const x=e.target.closest('[data-bf-x]');if(x)mw(()=>deleteDoc(doc(db,'beef',x.dataset.bfX)))});
@@ -1786,7 +1786,7 @@ if(TEST){
       if(picks().length){await simRound(1);
         const st=stand(),A=awards(1)||[],b=A.find(x=>x.k==='baller'),lo=st[st.length-1];
         await setDoc(doc(db,'drafts',SEASON+'-r1'),{title:`${st[0].m} Owns Wild Card Weekend`,by:'robot',r:1,season:SEASON,at:Date.now(),
-          body:`Wild Card weekend is in the books, and ${st[0].m} walked out of it on top with ${fmt(st[0].tot)} points, ${fmt(st[0].tot-st[1].tot)} clear of ${st[1].m}.\n\n${b?`The headliner was ${b.w}, who put up ${b.b} for ${b.m} and grabbed Baller of the Week.`:''} Meanwhile ${lo.m} brought up the rear with ${fmt(lo.tot)}, which means the Toilet Bowl badge has a new home.\n\nThis is a practice draft so you can see how the robot's recaps look. In the real playoffs it writes one after every round, and nothing goes out until you hit Publish.`});
+          body:`Wild Card weekend is in the books, and ${st[0].m} walked out of it on top with ${fmt(st[0].tot)} points, ${fmt(st[0].tot-st[1].tot)} clear of ${st[1].m}.\n\n${b?`The headliner was ${b.w}, who put up ${b.b} for ${b.m} and hit the Jackpot.`:''} Meanwhile ${lo.m} brought up the rear with ${fmt(lo.tot)}, which means the Flushed badge has a new home.\n\nThis is a practice draft so you can see how the robot's recaps look. In the real playoffs it writes one after every round, and nothing goes out until you hit Publish.`});
         location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
