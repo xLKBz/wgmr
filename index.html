@@ -1264,7 +1264,7 @@ function render(){
   if(site==='memoriam'){rRip();return}
   head();
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===view));
+  document.querySelectorAll('nav a[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===view)); // only the Playoffs sub-tabs; leaves the top tabs' highlight alone
   ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
 }
 let prof=null;
