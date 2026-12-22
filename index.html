@@ -547,7 +547,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 #bpop{position:absolute;z-index:60;background:#14161c;border:1px solid #2a2d36;border-top:2px solid #34e0a1;box-shadow:0 12px 30px rgba(0,0,0,.6);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.35}#bpop[hidden]{display:none}
 .bp-n{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.bp-n i{font-style:normal;color:#34e0a1}.bp-d{color:#8a90a0}.bp-w{color:#d6dae2}.bp-w em{font-style:normal;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#34e0a1;margin-right:6px}
 .bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
-.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.lvt{margin-left:8px;font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.12em;color:#ff6b81;animation:pulse 1.8s ease-out infinite}.lvc{color:#ff6b81!important}.brd .lvs,.brd .lvs b{color:#ff6b81}.brd .lvs:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff6b81;margin-right:5px;vertical-align:middle;animation:pulse 1.8s ease-out infinite}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
+.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.lvt{margin-left:8px;font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.12em;color:#ff6b81;animation:pulse 1.8s ease-out infinite}.lvc{color:#ff6b81!important}.rkt{margin-left:8px;padding:1px 7px;border:1px solid #34e0a1;border-radius:99px;font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.1em;color:#34e0a1}.brd .lvs,.brd .lvs b{color:#ff6b81}.brd .lvs:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff6b81;margin-right:5px;vertical-align:middle;animation:pulse 1.8s ease-out infinite}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
 .bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
 .bt tr.lead .bpt{color:#34e0a1}.bmv{width:34px;font-size:11px;font-weight:700;text-align:right}.bmv .up{color:#34e0a1}.bmv .dn{color:#ff6b81}.bmv .eq{color:#5f6573}
 .bmore{display:block;margin:14px 0 0;padding:12px;text-align:center;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bmore:hover{border-color:#a78bfa;color:#a78bfa}
@@ -972,13 +972,13 @@ async function loadPlayers(){
   if(PL||plLoading)return;
   if(PRACTICE){PL=fakePlayers();rTeam();return}
   plLoading=true;
-  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers2')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();return}}catch{}
+  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers3')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();return}}catch{}
   $('pl-note').textContent='Loading Sleeper players (one time, about 5 MB)…';
   try{
     const j=await (await fetch('https://api.sleeper.app/v1/players/nfl')).json();
     const keep=new Set(['QB','RB','WR','TE','K','DEF']);
-    PL=Object.entries(j).filter(([,p])=>p.team&&keep.has(p.position)&&p.active!==false).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`)}));
-    try{localStorage.setItem('sleeperPlayers2',JSON.stringify({at:Date.now(),list:PL}))}catch{}
+    PL=Object.entries(j).filter(([,p])=>p.team&&keep.has(p.position)&&p.active!==false).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,ry:p.years_exp===0,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`)}));
+    try{localStorage.setItem('sleeperPlayers3',JSON.stringify({at:Date.now(),list:PL}))}catch{}
     $('pl-note').textContent='';
   }catch(e){PL=[];$('pl-note').textContent="Couldn't reach Sleeper. Use \"Player not listed?\" to add players by name, and enter their points by hand."}
   plLoading=false;rTeam();
@@ -1024,11 +1024,12 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   air:{n:'Sky Miles',i:'air',c:'w',d:'Roster with the most receiving yards in the round.'},
   gun:{n:'Dime Dropper',i:'gun',c:'w',d:'Roster with the most passing touchdowns in the round.'},
   pay:{n:'Six Pack',i:'pay',c:'w',d:'Roster with the most rushing and receiving touchdowns in the round.'},
-  up:{n:'Breakout',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
+  up:{n:'Overachiever',i:'up',c:'w',d:'Drafted the player who beat his projection by the most.'},
   down:{n:'No-Show',i:'down',c:'bad',d:'Drafted the player (projected 8+) who missed his projection by the most.'},
   flush:{n:'Flushed',i:'flush',c:'bad',d:'Lowest total score of the round.'},
   champ:{n:'Champion',i:'champ',c:'s',d:'Highest total after the Super Bowl. The big one.'},
   mvp:{n:'Braveheart',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
+  brk:{n:'Breakout',i:'rook',c:'s',d:'Drafted the rookie with the best single-round score of the playoffs (before multipliers).'},
   srush:{n:'Moving the Chains',i:'rush',c:'s',d:'Most rushing yards over the whole playoffs.'},
   sair:{n:'Frequent Flier',i:'air',c:'s',d:'Most receiving yards over the whole playoffs.'},
   sgun:{n:'Air Marshal',i:'gun',c:'s',d:'Most passing touchdowns over the whole playoffs.'},
@@ -1040,10 +1041,10 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   beef5:{n:'Showdown · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ showdown wins all-time. Nobody wants this smoke.'},
   duck:{n:'Ducked',i:'duck',c:'bad',t:'beef',d:'Got called out and never accepted before the games started.'}};
 const BK=['beef5','beef4','beef3','beef2','beef1','duck'];
-const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','srush','sair','sgun','spay'];
+const WK=['baller','crown','rush','air','gun','pay','up','down','flush'],SK=['champ','mvp','brk','srush','sair','sgun','spay'];
 const BI={beef:'<path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M5 13l6 6M19 13l-6 6"/>',duck:'<path d="M9 4.5a3 3 0 0 1 5.6 1.5c0 1.3-.6 2.3-1.4 3 3.3.2 6.3 1.8 7.3 5-1.6 3.4-5 5-8.5 5S5 17.6 4 14.5c1-1 2.6-1.6 4.4-1.7C7.5 11.9 7 10.8 7 9.5 7 7.1 7.8 5.4 9 4.5z"/><path d="M14.5 6h3.5M11.5 6.5h.01"/>',baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>',
-  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',rook:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10zM9 16l-3 5M15 16l3 5M12 9.5v.5"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   air:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',gun:'<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14zM9 15l6-6M10 11l3 3M12 9l3 3"/>',
   pay:'<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   champ:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'};
@@ -1074,6 +1075,9 @@ function seasonAwards(){
   if(fin){const t=stand()[0];A.push({k:'champ',m:t.m,w:t.m,sub:`${SEASON} WGMR Playoff Challenge champion`,b:`${fmt(t.tot)} pts`,det:`Won the ${SEASON} title with ${fmt(t.tot)} pts`})}
   const tot=p=>[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0),mv=[...ps].sort((a,b)=>tot(b)-tot(a))[0];
   if(mv&&tot(mv)>0)A.push({k:'mvp',m:mv.m,w:mv.player,sub:`${esc(mv.m)}'s pick · ${esc(mv.team)} ${esc(mv.pos)}`,b:`${fmt(tot(mv))} pts`,det:`${mv.player} (${mv.team} ${mv.pos}) · ${fmt(tot(mv))} pts with multipliers`});
+  // Breakout: the rookie with the best single-round score (before multipliers)
+  const rb=ps.filter(p=>p.rk).map(p=>{let br=0,v=-1;for(const r of[1,2,3,4]){const x=(PT[p.id]||{})['r'+r];if(x!=null&&x!==''&&+x>v){v=+x;br=r}}return{p,v,br}}).filter(x=>x.br).sort((a,b)=>b.v-a.v)[0];
+  if(rb&&rb.v>0)A.push({k:'brk',m:rb.p.m,w:rb.p.player,sub:`${esc(rb.p.m)}'s pick · rookie ${esc(rb.p.team)} ${esc(rb.p.pos)}`,b:`${fmt(rb.v)} pts`,det:`${rb.p.player} (rookie, ${rb.p.team} ${rb.p.pos}) · ${fmt(rb.v)} pts in the ${RN[rb.br-1]} round, before multipliers`});
   for(const [k,f,u] of [['srush',o=>o.ryd||0,'rush yds'],['sair',o=>o.cyd||0,'rec yds'],['sgun',o=>o.ptd||0,'pass TD'],['spay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD']]){
     const t=S.order.map(m=>({m,v:ps.filter(p=>p.m===m).reduce((a,p)=>a+[1,2,3,4].reduce((b,r)=>b+f((PT[p.id]||{})['s'+r]||{}),0),0)})).sort((a,b)=>b.v-a.v)[0];
     if(t&&t.v>0)A.push({k,m:t.m,w:t.m,sub:'All playoff rounds',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u} over the ${SEASON} playoffs`})}
@@ -1165,7 +1169,7 @@ function rRost(){
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(o)}</button>`).join('');
   const mine=picks().filter(p=>p.m===roM);let tot=0;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
-    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
+    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span>${p.rk?'<em class="rkt">ROOKIE</em>':''}${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
   $('ro').innerHTML=`<thead><tr><th>Player</th>${RS.map((r,i)=>`<th>${r} ${i+1}x</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
 }
 function rPts(){
@@ -1235,7 +1239,7 @@ async function lvSeed(){
     const by={},used={};for(const x of j){if(x.team&&x.player)(by[x.team]=by[x.team]||[]).push(x)}
     for(const t in by)by[t].sort((a,b)=>(b.stats?.pts_ppr||0)-(a.stats?.pts_ppr||0));
     for(const p of picks()){const x=(by[p.team]||[]).find(y=>!used[y.player_id]);if(!x)continue;used[x.player_id]=1;const{id,...d}=p;
-      await setDoc(doc(db,'playoffs',SEASON,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id})}
+      await setDoc(doc(db,'playoffs',SEASON,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id,rk:x.player.years_exp===0?1:0})}
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
@@ -1597,7 +1601,7 @@ async function assign(p,m){
   if(mine.length>=T())return toast(`${m}'s roster is full.`);
   if(mine.some(x=>x.team===p.team))return toast(`${m} already has a ${TEAMS[p.team]} player.`);
   if(takenBy(p))return toast(`${p.name} was already drafted by ${takenBy(p)}.`);
-  const exp=slot(n).mgr,d={n,m,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;
+  const exp=slot(n).mgr,d={n,m,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;
   select(null);
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),d))){
     CU=CU.filter(c=>c!==p);$('ps').value='';
@@ -1743,7 +1747,7 @@ $('sim-draft').addEventListener('click',async()=>{
   const has={};order.forEach(o=>has[o]=new Set());const b=writeBatch(db);
   for(let n=0;n<m*14;n++){const r=Math.floor(n/m),i=n%m,mgr=order[r%2?m-1-i:i];
     const open=teams.filter(t=>!has[mgr].has(t)),t=open[rnd(open.length)],pl=pool[t].splice(rnd(pool[t].length),1)[0];has[mgr].add(t);
-    b.set(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n})}
+    b.set(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n,...(pl.pos!=='DEF'&&pl.pos!=='K'&&Math.random()<.18?{rk:1}:{})})}
   await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams,byes:[],order,out:{}});
   await b.commit();dirty=false;toast(`Draft simulated: ${m*14} picks.`);location.hash='playoffs-draft';
 });
