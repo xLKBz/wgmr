@@ -623,6 +623,19 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sp-bug,.sp-sub{animation:none}.sp-bug::after{display:none}}
 .post{padding:20px 22px;margin-bottom:14px}.post.draft{border:1px dashed #a78bfa;border-top:3px solid #a78bfa;background:rgba(167,139,250,.06)}.dr-tag{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa;margin-bottom:8px}
+/* ---------- rounded look (Dec 2026): softer corners everywhere except the logo ---------- */
+.bhero{border-radius:22px 22px 0 0}.bstrip{border-radius:0 0 22px 22px;overflow:hidden}
+.bboard,.beef,.smack{border-radius:20px!important;overflow:hidden}
+.card,.bio,.pf-top,.pf-box,.post,.aw-hero,.awc,.row,.step,.cd .u,#sgn,#bdg,#bpop,.band{border-radius:18px!important}
+.row .bar,.row .bar i{border-radius:99px!important}
+button.go,a.go,a.cta,.acts button,.acts a.go,#pg-playoffs button.go,#undo,.bf-f .go,.bf-act button,.site .tr button,.chip,#sc-card .chip,.pill,.sgn-g,.sgn-go{border-radius:999px!important;clip-path:none!important}
+input,select,textarea,.bf-f select{border-radius:12px!important}
+.hc .k,.tc-h,.pf-box h3,.aw-k,.bdg-top .lbl,.smack .smack-h h2,.bd-h .tg{clip-path:none!important;border-radius:999px!important}
+.bd-r .rk{clip-path:none!important;border-radius:10px!important}
+.tk-live{clip-path:none!important;border-radius:0 999px 999px 0!important}
+.news-h h2::after,.band h1::after{clip-path:none!important;border-radius:99px}
+.awc .stat,.aw-hero .stat{border-radius:999px!important}
+@media(max-width:700px){.bhero{border-radius:0}.bstrip{border-radius:0}}
 </style>
 </head>
 <body class="ro">
