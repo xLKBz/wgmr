@@ -1439,10 +1439,11 @@ async function p5Freeze(w,B){const me=p5Me();if(!me||p5Busy)return;const k=p5Key
   try{if(!cur)await setDoc(doc(db,'p5lines',k),{season:SEASON,week:w,lines:add,tb,at:Date.now()});else await updateDoc(doc(db,'p5lines',k),{lines:{...cur.lines,...add}})}
   catch(e){console.warn('lines',e)}finally{p5Busy=false}}
 async function rP5(){await p5Init();const w=P5W;$('p5-wn').textContent='WEEK '+w;$('p5-prev').disabled=w<=1;$('p5-next').disabled=w>=18;
-  const B=await p5Board(w);if(site!=='pick5'||w!==P5W)return;const k=p5Key(w);if(!P5L[k]||B.g.some(x=>x.line!=null&&!p5Started(x)&&P5L[k].lines?.[x.id]==null))p5Freeze(w,B);
+  const B=await p5Board(w);if(site!=='pick5'||w!==P5W)return;
   if(document.activeElement?.id==='p5-tb')return;p5Draw()}
 function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Key(w),L=P5L[k],me=p5Me(),docs=P5P.filter(d=>d.week===w&&d.season===SEASON),mine=me&&docs.find(d=>d.uid===me.uid);
   if(P5SELW!==w+'|'+(me?.uid||'')){P5SELW=w+'|'+(me?.uid||'');P5SEL=(mine?.picks||[]).map(x=>({...x}));P5TB=mine?.tb??''}
+  if(me&&G.length&&(!L||G.some(x=>x.line!=null&&!p5Started(x)&&L.lines?.[x.id]==null)))p5Freeze(w,B);
   const sel=P5SEL||[],tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tbTot=tbG&&tbG.st!=='pre'?tbG.hs+tbG.as:null;
   const ln=(x,side)=>{const v=L?.lines?.[x.id];return v==null?null:side==='h'?v:-v};
   if(!G.length){$('p5-body').innerHTML='<section class="bboard"><div class="p5-none">No games found for this week yet.</div></section>';return}
