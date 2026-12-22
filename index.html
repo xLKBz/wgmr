@@ -673,6 +673,32 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .lv-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #1d2027;font-size:13.5px}.lv-r b{width:16px;color:#8a90a0}.lv-r>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv-r i{font-style:normal;font-size:12px;color:#8a90a0}.lv-r em{font-style:normal;font-weight:700;color:#34e0a1;min-width:44px;text-align:right}
 @media(max-width:560px){.lv-in{grid-template-columns:1fr}.lv-col+.lv-col{border-left:0;border-top:1px solid #23262e}}
 @media(prefers-reduced-motion:reduce){.page.on,.bt tbody tr.lead td:first-child,.lv-dot,.lv-box,.bh.lvh{animation:none}}
+/* Pick 5 */
+.p5-wk{display:flex;align-items:center;gap:8px}.p5-wk b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#fff;min-width:92px;text-align:center}
+.p5-wk button{width:40px;height:40px;border-radius:999px;border:1px solid #2a2d36;background:#12141a;color:#fff;font-size:22px;line-height:1;padding:0}
+.p5-wk button:disabled{opacity:.3}
+.p5 .bboard{margin-bottom:16px}
+.p5-me{padding:14px}.p5-me .p5-sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.p5-pk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#151821;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.04em}
+.p5-pk.empty{color:#5f6573;border-style:dashed}.p5-pk.win{border-color:#34e0a1;background:rgba(52,224,161,.12)}.p5-pk.loss{border-color:#f87171;background:rgba(248,113,113,.1);opacity:.75}.p5-pk.push{border-color:#8a90a0}
+.p5-pk.cov{border-color:rgba(52,224,161,.5)}.p5-pk i{font-style:normal;font-size:12px;color:#8a90a0}
+.p5-tbr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.p5-tbr label{font-size:13px;color:#c4c9d4}
+.p5-tbr input{width:96px;min-height:40px;border-radius:12px;background:#0e1016;border:1px solid #2a2d36;color:#fff;padding:0 12px;font:700 16px 'Saira Condensed',sans-serif}
+.p5-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.p5-act .mut{font-size:13px}
+.p5-g{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #1d2027}
+.p5-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:6px 12px;border-radius:14px;border:1px solid #2a2d36;background:#12141a;color:#fff;font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-align:left;cursor:pointer}
+.p5-t.h{flex-direction:row-reverse;text-align:right}.p5-t b{font-size:16px;color:#c4b5fd}.p5-t .sc{font-size:18px;color:#fff}
+.p5-t.on{border-color:#34e0a1;background:rgba(52,224,161,.14);box-shadow:0 0 0 1px #34e0a1 inset}
+.p5-t.on.win{background:rgba(52,224,161,.25)}.p5-t.on.loss{border-color:#f87171;background:rgba(248,113,113,.12);box-shadow:0 0 0 1px #f87171 inset}.p5-t.on.push{border-color:#8a90a0;box-shadow:none}
+.p5-t:disabled{cursor:default}.p5-g.lk .p5-t:not(.on){opacity:.45}.p5-t.nol{opacity:.4}
+.p5-mid{text-align:center;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0;min-width:64px;line-height:1.25}.p5-mid em{display:block;font-style:normal;color:#c4b5fd}
+.p5-mid .tbm{display:block;color:#34e0a1;font-size:10px}
+.p5 .bt td.p5-pks{text-align:left}.p5 .bt .p5-pk{padding:3px 7px;font-size:12.5px;margin:2px 4px 2px 0}.p5 .bt td.num{text-align:right;font:800 18px 'Saira Condensed',sans-serif;color:#fff}
+.p5 .bt td.tbg{text-align:right;color:#8a90a0;font-size:12.5px;white-space:nowrap}.p5 .bt th.r{text-align:right}
+.p5 .bt tr.win td{background:rgba(52,224,161,.08)}.p5-none{padding:16px;color:#8a90a0}
+.p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
+.p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
+@media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
 /* header bars: theme gradient instead of plain white */
 .bh:not(.lvh),.smack .smack-h,#pg-playoffs main>section>h2{background:linear-gradient(90deg,#34e0a1,#7cc7d9 50%,#a78bfa)!important;color:#0b0c10!important}
 .bh:not(.lvh) span,.smack .smack-h *{color:#0b0c10!important}
@@ -695,7 +721,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
     <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -725,6 +751,15 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <div class="news-h"><div><h2 style="margin-bottom:4px">Badges</h2><p class="mut" style="margin:0">Tap a badge to see how to earn it.</p></div></div>
     <div id="bg-body"></div>
     <p class="bg-more"><a href="#badge-rules">Badge rules</a></p>
+  </section>
+</div>
+
+<div class="page" id="pg-pick5">
+  <section class="wrap p5">
+    <div class="news-h"><div><h2 style="margin-bottom:4px">Pick 5</h2><p class="mut" style="margin:0">Pick 5 teams against the spread each week. A cover is 1 point, a push is 0.</p></div>
+      <div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div></div>
+    <div id="p5-body"><p class="mut">Loading games&hellip;</p></div>
+    <p class="mut p5-foot">Lines lock the first time anyone opens the week, so everyone plays the same numbers. Each pick locks at its game&rsquo;s kickoff, and other players&rsquo; picks stay hidden until then. Most covers wins the week. Tie? Closest guess to the total points in the last game of the week (Monday night) wins. Most covers all season wins the year, with the season&rsquo;s tiebreaker misses added up as the tiebreaker.</p>
   </section>
 </div>
 
@@ -1363,7 +1398,8 @@ function render(){
   {const key=site==='playoffs'&&(view==='rosters'||view==='awards')?view:site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
-  clearInterval(cdTimer);
+  clearInterval(cdTimer);clearInterval(p5Timer);
+  if(site==='pick5'){rP5();p5Timer=setInterval(p5Poll,60000);return}
   if(site==='home'){rHome();cdTimer=setInterval(rCd,1000);return}
   if(site==='rules'){rRules();return}
   if(site==='badges'){rBadges();return}
@@ -1377,12 +1413,89 @@ function render(){
   ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
 }
 let prof=null;
+/* ---------- Pick 5 ---------- */
+let P5L={},P5P=[],P5W=null,P5CUR=null,P5SB={},P5SEL=null,P5TB='',P5SELW=null,p5Timer=null,p5Busy=false;
+const p5Key=w=>`${SEASON}-w${w}`;
+const p5Me=()=>{const n=myName()||(isC&&AU?whoName():null);return n&&AU?{uid:AU.uid,name:n}:null};
+const p5Fmt=x=>x==null?'—':x===0?'PK':(x>0?'+':'')+x;
+async function p5Board(w,force){const c=P5SB[w];if(c&&!force&&(c.done||Date.now()-c.at<55000))return c;
+  try{const j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${SEASON}&t=${Date.now()}`)).json();
+    const g=(j.events||[]).map(e=>{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away'),o=c.odds?.[0];
+      let line=null;if(o){const d=String(o.details||'').trim(),m=d.match(/^([A-Z]{2,3})\s+(-?\d+(?:\.\d+)?)$/);
+        if(/^(EVEN|PK|PICK)/i.test(d))line=0;else if(m)line=m[1]===h.team.abbreviation?+m[2]:m[1]===a.team.abbreviation?-m[2]:null;
+        if(line==null&&typeof o.spread==='number')line=o.spread}
+      return{id:e.id,at:Date.parse(e.date),st:e.status.type.state,det:e.status.type.shortDetail,h:h.team.abbreviation,a:a.team.abbreviation,hs:+h.score||0,as:+a.score||0,line}}).sort((x,y)=>x.at-y.at||x.id.localeCompare(y.id));
+    const r={g,at:Date.now(),done:!!g.length&&g.every(x=>x.st==='post')};P5SB[w]=r;return r}catch(e){return c||{g:[],at:0}}}
+async function p5Init(){if(P5CUR!=null)return;try{const j=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?t='+Date.now())).json();
+  P5CUR=j.season?.type===2?(j.week?.number||1):j.season?.type===1?1:18}catch{P5CUR=18}if(P5W==null)P5W=P5CUR}
+const p5Started=x=>!x||x.st!=='pre'||Date.now()>=x.at;
+// a pick's result: 1 cover, 0 push, -1 miss; live: covering now?
+function p5Res(pk,G,L){const x=G.find(y=>y.id===pk.g),ln=L?.lines?.[pk.g];if(!x||ln==null||x.st==='pre')return null;
+  const m=pk.t===x.h?x.hs+ln-x.as:x.as-ln-x.hs;return{fin:x.st==='post',r:m>0?1:m<0?-1:0}}
+function p5Score(doc,G,L){let pts=0,live=0;(doc.picks||[]).forEach(pk=>{const r=p5Res(pk,G,L);if(!r)return;if(r.r===1){if(r.fin)pts++;else live++}});return{pts,live}}
+async function p5Freeze(w,B){const me=p5Me();if(!me||p5Busy)return;const k=p5Key(w),cur=P5L[k],add={};
+  B.g.forEach(x=>{if(x.line!=null&&!p5Started(x)&&cur?.lines?.[x.id]==null)add[x.id]=x.line});if(!Object.keys(add).length&&cur)return;
+  const tb=B.g.length?B.g[B.g.length-1].id:null;p5Busy=true;
+  try{if(!cur)await setDoc(doc(db,'p5lines',k),{season:SEASON,week:w,lines:add,tb,at:Date.now()});else await updateDoc(doc(db,'p5lines',k),{lines:{...cur.lines,...add}})}
+  catch(e){console.warn('lines',e)}finally{p5Busy=false}}
+async function rP5(){await p5Init();const w=P5W;$('p5-wn').textContent='WEEK '+w;$('p5-prev').disabled=w<=1;$('p5-next').disabled=w>=18;
+  const B=await p5Board(w);if(site!=='pick5'||w!==P5W)return;const k=p5Key(w);if(!P5L[k]||B.g.some(x=>x.line!=null&&!p5Started(x)&&P5L[k].lines?.[x.id]==null))p5Freeze(w,B);
+  if(document.activeElement?.id==='p5-tb')return;p5Draw()}
+function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Key(w),L=P5L[k],me=p5Me(),docs=P5P.filter(d=>d.week===w&&d.season===SEASON),mine=me&&docs.find(d=>d.uid===me.uid);
+  if(P5SELW!==w+'|'+(me?.uid||'')){P5SELW=w+'|'+(me?.uid||'');P5SEL=(mine?.picks||[]).map(x=>({...x}));P5TB=mine?.tb??''}
+  const sel=P5SEL||[],tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tbTot=tbG&&tbG.st!=='pre'?tbG.hs+tbG.as:null;
+  const ln=(x,side)=>{const v=L?.lines?.[x.id];return v==null?null:side==='h'?v:-v};
+  if(!G.length){$('p5-body').innerHTML='<section class="bboard"><div class="p5-none">No games found for this week yet.</div></section>';return}
+  // my card
+  let my='';const asSel=PRACTICE?`<div class="p5-as">Playing as <select id="p5-as"><option value="">Pick a manager</option>${people().map(m=>`<option${me&&m.name===me.name?' selected':''}>${esc(m.name)}</option>`).join('')}</select><span class="mut">(practice only)</span></div>`:'';
+  if(!me)my=`<section class="bboard"><div class="bh">YOUR PICKS<span>WEEK ${w}</span></div><div class="p5-me">${asSel}${PRACTICE?'':`<p class="mut" style="margin:0 0 10px">${AU?'Your account is waiting on the commish to approve it.':'Sign in to make your picks.'}</p>${AU?'':'<button class="go" type="button" id="p5-in">Sign in</button>'}`}</div></section>`;
+  else{const chips=[0,1,2,3,4].map(i=>{const pk=sel[i];if(!pk)return'<span class="p5-pk empty">Pick '+(i+1)+'</span>';const x=G.find(y=>y.id===pk.g),r=p5Res(pk,G,L),c=r?(r.fin?['loss','push','win'][r.r+1]:r.r===1?'cov':''):'';
+      return`<span class="p5-pk ${c}">${tch(pk.t)} ${x?p5Fmt(ln(x,pk.t===x.h?'h':'a')):''}${p5Started(x)?' <i>🔒</i>':''}</span>`}).join('');
+    const saved=mine&&JSON.stringify((mine.picks||[]).map(x=>x.g+x.t).sort())===JSON.stringify(sel.map(x=>x.g+x.t).sort())&&String(mine.tb??'')===String(P5TB??''),sc=mine?p5Score(mine,G,L):null;
+    my=`<section class="bboard"><div class="bh">YOUR PICKS · ${esc(me.name).toUpperCase()}<span>${sel.length}/5${sc&&(sc.pts||sc.live)?` · ${sc.pts} PTS${sc.live?` (+${sc.live} LIVE)`:''}`:''}</span></div><div class="p5-me">${asSel}<div class="p5-sel">${chips}</div>
+      ${tbG?`<div class="p5-tbr"><label for="p5-tb">Tiebreaker: total points in ${esc(tbG.a)} @ ${esc(tbG.h)}</label><input id="p5-tb" type="number" inputmode="numeric" min="0" max="150" value="${esc(P5TB)}" ${p5Started(tbG)?'disabled':''} placeholder="e.g. 44">${tbTot!=null?`<span class="mut">Actual: ${tbTot}${tbG.st==='post'?'':' so far'}</span>`:''}</div>`:''}
+      <div class="p5-act"><button class="go" type="button" id="p5-save" ${saved||!sel.length&&!mine?'disabled':''}>${mine?'Save changes':'Save picks'}</button><span class="mut" id="p5-msg">${saved?'Saved ✓':mine?'Unsaved changes':sel.length<5?`Tap ${5-sel.length} more team${5-sel.length>1?'s':''} below.`:''}</span></div></div></section>`}
+  // games
+  const rows=G.map(x=>{const lk=p5Started(x),btn=side=>{const t=side==='h'?x.h:x.a,v=ln(x,side),on=sel.some(p=>p.g===x.id&&p.t===t),r=on?p5Res({g:x.id,t},G,L):null,rc=r&&r.fin?['loss','push','win'][r.r+1]:'';
+      return`<button type="button" class="p5-t ${side==='h'?'h':''} ${on?'on':''} ${rc} ${v==null?'nol':''}" data-g="${x.id}" data-t="${t}" ${lk||v==null||!me?'disabled':''} aria-pressed="${on}">${tch(t)}${x.st!=='pre'?`<span class="sc">${side==='h'?x.hs:x.as}</span>`:''}<b>${p5Fmt(v)}</b></button>`};
+    const when=x.st==='pre'?new Date(x.at).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}).replace(':00',''):'';
+    return`<div class="p5-g ${lk?'lk':''}">${btn('a')}<div class="p5-mid">${x.st==='pre'?when:`<em>${esc(x.det)}</em>`}${tbG&&x.id===tbG.id?'<span class="tbm">TIEBREAKER</span>':''}</div>${btn('h')}</div>`}).join('');
+  const gm=`<section class="bboard"><div class="bh">WEEK ${w} GAMES<span>${L?'LINES LOCKED · DRAFTKINGS':'LINES LOCK WHEN SOMEONE SIGNED IN OPENS THIS WEEK'}</span></div>${rows}</section>`;
+  // this week's leaderboard
+  const wk=docs.map(d=>({d,...p5Score(d,G,L),miss:tbG&&tbG.st==='post'&&d.tb!=null&&d.tb!==''?Math.abs(+d.tb-tbTot):null})).sort((a,b)=>b.pts-a.pts||b.live-a.live||(a.miss??999)-(b.miss??999)||a.d.name.localeCompare(b.d.name));
+  const top=B.done&&wk.length?wk.filter(x=>x.pts===wk[0].pts):[];const win=top.length>1?top.filter(x=>x.miss!=null&&x.miss===Math.min(...top.map(y=>y.miss??999))):top;
+  const wr=wk.map(x=>{const own=me&&x.d.uid===me.uid,vis=(x.d.picks||[]).filter(pk=>own||p5Started(G.find(y=>y.id===pk.g))),hid=(x.d.picks||[]).length-vis.length;
+    const pc=vis.map(pk=>{const r=p5Res(pk,G,L),c=r?(r.fin?['loss','push','win'][r.r+1]:r.r===1?'cov':''):'';return`<span class="p5-pk ${c}">${tch(pk.t)}</span>`}).join('')+(hid?`<span class="p5-pk empty">🔒 ${hid} hidden</span>`:'');
+    return`<tr class="${win.includes(x)?'win':''} ${own?'me':''}"><td class="bnm"><b>${win.includes(x)?'👑 ':''}${esc(x.d.name)}</b></td><td class="p5-pks">${pc||'<span class="mut">—</span>'}</td><td class="tbg">${tbG&&(own||p5Started(tbG))&&x.d.tb!=null&&x.d.tb!==''?'TB '+esc(x.d.tb):''}</td><td class="num">${x.pts}${x.live?`<small class="mut"> +${x.live}</small>`:''}</td></tr>`}).join('');
+  const lb=`<section class="bboard"><div class="bh">WEEK ${w} STANDINGS<span>${B.done?(win.length?'FINAL · WINNER'+(win.length>1?'S: ':': ')+win.map(x=>esc(x.d.name).toUpperCase()).join(', '):'FINAL'):G.some(x=>x.st==='in')?'LIVE':'COVERS'}</span></div>${wk.length?`<table class="bt"><thead><tr><th>PLAYER</th><th>PICKS</th><th class="r">TB</th><th class="r">PTS</th></tr></thead><tbody>${wr}</tbody></table>`:'<div class="p5-none">No picks in yet for this week.</div>'}</section>`;
+  $('p5-body').innerHTML=my+gm+lb+'<div id="p5-season"></div>';p5Season()}
+async function p5Season(){const weeks=[...new Set(P5P.filter(d=>d.season===SEASON).map(d=>d.week))].sort((a,b)=>a-b);if(!weeks.length)return;
+  const T={};for(const w of weeks){const B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],docs=P5P.filter(d=>d.season===SEASON&&d.week===w);const tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id)),tot=tbG&&tbG.st==='post'?tbG.hs+tbG.as:null;
+    const sc=docs.map(d=>({d,...p5Score(d,G,L),miss:tot!=null&&d.tb!=null&&d.tb!==''?Math.abs(+d.tb-tot):null}));
+    let win=[];if(B.done&&sc.length){const mx=Math.max(...sc.map(x=>x.pts)),top=sc.filter(x=>x.pts===mx),mm=Math.min(...top.map(x=>x.miss??999));win=top.length>1?top.filter(x=>(x.miss??999)===mm):top}
+    sc.forEach(x=>{const t=T[x.d.uid]||(T[x.d.uid]={name:x.d.name,pts:0,wk:0,won:0,miss:0});t.name=x.d.name;t.pts+=x.pts;t.wk++;t.miss+=x.miss??0;if(win.includes(x))t.won++})}
+  if(site!=='pick5')return;const R=Object.values(T).sort((a,b)=>b.pts-a.pts||a.miss-b.miss||a.name.localeCompare(b.name)),me=p5Me();
+  const el=$('p5-season');if(el)el.innerHTML=`<section class="bboard"><div class="bh">SEASON STANDINGS<span>${weeks.length} WEEK${weeks.length>1?'S':''}</span></div><table class="bt"><thead><tr><th>RK</th><th>PLAYER</th><th class="r">WEEKS WON</th><th class="r">PTS</th></tr></thead><tbody>${R.map((t,i)=>`<tr class="${i===0?'lead':''} ${me&&t.name===me.name?'me':''}"><td>${i+1}</td><td class="bnm"><b>${esc(t.name)}</b></td><td class="tbg">${t.won}</td><td class="num">${t.pts}</td></tr>`).join('')}</tbody></table></section>`}
+async function p5Poll(){if(site!=='pick5'||document.hidden)return;const B=P5SB[P5W];if(B&&B.done)return;await p5Board(P5W,true);if(document.activeElement?.id!=='p5-tb')p5Draw()}
+$('p5-prev').addEventListener('click',()=>{if(P5W>1){P5W--;rP5()}});$('p5-next').addEventListener('click',()=>{if(P5W<18){P5W++;rP5()}});
+$('p5-body').addEventListener('input',e=>{if(e.target.id==='p5-tb'){P5TB=e.target.value;const b=$('p5-save');if(b){b.disabled=false;$('p5-msg').textContent='Unsaved changes'}}});
+$('p5-body').addEventListener('change',e=>{if(e.target.id!=='p5-as')return;const n=e.target.value;AU=n?{uid:'practice-'+n.toLowerCase(),email:''}:null;ME=n?{name:n,status:'approved',uid:AU.uid}:null;const s=$('sim-me');if(s){s.value=n}P5SELW=null;p5Draw()});
+$('p5-body').addEventListener('click',async e=>{if(e.target.id==='p5-in'){$('auth').click();return}
+  const t=e.target.closest('.p5-t[data-g]');if(t&&!t.disabled){const G=P5SB[P5W]?.g||[],g=t.dataset.g,tm=t.dataset.t,sel=P5SEL||(P5SEL=[]),i=sel.findIndex(p=>p.g===g);
+    if(i>=0&&sel[i].t===tm){if(p5Started(G.find(x=>x.id===g)))return;sel.splice(i,1)}else if(i>=0){sel[i].t=tm}else{if(sel.length>=5){toast('You already have 5. Tap one of your teams to drop it first.');return}sel.push({g,t:tm})}
+    p5Draw();return}
+  if(e.target.id==='p5-save'){const me=p5Me();if(!me)return;const w=P5W,G=P5SB[w]?.g||[],k=p5Key(w),L=P5L[k],mine=P5P.find(d=>d.season===SEASON&&d.week===w&&d.uid===me.uid);
+    const old=(mine?.picks||[]).filter(pk=>p5Started(G.find(x=>x.id===pk.g)));const fresh=(P5SEL||[]).filter(pk=>!p5Started(G.find(x=>x.id===pk.g))&&L?.lines?.[pk.g]!=null);
+    const picks=[...old,...fresh].slice(0,5),tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id));let tb=mine?.tb??null;if(tbG&&!p5Started(tbG)){const v=String(P5TB).trim();tb=v===''?null:Math.max(0,Math.min(150,Math.round(+v)))}
+    if(picks.length<(P5SEL||[]).length)toast('A game already started, so that pick was not changed.');
+    e.target.disabled=true;try{await setDoc(doc(db,'p5picks',`${k}__${me.uid}`),{uid:me.uid,name:me.name,season:SEASON,week:w,picks,tb,at:Date.now()});P5SELW=null;toast(picks.length<5?`Saved ${picks.length} of 5. Come back to finish.`:'Picks saved. Good luck!')}
+    catch(err){e.target.disabled=false;banner(err.code==='permission-denied'?'Could not save your picks: your account needs the commish’s approval first.':'Could not save: '+(err.message||err))}}});
 function route(){
   const h=location.hash.slice(1);prof=null;
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(h.startsWith('bios-')&&CFG.showBios){site='bios';prof=decodeURIComponent(h.slice(5))}
-  else if(['newsletter','bios','memoriam','rules','badges','badge-rules'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
+  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   $('mainnav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
   document.body.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>document.body.classList.remove('enter'),1400);
@@ -1972,6 +2085,8 @@ if(TEST){
   onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='home'){rHome()}if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
+  onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
+  onSnapshot(collection(db,'p5picks'),s=>{P5P=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
   onSnapshot(doc(db,'playoffs',SEASON),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();render()},fail);
   onSnapshot(collection(db,'playoffs',SEASON,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render()},fail);
