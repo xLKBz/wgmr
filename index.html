@@ -1052,6 +1052,7 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   hawk:{n:'Ball Hawk',i:'hawk',c:'w',d:'Roster whose defenses had the most takeaways (interceptions + fumble recoveries) in the round.'},
   house:{n:'House Call',i:'house',c:'w',d:'Roster whose defenses scored the most defensive or special teams touchdowns in the round.'},
   wall:{n:'Brick Wall',i:'wall',c:'w',d:'Drafted the defense that allowed the fewest points in the round.'},
+  lock:{n:'Lockdown',i:'lock',c:'w',d:'Drafted the highest-scoring defense of the round (fantasy points).'},
   flush:{n:'Flushed',i:'flush',c:'bad',d:'Lowest total score of the round.'},
   champ:{n:'Champion',i:'champ',c:'s',d:'Highest total after the Super Bowl. The big one.'},
   mvp:{n:'Braveheart',i:'star',c:'s',d:'Drafted the player who scored the most points over the whole playoffs.'},
@@ -1069,10 +1070,10 @@ const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring pl
   beef5:{n:'Showdown · Diamond',i:'beef',c:'b5',t:'beef',d:'12+ showdown wins all-time. Nobody wants this smoke.'},
   duck:{n:'Ducked',i:'duck',c:'bad',t:'beef',d:'Got called out and never accepted before the games started.'}};
 const BK=['beef5','beef4','beef3','beef2','beef1','duck'];
-const WK=['baller','crown','rush','air','gun','pay','leg','moon','sack','hawk','house','wall','up','down','flush'],SK=['champ','mvp','brk','boot','curtain','srush','sair','sgun','spay'];
+const WK=['baller','crown','rush','air','gun','pay','leg','moon','sack','hawk','house','wall','lock','up','down','flush'],SK=['champ','mvp','brk','boot','curtain','srush','sair','sgun','spay'];
 const BI={beef:'<path d="M4 4l10 10M20 4L10 14M7 17l-3 3M17 17l3 3M5 13l6 6M19 13l-6 6"/>',duck:'<path d="M9 4.5a3 3 0 0 1 5.6 1.5c0 1.3-.6 2.3-1.4 3 3.3.2 6.3 1.8 7.3 5-1.6 3.4-5 5-8.5 5S5 17.6 4 14.5c1-1 2.6-1.6 4.4-1.7C7.5 11.9 7 10.8 7 9.5 7 7.1 7.8 5.4 9 4.5z"/><path d="M14.5 6h3.5M11.5 6.5h.01"/>',baller:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 1.5 1 2.2 2.6 2.2 4.2C12.3 8.6 12.6 6 12 3z"/>',
   crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',flush:'<path d="M7 10V5a5 5 0 0 1 10 0v5M5 10h14l-2 11H7L5 10zM10 14l4 4M14 14l-4 4"/>',
-  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',leg:'<path d="M6 3v7h12V3M12 10v11"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sack:'<path d="M6 8h12l1.5 13h-15L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>',hawk:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',house:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',wall:'<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',boot:'<path d="M7 3h5v8l7 3a2 2 0 0 1 2 2v3H4v-6l3-2V3z"/>',curtain:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',rook:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10zM9 16l-3 5M15 16l3 5M12 9.5v.5"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',leg:'<path d="M6 3v7h12V3M12 10v11"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sack:'<path d="M6 8h12l1.5 13h-15L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>',hawk:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',house:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',wall:'<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',boot:'<path d="M7 3h5v8l7 3a2 2 0 0 1 2 2v3H4v-6l3-2V3z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',curtain:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',rook:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10zM9 16l-3 5M15 16l3 5M12 9.5v.5"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',rush:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   air:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',gun:'<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14zM9 15l6-6M10 11l3 3M12 9l3 3"/>',
   pay:'<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   champ:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'};
@@ -1097,6 +1098,8 @@ function awards(r){
     const lk=got.filter(p=>p.pos==='K'&&(sx(p)||{}).fgl).sort((a,b)=>sx(b).fgl-sx(a).fgl)[0];
     if(lk)A.push({k:'moon',m:lk.m,w:lk.player,sub:`${esc(lk.m)}'s pick · ${esc(lk.team)} K`,b:`${fmt(sx(lk).fgl)}-yd FG`,det:`${lk.player} (${lk.team} K) · ${fmt(sx(lk).fgl)}-yard field goal`});
     const wd=got.filter(p=>p.pos==='DEF'&&sx(p)&&sx(p).pa!=null).sort((a,b)=>sx(a).pa-sx(b).pa)[0];
+    const td=got.filter(p=>p.pos==='DEF'&&raw(p)>0).sort((a,b)=>raw(b)-raw(a))[0];
+    if(td)A.push({k:'lock',m:td.m,w:td.player,sub:`${esc(td.m)}'s pick`,b:`${fmt(raw(td))} pts`,det:`${td.player} · ${fmt(raw(td))} fantasy pts, top defense of the ${rn} round`});
     if(wd)A.push({k:'wall',m:wd.m,w:wd.player,sub:`${esc(wd.m)}'s pick`,b:`${fmt(sx(wd).pa)} pts allowed`,det:`${wd.player} allowed ${fmt(sx(wd).pa)} pts`});}
   const wp=got.filter(p=>pj(p.id,r)!=null).map(p=>({p,d:raw(p)-pj(p.id,r)}));
   if(wp.length){const u=[...wp].sort((a,b)=>b.d-a.d)[0],d=[...wp].filter(x=>pj(x.p.id,r)>=8).sort((a,b)=>a.d-b.d)[0];
