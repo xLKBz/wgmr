@@ -638,6 +638,11 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 @media(max-width:700px){.bhero{border-radius:0}.bstrip{border-radius:0}}
 #pg-playoffs main>section>h2{border-radius:16px 16px 0 0}.lb{border-radius:0 0 18px 18px;overflow:hidden}.scroll{border-radius:0 0 18px 18px}
 .bmore{border-radius:999px}.smack .smack-h{border-radius:14px}.tm{border-radius:14px}
+.bg-h{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 12px;color:#fff}
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.bg-grid .bg-i{flex-direction:column;gap:10px;padding:16px 8px 14px;min-height:0;background:rgba(10,11,14,.75);border:1px solid #23262e;border-radius:18px;color:#fff;transition:border-color .15s,background .15s}
+.bg-grid .bg-i:hover{transform:none;border-color:#34e0a1;background:rgba(52,224,161,.06)}.bg-grid .bg-i svg{width:58px}
+.bg-grid .bg-i span{font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.15}
 /* current round's multiplier gets the 4x treatment so it stands out */
 .steps:has(.step.on) .step:not(.on){opacity:.55}.step.on::before{display:none}
 .step.on{border-top:2px solid #34e0a1!important;box-shadow:inset 0 0 0 1px rgba(52,224,161,.35),0 0 26px rgba(52,224,161,.22);background:linear-gradient(0deg,rgba(52,224,161,.3),rgba(167,139,250,.1) 70%,transparent)!important}
@@ -655,7 +660,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
     <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#playoffs-awards" data-s="awards">Awards</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -678,6 +683,13 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="wrap hgrid" id="hgrid"></div>
   <section class="beef" id="beef" aria-label="Showdown"></section>
   <section class="wrap smack" id="smack"></section>
+</div>
+
+<div class="page" id="pg-badges">
+  <section class="wrap bdgs">
+    <div class="news-h"><div><h2 style="margin-bottom:4px">Badges</h2><p class="mut" style="margin:0">Tap a badge to see how to earn it.</p></div></div>
+    <div id="bg-body"></div>
+  </section>
 </div>
 
 <div class="page" id="pg-rules">
@@ -1259,6 +1271,7 @@ function render(){
   clearInterval(cdTimer);
   if(site==='home'){rHome();cdTimer=setInterval(rCd,1000);return}
   if(site==='rules'){rRules();return}
+  if(site==='badges'){rBadges();return}
   if(site==='newsletter'){rNews();return}
   if(site==='bios'){rBios();return}
   if(site==='memoriam'){rRip();return}
@@ -1273,7 +1286,7 @@ function route(){
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(h.startsWith('bios-')&&CFG.showBios){site='bios';prof=decodeURIComponent(h.slice(5))}
-  else if(['newsletter','bios','memoriam','rules'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
+  else if(['newsletter','bios','memoriam','rules','badges'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   $('mainnav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
   document.body.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>document.body.classList.remove('enter'),1400);
@@ -1315,10 +1328,16 @@ function openBadge(k,who){lastBadge=[k,who];const B=badgesOf(who).filter(b=>b.k=
   ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span>${rxBar(`aw-${b.season}-${b.r}-${b.k}`)}</li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
   if(!$('bdg').open)$('bdg').showModal()}
 $('bios').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b)openBadge(b.dataset.bk,b.dataset.who)});
+/* ---------- badges page: every badge, tap for how to earn it ---------- */
+function bgHolders(k){const H={};allBadges().filter(b=>b.k===k).forEach(b=>{if(b.m)H[b.m]=(H[b.m]||0)+1});const L=Object.entries(H).sort((a,b)=>b[1]-a[1]);
+  return L.length?`<span class="bp-w"><em>Earned by</em>${L.map(([m,c])=>esc(m)+(c>1?' ×'+c:'')).join(', ')}</span>`:'<span class="bp-d">Nobody has earned this one yet.</span>'}
+function rBadges(){const G=[['Every round',WK],['Whole playoffs',SK],['Showdown',[...BK].reverse()]];
+  $('bg-body').innerHTML=G.map(([t,ks])=>`<h3 class="bg-h">${t}</h3><div class="bg-grid">${ks.map(k=>`<button type="button" class="bbd bg-i" data-bk="${k}" data-who="">${hexB(k,{size:64})}<span>${BM[k].n}</span></button>`).join('')}</div>`).join('')}
+$('bg-body').addEventListener('click',e=>{const b=e.target.closest('.bbd[data-bk]');if(b){e.stopPropagation();badgePop(b)}});
 function badgePop(btn){let p=$('bpop');if(!p){p=document.createElement('div');p.id='bpop';p.setAttribute('role','dialog');document.body.appendChild(p)}
   if(p.dataset.for===btn.dataset.bk+btn.dataset.who&&!p.hidden){p.hidden=true;return}
-  const k=btn.dataset.bk,who=btn.dataset.who,m=BM[k],B=badgesOf(who).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r);
-  p.innerHTML=`<b class="bp-n">${m.n}${B.length>1?` <i>×${B.length}</i>`:''}</b><span class="bp-d">${m.d}</span>${B.slice(0,4).map(b=>`<span class="bp-w"><em>${b.r?`${RS[b.r-1]} ${b.season}`:b.season}</em>${esc(b.det)}</span>`).join('')}${B.length>4?`<span class="bp-d">+${B.length-4} more</span>`:''}`;
+  const k=btn.dataset.bk,who=btn.dataset.who||'',m=BM[k],B=(who?badgesOf(who):[]).filter(b=>b.k===k).sort((a,b)=>(b.season+'').localeCompare(a.season+'')||b.r-a.r);
+  p.innerHTML=`<b class="bp-n">${m.n}${B.length>1?` <i>×${B.length}</i>`:''}</b><span class="bp-d">${m.d}</span>${B.slice(0,4).map(b=>`<span class="bp-w"><em>${b.r?`${RS[b.r-1]} ${b.season}`:b.season}</em>${esc(b.det)}</span>`).join('')}${B.length>4?`<span class="bp-d">+${B.length-4} more</span>`:''}${who?'':bgHolders(k)}`;
   p.dataset.for=k+who;p.hidden=false;const r=btn.getBoundingClientRect(),w=Math.min(260,innerWidth-24);p.style.width=w+'px';
   p.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12))+scrollX+'px';p.style.top=r.bottom+scrollY+8+'px'}
 $('hgrid').addEventListener('click',e=>{const b=e.target.closest('.bbd[data-bk]');if(b){e.stopPropagation();badgePop(b)}});
