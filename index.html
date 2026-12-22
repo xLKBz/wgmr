@@ -1427,7 +1427,7 @@ async function p5Board(w,force){const c=P5SB[w];if(c&&!force&&(c.done||Date.now(
       return{id:e.id,at:Date.parse(e.date),st:e.status.type.state,det:e.status.type.shortDetail,h:h.team.abbreviation,a:a.team.abbreviation,hs:+h.score||0,as:+a.score||0,line}}).sort((x,y)=>x.at-y.at||x.id.localeCompare(y.id));
     const r={g,at:Date.now(),done:!!g.length&&g.every(x=>x.st==='post')};P5SB[w]=r;return r}catch(e){return c||{g:[],at:0}}}
 async function p5Init(){if(P5CUR!=null)return;try{const j=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?t='+Date.now())).json();
-  P5CUR=j.season?.type===2?(j.week?.number||1):j.season?.type===1?1:18}catch{P5CUR=18}if(P5W==null)P5W=P5CUR}
+  P5CUR=j.season?.type===2?(j.week?.number||1):j.season?.type===1?1:18;if(j.season?.type===2&&(j.events||[]).length&&j.events.every(e=>e.status?.type?.state==='post'))P5CUR=Math.min(18,P5CUR+1)}catch{P5CUR=18}if(P5W==null)P5W=P5CUR}
 const p5Started=x=>!x||x.st!=='pre'||Date.now()>=x.at;
 // a pick's result: 1 cover, 0 push, -1 miss; live: covering now?
 function p5Res(pk,G,L){const x=G.find(y=>y.id===pk.g),ln=L?.lines?.[pk.g];if(!x||ln==null||x.st==='pre')return null;
@@ -1485,7 +1485,7 @@ $('p5-body').addEventListener('click',async e=>{if(e.target.id==='p5-in'){$('aut
     if(i>=0&&sel[i].t===tm){if(p5Started(G.find(x=>x.id===g)))return;sel.splice(i,1)}else if(i>=0){sel[i].t=tm}else{if(sel.length>=5){toast('You already have 5. Tap one of your teams to drop it first.');return}sel.push({g,t:tm})}
     p5Draw();return}
   if(e.target.id==='p5-save'){const me=p5Me();if(!me)return;const w=P5W,G=P5SB[w]?.g||[],k=p5Key(w),L=P5L[k],mine=P5P.find(d=>d.season===SEASON&&d.week===w&&d.uid===me.uid);
-    const old=(mine?.picks||[]).filter(pk=>p5Started(G.find(x=>x.id===pk.g)));const fresh=(P5SEL||[]).filter(pk=>!p5Started(G.find(x=>x.id===pk.g))&&L?.lines?.[pk.g]!=null);
+    if(!mine&&!(P5SEL||[]).length)return;const old=(mine?.picks||[]).filter(pk=>p5Started(G.find(x=>x.id===pk.g)));const fresh=(P5SEL||[]).filter(pk=>!p5Started(G.find(x=>x.id===pk.g))&&L?.lines?.[pk.g]!=null);
     const picks=[...old,...fresh].slice(0,5),tbG=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id));let tb=mine?.tb??null;if(tbG&&!p5Started(tbG)){const v=String(P5TB).trim();tb=v===''?null:Math.max(0,Math.min(150,Math.round(+v)))}
     if(picks.length<(P5SEL||[]).length)toast('A game already started, so that pick was not changed.');
     e.target.disabled=true;try{await setDoc(doc(db,'p5picks',`${k}__${me.uid}`),{uid:me.uid,name:me.name,season:SEASON,week:w,picks,tb,at:Date.now()});P5SELW=null;toast(picks.length<5?`Saved ${picks.length} of 5. Come back to finish.`:'Picks saved. Good luck!')}
