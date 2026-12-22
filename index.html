@@ -369,6 +369,13 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .tc-b span{font-size:11px;line-height:1.2;text-align:center;color:var(--ink)}.tc-b:has(.off) span{color:var(--mut)}
 .tc-b:hover .hx{transform:translateY(-3px) scale(1.05)}.tc-b .hx{transition:transform .2s ease}
 #bdg{border:1px solid var(--line);border-radius:24px;background:#111319;color:var(--ink);padding:0;max-width:min(560px,92vw);width:100%}
+#sgn{border:1px solid #23262e;border-top:3px solid #34e0a1;border-radius:0;background:#0d0f14;color:var(--ink);padding:0;max-width:min(400px,92vw);width:100%}#sc-card .chip{border-radius:0}.scg{border-top:1px solid #23262e}.scg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.scr{display:flex!important;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px!important;font-weight:500}.scr small{color:var(--mut);font-weight:400;margin-left:4px}.scr input{width:92px;flex:none;text-align:right;min-height:40px}
+#sgn::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.sgn-in{position:relative;padding:26px 24px 22px;display:flex;flex-direction:column;gap:6px}.sgn-in h3{font:800 30px 'Saira Condensed',sans-serif;letter-spacing:.02em;margin:0 0 10px;color:#fff}
+.sgn-g{width:100%;min-height:46px;background:#fff;color:#111;border:0;font-weight:700}.sgn-or{display:flex;align-items:center;gap:10px;margin:12px 0 6px;color:#8a90a0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.sgn-or:before,.sgn-or:after{content:'';flex:1;height:1px;background:#23262e}
+.sgn-in label{margin:6px 0 2px;font-size:13px;color:#c4c9d4}.sgn-msg{min-height:20px;margin:6px 0 2px;font-size:13.5px;color:#ff8597}.sgn-msg.ok{color:#34e0a1}.sgn-go{width:100%;margin-top:4px}
+.sgn-l{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}
 #bdg::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 .bdg-in{position:relative;padding:24px}.bdg-x{position:absolute;right:14px;top:14px;width:44px;padding:0}
 .bdg-top{display:flex;gap:18px;align-items:center;padding-right:40px}.bdg-top h3{font-size:28px;margin:2px 0 4px}.bdg-top p{margin:0}.bdg-top .lbl{font-size:13px;font-weight:600;color:var(--turf)}
@@ -522,6 +529,9 @@ body.home .hero{padding:0 0 4px}body.home .hero .wrap{display:block;text-align:l
 .bstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
 .bstrip>div{padding:12px 14px;border-right:1px solid #23262e;min-width:0}.bstrip>div:last-child{border-right:0}
 .bstrip .nf span{font-size:15px;margin-bottom:2px}.bstrip .nf small{margin-bottom:2px}.bstrip small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0}
+.bstrip:has(.bbt){grid-auto-flow:row;grid-template-columns:minmax(0,34%) minmax(0,1fr)}.bbt{overflow:hidden;display:flex;flex-direction:column;justify-content:center}.bbt-w{overflow:hidden;margin-top:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.bbt-t{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;animation:tick 40s linear infinite}.bbt:hover .bbt-t{animation-play-state:paused}.bbt .sep{color:#3a3f4b;font-style:normal}.bbt-e{font-size:13px;color:#8a90a0}
+.bstrip .btk{display:inline-flex;gap:7px;align-items:center;min-height:0;padding:0;white-space:nowrap}.bstrip .btk b{display:inline;font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase}.bstrip .btk span{display:inline;font:700 13px 'Saira Condensed',sans-serif;color:#34e0a1;overflow:visible}.bstrip .btk em{font:600 13px 'Saira Condensed',sans-serif;font-style:normal;color:#8a90a0}
+@media(prefers-reduced-motion:reduce){.bbt-t{animation:none}.bbt-w{overflow-x:auto}}
 .bstrip b{display:block;font:800 30px/1.1 'Saira Condensed',sans-serif;color:#fff}.bstrip span{display:block;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#34e0a1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{justify-content:flex-start;padding:0 16px}
 .hgrid.one{max-width:680px;padding:6px 16px 0}
@@ -537,7 +547,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 #bpop{position:absolute;z-index:60;background:#14161c;border:1px solid #2a2d36;border-top:2px solid #34e0a1;box-shadow:0 12px 30px rgba(0,0,0,.6);padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.35}#bpop[hidden]{display:none}
 .bp-n{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.bp-n i{font-style:normal;color:#34e0a1}.bp-d{color:#8a90a0}.bp-w{color:#d6dae2}.bp-w em{font-style:normal;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#34e0a1;margin-right:6px}
 .bbd i{position:absolute;right:-5px;bottom:-3px;font:700 9px/1 'Saira',sans-serif;font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 3px}
-.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}
+.bnone{font-size:11.5px;color:#5f6573}.brd{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font:600 12px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#8a90a0}.brd b{color:#c4c9d4;font-weight:700}.lvt{margin-left:8px;font:700 10px 'Saira Condensed',sans-serif;font-style:normal;letter-spacing:.12em;color:#ff6b81;animation:pulse 1.8s ease-out infinite}.lvc{color:#ff6b81!important}.brd .lvs,.brd .lvs b{color:#ff6b81}.brd .lvs:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff6b81;margin-right:5px;vertical-align:middle;animation:pulse 1.8s ease-out infinite}.btb{margin-top:4px;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24}
 .bal{text-align:right;color:#c4c9d4;font-weight:600;width:40px}.bpt{text-align:right;font:800 20px 'Saira Condensed',sans-serif;color:#fff;width:70px}
 .bt tr.lead .bpt{color:#34e0a1}.bmv{width:34px;font-size:11px;font-weight:700;text-align:right}.bmv .up{color:#34e0a1}.bmv .dn{color:#ff6b81}.bmv .eq{color:#5f6573}
 .bmore{display:block;margin:14px 0 0;padding:12px;text-align:center;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bmore:hover{border-color:#a78bfa;color:#a78bfa}
@@ -612,6 +622,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 @keyframes spSw{to{left:130%}}
 @keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sp-bug,.sp-sub{animation:none}.sp-bug::after{display:none}}
+.post{padding:20px 22px;margin-bottom:14px}.post.draft{border:1px dashed #a78bfa;border-top:3px solid #a78bfa;background:rgba(167,139,250,.06)}.dr-tag{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa;margin-bottom:8px}
 </style>
 </head>
 <body class="ro">
@@ -817,7 +828,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       <label for="lg-name">League name</label>
       <input id="lg-name" placeholder="WGMR Playoff Challenge">
       <p></p>
-      <label>Managers (8 to 14) <span class="mut" id="mg-count"></span></label>
+      <label>Managers (up to 14) <span class="mut" id="mg-count"></span></label>
       <div id="mg-boxes" class="mgb"></div>
       <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button>
       <textarea id="mgrs" hidden aria-hidden="true"></textarea>
@@ -833,6 +844,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="sc-card"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
+    <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
+    <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
@@ -846,13 +860,24 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 </main>
 </div>
 
+<dialog id="sgn" aria-labelledby="sgn-h"><form class="sgn-in" id="sgn-f" novalidate>
+  <button type="button" class="bdg-x" id="sgn-x" aria-label="Close">✕</button>
+  <h3 id="sgn-h">SIGN IN</h3>
+  <button type="button" class="sgn-g" id="sgn-g">Continue with Google</button>
+  <div class="sgn-or"><span>or use email</span></div>
+  <label for="sgn-e">Email</label><input id="sgn-e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+  <label for="sgn-p">Password</label><input id="sgn-p" type="password" autocomplete="current-password" minlength="8" required>
+  <p class="sgn-msg" id="sgn-m" role="status" aria-live="polite"></p>
+  <button type="submit" class="go sgn-go" id="sgn-s">Sign in</button>
+  <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
+</form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
 <footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import * as FS from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 /* ---------- test mode ----------
    Used when Firebase isn't set up yet, or when index.html is opened straight from the computer
@@ -890,7 +915,7 @@ const TEAMS={ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panther
 const AFC=['BAL','BUF','CIN','CLE','DEN','HOU','IND','JAX','KC','LV','LAC','MIA','NE','NYJ','PIT','TEN'];
 const NFC=Object.keys(TEAMS).filter(t=>!AFC.includes(t));
 const blank=()=>({name:'',managers:[],order:[],teams:[],byes:[],out:{}});
-let BEEF=[],HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
+let DRAFTS=[],drUnsub=null,BEEF=[],HOME={},RULES=null,cdTimer=null,RIP=[],rpId=null,rpPhoto=null,rpDel=false,MB=[],biId=null,biPhoto=null,biDel=false,RD={},site='newsletter',curTeam=null,selP=null,TL=[],CU=[],POSTS=[],editId=null,delArm=null,db=null,isC=false,S=blank(),P={},PT={},view='standings',ptRound=1,roM=null,dirty=false,selT=[],selB=[],undoArm=false,PL=null,plLoading=false,pyK='tot',pyDir=-1,pyPos='All',HIST={},ME=null,AU=null,CMT=[],RX=[],USERS=[],meUnsub=null,usUnsub=null,biMine=false,lastBadge=null;
 
 const fmt=x=>(Math.round(x*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
 const M=()=>S.order.length,T=()=>S.teams.length,total=()=>M()*T();
@@ -898,7 +923,33 @@ const pad=n=>String(n).padStart(3,'0');
 const slot=n=>{const m=M(),r=Math.floor(n/m),i=n%m;return{round:r+1,pick:i+1,mgr:S.order[r%2?m-1-i:i]}};
 const picks=()=>Object.entries(P).map(([id,d])=>({...d,id})).sort((a,b)=>a.n-b.n);
 const plays=(t,r)=>!(S.out[t]&&S.out[t]<r);
-const rp=(id,r)=>(+((PT[id]||{})['r'+r])||0)*r;
+let LV={r:0,pts:{},st:{},at:0},lvT=null;
+// Official points first; while games are on, Sleeper's live points fill in the rest
+const rp=(id,r)=>{const o=(PT[id]||{})['r'+r];return(o!=null&&o!==''?+o||0:LV.r===r?(LV.pts[id]||0):0)*r};
+const lvOn=(r,t)=>LV.r===r&&LV.st[t]==='in';
+/* ---------- custom scoring (points worked out from Sleeper's raw stats) ---------- */
+// Matches Sleeper's own PPR numbers exactly when left at the PPR preset
+const SC_BASE={pass_yd:.04,pass_td:4,pass_int:-1,pass_2pt:2,pass_int_td:0,rush_yd:.1,rush_td:6,rush_2pt:2,rec:1,rec_yd:.1,rec_td:6,rec_2pt:2,bonus_rec_te:0,
+  bonus_pass_yd_300:0,bonus_rush_yd_100:0,bonus_rec_yd_100:0,bonus_rec_yd_200:0,fum_lost:-2,fum_rec_td:6,st_td:6,st_fum_rec:1,st_ff:1,
+  xpm:1,xpmiss:-1,fgm_0_19:3,fgm_20_29:3,fgm_30_39:3,fgm_40_49:4,fgm_50_59:5,fgm_60p:5,fgmiss:-1,
+  sack:1,int:2,fum_rec:2,ff:1,safe:2,blk_kick:2,def_td:6,def_st_td:6,def_st_fum_rec:1,def_st_ff:1,
+  pts_allow_0:10,pts_allow_1_6:7,pts_allow_7_13:4,pts_allow_14_20:1,pts_allow_21_27:0,pts_allow_28_34:-1,pts_allow_35p:-4};
+const SC_PRE={ppr:['PPR',{}],half:['Half-PPR',{rec:.5}],std:['Standard',{rec:0}]};
+const SC_ROWS=[['Passing',[['pass_yd','Passing yards','yd'],['pass_td','Passing TD'],['pass_int','Interception thrown'],['pass_int_td','Pick-six thrown (extra)'],['pass_2pt','2-pt pass']]],
+  ['Rushing',[['rush_yd','Rushing yards','yd'],['rush_td','Rushing TD'],['rush_2pt','2-pt run']]],
+  ['Receiving',[['rec','Catch'],['rec_yd','Receiving yards','yd'],['rec_td','Receiving TD'],['rec_2pt','2-pt catch'],['bonus_rec_te','Extra per TE catch']]],
+  ['Bonuses',[['bonus_pass_yd_300','300+ passing yards'],['bonus_rush_yd_100','100+ rushing yards'],['bonus_rec_yd_100','100+ receiving yards'],['bonus_rec_yd_200','200+ receiving yards']]],
+  ['Other',[['fum_lost','Fumble lost'],['fum_rec_td','Fumble return TD'],['st_td','Kick or punt return TD']]],
+  ['Kicking',[['xpm','Extra point'],['xpmiss','Missed extra point'],['fgm_0_19','FG 0–19 yds'],['fgm_20_29','FG 20–29 yds'],['fgm_30_39','FG 30–39 yds'],['fgm_40_49','FG 40–49 yds'],['fgm_50_59','FG 50–59 yds'],['fgm_60p','FG 60+ yds'],['fgmiss','Missed FG']]],
+  ['Defense',[['sack','Sack'],['int','Interception'],['fum_rec','Fumble recovery'],['ff','Forced fumble'],['safe','Safety'],['blk_kick','Blocked kick'],['def_td','Defensive TD'],['def_st_td','Special teams TD'],
+    ['pts_allow_0','0 points allowed'],['pts_allow_1_6','1–6 points allowed'],['pts_allow_7_13','7–13 points allowed'],['pts_allow_14_20','14–20 points allowed'],['pts_allow_21_27','21–27 points allowed'],['pts_allow_28_34','28–34 points allowed'],['pts_allow_35p','35+ points allowed']]]];
+const scV=()=>S.scoring?.v||null,scName=()=>S.scoring?.name||'PPR';
+const scoreOf=st=>{if(!st)return null;const v=scV();if(!v)return st.pts_ppr!=null?Math.round(st.pts_ppr*100)/100:null;let a=0;for(const k in v)if(st[k])a+=st[k]*v[k];return Math.round(a*100)/100};
+const scLocked=()=>!PRACTICE&&(Object.values(PT).some(d=>d.r1!=null)||Object.values(RD).some(rd=>Object.values(rd.kick||{}).some(t=>t<=Date.now())));
+const scFmt=(v,k,y)=>y?(v[k]?+(1/v[k]).toFixed(2):0):+v[k];
+const scMd=()=>{const v={...SC_BASE,...(scV()||{})};return`## Scoring: ${scName()}\n- Points come from Sleeper's stats, using the league's own scoring below.\n`+
+  SC_ROWS.map(([g,rows])=>{const L=rows.filter(([k])=>v[k]).map(([k,l,y])=>y?`${l} 1 pt per ${scFmt(v,k,1)} yds`:`${l} ${v[k]>0?'+':''}${+v[k]}`);return L.length?`- ${g}: ${L.join(' · ')}`:''}).filter(Boolean).join('\n')+
+  '\n- Points multiply each round: Wild Card 1x, Divisional 2x, Conference Championships 3x, Super Bowl 4x.\n'};
 const banner=t=>{const b=$('banner');b.textContent=t||'';b.style.display=t?'block':'none'};
 const curRound=()=>{let c=1;for(const d of Object.values(PT))for(let r=4;r>c;r--)if(d['r'+r]!=null){c=r;break}return c};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -942,8 +993,13 @@ function head(){
 }
 function stand(){
   const ps=picks();
-  return S.order.map(m=>{const mine=ps.filter(p=>p.m===m),per=[1,2,3,4].map(r=>mine.reduce((s,p)=>s+rp(p.id,r),0));
-    return{m,per,tot:per.reduce((a,b)=>a+b,0),alive:mine.filter(p=>!S.out[p.team]).length,n:mine.length}}).sort((a,b)=>b.tot-a.tot||a.m.localeCompare(b.m));
+  const rows=S.order.map(m=>{const mine=ps.filter(p=>p.m===m),per=[1,2,3,4].map(r=>mine.reduce((s,p)=>s+rp(p.id,r),0));
+    return{m,per,tot:per.reduce((a,b)=>a+b,0),alive:mine.filter(p=>!S.out[p.team]).length,n:mine.length}});
+  // Tiebreakers: 1) Super Bowl points, 2) coin flip (a fixed random order per season, the same for everyone)
+  const q=v=>Math.round(v*100)/100,flip=m=>{let h=2166136261;for(const c of SEASON+'|'+m.toLowerCase())h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+  const st=rows.sort((a,b)=>q(b.tot)-q(a.tot)||q(b.per[3])-q(a.per[3])||flip(b.m)-flip(a.m));
+  if(done())st.forEach((x,i)=>{const y=st[i+1];if(y&&q(x.tot)===q(y.tot)&&!st.some((z,k)=>k<i&&q(z.tot)===q(x.tot)))x.tb=q(x.per[3])!==q(y.per[3])?'Won tiebreaker: Super Bowl points':'Won tiebreaker: coin flip'});
+  return st;
 }
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
 /* ---------- awards & badges ---------- */
@@ -1096,7 +1152,7 @@ function rRost(){
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(o)}</button>`).join('');
   const mine=picks().filter(p=>p.m===roM);let tot=0;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
-    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span></td>${v.map((x,i)=>`<td>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
+    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${esc(p.team)} · ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
   $('ro').innerHTML=`<thead><tr><th>Player</th>${RS.map((r,i)=>`<th>${r} ${i+1}x</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
 }
 function rPts(){
@@ -1114,7 +1170,7 @@ function rPts(){
   patchPts();
 }
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
-function rSetup(){
+function rSetup(){rSc();
   if(!dirty){$('lg-name').value=S.name||'';$('mgrs').value=(S.managers?.length?S.managers:(CFG.members||[])).join('\n');drawMg();selT=[...S.teams];selB=[]}
   const chip=t=>`<button class="chip${selB.includes(t)?' bye':selT.includes(t)?' on':''}" data-tm="${t}">${t}</button>`;
   $('tm-pick').innerHTML=`<div class="conf">AFC</div><div class="chips">${AFC.map(chip).join('')}</div><div class="conf">NFC</div><div class="chips">${NFC.map(chip).join('')}</div>`;
@@ -1126,7 +1182,7 @@ function rSetup(){
 function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(x.m)} <em>${fmt(x.tot)}</em></span>`));
-  else if(M()&&T())it.push(`<span>Draft · <em>${ps.length} of ${total()}</em> picks in${ps.length<total()?` · ${esc(slot(ps.length).mgr)} is up`:''}</span>`);
+  else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(slot(ps.length).mgr)}</em> is on the clock</span>`:'<span>WGMR Playoff Challenge · draft day is coming</span>');
   else it.push('<span>WGMR Playoff Challenge · league setup in progress</span>');
   const lp=ps[ps.length-1];if(lp)it.push(`<span>Latest pick: <b>${esc(lp.player)}</b> ${esc(lp.team)} → ${esc(lp.m)}</span>`);
   const nd=nextDate();if(nd)it.push(`<span>Next up: <b>${esc(nd.label)}</b> · ${new Date(nd.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>`);
@@ -1136,6 +1192,39 @@ function rTicker(){
 function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.querySelectorAll('.page.on .tot[data-v]').forEach(el=>{const v=+el.dataset.v,t0=performance.now();if(!v)return;
     const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(v*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+/* ---------- live points (Sleeper stats + ESPN game status, fetched by each visitor's browser) ---------- */
+const LT=new URLSearchParams(location.search).has('livetest'),EW={1:1,2:2,3:3,4:5},EFX={WSH:'WAS'};
+const lvMgr=(m,r)=>picks().some(p=>p.m===m&&lvOn(r,p.team)&&plays(p.team,r));
+async function lvRound(){
+  if(LT&&PRACTICE)return{r:2,espn:'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',slp:async()=>{const s=await(await fetch('https://api.sleeper.app/v1/state/nfl')).json();return`https://api.sleeper.app/v1/stats/nfl/regular/${s.season}/${s.week}`}};
+  const now=Date.now();let r=0;
+  for(const k of[1,2,3,4]){const ks=Object.values((RD['r'+k]||{}).kick||{});if(ks.some(t=>t-15*6e4<=now&&now-t<8*36e5))r=k}
+  return r?{r,espn:`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=3&week=${EW[r]}`,slp:async()=>`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`}:null}
+async function lvTick(){
+  clearTimeout(lvT);let wait=5*6e4;
+  try{if(!document.hidden){const R=await lvRound();
+    if(R){const e=await(await fetch(R.espn)).json(),st={};
+      for(const ev of e.events||[]){const c=ev.competitions[0];for(const x of c.competitors)st[EFX[x.team.abbreviation]||x.team.abbreviation]=c.status.type.state}
+      const any=Object.values(st).includes('in');
+      if(any||Object.values(st).includes('post')){const d=await(await fetch(await R.slp())).json(),pts={};
+        for(const p of picks()){if(!p.sid||!st[p.team]||st[p.team]==='pre'||!plays(p.team,R.r))continue;pts[p.id]=scoreOf(d[p.sid])??0}
+        LV={r:R.r,pts,st,at:Date.now()};
+        if(!(site==='playoffs'&&view==='points')&&!document.activeElement?.matches?.('input,textarea,select'))render()}
+      if(any)wait=6e4}}}catch(err){console.log('live points:',err.message)}
+  lvT=setTimeout(lvTick,wait)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lvTick()});
+// ?practice&livetest: swap the practice picks for real players so this week's NFL games show up live
+async function lvSeed(){
+  if(!picks().length){setTimeout(lvSeed,1500);return}
+  if(!picks().every(p=>p.sid)){
+    const s=await(await fetch('https://api.sleeper.app/v1/state/nfl')).json();
+    const j=await(await fetch(`https://api.sleeper.com/projections/nfl/${s.season}/${s.week}?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K`)).json();
+    const by={},used={};for(const x of j){if(x.team&&x.player)(by[x.team]=by[x.team]||[]).push(x)}
+    for(const t in by)by[t].sort((a,b)=>(b.stats?.pts_ppr||0)-(a.stats?.pts_ppr||0));
+    for(const p of picks()){const x=(by[p.team]||[]).find(y=>!used[y.player_id]);if(!x)continue;used[x.player_id]=1;const{id,...d}=p;
+      await setDoc(doc(db,'playoffs',SEASON,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id})}
+    toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
+  lvTick()}
 function render(){
   rTicker();
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
@@ -1226,7 +1315,7 @@ async function shrink(file){
 }
 /* ---------- home ---------- */
 const DEFAULT_RULES=`## WGMR Playoff Challenge
-- Every season has 8 to 14 managers.
+- Every season has up to 14 managers.
 - Draft order is drawn at random, and the draft is a snake.
 - Every roster gets exactly one player from each of the 14 playoff teams, kickers and team defenses included.
 - Once a player is drafted, nobody else can take him.
@@ -1241,7 +1330,8 @@ const DEFAULT_RULES=`## WGMR Playoff Challenge
 - The manager with the highest total after the Super Bowl wins the league.
 
 ## Tiebreakers
-- To be decided by the commissioner.`;
+- If two managers finish with the same total, the one who scored more points in the Super Bowl round wins.
+- If they're still tied, it's a coin flip. The site does the flip itself, so it's the same for everyone and nobody has to make the call.`;
 const nextDate=()=>{const now=Date.now(),c=[];
   if(HOME.at&&HOME.at>now)c.push({at:HOME.at,label:HOME.label||'Next big date'});
   const k={};for(const rd of Object.values(RD))for(const[t,at]of Object.entries(rd.kick||{}))if(at>now&&S.teams.includes(t))(k[at]=k[at]||[]).push(t);
@@ -1263,22 +1353,23 @@ function rHome(){
   const L=rows[0],L2=rows[1],rn=lastR>=0?RN[lastR]:'';
   let k='WGMR PLAYOFF CHALLENGE · '+(S.season||SEASON),t,pp,strip;
   if(!set){t='THE LEAGUE IS<br>BEING SET UP';pp='Draft order, teams and rosters land here as soon as the commish locks them in.'}
-  else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n?`${n} of ${total()} picks are in. One player from every playoff team.`:`${M()} managers. ${T()} playoff teams. One player from every team.`}
+  else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n&&n<total()?`${esc(slot(n).mgr)} is on the clock.`:'One player from every playoff team. Most points after the Super Bowl wins.'}
   else if(done()){k='WGMR PLAYOFF CHALLENGE · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
   else if(lastR<0){t='ROSTERS ARE<br>LOCKED IN';pp='Wild Card weekend is next. Every point counts from here.'}
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
-  if(drafted&&lastR>=0){const A=awards(lastR+1),tp=A&&A.find(x=>x.k==='baller'),al=rows.reduce((s,x)=>s+x.alive,0);
-    const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
-    strip=cell2(esc(L.m),'LEADER',fmt(L.tot))+(tp?cell2(esc(tp.w),'BALLER OF THE WEEK',fmt(parseFloat(tp.b))):'')}
-  else strip=cell('MANAGERS',rows.length||'—','IN THE LEAGUE')+cell('TEAMS',T()||'—','IN THE PLAYOFFS')+cell('PICKS',set?`${n}/${total()}`:'—',drafted?'DRAFT DONE':'MADE');
+  // Baller of the Week, then a ticker of every badge earned in the latest round
+  const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
+  {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
+    const its=(A||[]).map(a=>`<button type="button" class="bbd btk" data-bk="${a.k}" data-who="${esc(a.m)}">${hexB(a.k,{size:20})}<b>${BM[a.k].n}</b><span>${esc(a.m)}</span><em>${esc(a.b)}</em></button>`).join('<i class="sep">•</i>');
+    strip=cell2(tp?esc(tp.w):'—','BALLER OF THE WEEK',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
   $('hh-s').innerHTML=strip;
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
-  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
+  const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(x.m).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span${lvMgr(x.m,j+1)?' class="lvs"':''}>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}${x.tb?`<div class="btb">${x.tb}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   $('hgrid').classList.add('one');
   $('hgrid').innerHTML=`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
   <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
@@ -1340,7 +1431,7 @@ function mdLite(t){let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false
     else if(/^[-*] /.test(l)){if(!ul){h+='<ul>';ul=true}h+=`<li>${lk(l.slice(2))}</li>`}
     else if(!l)close();else{close();h+=`<p>${lk(l)}</p>`}}
   close();return h}
-function rRules(){const t=RULES?.text||DEFAULT_RULES;$('ru-body').innerHTML=mdLite(t);
+function rRules(){let t=RULES?.text||DEFAULT_RULES;if(S.scoring)t=t.replace(/## Scoring[\s\S]*?(?=\n## |$)/,scMd());$('ru-body').innerHTML=mdLite(t);
   $('ru-upd').textContent=RULES?.updated?`Last updated ${new Date(RULES.updated).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}`:''}
 /* ---------- in memoriam ---------- */
 const lastYr=y=>{const m=String(y||'').match(/\d{4}/g);return m?+m[m.length-1]:0};
@@ -1358,9 +1449,13 @@ function openRp(m){rpId=m?m.id:null;rpPhoto=m?.photo||null;rpDel=false;
   $('rp-del').hidden=!m;$('rp-del').textContent='Remove from memorial';$('rp-err').textContent='';$('rp').hidden=false;rpPrev();scrollTo(0,0)}
 /* ---------- newsletter ---------- */
 function fmtBody(t){return esc(t).split(/\n\s*\n/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+'</p>').join('')}
+function watchDrafts(){if(!isC||drUnsub)return;drUnsub=onSnapshot(collection(db,'drafts'),s=>{DRAFTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='newsletter')rNews()},()=>{drUnsub=null})}
 function rNews(){
-  if(!POSTS.length){$('posts').innerHTML='<div class="empty">No issues yet. Check back soon.</div>';return}
-  $('posts').innerHTML=POSTS.map(p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="date">${new Date(p.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><div class="body">${fmtBody(p.body)}</div>
+  watchDrafts();
+  const dr=isC?DRAFTS.map(d=>`<article class="post draft"><div class="dr-tag">DRAFT · ONLY YOU CAN SEE THIS${d.by==='robot'?' · WRITTEN BY THE ROBOT':''}</div><h3>${esc(d.title)}</h3><div class="body">${fmtBody(d.body)}</div>
+  <div class="acts"><button class="go" data-dpub="${esc(d.id)}">Publish</button><button data-ded="${esc(d.id)}">Edit first</button><button data-ddel="${esc(d.id)}">${delArm==='d:'+d.id?'Tap again to delete':'Delete'}</button></div></article>`).join(''):'';
+  if(!POSTS.length){$('posts').innerHTML=dr+'<div class="empty">No issues yet. Check back soon.</div>';return}
+  $('posts').innerHTML=dr+POSTS.map(p=>`<article class="post"><h3>${esc(p.title)}</h3><div class="date">${new Date(p.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><div class="body">${fmtBody(p.body)}</div>
   ${isC?`<div class="acts"><button data-ed="${esc(p.id)}">Edit</button><button data-del="${esc(p.id)}">${delArm===p.id?'Tap again to delete':'Delete'}</button></div>`:''}
   <details class="pc-cm"${CMT.some(c=>c.target==='post:'+p.id)?' open':''}><summary>Comments · ${CMT.filter(c=>c.target==='post:'+p.id).length}</summary><div class="cmt-list">${cmtList('post:'+p.id,false)}</div>${cmtForm('post:'+p.id,'Add a comment…')}</details></article>`).join('');
 }
@@ -1462,14 +1557,19 @@ $('bi-seed').addEventListener('click',async()=>{
   const b=writeBatch(db);add.forEach((n,i)=>b.set(doc(db,'members','m'+(Date.now()+i)),{name:n,nick:'',team:'',since:'',titles:'',bio:'',photo:null}));
   if(await w(()=>b.commit()))toast(`Added ${add.length} bio${add.length==1?'':'s'}.`)});
 $('nw-new').addEventListener('click',()=>openNw(null));
-$('nw-cancel').addEventListener('click',()=>{$('nw').hidden=true;editId=null});
+let draftId=null;
+$('nw-cancel').addEventListener('click',()=>{$('nw').hidden=true;editId=null;draftId=null});
 $('nw').addEventListener('submit',async e=>{
   e.preventDefault();const title=$('nw-title').value.trim(),body=$('nw-body').value.trim();
   if(!title||!body){$('nw-err').textContent='Add a title and the issue text.';return}
   const old=POSTS.find(p=>p.id===editId),id=editId||('n'+Date.now());
-  if(await w(()=>setDoc(doc(db,'posts',id),{title,body,at:old?old.at:Date.now(),...(old?{edited:Date.now()}:{})}))){$('nw').hidden=true;editId=null}
+  if(await w(()=>setDoc(doc(db,'posts',id),{title,body,at:old?old.at:Date.now(),...(old?{edited:Date.now()}:{})}))){$('nw').hidden=true;editId=null;if(draftId){const d=draftId;draftId=null;w(()=>deleteDoc(doc(db,'drafts',d)))}}
 });
 $('posts').addEventListener('click',async e=>{
+  const dp=e.target.closest('[data-dpub]'),de=e.target.closest('[data-ded]'),dd=e.target.closest('[data-ddel]');
+  if(dp){const d=DRAFTS.find(x=>x.id===dp.dataset.dpub);if(d&&await w(()=>setDoc(doc(db,'posts','n'+Date.now()),{title:d.title,body:d.body,at:Date.now()}))){await w(()=>deleteDoc(doc(db,'drafts',d.id)));toast('Published to the newsletter.')}return}
+  if(de){const d=DRAFTS.find(x=>x.id===de.dataset.ded);if(d){openNw(null);draftId=d.id;$('nw-title').value=d.title;$('nw-body').value=d.body;$('nw-save').textContent='Publish';scrollTo(0,0)}return}
+  if(dd){const id='d:'+dd.dataset.ddel;if(delArm!==id){delArm=id;rNews();setTimeout(()=>{if(delArm===id){delArm=null;if(site==='newsletter')rNews()}},4000);return}delArm=null;await w(()=>deleteDoc(doc(db,'drafts',dd.dataset.ddel)));return}
   const ed=e.target.closest('[data-ed]'),dl=e.target.closest('[data-del]');
   if(ed){openNw(POSTS.find(p=>p.id===ed.dataset.ed));scrollTo(0,0)}
   if(dl){const id=dl.dataset.del;if(delArm!==id){delArm=id;rNews();setTimeout(()=>{if(delArm===id){delArm=null;if(site==='newsletter')rNews()}},4000);return}
@@ -1537,7 +1637,7 @@ $('pull').addEventListener('click',async()=>{
   const st=await fetchStats(r);$('pull').disabled=false;
   if(!st){msg.className='err';msg.textContent=`Sleeper has no ${RN[r-1]} stats yet (or couldn't be reached). Try again after the games, or type the points in.`;return}
   const todo=picks().filter(p=>plays(p.team,r)),miss=[];let filled=0;const b=writeBatch(db);
-  for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?Math.round(s.pts_ppr*100)/100:null;
+  for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?scoreOf(s):null;
     if(v==null){miss.push(p.player);continue}
     const cur={...(PT[p.id]||{}),['r'+r]:v,['s'+r]:STK(s)};b.set(doc(db,'playoffs',SEASON,'points',p.id),cur);filled++}
   if(filled&&!(await w(()=>b.commit())))return;
@@ -1568,15 +1668,31 @@ $('mg-boxes').addEventListener('input',()=>{dirty=true;syncMg()});
 $('mg-boxes').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.closest('.mgrow').remove();dirty=true;syncMg();drawMg()});
 $('mg-boxes').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('mg-add').click()}});
 $('mg-add').addEventListener('click',()=>{const L=[...document.querySelectorAll('#mg-boxes input')].map(i=>i.value);if(L.length>=14)return;$('mg-boxes').insertAdjacentHTML('beforeend',`<div class="mgrow"><span class="mgn">${L.length+1}</span><input placeholder="Manager name" aria-label="Manager ${L.length+1}" autocomplete="off"><button type="button" class="mgx" data-x="${L.length}" aria-label="Remove manager ${L.length+1}">✕</button></div>`);dirty=true;syncMg();$('mg-boxes').lastElementChild.querySelector('input').focus()});
+var scDirty=false;
+function rSc(){if(scDirty)return;const v={...SC_BASE,...(scV()||{})},lk=scLocked();
+  $('sc-note').innerHTML=lk?`Locked at <b>${esc(scName())}</b> because the playoffs have started.`:`Using <b>${esc(scName())}</b>. Start from a preset, change any number (negatives are fine), then save. Scoring locks at the first kickoff.`;
+  $('sc-pre').innerHTML=Object.entries(SC_PRE).map(([k,[n]])=>`<button type="button" class="chip" data-scp="${k}"${lk?' disabled':''}>${n}</button>`).join('');
+  $('sc-grid').innerHTML=SC_ROWS.map(([g,rows],gi)=>`<details class="scg"${gi<3?' open':''}><summary>${g}</summary>${rows.map(([k,l,y])=>`<label class="scr"><span>${l}${y?' <small>yards per 1 pt</small>':''}</span><input data-sk="${k}"${y?' data-yd':''} inputmode="decimal" value="${scFmt(v,k,y)}"${lk?' disabled':''}></label>`).join('')}</details>`).join('');
+  $('sc-save').hidden=lk;$('sc-err').textContent=''}
+$('sc-grid').addEventListener('input',()=>{scDirty=true});
+$('sc-pre').addEventListener('click',e=>{const b=e.target.closest('[data-scp]');if(!b||scLocked())return;const[n,o]=SC_PRE[b.dataset.scp],v={...SC_BASE,...o};
+  document.querySelectorAll('#sc-grid input[data-sk]').forEach(i=>i.value=scFmt(v,i.dataset.sk,i.hasAttribute('data-yd')));scDirty=true;$('sc-note').innerHTML=`<b>${n}</b> loaded. Press Save scoring to use it.`});
+$('sc-save').addEventListener('click',async()=>{if(scLocked())return;const v={...SC_BASE};let bad='';
+  document.querySelectorAll('#sc-grid input[data-sk]').forEach(i=>{const raw=i.value.trim(),x=raw===''?0:Number(raw);if(!isFinite(x)||Math.abs(x)>1000||(i.hasAttribute('data-yd')&&x<0)){bad=bad||i.closest('label').querySelector('span').firstChild.textContent;return}
+    v[i.dataset.sk]=i.hasAttribute('data-yd')?(x>0?1/x:0):x});
+  if(bad)return $('sc-err').textContent='Check the number for: '+bad;
+  if(!S.managers.length&&!S.teams.length)return $('sc-err').textContent='Save the league setup first, then the scoring.';
+  const ks=Object.keys(SC_BASE),hit=Object.values(SC_PRE).find(([,o])=>ks.every(k=>Math.abs(({...SC_BASE,...o})[k]-v[k])<1e-9)),name=hit?hit[0]:'Custom';
+  if(await w(()=>updateDoc(doc(db,'playoffs',SEASON),{scoring:{name,v,at:Date.now()}}))){scDirty=false;toast(`Scoring saved: ${name}.`);rSc()}});
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
-  if(mg.length<2)return err('Add at least two managers (your league runs 8 to 14).');
-  if(mg.length>14)return err('That is more than 14 managers.');
+  if(mg.length<1)return err('Add at least one manager.');
+  if(mg.length>14)return err('The limit is 14 managers.');
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
-  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{}};
+  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{})};
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON),d))){dirty=false;banner('')}
 });
 $('shuffle').addEventListener('click',async()=>{
@@ -1624,7 +1740,7 @@ function fakeStats(pos){const o={};
   else if(pos==='RB'){o.ryd=Math.round(rr(15,140));o.rtd=rnd(3)===0?1+rnd(2):0;o.rec=rnd(6);o.cyd=Math.round(o.rec*rr(4,10))}
   else if(pos==='WR'||pos==='TE'){o.rec=1+rnd(pos==='WR'?9:7);o.cyd=Math.round(o.rec*rr(8,16));o.ctd=rnd(3)===0?1:0}
   Object.keys(o).forEach(k=>{if(!o[k])delete o[k]});return o}
-const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1((o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6);
+const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1(scoreOf({pass_yd:o.pyd,pass_td:o.ptd,pass_int:o.int,rush_yd:o.ryd,rush_td:o.rtd,rec:o.rec,rec_yd:o.cyd,rec_td:o.ctd,pts_ppr:(o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6}));
 async function simRound(r){const b=writeBatch(db);
   for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',SEASON,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
   await b.commit();const alive=S.teams.filter(t=>!S.out[t]),n={1:6,2:4,3:2,4:1}[r],out={...S.out};shuf(alive).slice(0,n).forEach(t=>out[t]=r);
@@ -1638,7 +1754,7 @@ $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Pra
 route();
 $('auth2').addEventListener('click',()=>$('auth').click());
 const setAuthLabel=t=>{$('auth').textContent=t;$('auth2').textContent=t};
-const commish=on=>{isC=on;document.body.classList.toggle('ro',!isC);route()};
+const commish=on=>{isC=on;if(!on){drUnsub?.();drUnsub=null;DRAFTS=[]}document.body.classList.toggle('ro',!isC);route()};
 if(TEST){
   // Test mode: no Google sign-in; the button switches commissioner tools on and off.
   db={};
@@ -1654,13 +1770,34 @@ if(TEST){
     setTimeout(async()=>{let st={};try{st=JSON.parse(localStorage.getItem('wgmr-practice')||'{}')}catch{}
       if(Object.keys(st).some(k=>k.startsWith('playoffs/')))return;
       $('sim-draft').click();for(let i=0;i<50&&!picks().length;i++)await new Promise(r=>setTimeout(r,100));
-      if(picks().length){await simRound(1);location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
+      if(picks().length){await simRound(1);
+        const st=stand(),A=awards(1)||[],b=A.find(x=>x.k==='baller'),lo=st[st.length-1];
+        await setDoc(doc(db,'drafts',SEASON+'-r1'),{title:`${st[0].m} Owns Wild Card Weekend`,by:'robot',r:1,season:SEASON,at:Date.now(),
+          body:`Wild Card weekend is in the books, and ${st[0].m} walked out of it on top with ${fmt(st[0].tot)} points, ${fmt(st[0].tot-st[1].tot)} clear of ${st[1].m}.\n\n${b?`The headliner was ${b.w}, who put up ${b.b} for ${b.m} and grabbed Baller of the Week.`:''} Meanwhile ${lo.m} brought up the rear with ${fmt(lo.tot)}, which means the Toilet Bowl badge has a new home.\n\nThis is a practice draft so you can see how the robot's recaps look. In the real playoffs it writes one after every round, and nothing goes out until you hit Publish.`});
+        location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
 }else{
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
+  // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
+  let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
+  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
+  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
+  $('sgn-x').addEventListener('click',()=>sg.close());sg.addEventListener('click',e=>{if(e.target===sg)sg.close()});
+  $('sgn-t').addEventListener('click',()=>sgMode(!sgNew));
+  $('sgn-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('sgn-e').value.trim(),pw=$('sgn-p').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');if(pw.length<8)return sgM('Password needs at least 8 characters.');
+    $('sgn-s').disabled=true;sgM(sgNew?'Creating your account…':'Signing in…',1);
+    try{await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Now pick your name.':'Signed in.')}
+    catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}});
+  $('sgn-r').addEventListener('click',async()=>{const em=$('sgn-e').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){sgM('Type your email above, then tap Forgot password.');$('sgn-e').focus();return}
+    try{await sendPasswordResetEmail(auth,em)}catch(err){if(!['auth/user-not-found','auth/invalid-credential'].includes(err.code))return sgM(sgErr(err))}
+    sgM('If that email has an account, a reset link is on its way. Check your spam folder too.',1)});
   $('auth').addEventListener('click',async()=>{
     if(auth.currentUser){await signOut(auth);return}
-    const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    sgMode(false);sg.showModal();
+  });
+  $('sgn-g').addEventListener('click',async()=>{
+    sg.close();const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
     try{await signInWithPopup(auth,p)}
     catch(e){
       if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){try{await signInWithRedirect(auth,p)}catch(e2){banner('Sign-in failed: '+(e2.code||e2.message))}}
@@ -1691,6 +1828,7 @@ if(TEST){
   onSnapshot(collection(db,'playoffs',SEASON,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render()},fail);
   onSnapshot(collection(db,'playoffs',SEASON,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
   onSnapshot(collection(db,'playoffs',SEASON,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
+  if(LT&&PRACTICE)setTimeout(lvSeed,2500);else setTimeout(lvTick,3000);
 }
 </script>
 <script>
