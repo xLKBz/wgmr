@@ -1,0 +1,51 @@
+name: WGMR restore from backup
+
+# Only by hand. Open the backup run you want (Actions > WGMR backup), copy the number at the end
+# of its web address, then run this with that number. It backs up today's data first, so a restore
+# can always be undone the same way.
+on:
+  workflow_dispatch:
+    inputs:
+      backup_run:
+        description: 'Run number of the backup to restore (the long number in its web address)'
+        required: true
+      confirm:
+        description: 'Type RESTORE to really restore. Anything else only checks the backup.'
+        required: false
+        default: 'check only'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --prefix robot --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: wgmr-backup
+          path: restore
+          run-id: ${{ inputs.backup_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      # Safety copy of the data as it is right now, before anything is written
+      - if: inputs.confirm == 'RESTORE'
+        run: node robot/backup.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          NO_STATUS: '1'
+      - if: inputs.confirm == 'RESTORE'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wgmr-backup
+          path: backup/wgmr-backup.bin
+          retention-days: 90
+      - run: node robot/restore.mjs restore/wgmr-backup.bin ${{ inputs.confirm == 'RESTORE' && 'restore' || 'check' }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

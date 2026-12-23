@@ -1,0 +1,27 @@
+name: WGMR Pick 5 lines
+
+on:
+  schedule:
+    # Every day just after 10am Eastern (15:07 UTC), September through January: lock new Pick 5 spreads
+    - cron: '7 15 * 9-12,1 *'
+  workflow_dispatch: {}   # lets you press "Run workflow" by hand
+
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --prefix robot --no-audit --no-fund
+      - run: node robot/p5lines.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SEASON: '2026'
+      # p5lines.mjs records its own health; this catches a crash before it could (like a failed install)
+      - if: failure()
+        run: npm install --prefix robot --no-audit --no-fund && node robot/status.mjs pick5 fail
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

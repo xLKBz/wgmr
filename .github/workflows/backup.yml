@@ -1,0 +1,31 @@
+name: WGMR backup
+
+on:
+  schedule:
+    # Every day at 4:23am Eastern (9:23 UTC), all year
+    - cron: '23 9 * * *'
+  workflow_dispatch: {}   # "Run workflow" makes a backup right now
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --prefix robot --no-audit --no-fund
+      - run: node robot/backup.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # The locked backup file, kept by GitHub for 90 days. Only the robot can open it.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wgmr-backup
+          path: backup/wgmr-backup.bin
+          retention-days: 90
+      - if: failure()
+        run: node robot/status.mjs backup fail
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

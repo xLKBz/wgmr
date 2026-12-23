@@ -1,12 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The commissioners' Google accounts (same as commishEmails in index.html).
-    // Add the co-commissioner's Gmail to this list later.
-    function isC() {
+    // The owner (LKB) is hard-coded. Co-commissioners get Commissioner Tools only: the owner turns
+    // that on or off from Members (roles/<uid>). Neither role can touch the website code itself.
+    function isOwner() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in ["nicholas.lentz1@gmail.com"];
+    }
+    function isC() {
+      return isOwner() || (request.auth != null
+        && exists(/databases/$(database)/documents/roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.c == true);
     }
     function signedIn() { return request.auth != null; }
     function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
@@ -14,30 +19,48 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().status == 'approved';
     }
 
-    // League data: anyone can view, only the commissioners can change it
-    match /site/{id} { allow read: if true; allow write: if isC(); }
-    match /posts/{id} { allow read: if true; allow write: if isC(); }
-    match /alumni/{id} { allow read: if true; allow write: if isC(); }
+    // Co-commissioners only run the fantasy playoff league (playoffs/* and badge history).
+    // Everything else (home page, news, rules, profiles, members, Pick 5) is the owner's alone.
+    match /site/{id} { allow read: if true; allow write: if isOwner(); }
+    match /posts/{id} { allow read: if true; allow write: if isOwner(); }
+    match /alumni/{id} { allow read: if true; allow write: if isOwner(); }
     match /history/{id} { allow read: if true; allow write: if isC(); }
-    // Newsletter drafts the robot writes: only the commissioners can see or change them
-    match /drafts/{id} { allow read, write: if isC(); }
+    // Newsletter drafts the robot writes: only the owner can see or change them
+    match /drafts/{id} { allow read, write: if isOwner(); }
     match /playoffs/{rest=**} { allow read: if true; allow write: if isC(); }
 
     // Member accounts: private (email inside). A friend can claim a name; only a commissioner can approve it.
     match /users/{uid} {
-      allow read: if isC() || (signedIn() && request.auth.uid == uid);
-      allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at']);
-      allow update: if isC() || (signedIn() && request.auth.uid == uid
+      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);
+      // Join one of two ways: ask for approval (pending), or type the league password and get in right away.
+      // The password lives in /secret/join, which only commissioners can read; the name must be claimed in the same write.
+      allow create: if signedIn() && request.auth.uid == uid && (
+        (request.resource.data.status == 'pending'
+          && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at']))
+        || (request.resource.data.status == 'approved'
+          && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at', 'code'])
+          && exists(/databases/$(database)/documents/secret/join)
+          && request.resource.data.code == get(/databases/$(database)/documents/secret/join).data.code
+          && getAfter(/databases/$(database)/documents/claims/$(request.resource.data.name.lower())).data.uid == request.auth.uid));
+      allow update: if isOwner() || (signedIn() && request.auth.uid == uid
         && resource.data.status != 'approved' && request.resource.data.status == 'pending');
-      allow delete: if isC();
+      allow delete: if isOwner();
+    }
+
+    // League password for joining: commissioners only
+    match /secret/{id} { allow read, write: if isOwner(); }
+    // One account per name: a name can be claimed once (by its owner), and only a commissioner can free it
+    match /claims/{key} {
+      allow read: if true;
+      allow create: if isOwner() || (signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'at']));
+      allow update, delete: if isOwner();
     }
 
     // Profiles: commissioners can edit any; an approved member can edit only their own
     match /members/{id} {
       allow read: if true;
-      allow write: if isC();
+      allow write: if isOwner();
       allow create: if approved() && id == request.auth.uid && request.resource.data.name == me().name;
       allow update: if approved() && resource.data.name == me().name && request.resource.data.name == me().name;
     }
@@ -48,7 +71,7 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string && request.resource.data.text.size() <= 500
         && (isC() || (approved() && request.resource.data.name == me().name));
-      allow delete: if isC() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid);
     }
 
     // Reactions on awards and badges (one per person per award)
@@ -57,8 +80,66 @@ service cloud.firestore {
       allow create, update: if (approved() || isC())
         && request.resource.data.uid == request.auth.uid
         && id.matches('.*__' + request.auth.uid);
-      allow delete: if isC() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid);
     }
+
+    // Pick 5: frozen spreads per week. The robot writes them each morning (it skips these rules);
+    // only the owner can write them from the site, as a fallback. Pick 5 is the owner's alone.
+    match /p5lines/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    // Pick 5 picks: one doc per member per week, only your own, at most 5 picks
+    match /p5picks/{id} {
+      allow read: if true;
+      allow create, update: if (approved() || isOwner())
+        && request.resource.data.uid == request.auth.uid
+        && id.matches('.*__' + request.auth.uid)
+        && request.resource.data.picks is list && request.resource.data.picks.size() <= 5
+        && (isOwner() || request.resource.data.name == me().name);
+      allow delete: if isOwner();
+    }
+
+    // Co-commissioners: only the owner can add or remove one
+    match /roles/{uid} {
+      allow read: if isC() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isOwner();
+    }
+
+    // League log: every commissioner change, for transparency. Anyone can read it; nobody can edit
+    // or delete an entry, not even the owner. The robot adds its own entries.
+    match /log/{id} {
+      allow read: if true;
+      allow create: if isC() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['at', 'by', 'uid', 'kind', 'text'])
+        && request.resource.data.text is string && request.resource.data.text.size() <= 400;
+      allow update, delete: if false;
+    }
+
+    // Robot health (last run of each job): commissioners can see it; only the robot writes it
+    match /status/{id} { allow read: if isOwner(); allow write: if false; }
+
+    // Pick 5 picks, one doc per game: p5g/<week key>/<game id or 'tb'>/<uid>.
+    // Your own picks are private until that game kicks off; then everyone can see them.
+    // A pick can only be made or changed before its game's kickoff (kickoff times come from the
+    // robot's locked lines), so nobody can change a pick late.
+    function p5L(key) { return get(/databases/$(database)/documents/p5lines/$(key)).data; }
+    function p5Start(key, g) { return g == 'tb' ? p5L(key).starts[p5L(key).tb] : p5L(key).starts[g]; }
+    match /p5g/{key}/{g}/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || request.time.toMillis() >= p5Start(key, g);
+      allow create, update: if (approved() || isOwner()) && request.auth.uid == uid
+        && request.time.toMillis() < p5Start(key, g)
+        && request.resource.data.keys().hasOnly(['t', 'tb', 'name', 'at'])
+        && (isOwner() || request.resource.data.name == me().name)
+        && (g == 'tb'
+          ? (request.resource.data.tb is int && request.resource.data.tb >= 0 && request.resource.data.tb <= 150)
+          : (request.resource.data.t is string && p5L(key).lines[g] != null));
+      allow delete: if request.auth != null && request.auth.uid == uid && request.time.toMillis() < p5Start(key, g);
+    }
+    // Weekly Pick 5 results, worked out by the robot
+    match /p5res/{id} { allow read: if true; allow write: if false; }
+    // Phones and browsers that asked for reminders: your own only
+    match /push/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
 
     // Beef: one call-out per member per round; only the target can accept
     match /beef/{id} {
@@ -69,12 +150,12 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.to is string
         && request.resource.data.keys().hasOnly(['season', 'r', 'from', 'to', 'uid', 'status', 'at']);
-      allow update: if isC() || (approved()
+      allow update: if isOwner() || (approved()
         && resource.data.to == me().name
         && resource.data.status == 'pending'
         && request.resource.data.status == 'on'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'acceptedAt']));
-      allow delete: if isC() || (signedIn()
+      allow delete: if isOwner() || (signedIn()
         && resource.data.uid == request.auth.uid
         && resource.data.status == 'pending');
     }
