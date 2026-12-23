@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="We Get Mad Respect">
-<meta property="og:description" content="The WGMR Playoff Challenge, newsletter, bios and more.">
+<meta property="og:description" content="Pick 5 against the spread, the WGMR Playoff Challenge, the newsletter and more.">
 <meta property="og:url" content="https://wegetmadrespect.com/">
-<meta property="og:image" content="https://wegetmadrespect.com/og.png">
+<meta property="og:image" content="https://wegetmadrespect.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>We Get Mad Respect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -674,6 +674,7 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 @media(max-width:560px){.lv-in{grid-template-columns:1fr}.lv-col+.lv-col{border-left:0;border-top:1px solid #23262e}}
 @media(prefers-reduced-motion:reduce){.page.on,.bt tbody tr.lead td:first-child,.lv-dot,.lv-box,.bh.lvh{animation:none}}
 /* Pick 5 */
+.p5-inv{min-height:40px;border-radius:999px;padding:0 18px;margin-left:auto}.p5 .news-h{align-items:center}
 .p5-wk{display:flex;align-items:center;gap:8px}.p5-wk b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#fff;min-width:92px;text-align:center}
 .p5-wk button{width:40px;height:40px;border-radius:999px;border:1px solid #2a2d36;background:#12141a;color:#fff;font-size:22px;line-height:1;padding:0}
 .p5-wk button:disabled{opacity:.3}
@@ -757,7 +758,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-pick5">
   <section class="wrap p5">
     <div class="news-h"><div><h2 style="margin-bottom:4px">Pick 5</h2><p class="mut" style="margin:0">Pick 5 teams against the spread each week. A cover is 1 point, a push is 0.</p></div>
-      <div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div></div>
+      <button type="button" class="go p5-inv" data-invite>Invite</button><div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div></div>
     <div id="p5-body"><p class="mut">Loading games&hellip;</p></div>
     <p class="mut p5-foot">Lines lock the first time anyone opens the week, so everyone plays the same numbers. Each pick locks at its game&rsquo;s kickoff, and other players&rsquo; picks stay hidden until then. Most covers wins the week. Tie? Closest guess to the total points in the last game of the week (Monday night) wins. Most covers all season wins the year, with the season&rsquo;s tiebreaker misses added up as the tiebreaker.</p>
   </section>
@@ -957,7 +958,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="card" id="sc-card"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
-  <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
+  <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
   <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
@@ -995,6 +996,7 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirec
    tools, but data is saved only in this browser on this computer. */
 const CONFIGURED=!!window.LEAGUE_CONFIG.firebase.apiKey&&window.LEAGUE_CONFIG.firebase.apiKey!=='PASTE_HERE';
 const PRACTICE=new URLSearchParams(location.search).has('practice');
+const JOIN=new URLSearchParams(location.search).has('join');let joinDone=false;if(JOIN)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
 const TEST=!CONFIGURED||location.protocol==='file:'||PRACTICE;
 const FAKE=(()=>{
   const KEY=PRACTICE?'wgmr-practice':'wgmr-test';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
@@ -1413,6 +1415,13 @@ function render(){
   ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
 }
 let prof=null;
+/* ---------- invites ---------- */
+// The Invite button opens the phone's share menu (Messages, etc.). On a computer it copies the invite instead.
+const INV_URL='https://wegetmadrespect.com/?join#pick5';
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-invite]');if(!b)return;
+  const me=myName()||(isC?whoName():''),text=`You're invited to WGMR · We Get Mad Respect. Pick 5 teams against the spread every week. Tap the link, sign in, and claim your name${me&&me!=='Commish'?` and I'll approve you. – ${me}`:'.'}`;
+  try{if(navigator.share){await navigator.share({title:'Join WGMR',text,url:INV_URL});return}}catch(err){if(err?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+INV_URL);toast('Invite copied. Paste it into a text or group chat.')}catch{toast('Share this link: '+INV_URL)}});
 /* ---------- Pick 5 ---------- */
 let P5L={},P5P=[],P5W=null,P5CUR=null,P5SB={},P5SEL=null,P5TB='',P5SELW=null,p5Timer=null,p5Busy=false;
 const p5Key=w=>`${SEASON}-w${w}`;
@@ -2073,6 +2082,7 @@ if(TEST){
     const ok=!!u&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     setAuthLabel(u?'Sign out':'Sign in');
     commish(ok);meWatch(u,ok);
+    if(JOIN&&!u&&!joinDone){joinDone=true;setTimeout(()=>{if(!auth.currentUser&&!sg.open){sgMode(true);sg.showModal();toast('Welcome to WGMR! Make your account to join the league.')}},700)}
   });
 }
 {
