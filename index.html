@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
-<meta name="description" content="We Get Mad Respect: the WGMR league's home for the newsletter, the WGMR Playoff Challenge, member bios and more.">
+<meta name="description" content="We Get Mad Respect: the WGMR league's home for the newsletter, The Gauntlet (our playoff fantasy league), member bios and more.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="We Get Mad Respect">
-<meta property="og:description" content="Pick 5 against the spread, the WGMR Playoff Challenge, the newsletter and more.">
+<meta property="og:description" content="Pick 5 against the spread, The Gauntlet (our playoff fantasy league), the newsletter and more.">
 <meta property="og:url" content="https://wegetmadrespect.com/">
 <meta property="og:image" content="https://wegetmadrespect.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -813,16 +813,16 @@ body.cmhq section[data-v=setup] .chip.on{background:linear-gradient(90deg,#f5c45
 </style>
 </head>
 <body class="ro">
-<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>WGMR</b></span><span class="sp-n"><b>WE GET MAD RESPECT</b></span></div><div class="sp-sub">PLAYOFF CHALLENGE</div></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>WGMR</b></span><span class="sp-n"><b>WE GET MAD RESPECT</b></span></div><div class="sp-sub">THE GAUNTLET</div></div></div>
 <script>(function(){var s=document.getElementById('splash'),force=/[?&]splash/.test(location.search);try{if(!force&&sessionStorage.getItem('wgmr-sp')){s.remove();return}sessionStorage.setItem('wgmr-sp','1')}catch(e){}
 var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){s.remove()},450)};s.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?900:2000)})();</script>
 
 <header class="site">
   <div class="wrap top">
-    <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
+    <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>THE GAUNTLET</i></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-standings" data-s="playoffs">Playoff League</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-standings" data-s="playoffs">The Gauntlet</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -831,7 +831,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
     <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
-    <div class="bhero"><small id="hh-k">WGMR PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
+    <div class="bhero"><small id="hh-k">THE GAUNTLET</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
     <div class="bstrip" id="hh-s"></div>
     <div class="cd" id="cd"></div>
     <div class="acts cm own" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
@@ -926,7 +926,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
             <div><label for="bi-nick">Nickname</label><input id="bi-nick" autocomplete="off"></div>
             <div><label for="bi-team">Favorite NFL team</label><select id="bi-team"></select></div>
             <div><label for="bi-since">In the league since</label><input id="bi-since" inputmode="numeric" placeholder="2019"></div>
-            <div class="full"><label for="bi-titles">Titles won</label><input id="bi-titles" placeholder="2023 Playoff Challenge champ"></div>
+            <div class="full"><label for="bi-titles">Titles won</label><input id="bi-titles" placeholder="2023 Gauntlet champ"></div>
             <div class="full"><label for="bi-bio">Bio</label><textarea id="bi-bio" style="min-height:140px"></textarea></div>
           </div>
         </div>
@@ -963,7 +963,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-playoffs">
 <div class="band">
   <div class="wrap">
-    <h1 id="lgname">WGMR Playoff Challenge</h1>
+    <h1 id="lgname">The Gauntlet</h1>
     <div id="status">Loading the league…</div>
     <div class="steps" id="steps"></div>
   </div>
@@ -1057,13 +1057,13 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <h2 class="hq-h">Commissioner Tools</h2>
     <p class="hq-sub">League controls. Only commissioners can see this page.</p>
     <div class="hq-stats" id="hq-stats"></div>
-    <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Game modes"><button type="button" data-s="playoffs">Playoff League</button><button type="button" data-s="pick5">Pick 5</button><button type="button" data-s="site">Site</button></div>
+    <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Game modes"><button type="button" data-s="playoffs">The Gauntlet</button><button type="button" data-s="pick5">Pick 5</button><button type="button" data-s="site">Site</button></div>
     <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
   </div>
   <div class="two" id="hq-league" data-hq="league">
     <div class="card">
       <label for="lg-name">League name</label>
-      <input id="lg-name" placeholder="WGMR Playoff Challenge">
+      <input id="lg-name" placeholder="The Gauntlet">
       <p></p>
       <label>Managers (up to 14) <span class="mut" id="mg-count"></span></label>
       <div id="mg-boxes" class="mgb"></div>
@@ -1241,14 +1241,14 @@ async function fetchStats(r){
 
 /* ---------- render ---------- */
 function head(){
-  $('lgname').textContent=S.name||'WGMR Playoff Challenge';
+  $('lgname').textContent=lgName();
   const cr=curRound(),n=picks().length;
   let sr=cr;try{if(cr<4&&rFinal(cr))sr=cr+1}catch{} // once a round is final, the next one is "now"
   $('steps').innerHTML=RN.map((r,i)=>`<div class="step${i+1==sr&&total()&&n>=total()?' on':''}" style="height:${66+i*14}px"><b>${i+1}x</b><span>${r}</span></div>`).join('');
   let s;
   if(!M()||!T())s=isC?'Start in Setup: add managers and playoff teams, then randomize the draft order.':'The commissioner is still setting up the league.';
   else if(n<total()){const x=slot(n);s=`Draft live · pick ${n+1} of ${total()} · ${x.mgr} is on the clock`}
-  else{const top=stand()[0];s=!top?'Draft complete':done()?`${top.m} wins the ${SEASON} WGMR Playoff Challenge with ${fmt(top.tot)} points`:`${top.m} leads with ${fmt(top.tot)} points`}
+  else{const top=stand()[0];s=!top?'Draft complete':done()?`${top.m} wins the ${SEASON} Gauntlet with ${fmt(top.tot)} points`:`${top.m} leads with ${fmt(top.tot)} points`}
   $('status').textContent=s;
 }
 function stand(){
@@ -1356,7 +1356,7 @@ function awards(r){
 function seasonAwards(){
   const rs=[1,2,3,4].filter(r=>awards(r));if(!rs.length)return null;
   const ps=picks(),A=[],fin=done();
-  if(fin){const t=stand()[0];A.push({k:'champ',m:t.m,w:t.m,sub:`${SEASON} WGMR Playoff Challenge champion`,b:`${fmt(t.tot)} pts`,det:`Won the ${SEASON} title with ${fmt(t.tot)} pts`})}
+  if(fin){const t=stand()[0];A.push({k:'champ',m:t.m,w:t.m,sub:`${SEASON} Gauntlet champion`,b:`${fmt(t.tot)} pts`,det:`Won the ${SEASON} title with ${fmt(t.tot)} pts`})}
   const tot=p=>[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0),rw=(p,r)=>+((PT[p.id]||{})['r'+r])||0,best1=p=>Math.max(0,...[1,2,3,4].map(r=>rw(p,r))),SL=(p,r)=>(PT[p.id]||{})['s'+r]||{};
   // Braveheart: top player. Tie: best single-round score.
   for(const mv of tieW(ps.filter(p=>tot(p)>0),[[tot,1],[best1,1]]))
@@ -1403,6 +1403,7 @@ function rStand(){
   <div class="bar"><i style="width:${x.tot/mx*100}%"></i></div>
   <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}</div></div>`).join('');
 }
+const lgName=()=>!S.name||/^(WGMR )?Playoff Challenge$|^The Gauntlet$/i.test(S.name)?'The Gauntlet':S.name;
 function rDraft(){
   const ps=picks(),n=ps.length,m=M(),ok=m&&T()&&n<total();
   $('undo').disabled=!n;if(!undoArm)$('undo').textContent='Undo last pick';
@@ -1528,8 +1529,8 @@ function rSetup(){rSc();rHQ();
 function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(x.m)} <em>${fmt(x.tot)}</em></span>`));
-  else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(slot(ps.length).mgr)}</em> is on the clock</span>`:'<span>WGMR Playoff Challenge · draft day is coming</span>');
-  else it.push('<span>WGMR Playoff Challenge · league setup in progress</span>');
+  else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(slot(ps.length).mgr)}</em> is on the clock</span>`:'<span>The Gauntlet · draft day is coming</span>');
+  else it.push('<span>The Gauntlet · league setup in progress</span>');
   const lp=ps[ps.length-1];if(lp)it.push(`<span>Latest pick: <b>${esc(lp.player)}</b> ${tch(lp.team)} → ${esc(lp.m)}</span>`);
   const nd=nextDate();if(nd)it.push(`<span>Next up: <b>${esc(nd.label)}</b> · ${new Date(nd.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>`);
   if(POSTS[0])it.push(`<span>Newsletter: <b>${esc(POSTS[0].title)}</b></span>`);
@@ -1577,7 +1578,7 @@ function render(){
   rTicker();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-  document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
+  document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
   clearInterval(cdTimer);clearInterval(p5Timer);
@@ -1816,7 +1817,7 @@ async function shrink(file){
   return c.toDataURL('image/jpeg',.82);
 }
 /* ---------- home ---------- */
-const DEFAULT_RULES=`## WGMR Playoff Challenge
+const DEFAULT_RULES=`## The Gauntlet
 - Every season has up to 14 managers.
 - Draft order is drawn at random, and the draft is a snake.
 - Every roster gets exactly one player from each of the 14 playoff teams, kickers and team defenses included.
@@ -1854,10 +1855,10 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;
   const lastR=drafted?Math.max(-1,...rows.map(x=>x.per.reduce((k,v,j)=>v?j:k,-1))):-1;
   const prevRank={};if(lastR>=1){[...rows].map(x=>({m:x.m,t:x.per.slice(0,lastR).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.t-a.t||a.m.localeCompare(b.m)).forEach((x,i)=>prevRank[x.m]=i)}
   const L=rows[0],L2=rows[1],rn=lastR>=0?RN[lastR]:'';
-  let k='WGMR PLAYOFF CHALLENGE · '+(S.season||SEASON),t,pp,strip;
+  let k='THE GAUNTLET · '+(S.season||SEASON),t,pp,strip;
   if(!set){t='THE LEAGUE IS<br>BEING SET UP';pp='Draft order, teams and rosters land here as soon as the commish locks them in.'}
   else if(!drafted){t=n?'THE DRAFT<br>IS LIVE':'DRAFT DAY<br>IS COMING';pp=n&&n<total()?`${esc(slot(n).mgr)} is on the clock.`:'One player from every playoff team. Most points after the Super Bowl wins.'}
-  else if(done()){k='WGMR PLAYOFF CHALLENGE · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
+  else if(done()){k='THE GAUNTLET · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
   else if(lastR<0){t='ROSTERS ARE<br>LOCKED IN';pp='Wild Card weekend is next. Every point counts from here.'}
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
   $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
@@ -2015,7 +2016,7 @@ function meWatch(u,ok){meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUn
   if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
-    if(ME===false&&first&&!ok)openClaim();if(ME&&ME.status==='pending')banner(ok?`Approve yourself as ${ME.name} in Playoff Challenge > Setup > Member accounts.`:`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
+    if(ME===false&&first&&!ok)openClaim();if(ME&&ME.status==='pending')banner(ok?`Approve yourself as ${ME.name} in Commissioner Tools > Site > Members.`:`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts();
     USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
@@ -2301,7 +2302,7 @@ $('sim-setup').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
   for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
   for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
-  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
+  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'The Gauntlet',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
   dirty=false;toast('Practice draft ready. Tap a team, then tap a player to draft him to the manager on the clock.');location.hash='playoffs-draft';
 });
 $('sim-draft').addEventListener('click',async()=>{
@@ -2317,7 +2318,7 @@ $('sim-draft').addEventListener('click',async()=>{
   for(let n=0;n<m*14;n++){const r=Math.floor(n/m),i=n%m,mgr=order[r%2?m-1-i:i];
     const open=teams.filter(t=>!has[mgr].has(t)),t=open[rnd(open.length)],pl=pool[t].splice(rnd(pool[t].length),1)[0];has[mgr].add(t);
     b.set(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n,...(pl.pos!=='DEF'&&pl.pos!=='K'&&Math.random()<.18?{rk:1}:{})})}
-  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams,byes:[],order,out:{}});
+  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'The Gauntlet',managers:[...mgrs],teams,byes:[],order,out:{}});
   await b.commit();dirty=false;toast(`Draft simulated: ${m*14} picks.`);location.hash='playoffs-draft';
 });
 const rr=(a,z)=>a+Math.random()*(z-a),r1=x=>Math.round(x*10)/10;
