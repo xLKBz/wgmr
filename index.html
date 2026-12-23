@@ -684,11 +684,11 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;border-radius:999px;background:#0e1016;border:1px solid #1f222b}.p5-tabs::-webkit-scrollbar{display:none}
 .p5-tabs button{flex:1 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:none;color:#9399ab;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .p5-tabs button.on{background:var(--grad);color:#0b0c10}
-.p5-pane{display:none}.p5-pane.on{display:block;animation:spUp .25s both}
+.p5-pane{display:none}.p5-pane.on{display:block}.p5-pane.in{animation:spUp .25s both}
 .p5-rules{padding:16px 18px}.p5-rules ol{margin:0;padding-left:20px}.p5-rules li{margin:0 0 12px;line-height:1.5;color:#d6d9e0}.p5-rules li b{color:#fff}
 .p5-empty{padding:22px 18px;text-align:center;color:#9399ab}
 #p5sp{position:fixed;inset:0;z-index:1000;background:radial-gradient(60% 45% at 50% 46%,rgba(167,139,250,.22),transparent 70%),radial-gradient(40% 30% at 50% 60%,rgba(52,224,161,.14),transparent 70%),#000;display:grid;place-items:center;cursor:pointer;transition:opacity .45s ease}#p5sp.out{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.p5-pane.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.p5-pane.in{animation:none}}
 .p5-wk{display:flex;align-items:center;gap:8px}.p5-wk b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#fff;min-width:92px;text-align:center}
 .p5-wk button{width:40px;height:40px;border-radius:999px;border:1px solid #2a2d36;background:#12141a;color:#fff;font-size:22px;line-height:1;padding:0}
 .p5-wk button:disabled{opacity:.3}
@@ -1669,7 +1669,7 @@ function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Ke
   const pane=(k,h)=>`<div class="p5-pane${P5TAB===k?' on':''}" data-p="${k}">${h}</div>`;
   $('p5-body').innerHTML=pane('picks',my+gm)+pane('week',lb)+pane('season','<div id="p5-season"><section class="bboard"><div class="bh">SEASON STANDINGS<span>'+SEASON+'</span></div><div class="p5-empty">Season standings show here once the first week is final.</div></section></div>')+pane('rules',rules);
   document.querySelectorAll('#p5-tabs [data-p]').forEach(b=>{const on=b.dataset.p===P5TAB;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});p5Season()}
-$('p5-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;P5TAB=b.dataset.p;document.querySelectorAll('#p5-body .p5-pane').forEach(x=>x.classList.toggle('on',x.dataset.p===P5TAB));document.querySelectorAll('#p5-tabs [data-p]').forEach(x=>{const on=x.dataset.p===P5TAB;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})});
+$('p5-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;P5TAB=b.dataset.p;document.querySelectorAll('#p5-body .p5-pane').forEach(x=>{x.classList.toggle('on',x.dataset.p===P5TAB);x.classList.toggle('in',x.dataset.p===P5TAB)});document.querySelectorAll('#p5-tabs [data-p]').forEach(x=>{const on=x.dataset.p===P5TAB;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})});
 // Pick 5 splash: once per visit, like the home screen's
 function p5Splash(){if(document.getElementById('splash'))return;try{if(sessionStorage.getItem('wgmr-p5sp'))return;sessionStorage.setItem('wgmr-p5sp','1')}catch{}
   const d=document.createElement('div');d.id='p5sp';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>PICK 5</b></span><span class="sp-n"><b>CHALLENGE</b></span></div><div class="sp-sub">'+(P5CUR?'WEEK '+P5CUR+' · ':'')+'AGAINST THE SPREAD</div></div>';
