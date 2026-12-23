@@ -1397,7 +1397,7 @@ $('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b
 const done=()=>T()>1&&S.teams.filter(t=>!S.out[t]).length===1&&Object.values(S.out).includes(4);
 function rStand(){
   const st=stand();
-  if(!st.length){$('lb').innerHTML='<div class="empty">No managers yet.</div>';return}
+  if(!st.length){const ms=(S.managers||[]).filter(Boolean);$('lb').innerHTML=ms.length?`<p class="mut" style="margin:0 0 10px">Points start counting at Wild Card weekend, once the draft is done.</p>`+ms.map(m=>`<div class="row"><div class="rk">–</div><div class="nm">${esc(m)}</div><div class="tot">—</div></div>`).join(''):'<div class="empty">No managers yet.</div>';return}
   const mx=Math.max(1,st[0].tot);
   $('lb').innerHTML=st.map((x,i)=>`<div class="row"><div class="rk">${i+1}</div><div class="nm">${esc(x.m)}${i===0&&done()?' <span class="champ">Champion</span>':''}</div><div class="tot" data-v="${x.tot}">${fmt(x.tot)}</div>
   <div class="bar"><i style="width:${x.tot/mx*100}%"></i></div>
@@ -1461,7 +1461,7 @@ function rPlay(){
     rows.map(x=>`<tr class="${S.out[x.p.team]?'out':''}"><td>${esc(x.p.player)} <span class="mut">${esc(x.p.team)} · ${esc(x.p.pos)}</span></td><td class="mg">${esc(x.p.m)}</td>${x.v.map((y,i)=>`<td>${plays(x.p.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||'<tr><td class="mut" colspan="7">No players drafted yet.</td></tr>'}</tbody>`;
 }
 function rRost(){
-  if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML='<tr><td class="empty">No managers yet.</td></tr>';return}
+  if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML=`<tr><td class="empty">${(S.managers||[]).length?'Rosters fill in as the draft happens.':'No managers yet.'}</td></tr>`;return}
   if(!S.order.includes(roM)){const me=myName();roM=me&&S.order.find(o=>o.toLowerCase()===me.toLowerCase())||S.order[0]}
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(o)}</button>`).join('');
   const mine=picks().filter(p=>p.m===roM).map((p,i)=>[p,i]).sort((a,b)=>(!!S.out[a[0].team]-!!S.out[b[0].team])||a[1]-b[1]).map(x=>x[0]);let tot=0; // players still alive first, knocked-out ones at the bottom
