@@ -705,6 +705,7 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 #half-m{max-height:none!important;padding-bottom:6px}#half-m h3{margin-bottom:6px}
 #mg{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #mg .mc{flex:0 0 150px;margin-bottom:0;padding:8px 10px;scroll-snap-align:start}#mg .mc .nm{font-size:15px}#mg .mc .nm small{font-size:11px}#mg .mc .used{max-height:44px;overflow:hidden}#mg .mc .used span{font-size:10px;padding:1px 4px}
+#tg{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}#tg button{flex:0 0 64px;min-height:44px;font-size:17px;scroll-snap-align:start}#tg button.used{opacity:.22}
 #pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}#pl .pos{grid-column:1/-1}#pl .pc{margin-bottom:0}
 /* Join box on Home for signed-out visitors */
 .join-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px 18px;border-radius:20px;border:2px solid transparent;background:linear-gradient(#0e1016,#0e1016) padding-box,linear-gradient(90deg,#34e0a1,#a78bfa) border-box}
@@ -1330,8 +1331,9 @@ function rMgrs(ps,x){
 }
 function rTeams(ps){
   const left=t=>ps.filter(p=>p.team===t).length;
-  const up=ps.length<total()?slot(ps.length).mgr:null,has=new Set(ps.filter(p=>p.m===up).map(p=>p.team));
+  const up=ps.length<total()?(selM||slot(ps.length).mgr):null,has=new Set(ps.filter(p=>p.m===up).map(p=>p.team));
   if(curTeam&&has.has(curTeam)){curTeam=null;if(typeof rTeam==='function')setTimeout(rTeam,0)}
+  if(up!==rTeams.up){rTeams.up=up;$('tg').scrollLeft=0}
   $('tg').innerHTML=[...S.teams].sort((a,b)=>(has.has(a)-has.has(b))||a.localeCompare(b)).map(t=>`<button class="${t===curTeam?'on':''}${has.has(t)?' used':''}" data-team="${t}" ${has.has(t)?`disabled title="${esc(up)} already has a ${TEAMS[t]} player"`:`title="${TEAMS[t]}: ${left(t)} drafted"`}>${t}</button>`).join('');
 }
 const PO=['QB','RB','WR','TE','K','DEF'];
@@ -1918,7 +1920,7 @@ async function assign(p,m){
   if(mine.some(x=>x.team===p.team))return toast(`${m} already has a ${TEAMS[p.team]} player.`);
   if(takenBy(p))return toast(`${p.name} was already drafted by ${takenBy(p)}.`);
   const exp=slot(n).mgr,d={n,m,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;
-  select(null);selM=null;
+  select(null);selM=null;rTeams(picks());
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),d))){
     CU=CU.filter(c=>c!==p);$('ps').value='';
     toast(`${p.name} to ${m}`+(p.id?'':'. No Sleeper match, so enter his points by hand.'));
@@ -1930,7 +1932,7 @@ $('cu-add').addEventListener('click',()=>{const name=$('cu-name').value.trim();i
   const p={id:null,team:curTeam,pos:$('cu-pos').value,rk:-1,name};CU.push(p);$('cu-name').value='';$('ps').value='';const t=pickTo();if(t)assign(p,t);else select(p)});
 // Tap a manager to highlight him (tap again to go back to whoever is on the clock); tapping a player then drafts him to the highlighted manager
 $('mg').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c||drag)return;if(selP){assign(selP,c.dataset.m);return}
-  const m=c.dataset.m,n=picks().length,up=n<total()?slot(n).mgr:null;selM=(selM===m||m===up)?null:m;rMgrs(picks(),up?slot(n):null);if(selM)toast(`${m} highlighted. Tap a player to draft him to ${m}.`)});
+  const m=c.dataset.m,n=picks().length,up=n<total()?slot(n).mgr:null;selM=(selM===m||m===up)?null:m;rMgrs(picks(),up?slot(n):null);rTeams(picks());if(selM)toast(`${m} highlighted. Tap a player to draft him to ${m}.`)});
 const pickTo=()=>{const n=picks().length;return selM||(n<total()&&M()?slot(n).mgr:null)};
 let drag=null,ghost=null,overEl=null,selM=null;
 const mcAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.mc');
