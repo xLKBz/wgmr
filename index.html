@@ -1397,7 +1397,7 @@ $('aw').addEventListener('click',e=>{const b=e.target.closest('[data-awr]');if(b
 const done=()=>T()>1&&S.teams.filter(t=>!S.out[t]).length===1&&Object.values(S.out).includes(4);
 function rStand(){
   const st=stand();
-  if(!st.length){const ms=(S.managers||[]).filter(Boolean);$('lb').innerHTML=ms.length?`<p class="mut" style="margin:0 0 10px">Points start counting at Wild Card weekend, once the draft is done.</p>`+ms.map(m=>`<div class="row"><div class="rk">–</div><div class="nm">${esc(m)}</div><div class="tot">—</div></div>`).join(''):'<div class="empty">No managers yet.</div>';return}
+  if(!st.length){const ms=(S.managers||[]).filter(Boolean);$('lb').innerHTML=ms.length?`<p class="mut" style="margin:0;padding:12px 16px 6px;font-size:13px">Points start counting at Wild Card weekend, once the draft is done.</p>`+ms.map(m=>`<div class="row"><div class="rk">–</div><div class="nm">${esc(m)}</div><div class="tot">—</div></div>`).join(''):'<div class="empty">No managers yet.</div>';return}
   const mx=Math.max(1,st[0].tot);
   $('lb').innerHTML=st.map((x,i)=>`<div class="row"><div class="rk">${i+1}</div><div class="nm">${esc(x.m)}${i===0&&done()?' <span class="champ">Champion</span>':''}</div><div class="tot" data-v="${x.tot}">${fmt(x.tot)}</div>
   <div class="bar"><i style="width:${x.tot/mx*100}%"></i></div>
