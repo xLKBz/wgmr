@@ -700,6 +700,29 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
 .p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
 @media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
+/* Commish: gold is the commissioner color */
+.hq-tag{display:none}
+body:not(.ro) .hq-tag{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:linear-gradient(90deg,#f5c451,#fb923c);color:#0b0c10;font:800 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;margin-right:8px;box-shadow:0 0 18px rgba(245,196,81,.25);white-space:nowrap}
+@media(max-width:560px){body:not(.ro) .hq-tag{height:26px;padding:0 9px;font-size:11px;margin-right:6px}}
+#pg-playoffs nav a.cm{color:#f5c451}
+body.cmhq #pg-playoffs .band{display:none}
+body.cmhq section[data-v=setup]>h2{display:none}
+.hq-hero{position:relative;overflow:hidden;margin:18px 0 16px;padding:22px 20px 16px;border-radius:24px;border:2px solid transparent;background:linear-gradient(135deg,#19150b,#0e1016 55%,#120f1c) padding-box,linear-gradient(110deg,#f5c451,#fb923c 35%,#a78bfa) border-box;box-shadow:0 0 40px rgba(245,196,81,.12)}
+.hq-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(245,196,81,.045) 0 14px,transparent 14px 28px);pointer-events:none}
+.hq-k{position:relative;display:inline-flex;align-items:center;gap:8px;font:800 12px 'Saira Condensed',sans-serif;letter-spacing:.2em;color:#f5c451}
+.hq-k i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(135deg,#f5c451,#fb923c);color:#0b0c10;font-size:14px}
+.hq-hero .hq-h{position:relative;font:800 clamp(40px,9vw,64px)/.95 'Saira Condensed',sans-serif;text-transform:uppercase;color:#fff;margin:8px 0 4px;padding:0;background:none;border:0}.hq-hero .hq-h::after{display:none}
+.hq-sub{position:relative;color:#cdbf94;margin:0 0 14px;font-size:14px}
+.hq-stats{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hq-st{padding:8px 12px;border-radius:14px;background:rgba(11,12,16,.72);border:1px solid rgba(245,196,81,.25);font-size:12px;color:#9399ab;line-height:1.2}.hq-st b{display:block;font:800 22px 'Saira Condensed',sans-serif;color:#fff}
+.hq-st.warn{border-color:#f5c451;background:rgba(245,196,81,.13)}.hq-st.warn b{color:#f5c451}
+.hq-jump{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.hq-jump::-webkit-scrollbar{display:none}
+.hq-jump button{flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.35);background:rgba(11,12,16,.5);color:#f5e3b0;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.hq-jump button:hover{background:rgba(245,196,81,.14)}
+body.cmhq section[data-v=setup] .card{border:1px solid rgba(245,196,81,.2)!important;border-top:3px solid #f5c451!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(245,196,81,.06),rgba(10,11,14,.84) 150px)!important;scroll-margin-top:90px}
+body.cmhq section[data-v=setup] .two{scroll-margin-top:90px}
+body.cmhq section[data-v=setup] .card h3.cond,body.cmhq section[data-v=setup] .card>label:first-child{color:#f5c451}
+body.cmhq section[data-v=setup] button.go{background:linear-gradient(90deg,#f5c451,#fb923c)!important;border-color:transparent!important;color:#0b0c10!important}
+body.cmhq section[data-v=setup] .chip.on{background:linear-gradient(90deg,#f5c451,#fb923c)!important;border-color:transparent!important;color:#0b0c10!important}
 /* header bars: theme gradient instead of plain white */
 .bh:not(.lvh),.smack .smack-h,#pg-playoffs main>section>h2{background:linear-gradient(90deg,#34e0a1,#7cc7d9 50%,#a78bfa)!important;color:#0b0c10!important}
 .bh:not(.lvh) span,.smack .smack-h *{color:#0b0c10!important}
@@ -720,7 +743,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <header class="site">
   <div class="wrap top">
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
-    <div class="tr"><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
+    <div class="tr"><span class="hq-tag" title="You're signed in as a commissioner">&#9733; COMMISH</span><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
   </div>
   <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
 </header>
@@ -934,7 +957,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <section data-v="setup">
   <h2>Setup</h2>
-  <div class="two">
+  <div class="hq-hero">
+    <div class="hq-k"><i>&#9733;</i>COMMISSIONER</div>
+    <h2 class="hq-h">Commish HQ</h2>
+    <p class="hq-sub">League controls. Only commissioners can see this page.</p>
+    <div class="hq-stats" id="hq-stats"></div>
+    <div class="hq-jump" id="hq-jump"><button type="button" data-j="hq-league">League</button><button type="button" data-j="hq-order">Draft order</button><button type="button" data-j="sc-card">Scoring</button><button type="button" data-j="acct-card">Members</button><button type="button" data-j="hq-hist">Badge history</button><button type="button" data-j="sim" id="hq-j-sim">Practice tools</button></div>
+  </div>
+  <div class="two" id="hq-league">
     <div class="card">
       <label for="lg-name">League name</label>
       <input id="lg-name" placeholder="WGMR Playoff Challenge">
@@ -954,12 +984,12 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </div>
   <div class="err" id="set-err"></div>
   <div class="acts"><button class="go" id="save">Save setup</button><button class="y" id="shuffle">Randomize draft order</button></div>
-  <div class="card"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="hq-order"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
   <div class="card" id="sc-card"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
-  <div class="card"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
+  <div class="card" id="hq-hist"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
     <p class="mut" style="margin:6px 0 0">Only in practice mode. "Set up a practice draft" picks 14 random playoff teams and a random draft order, with made-up players on every team, so you can drag the picks in yourself. "Auto-draft every pick" fills the whole draft for you.</p>
@@ -1337,7 +1367,13 @@ function rPts(){
   patchPts();
 }
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
-function rSetup(){rSc();
+/* ---------- Commish HQ (the Setup page) ---------- */
+function rHQ(){const el=$('hq-stats');if(!el)return;const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
+  const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
+  el.innerHTML=st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');
+  $('hq-j-sim').hidden=$('sim').hidden}
+$('hq-jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)$(b.dataset.j)?.scrollIntoView({behavior:'smooth',block:'start'})});
+function rSetup(){rSc();rHQ();
   if(!dirty){$('lg-name').value=S.name||'';$('mgrs').value=(S.managers?.length?S.managers:(CFG.members||[])).join('\n');drawMg();selT=[...S.teams];selB=[]}
   const chip=t=>`<button class="chip${selB.includes(t)?' bye':selT.includes(t)?' on':''}" data-tm="${t}">${t}</button>`;
   $('tm-pick').innerHTML=`<div class="conf">AFC</div><div class="chips">${AFC.map(chip).join('')}</div><div class="conf">NFC</div><div class="chips">${NFC.map(chip).join('')}</div>`;
@@ -1400,6 +1436,7 @@ function render(){
   {const key=site==='playoffs'&&(view==='rosters'||view==='awards')?view:site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
+  document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
   clearInterval(cdTimer);clearInterval(p5Timer);
   if(site==='pick5'){rP5();p5Timer=setInterval(p5Poll,60000);return}
   if(site==='home'){rHome();cdTimer=setInterval(rCd,1000);return}
