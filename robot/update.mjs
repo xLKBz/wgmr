@@ -20,7 +20,7 @@ const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ry
 const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; if (st.pts_allow != null) o.pa = st.pts_allow; return o; };
 
 async function getJSON(url) {
-  const r = await fetch(url, { headers: { 'user-agent': 'wgmr-robot' } });
+  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', accept: 'application/json' } });
   if (!r.ok) throw new Error(`${url} -> ${r.status}`);
   return r.json();
 }
