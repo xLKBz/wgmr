@@ -54,7 +54,22 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isOwner() || (signedIn() && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'at']));
-      allow update, delete: if isOwner();
+      // A member can set or change their own username (un); it must be reserved in /handles in the same write
+      allow update: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['un', 'unAt'])
+        && request.resource.data.un is string && request.resource.data.un.matches('^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$')
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.un.lower())).data.uid == request.auth.uid);
+      allow delete: if isOwner();
+    }
+    // Usernames: one account per username (lowercase key). Anyone can read; you can only take a free one or release your own.
+    match /handles/{h} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
+        && (resource == null || resource.data.uid == request.auth.uid)
+        && h.matches('^[a-z0-9][a-z0-9_.]{2,15}$')
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'at']);
+      allow delete: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid);
     }
 
     // Profiles: commissioners can edit any; an approved member can edit only their own
@@ -110,7 +125,7 @@ service cloud.firestore {
     // or delete an entry, not even the owner. The robot adds its own entries.
     match /log/{id} {
       allow read: if true;
-      allow create: if isC() && request.resource.data.uid == request.auth.uid
+      allow create: if (isC() || (approved() && request.resource.data.kind == 'name')) && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['at', 'by', 'uid', 'kind', 'text'])
         && request.resource.data.text is string && request.resource.data.text.size() <= 400;
       allow update, delete: if false;

@@ -10,7 +10,18 @@ export const db = admin.firestore();
 // Backups are locked with a key made from the robot's own secret, so only the robot can open them.
 export const backupKey = () => createHash('sha256').update('wgmr-backup:' + (process.env.BACKUP_KEY || SA.private_key)).digest();
 
-export const getJSON = async url => { const r = await fetch(url, { headers: { 'user-agent': 'wgmr-robot' } }); if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r.json(); };
+// ESPN turns away unknown programs, so ask like a normal browser, and try once more before giving up.
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+export const getJSON = async url => {
+  let last;
+  for (const [i, headers] of [{ 'user-agent': UA, accept: 'application/json' }, { accept: 'application/json' }, { 'user-agent': UA }].entries()) {
+    if (i) await new Promise(r => setTimeout(r, 1500));
+    const r = await fetch(url, { headers });
+    if (r.ok) return r.json();
+    last = r.status;
+  }
+  throw new Error(`${url} -> ${last}`);
+};
 
 // Health: the Commissioner Tools Safety tab shows the last run of each job.
 export async function status(job, ok, note = '') {

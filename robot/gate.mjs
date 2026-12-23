@@ -6,7 +6,7 @@ import { appendFileSync } from 'node:fs';
 const out = v => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `go=${v}\n`); console.log('go=' + v); };
 if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') { out(true); process.exit(0); }
 try {
-  const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', { headers: { 'user-agent': 'wgmr-robot' } });
+  const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', accept: 'application/json' } });
   const d = await r.json();
   const now = Date.now(), H = 3600e3;
   const go = d.season?.type === 3 && (d.events || []).some(e => {
