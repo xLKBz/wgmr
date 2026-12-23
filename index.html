@@ -804,7 +804,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" title="Commissioner tools">&#9733;<em> COMMISSIONER TOOLS</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-standings" data-s="playoffs">Playoff League</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -1558,7 +1558,7 @@ async function lvSeed(){
 function render(){
   rTicker();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
-  {const key=site==='playoffs'&&(view==='rosters'||view==='awards')?view:site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
