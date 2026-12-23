@@ -2058,7 +2058,7 @@ async function saveUn(){const me=myName(),m=t=>{const x=$('un-m');if(x)x.textCon
     bt.set(doc(db,'handles',h),{uid:AU.uid,name:me,at});bt.update(doc(db,'claims',ckey(me)),{un,unAt:at});
     bt.set(doc(db,'log',`${at}_${AU.uid.slice(0,8)}_un`),{at,by:me,uid:AU.uid,kind:'name',text:old?`${me} changed their username from ${old} to ${un}.`:`${me} picked the username ${un}.`});
     await bt.commit();$('bdg').close();toast(`You're ${un} now.`)}
-  catch(e){b.disabled=false;m(e.code==='permission-denied'?'That username is taken, or saving isn\'t allowed yet.':'Could not save: '+(e.message||e))}}
+  catch(e){b.disabled=false;m(e.code==='permission-denied'?'Someone already has that username. Try another.':'Could not save: '+(e.message||e))}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-un]'))openUn(false);else if(e.target.id==='un-go')saveUn();else if(e.target.id==='un-later')$('bdg').close()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in'){e.preventDefault();saveUn()}});const ckey=n=>String(n||'').trim().toLowerCase();
 function openClaim(){const L=people().map(m=>m.name);clSel=null;
