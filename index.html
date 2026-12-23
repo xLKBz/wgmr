@@ -810,6 +810,17 @@ body.cmhq section[data-v=setup] .chip.on{background:linear-gradient(90deg,#f5c45
   #pg-playoffs .steps .step{min-height:0!important;height:auto!important;margin-top:0!important;padding:7px 8px!important;border-radius:12px 12px 0 0!important}
   #pg-playoffs .steps .step b{font-size:21px!important}
   #pg-playoffs .steps .step span{font-size:9.5px;letter-spacing:.06em}}
+.gt-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gt-row::-webkit-scrollbar{display:none}
+.gt{flex:0 0 calc(50% - 5px);min-width:148px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:14px 14px 12px;border:1px solid #2a2d36;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(52,224,161,.16),rgba(10,11,14,.2) 65%);transition:border-color .15s}
+.gt-pick5{background:linear-gradient(160deg,rgba(167,139,250,.2),rgba(10,11,14,.2) 65%)}.gt:hover{border-color:#34e0a1}.gt-pick5:hover{border-color:#a78bfa}
+.gt small{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}.gt-pick5 small{color:#a78bfa}
+.gt b{font:800 26px/1 'Saira Condensed',sans-serif;letter-spacing:.02em}.gt>span{font-size:13px;color:#c4c9d4;line-height:1.35;min-height:2.7em}
+.gt em{margin-top:auto;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal}#gt-p5.due{color:#fbbf24}#gt-p5.ok{color:#34e0a1}
+.hn{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;text-decoration:none;color:#fff}.hn b{font:800 20px/1.1 'Saira Condensed',sans-serif}.hn span{font-size:14px;color:#c4c9d4;line-height:1.45}.hn em{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal;color:#a78bfa}
+body.home .smack{margin-bottom:14px}.smack.short .cmt-list>.cmt:nth-child(n+4){display:none}.smack .bmore{width:calc(100% - 24px);background:none;cursor:pointer}
+.hql{width:calc(100% - 32px);max-width:648px;margin:0 auto 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hql a{padding:12px 14px;border:1px solid #2a2d36;border-radius:14px;background:rgba(10,11,14,.75);font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none}.hql a:hover{border-color:#a78bfa}
+.bhero h1{font-size:clamp(36px,10vw,56px)}#pg-playoffs .beef{width:auto;max-width:none;margin:22px 0 0}
 </style>
 </head>
 <body class="ro">
@@ -844,8 +855,8 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     </form>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
-  <section class="beef" id="beef" aria-label="Showdown"></section>
   <section class="wrap smack" id="smack"></section>
+  <nav class="hql" aria-label="More"><a href="#bios">PROFILES ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log">LEAGUE LOG ›</a></nav>
 </div>
 
 <div class="page" id="pg-badges">
@@ -984,6 +995,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <section data-v="standings">
   <h2>Standings</h2>
   <div class="lb" id="lb"></div>
+  <section class="beef" id="beef" aria-label="Showdown"></section>
 </section>
 
 <section data-v="draft">
@@ -1595,6 +1607,7 @@ function render(){
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
   document.querySelectorAll('nav a[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===view)); // only the Playoffs sub-tabs; leaves the top tabs' highlight alone
   ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
+  if(view==='standings')rBeef();
 }
 let prof=null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;if(openSign)openSign(b.dataset.join==='1');else $('auth').click()});
@@ -1612,7 +1625,7 @@ const p5Me=()=>{const n=myName()||(isOwner&&AU?whoName():null);return n&&AU?{uid
 // Picks live one per game: p5g/<week>/<game or 'tb'>/<uid>. The database only lets you read someone
 // else's pick once that game has kicked off, so we listen to whole games that started and only our own
 // pick for games that haven't.
-const p5Soon=()=>{clearTimeout(p5DrawT);p5DrawT=setTimeout(()=>{if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},60)};
+const p5Soon=()=>{clearTimeout(p5DrawT);p5DrawT=setTimeout(()=>{if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw();if(site==='home')hmP5()},60)};
 function p5Watch(w,G){const k=p5Key(w),uid=AU?.uid||null,L=P5L[k];
   if(P5SUBU!==uid){Object.values(P5SUBS).forEach(x=>x.un?.());P5SUBS={};P5D={};P5SUBU=uid}
   const tbId=L?.tb||G[G.length-1]?.id;
@@ -1861,14 +1874,16 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;
   else if(done()){k='THE GAUNTLET · FINAL';t=`${esc(L.m).toUpperCase()} IS YOUR<br>CHAMPION`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''}. Mad respect.`}
   else if(lastR<0){t='ROSTERS ARE<br>LOCKED IN';pp='Wild Card weekend is next. Every point counts from here.'}
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(L.m).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(L2.m)}`:''} after the ${rn} round.`}
-  $('hh-k').textContent=k;$('hh-t').innerHTML=t;$('hh-p').textContent=pp;
+  const meRow=me&&drafted?rows.findIndex(x=>x.m.toLowerCase()===me):-1;
+  const gs=!set?'League setup in progress':!drafted?(n?`Draft is live · ${esc(slot(n).mgr)} is on the clock`:'Draft day is coming'):done()?`${esc(L.m)} is your champion`:lastR<0?'Rosters locked · Wild Card is next':meRow>=0?`You're #${meRow+1} · ${fmt(rows[meRow].tot)} pts`:`${esc(L.m)} leads · ${fmt(L.tot)} pts`;
+  {const nm=myName();$('hh-k').textContent='WGMR · '+(S.season||SEASON)+' SEASON';$('hh-t').innerHTML=nm?`WELCOME BACK,<br>${esc(nm).toUpperCase()}`:'WE GET<br>MAD RESPECT';$('hh-p').textContent=nm?'Pick a game. Talk your trash.':'The home of the WGMR league. Pick a game below.'}
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
   // Jackpot (top player), then a ticker of every badge earned in the latest round
   const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
   {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
     const its=(A||[]).map(a=>`<button type="button" class="bbd btk" data-bk="${a.k}" data-who="${esc(a.m)}">${hexB(a.k,{size:20})}<b>${BM[a.k].n}</b><span>${esc(a.m)}</span><em>${esc(a.b)}</em></button>`).join('<i class="sep">•</i>');
     strip=cell2(tp?esc(tp.w):'—','JACKPOT · TOP PLAYER',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
-  $('hh-s').innerHTML=strip;$('hh-s').style.display=drafted?'':'none';
+  $('hh-s').innerHTML=strip;$('hh-s').style.display='none';
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
@@ -1879,11 +1894,18 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(x.m)}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  $('hgrid').innerHTML=live+`<section class="bboard" aria-label="Standings"><div class="bh">${done()?'FINAL STANDINGS':'STANDINGS'}<span>${drafted?(lastR>=0?'AFTER '+rn.toUpperCase():'BEFORE WILD CARD'):set?'DRAFT IN PROGRESS':'SETTING UP'}</span></div>
-  <table class="bt"><thead><tr><th>RK</th><th>MANAGER · BADGES</th><th>PTS</th><th><span class="sr-only">Move</span></th></tr></thead><tbody>${TR||'<tr><td colspan="5" class="mut">No members yet.</td></tr>'}</tbody></table>
-  <a class="bmore" href="#playoffs">FULL STANDINGS &amp; ROSTERS ›</a></section>`;
-  rBeef();rSmack();
+  const GT=[{k:'playoffs',h:'#playoffs-standings',kk:'PLAYOFF FANTASY',n:'THE GAUNTLET',st:gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
+  const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
+  const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
+  $('hgrid').innerHTML=live+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span>${GT.length>2?'SWIPE FOR MORE ›':''}</span></div><div class="gt-row">${GT.map(g=>`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+news;
+  hmP5();rSmack();
 }
+function hmP5(){const el=$('gt-p5');if(!el)return;
+  if(P5CUR==null){el.textContent='Pick 5 teams against the spread';p5Init().then(()=>{if(site==='home')hmP5()});return}
+  const w=P5CUR,B=P5SB[w];if(!B){el.textContent=`Week ${w} · pick 5 against the spread`;p5Board(w).then(()=>{if(site==='home')hmP5()});return}
+  const me=p5Me();if(!me){el.textContent=`Week ${w} · sign in to play`;el.className='';return}
+  if(B.g.length)p5Watch(w,B.g);const c=(p5Docs(w).find(d=>d.uid===me.uid)?.picks||[]).length,lk=B.g.length&&B.g.every(p5Started);
+  el.textContent=c>=5?`Week ${w} · all 5 picks in ✓`:lk?`Week ${w} · picks are locked`:`Week ${w} · ${c} of 5 picked`;el.className=c>=5?'ok':lk?'':'due'}
 /* ---------- beef ---------- */
 const rHas=r=>Object.values(PT).some(d=>d['r'+r]!=null);
 const rFinal=r=>Object.values(S.out||{}).includes(r)||(r<4?rHas(r+1)||Object.values(S.out||{}).some(v=>v>r):done());
@@ -1982,8 +2004,10 @@ function cmtList(target,newestFirst){const L=CMT.filter(c=>c.target===target).so
   return L.map(c=>`<div class="cmt"><div class="av sm">${esc(initials(c.name||'?'))}</div><div class="cmt-b"><div class="cmt-h"><b>${esc(c.name)}</b><span class="mut">${ago(c.at)}</span>${(AU&&c.uid===AU.uid)||isOwner?`<button class="cmt-x" data-cdel="${esc(c.id)}" aria-label="Delete comment">✕</button>`:''}</div><div class="cmt-t">${esc(c.text)}</div></div></div>`).join('')}
 function cmtForm(target,ph){return canSocial()?`<form class="cmf" data-target="${esc(target)}"><input name="t" maxlength="500" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off"><button class="go">Post</button></form>`
   :AU?`<p class="mut cmt-note">${ME?.status==='pending'?'Waiting on the commish to approve your account.':'Pick your name to join in.'}</p>`:`<p class="mut cmt-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to join the conversation.</p>`}
-function rSmack(){const el=$('smack');if(!el)return;const n=CMT.filter(c=>c.target==='wall').length;
-  el.innerHTML=`<div class="smack-h"><h2>Smack talk</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>`}
+let smAll=false;
+function rSmack(){const el=$('smack');if(!el)return;const n=CMT.filter(c=>c.target==='wall').length;el.classList.toggle('short',!smAll);
+  el.innerHTML=`<div class="smack-h"><h2>Smack talk</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>${n>3?`<button type="button" class="bmore" id="sm-all">${smAll?'SHOW LESS':`SEE ALL ${n} ›`}</button>`:''}`}
+document.addEventListener('click',e=>{if(e.target.closest('#sm-all')){smAll=!smAll;rSmack()}});
 const RXE=['🔥','😂','🤡','💀'];
 function rxBar(target){return"";const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
   return`<div class="rx">${RXE.map(e=>{const n=RX.filter(r=>r.target===target&&r.emoji===e).length;return`<button class="rx-b${mine&&mine.emoji===e?' on':''}" data-rx="${esc(target)}" data-e="${e}" aria-label="React ${e}${n?`, ${n}`:''}">${e}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>`}
@@ -2420,7 +2444,7 @@ if(TEST){
   onSnapshot(collection(db,'alumni'),s=>{RIP=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>lastYr(b.years)-lastYr(a.years)||a.name.localeCompare(b.name));if(site==='memoriam'&&!(document.activeElement?.closest?.('#rp')))rRip()},fail);
   onSnapshot(collection(db,'comments'),s=>{CMT=s.docs.map(x=>({...x.data(),id:x.id}));if(document.activeElement?.closest?.('.cmf'))return;if(site==='home')rSmack();if(site==='newsletter')rNews()},fail);
   onSnapshot(collection(db,'reactions'),s=>{RX=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='playoffs'&&view==='awards')rAwards();if(lastBadge&&$('bdg').open)openBadge(...lastBadge)},fail);
-  onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='home'){rHome()}if(site==='bios')rBios()},fail);
+  onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='playoffs'&&view==='standings')rBeef();if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
   onSnapshot(collection(db,'claims'),s=>{CLAIMS={};s.docs.forEach(x=>CLAIMS[x.id]=x.data().uid)},()=>{});
