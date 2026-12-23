@@ -700,12 +700,6 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
 .p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
 @media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
-/* Draft room: one wide picker, picks go to whoever is on the clock */
-#half-m{display:none}.split{grid-template-columns:minmax(0,1fr)!important}
-#pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}#pl .pos{grid-column:1/-1}#pl .pc{margin-bottom:0;cursor:pointer}
-.dpick{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-2px -2px 10px;padding:10px 12px;border-radius:14px;background:#0e1016;border:2px solid #34e0a1;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.dpick[hidden]{display:none}.dpick b{font:800 20px 'Saira Condensed',sans-serif;color:#fff}.dpick i{font-style:normal;color:#34e0a1;margin:0 4px}.dpick small{margin-left:4px}
-.dpick>div{display:flex;gap:8px}.dpick button{min-height:44px;padding:0 18px;border-radius:999px;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
 /* Join box on Home for signed-out visitors */
 .join-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px 18px;border-radius:20px;border:2px solid transparent;background:linear-gradient(#0e1016,#0e1016) padding-box,linear-gradient(90deg,#34e0a1,#a78bfa) border-box}
 .join-box[hidden]{display:none}.join-box b{display:block;font:800 24px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.join-box span{font-size:14px;color:#c4c9d4}
@@ -921,7 +915,6 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       <div id="mg"></div>
     </div>
     <div class="half">
-      <div class="dpick" id="dpick" hidden><span id="dpick-t"></span><div><button type="button" class="go" id="dpick-go">Draft</button><button type="button" id="dpick-x">Cancel</button></div></div>
       <h3>NFL teams</h3>
       <div class="tgrid" id="tg"></div>
       <div id="tp" hidden>
@@ -1001,7 +994,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="acts" data-hq="league"><button class="go" id="save">Save setup</button></div>
   <div class="card" id="hq-draft" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
     <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize draft order</button></div>
-    <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team, tap the player, then tap Draft. The pick goes to whoever is on the clock. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
+    <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team of the player picked, then drag the player onto the manager. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
   <div class="card" id="hq-order" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
   <div class="card" id="sc-card" data-hq="scoring"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
@@ -1314,7 +1307,7 @@ function rDraft(){
   const x=ok?slot(n):null;
   $('clk-pick').textContent=ok?`Round ${x.round} · pick ${x.pick} · overall ${n+1} of ${total()}`:'Draft complete';
   $('clk-who').textContent=ok?`${x.mgr} is on the clock`:'All picks are in';
-  if(isC){rMgrs(ps,x);rTeams(ps);rTeam();loadPlayers();dpick()}
+  if(isC){rMgrs(ps,x);rTeams(ps);rTeam();loadPlayers()}
   const by={};S.order.forEach(o=>by[o]=ps.filter(p=>p.m===o));
   let h='<thead><tr><th>Rd</th>'+S.order.map(o=>`<th>${esc(o)}</th>`).join('')+'</tr></thead><tbody>';
   for(let r=0;r<T();r++){h+=`<tr><td class="rd">${r+1}</td>`;S.order.forEach(o=>{const p=by[o][r],now=x&&x.mgr===o&&by[o].length===r;
@@ -1908,9 +1901,7 @@ $('posts').addEventListener('click',async e=>{
     delArm=null;await w(()=>deleteDoc(doc(db,'posts',id)))}
 });
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
-function select(p){selP=p;document.body.classList.toggle('selecting',!!p);rTeam();dpick()}
-function dpick(){const n=picks().length,up=n<total()&&M()?slot(n).mgr:null,el=$('dpick');el.hidden=!(selP&&up);if(el.hidden)return;
-  $('dpick-t').innerHTML=`<b>${esc(selP.name)}</b> <small>${tch(selP.team)} ${esc(selP.pos)}</small> <i>&rarr;</i> <b>${esc(up)}</b>`;$('dpick-go').textContent='Draft to '+up}
+function select(p){selP=p;document.body.classList.toggle('selecting',!!p);rTeam();if(p)toast(`Now drag or tap the manager who picked ${p.name}`)}
 async function assign(p,m){
   const ps=picks(),n=ps.length,mine=ps.filter(x=>x.m===m);
   if(n>=total())return toast('The draft is complete.');
@@ -1929,8 +1920,6 @@ $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(
 $('ps').addEventListener('input',rTeam);
 $('cu-add').addEventListener('click',()=>{const name=$('cu-name').value.trim();if(!name||!curTeam)return;
   const p={id:null,team:curTeam,pos:$('cu-pos').value,rk:-1,name};CU.push(p);$('cu-name').value='';$('ps').value='';select(p)});
-$('dpick-go').addEventListener('click',()=>{const n=picks().length;if(selP&&n<total())assign(selP,slot(n).mgr)});
-$('dpick-x').addEventListener('click',()=>select(null));
 $('mg').addEventListener('click',e=>{const c=e.target.closest('.mc');if(c&&selP&&!drag)assign(selP,c.dataset.m)});
 let drag=null,ghost=null,overEl=null;
 const mcAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.mc');
@@ -2052,7 +2041,7 @@ $('sim-setup').addEventListener('click',async()=>{
   for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
   for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
   await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
-  dirty=false;toast('Practice draft ready. Tap a team, tap a player, then tap Draft.');location.hash='playoffs-draft';
+  dirty=false;toast('Practice draft ready. Tap a team, then drag a player onto a manager.');location.hash='playoffs-draft';
 });
 $('sim-draft').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
