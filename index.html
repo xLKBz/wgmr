@@ -2029,7 +2029,7 @@ $('posts').addEventListener('click',async e=>{
 const LOGK={setup:'Setup',draft:'Draft',roster:'Rosters',points:'Points',members:'Members',pick5:'Pick 5',badges:'Badges',news:'News',safety:'Safety'};
 function logIt(kind,text){if(!isC)return;const at=Date.now(),uid=AU?.uid||'test';
   setDoc(doc(db,'log',`${at}_${uid.slice(0,8)}_${Math.random().toString(36).slice(2,6)}`),{at,by:whoName()||'Commish',uid,kind,text:String(text).slice(0,400)}).catch(e=>console.warn('log',e))}
-function rLog(){if(!logUnsub)logUnsub=onSnapshot(collection(db,'log'),s=>{LOG=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='log')rLog()},()=>{logUnsub=null;$('lg-body').innerHTML='<p class="mut">Could not load the log.</p>'});
+function rLog(){if(!db){setTimeout(()=>{if(site==='log')rLog()},300);return}if(!logUnsub)logUnsub=onSnapshot(collection(db,'log'),s=>{LOG=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='log')rLog()},()=>{logUnsub=null;$('lg-body').innerHTML='<p class="mut">Could not load the log.</p>'});
   const ks=[...new Set(LOG.map(e=>e.kind))].filter(k=>LOGK[k]);if(logF!=='all'&&!ks.includes(logF))logF='all';
   $('lg-f').innerHTML=ks.length>1?['all',...ks].map(k=>`<button type="button" data-k="${k}" class="${logF===k?'on':''}">${k==='all'?'Everything':LOGK[k]}</button>`).join(''):'';
   const L=LOG.filter(e=>logF==='all'||e.kind===logF).slice(0,300);let day='';
