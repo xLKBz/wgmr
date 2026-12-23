@@ -703,7 +703,7 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 /* Commish: gold is the commissioner color */
 .hq-tag{display:none}
 body:not(.ro) .hq-tag{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:linear-gradient(90deg,#f5c451,#fb923c);color:#0b0c10;font:800 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;margin-right:8px;box-shadow:0 0 18px rgba(245,196,81,.25);white-space:nowrap}
-@media(max-width:560px){body:not(.ro) .hq-tag{height:26px;padding:0 9px;font-size:11px;margin-right:6px}}
+.hq-tag em{font-style:normal}@media(max-width:560px){body:not(.ro) .hq-tag{height:28px;width:28px;padding:0;justify-content:center;font-size:14px;margin-right:6px}.hq-tag em{display:none}}
 #pg-playoffs nav a.cm{color:#f5c451}
 body.cmhq #pg-playoffs .band{display:none}
 body.cmhq section[data-v=setup]>h2{display:none}
@@ -743,7 +743,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <header class="site">
   <div class="wrap top">
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b><i>PLAYOFF CHALLENGE</i></span></a>
-    <div class="tr"><span class="hq-tag" title="You're signed in as a commissioner">&#9733; COMMISH</span><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
+    <div class="tr"><span class="hq-tag" title="You're signed in as a commissioner">&#9733;<em> COMMISH</em></span><button class="auth" id="auth">Sign in</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button></div>
   </div>
   <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-rosters" data-s="rosters">Rosters</a><a href="#badges" data-s="badges">Badges</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a></div></nav>
 </header>
