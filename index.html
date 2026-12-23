@@ -420,6 +420,15 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .pf-bd .tc-g{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 8px}.pf-bd .tc-b span{font-size:12px}
 a.bio{color:inherit;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}a.bio:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(52,224,161,.4)}
 .bios.one{display:block}#bios-h[hidden]{display:none}.bio .mini{display:flex;gap:4px;flex-wrap:wrap}
+/* Profiles list on phones: compact rows instead of big cards (mobile first) */
+@media(max-width:560px){.bios:not(.one){gap:8px;grid-template-columns:1fr}
+  .bios:not(.one) a.bio{flex-direction:row;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:16px!important}
+  .bios:not(.one) a.bio::after{content:"\203A";flex:none;font-size:26px;line-height:1;color:var(--mut);margin-left:2px}
+  .bios:not(.one) .bio-top{flex:1;gap:12px}
+  .bios:not(.one) .bio .av{width:44px;height:44px;font-size:18px;box-shadow:0 0 0 2px var(--turf)}
+  .bios:not(.one) .bio h3{font-size:19px;line-height:1.15;margin:0}
+  .bios:not(.one) .bio .nick{font-size:13px}.bios:not(.one) .bio .mut{font-size:12.5px!important}
+  .bios:not(.one) .bio .mini{flex-wrap:nowrap;gap:2px;zoom:.62}.bios:not(.one) .bio .mini>:nth-child(n+4){display:none}}
 .you-l{display:flex;gap:18px;margin-top:auto}
 .brand.bug{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;transform:skewX(-12deg);margin-left:6px;transition:filter .2s}
 .brand.bug:hover{filter:brightness(1.12)}
