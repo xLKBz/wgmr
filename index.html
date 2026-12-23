@@ -2077,7 +2077,7 @@ $('bdg').addEventListener('click',async e=>{if(!AU)return;const b=e.target.close
     catch(err){e.target.disabled=false;m(err.code==='permission-denied'?`That didn't work. Check the password with the commish, or ${clSel} may already be claimed.`:'Could not join: '+(err.message||err))}return}
   if(e.target.id==='cl-ask'){if(!clSel)return m('Tap your name first.');
     try{await setDoc(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'pending',at:Date.now()});if(isOwner){await updateDoc(doc(db,'users',AU.uid),{status:'approved'});await setDoc(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at:Date.now()})}$('bdg').close();toast(isC?`You're linked as ${clSel}.`:`Thanks! The commish will approve you as ${clSel}.`)}catch(err){m('Could not save: '+(err.message||err))}}});
-function meWatch(u,ok){meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUnsub?.();rolesUnsub=null;ROLES={};
+function meWatch(u,ok){unAsked=false;meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUnsub?.();rolesUnsub=null;ROLES={};
   if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
