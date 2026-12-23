@@ -2290,7 +2290,10 @@ if(TEST){
           body:`Wild Card weekend is in the books, and ${st[0].m} walked out of it on top with ${fmt(st[0].tot)} points, ${fmt(st[0].tot-st[1].tot)} clear of ${st[1].m}.\n\n${b?`The headliner was ${b.w}, who put up ${b.b} for ${b.m} and hit the Jackpot.`:''} Meanwhile ${lo.m} brought up the rear with ${fmt(lo.tot)}, which means the Flushed badge has a new home.\n\nThis is a practice draft so you can see how the robot's recaps look. In the real playoffs it writes one after every round, and nothing goes out until you hit Publish.`});
         location.hash='home';toast('Sample league loaded: draft done, Wild Card points in.')}},900)}
 }else{
-  const app=initializeApp(CFG.firebase),auth=getAuth(app);FBAPP=app;db=FS.getFirestore(app);
+  // Sign-in runs through our own domain (Netlify passes /__/auth/* on to Firebase), because iPhone browsers block
+  // the cross-site hand-off Google sign-in otherwise uses, and people came back still signed out.
+  const fbc={...CFG.firebase};if(/^(www\.)?wegetmadrespect\.com$|^([a-z0-9-]+--)?wgmr\.netlify\.app$/.test(location.hostname))fbc.authDomain=location.hostname;
+  const app=initializeApp(fbc),auth=getAuth(app);FBAPP=app;db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
   // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
   openSign=n=>{sgMode(!!n);sg.showModal()};

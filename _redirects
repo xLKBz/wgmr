@@ -1,0 +1,2 @@
+# Google sign-in runs through our own domain so iPhone browsers let it finish
+/__/auth/*  https://wgmr-bafc3.firebaseapp.com/__/auth/:splat  200
