@@ -1028,7 +1028,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
     <div class="jpw"><label for="jpw">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
     <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">Friends sign in and pick their name. With the league password they join on their own. Anyone who asks for approval instead shows up here.</p><div id="accts"></div></div>
-  <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
+  <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">This season's badges save to everyone's trophy case on their own once the Super Bowl is final, and update if you fix any points after that.</p><div class="acts"><button type="button" id="arch">Save now</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" data-hq="practice" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
     <p class="mut" style="margin:6px 0 0">Only in practice mode. "Set up a practice draft" picks 14 random playoff teams and a random draft order, with made-up players on every team, so you can drag the picks in yourself. "Auto-draft every pick" fills the whole draft for you.</p>
@@ -1416,6 +1416,7 @@ function rHQ(){const el=$('hq-stats');if(!el)return;if(isC&&!jpUnsub)jpUnsub=onS
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
   el.innerHTML=st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');
   $('hq-j-sim').hidden=$('sim').hidden;
+  {const h=HIST[SEASON],am=$('arch-msg');if(am&&!archBusy)am.textContent=h?.badges?.length?`Saved ${h.badges.length} badges${h.auto?' automatically':''} on ${new Date(h.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:done()?'Saving now…':'Not saved yet. It saves on its own when the Super Bowl is final.'}
   const n=picks().length;$('hq-dstat').innerHTML=!M()?'Add managers in League first.':!T()?'Load the playoff teams in League first.':n>=tot?`<b>Draft complete</b> · ${n} of ${tot} picks`:n?`<b>Draft in progress</b> · ${n} of ${tot} picks · ${esc(S.order[n%M()]||'')} is up`:`<b>Ready to draft</b> · ${tot} picks · ${M()} managers × ${T()} rounds`;
   let t=(location.hash.split('-')[2]||'league');if(t==='practice'&&$('sim').hidden)t='league';
   document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',el.dataset.hq!==t));
@@ -1482,7 +1483,7 @@ async function lvSeed(){
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
-  rTicker();
+  rTicker();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   {const key=site==='playoffs'&&(view==='rosters'||view==='awards')?view:site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?(S.name||'WGMR Playoff Challenge')+' · We Get Mad Respect':'We Get Mad Respect';
@@ -1656,6 +1657,11 @@ document.addEventListener('click',e=>{const p=$('bpop');if(p&&!p.hidden&&!e.targ
 addEventListener('hashchange',()=>{const p=$('bpop');if(p)p.hidden=true});
 $('bdg').addEventListener('click',e=>{if(e.target.id==='bdg'||e.target.closest('#bdg-x')){$('bdg').close();lastBadge=null}});
 $('bdg').addEventListener('close',()=>{lastBadge=null});
+// Badge history saves itself: once the Super Bowl is final, the commish's browser keeps history/<season> in step with the badges
+let archBusy=false;
+async function autoArch(){if(!isC||archBusy||!done())return;const B=seasonBadges();if(!B.length)return;
+  if(JSON.stringify(HIST[SEASON]?.badges||null)===JSON.stringify(B))return;archBusy=true;
+  try{await setDoc(doc(db,'history',SEASON),{badges:B,at:Date.now(),auto:true});const m=$('arch-msg');if(m)m.textContent=`Saved ${B.length} badges for the ${SEASON} season automatically.`}catch(e){console.warn('badge history',e)}finally{archBusy=false}}
 $('arch').addEventListener('click',async()=>{const B=seasonBadges(),m=$('arch-msg');if(!B.length){m.textContent='No badges to save yet.';return}
   if(await w(()=>setDoc(doc(db,'history',SEASON),{badges:B,at:Date.now()})))m.textContent=`Saved ${B.length} badges for the ${SEASON} season.`});
 function biPrev(){$('bi-prev').outerHTML=avatar({name:$('bi-name').value||'?',photo:biPhoto},'big').replace('class="av big"','class="av big" id="bi-prev"')}
