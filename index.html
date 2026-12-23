@@ -700,6 +700,10 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
 .p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
 @media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
+/* Draft room: managers across the top, teams and players full width below */
+.split{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+#half-m{max-height:none!important}#mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}#mg .mc{margin-bottom:0}
+#pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}#pl .pos{grid-column:1/-1}#pl .pc{margin-bottom:0}
 /* Join box on Home for signed-out visitors */
 .join-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px 18px;border-radius:20px;border:2px solid transparent;background:linear-gradient(#0e1016,#0e1016) padding-box,linear-gradient(90deg,#34e0a1,#a78bfa) border-box}
 .join-box[hidden]{display:none}.join-box b{display:block;font:800 24px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.join-box span{font-size:14px;color:#c4c9d4}
