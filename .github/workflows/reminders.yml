@@ -1,0 +1,26 @@
+name: WGMR reminders
+
+on:
+  schedule:
+    # Every hour, noon to 10pm Eastern (17:00-03:00 UTC), September through January
+    - cron: '41 0-3,17-23 * 9-12,1 *'
+  workflow_dispatch: {}
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --prefix robot --no-audit --no-fund
+      - run: node robot/reminders.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SEASON: '2026'
+      - if: failure()
+        run: node robot/status.mjs reminders fail
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

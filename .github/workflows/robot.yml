@@ -31,3 +31,12 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SEASON: '2026'
+      # Health for the Safety tab in Commissioner Tools
+      - if: steps.gate.outputs.go == 'true' && success()
+        run: node robot/status.mjs robot ok
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - if: failure()
+        run: npm install --prefix robot --no-audit --no-fund && node robot/status.mjs robot fail
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

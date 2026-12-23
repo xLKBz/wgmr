@@ -20,3 +20,8 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           SEASON: '2026'
+      # p5lines.mjs records its own health; this catches a crash before it could (like a failed install)
+      - if: failure()
+        run: npm install --prefix robot --no-audit --no-fund && node robot/status.mjs pick5 fail
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
