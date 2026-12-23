@@ -2,8 +2,13 @@ name: WGMR robot
 
 on:
   schedule:
-    # Every 5 minutes, 11am to 1am Eastern, January and February (times are UTC)
-    - cron: '*/5 0-6,15-23 * 1,2 *'
+    # Every 10 minutes on playoff game days only (times are UTC; 16:00 UTC = 11am Eastern).
+    # January: Saturday, Sunday and Monday, 11am Eastern until 1am the next night.
+    - cron: '*/10 16-23 * 1 0,1,6'
+    - cron: '*/10 0-5 * 1 0,1,2'
+    # February: Super Bowl Sunday.
+    - cron: '*/10 16-23 * 2 0'
+    - cron: '*/10 0-5 * 2 1'
   workflow_dispatch: {}   # lets you press "Run workflow" by hand to test
 
 jobs:
@@ -11,12 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - run: npm install --prefix robot --no-audit --no-fund
-      - run: node robot/update.mjs
+          node-version: 22
+      # Quits early (in seconds) when no playoff game is on, about to start, or just ended
+      - id: gate
+        run: node robot/gate.mjs
+      - if: steps.gate.outputs.go == 'true'
+        run: npm install --prefix robot --no-audit --no-fund
+      - if: steps.gate.outputs.go == 'true'
+        run: node robot/update.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
