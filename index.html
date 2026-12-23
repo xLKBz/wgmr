@@ -707,6 +707,9 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 #mg .mc{flex:0 0 150px;margin-bottom:0;padding:8px 10px;scroll-snap-align:start}#mg .mc .nm{font-size:15px}#mg .mc .nm small{font-size:11px}#mg .mc .used{max-height:44px;overflow:hidden}#mg .mc .used span{font-size:10px;padding:1px 4px}
 #tg{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch}#tg button{flex:0 0 64px;min-height:44px;font-size:17px;scroll-snap-align:start}#tg button.used{opacity:.22}
 #pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}#pl .pos{grid-column:1/-1}#pl .pc{margin-bottom:0}
+/* League password */
+.jpw{margin:12px 0 14px;padding:12px;border-radius:14px;background:rgba(245,196,81,.06);border:1px solid rgba(245,196,81,.25)}.jpw label{display:block;margin:0 0 6px;color:#f5c451;font-weight:700}
+.jpw-r{display:flex;gap:8px}.jpw-r input{flex:1;min-width:0}.claim button.on{background:var(--turf);color:#0b0c10;border-color:var(--turf)}.claim button small{font-size:11px;opacity:.7}.claim button:disabled{opacity:.35}
 /* After the draft: roster review */
 .drev,.drep{margin:0 0 14px}.drev[hidden],.drep[hidden]{display:none}
 .drev-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;border:2px solid transparent;background:linear-gradient(#0e1016,#0e1016) padding-box,linear-gradient(90deg,#34e0a1,#a78bfa) border-box;margin-bottom:12px}
@@ -1022,7 +1025,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="card" id="sc-card" data-hq="scoring"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
-  <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
+  <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
+    <div class="jpw"><label for="jpw">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
+    <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">Friends sign in with Google and pick their name. Approve them here so they can edit their profile, post smack talk and react.</p><div id="accts"></div></div>
   <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">After the Super Bowl, save this season's badges so they stay in everyone's trophy case next year.</p><div class="acts"><button type="button" id="arch">Save this season's badges</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="sim" data-hq="practice" hidden>
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
@@ -1405,7 +1410,9 @@ function rPts(){
 }
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
 /* ---------- Commish HQ (the Setup page) ---------- */
-function rHQ(){const el=$('hq-stats');if(!el)return;const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
+let JP=null,jpUnsub=null;
+function jpNote(){$('jpw-m').textContent=JP?'On: anyone who picks a name and types this password joins right away. Your Invite text includes it.':'Off: no password set, so you approve each new member below. Set one so your guys can join on their own (4 characters or more).'}
+function rHQ(){const el=$('hq-stats');if(!el)return;if(isC&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';if(document.activeElement?.id!=='jpw')$('jpw').value=JP;jpNote()},()=>{jpUnsub=null});jpNote();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
   el.innerHTML=st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');
   $('hq-j-sim').hidden=$('sim').hidden;
@@ -1413,6 +1420,8 @@ function rHQ(){const el=$('hq-stats');if(!el)return;const pend=(USERS||[]).filte
   let t=(location.hash.split('-')[2]||'league');if(t==='practice'&&$('sim').hidden)t='league';
   document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',el.dataset.hq!==t));
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+$('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim();if(v&&v.length<4)return toast('Make the password at least 4 characters.');
+  if(await w(()=>v?setDoc(doc(db,'secret','join'),{code:v,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))toast(v?'League password saved. New members can now join on their own.':'League password removed. New members need your approval.')});
 $('hq-jump').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+b.dataset.t)}catch{}rHQ()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 function rSetup(){rSc();rHQ();
@@ -1499,7 +1508,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if
 // The Invite button opens the phone's share menu (Messages, etc.). On a computer it copies the invite instead.
 const INV_URL='https://wegetmadrespect.com/?join#pick5';
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-invite]');if(!b)return;
-  const me=myName()||(isC?whoName():''),text=`You're invited to WGMR · We Get Mad Respect. Pick 5 teams against the spread every week. Tap the link, sign in, and claim your name${me&&me!=='Commish'?` and I'll approve you. – ${me}`:'.'}`;
+  const me=myName()||(isC?whoName():''),text=`You're invited to WGMR · We Get Mad Respect. Pick 5 teams against the spread every week. Tap the link, sign in, and claim your name${isC&&JP?`. League password: ${JP}`:''}${me&&me!=='Commish'?`${isC&&JP?'':` and I'll approve you`}. – ${me}`:'.'}`;
   try{if(navigator.share){await navigator.share({title:'Join WGMR',text,url:INV_URL});return}}catch(err){if(err?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+INV_URL);toast('Invite copied. Paste it into a text or group chat.')}catch{toast('Share this link: '+INV_URL)}});
 /* ---------- Pick 5 ---------- */
@@ -1838,22 +1847,34 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-rx]');if(r
   if(e.target.closest('[data-signin]'))$('auth').click()});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.cmf');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;
   if(await mw(()=>setDoc(doc(db,'comments','c'+Date.now()+Math.random().toString(36).slice(2,6)),{uid:AU.uid,name:whoName(),target:f.dataset.target,text:t.slice(0,500),at:Date.now()})))f.t.value=''});
-function openClaim(){const L=people().map(m=>m.name);
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Welcome to WGMR</h3><p class="mut" style="margin:0 0 16px">Which one are you? The commish approves it once, then you can edit your profile, post smack talk and react.</p>
-  <div class="claim">${L.map(n=>`<button type="button" data-claim="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+let CLAIMS={},clSel=null;const ckey=n=>String(n||'').trim().toLowerCase();
+function openClaim(){const L=people().map(m=>m.name);clSel=null;
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Welcome to WGMR</h3><p class="mut" style="margin:0 0 16px">Tap your name, then enter the league password from the commish.</p>
+  <div class="claim">${L.map(n=>{const t=CLAIMS[ckey(n)]&&CLAIMS[ckey(n)]!==AU?.uid;return`<button type="button" data-claim="${esc(n)}"${t?' disabled title="Already claimed"':''}>${esc(n)}${t?' <small>taken</small>':''}</button>`}).join('')}</div>
+  <label for="cl-pw" style="display:block;margin:16px 0 6px">League password</label><input id="cl-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+  <p class="sgn-msg" id="cl-m" role="status" aria-live="polite"></p>
+  <button type="button" class="go" id="cl-go" style="width:100%;min-height:46px">Join the league</button>
+  <button type="button" class="linkbtn" id="cl-ask" style="margin-top:10px">No password? Ask the commish to approve you</button>`;
   if(!$('bdg').open)$('bdg').showModal()}
-$('bdg').addEventListener('click',async e=>{const b=e.target.closest('[data-claim]');if(!b||!AU)return;
-  try{await setDoc(doc(db,'users',AU.uid),{name:b.dataset.claim,email:AU.email||'',status:'pending',at:Date.now()});if(isC)await updateDoc(doc(db,'users',AU.uid),{status:'approved'});$('bdg').close();toast(isC?`You're linked as ${b.dataset.claim}.`:`Thanks! The commish will approve you as ${b.dataset.claim}.`)}catch(err){banner('Could not save: '+(err.message||err))}});
+$('bdg').addEventListener('click',async e=>{if(!AU)return;const b=e.target.closest('[data-claim]'),m=t=>{const x=$('cl-m');if(x)x.textContent=t};
+  if(b){clSel=b.dataset.claim;document.querySelectorAll('#bdg [data-claim]').forEach(x=>x.classList.toggle('on',x===b));m('');$('cl-pw')?.focus();return}
+  if(e.target.id==='cl-go'){if(!clSel)return m('Tap your name first.');const pw=($('cl-pw').value||'').trim();if(!pw)return m('Enter the league password, or ask the commish below.');
+    e.target.disabled=true;const at=Date.now();
+    try{const bt=writeBatch(db);bt.set(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'approved',at,code:pw});bt.set(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at});await bt.commit();$('bdg').close();toast(`You're in! Welcome to WGMR, ${clSel}.`)}
+    catch(err){e.target.disabled=false;m(err.code==='permission-denied'?`That didn't work. Check the password with the commish, or ${clSel} may already be claimed.`:'Could not join: '+(err.message||err))}return}
+  if(e.target.id==='cl-ask'){if(!clSel)return m('Tap your name first.');
+    try{await setDoc(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'pending',at:Date.now()});if(isC){await updateDoc(doc(db,'users',AU.uid),{status:'approved'});await setDoc(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at:Date.now()})}$('bdg').close();toast(isC?`You're linked as ${clSel}.`:`Thanks! The commish will approve you as ${clSel}.`)}catch(err){m('Could not save: '+(err.message||err))}}});
 function meWatch(u,ok){meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;AU=u?{uid:u.uid,email:u.email}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
     if(ME===false&&first&&!ok)openClaim();if(ME&&ME.status==='pending')banner(ok?`Approve yourself as ${ME.name} in Playoff Challenge > Setup > Member accounts.`:`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved')banner('');render()},()=>{});
-  if(ok)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts()},()=>{})}
+  if(ok)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts();
+    USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
   el.innerHTML=(AU&&!ME?`<div class="acct"><div><b>Your account isn't linked to a team yet.</b></div><button class="go" data-linkme>Link my account to my team</button></div>`:'')+(USERS.length?USERS.map(u=>`<div class="acct"><div><b>${esc(u.name)}</b> <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':'Waiting'}</span>${u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}<button data-unappr="${esc(u.uid)}">Remove</button></div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>')}
 $('accts').addEventListener('click',async e=>{if(e.target.closest('[data-linkme]')){openClaim();return}const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]');
-  if(a)await w(()=>updateDoc(doc(db,'users',a.dataset.appr),{status:'approved'}));
-  if(r)await w(()=>deleteDoc(doc(db,'users',r.dataset.unappr)))});
+  if(a){const u=USERS.find(x=>x.uid===a.dataset.appr);await w(async()=>{await updateDoc(doc(db,'users',a.dataset.appr),{status:'approved'});if(u&&!CLAIMS[ckey(u.name)])await setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()})})}
+  if(r){const u=USERS.find(x=>x.uid===r.dataset.unappr);await w(async()=>{await deleteDoc(doc(db,'users',r.dataset.unappr));if(u&&CLAIMS[ckey(u.name)]===u.uid)await deleteDoc(doc(db,'claims',ckey(u.name)))})}});
 
 /* ---------- events ---------- */
 $('menu').addEventListener('click',()=>{const o=$('mainnav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
@@ -2208,6 +2229,7 @@ if(TEST){
   onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='home'){rHome()}if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
+  onSnapshot(collection(db,'claims'),s=>{CLAIMS={};s.docs.forEach(x=>CLAIMS[x.id]=x.data().uid)},()=>{});
   onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'p5picks'),s=>{P5P=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
