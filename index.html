@@ -549,7 +549,7 @@ body.home .cd{justify-content:flex-start;padding:0 16px}body.home .hero .acts{ju
 .hgrid.one{max-width:680px;padding:6px 16px 0}
 .bh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;color:#000;font:800 16px 'Saira Condensed',sans-serif;letter-spacing:.06em}.bh span{font-size:12px;color:#555;letter-spacing:.08em}
 .bboard{background:rgba(10,11,14,.75);margin-top:12px}
-.bt{width:100%;border-collapse:collapse;font-size:13px}
+.bt{width:100%;border-collapse:collapse;font-size:13px}.bbds:empty{display:none}
 .bt th{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#8a90a0;text-align:left;padding:9px 6px;border-bottom:1px solid #2a2d36}.bt th:nth-child(3){text-align:right}
 .bt td{padding:10px 6px;border-bottom:1px solid #1d2027;vertical-align:middle}.bt tr.lead td{background:rgba(52,224,161,.08)}.bt tr.me td{background:rgba(167,139,250,.11)}
 .brk{font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0;width:30px;text-align:center}.bt tr.lead .brk{color:#34e0a1}
@@ -1859,8 +1859,8 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;
   {const A=drafted&&lastR>=0?awards(lastR+1):null,tp=A&&A.find(x=>x.k==='baller'),has=drafted&&lastR>=0;
     const its=(A||[]).map(a=>`<button type="button" class="bbd btk" data-bk="${a.k}" data-who="${esc(a.m)}">${hexB(a.k,{size:20})}<b>${BM[a.k].n}</b><span>${esc(a.m)}</span><em>${esc(a.b)}</em></button>`).join('<i class="sep">•</i>');
     strip=cell2(tp?esc(tp.w):'—','JACKPOT · TOP PLAYER',tp?fmt(parseFloat(tp.b)):'—')+`<div class="bbt"><small>${has?`${RN[lastR].toUpperCase()} BADGES`:'BADGES THIS WEEK'}</small><div class="bbt-w">${its?`<div class="bbt-t">${its}<i class="sep">•</i>${its}<i class="sep">•</i></div>`:'<div class="bbt-e">Badges earned each round scroll by here.</div>'}</div></div>`}
-  $('hh-s').innerHTML=strip;
-  const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'<span class="bnone">No badges yet</span>';
+  $('hh-s').innerHTML=strip;$('hh-s').style.display=drafted?'':'none';
+  const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
   const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
