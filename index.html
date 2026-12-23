@@ -700,6 +700,12 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
 .p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
 @media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
+/* Join box on Home for signed-out visitors */
+.join-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px 18px;border-radius:20px;border:2px solid transparent;background:linear-gradient(#0e1016,#0e1016) padding-box,linear-gradient(90deg,#34e0a1,#a78bfa) border-box}
+.join-box[hidden]{display:none}.join-box b{display:block;font:800 24px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}.join-box span{font-size:14px;color:#c4c9d4}
+.join-btns{display:flex;gap:10px;flex-wrap:wrap}.join-btns button{min-height:46px;padding:0 22px;border-radius:999px;font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.join-si{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+@media(max-width:560px){.join-btns{width:100%}.join-btns button{flex:1}}
 /* Commish: gold is the commissioner color */
 .hq-tag{display:none}
 body:not(.ro) .hq-tag{text-decoration:none;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:linear-gradient(90deg,#f5c451,#fb923c);color:#0b0c10;font:800 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;margin-right:8px;box-shadow:0 0 18px rgba(245,196,81,.25);white-space:nowrap}
@@ -753,6 +759,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
+    <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play Pick 5, post smack talk and claim your profile.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <div class="bhero"><small id="hh-k">WGMR PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
     <div class="bstrip" id="hh-s"></div>
     <div class="cd" id="cd"></div>
@@ -1452,6 +1459,7 @@ function render(){
   ({standings:rStand,draft:rDraft,rosters:rRost,players:rPlay,points:rPts,setup:rSetup,awards:rAwards})[view]();
 }
 let prof=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;if(openSign)openSign(b.dataset.join==='1');else $('auth').click()});
 /* ---------- invites ---------- */
 // The Invite button opens the phone's share menu (Messages, etc.). On a computer it copies the invite instead.
 const INV_URL='https://wegetmadrespect.com/?join#pick5';
@@ -1646,7 +1654,8 @@ function rCd(){
   let d=Math.max(0,n.at-Date.now());const u=[['days',864e5],['hours',36e5],['min',6e4],['sec',1e3]].map(([l,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return[l,v]});
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
-function rHome(){
+let SIGNED=null,openSign=null;
+function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;
   rCd();
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
@@ -2088,6 +2097,7 @@ if(TEST){
   const app=initializeApp(CFG.firebase),auth=getAuth(app);db=FS.getFirestore(app);
   getRedirectResult(auth).catch(e=>banner('Sign-in failed: '+(e.code||e.message||e)));
   // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
+  openSign=n=>{sgMode(!!n);sg.showModal()};
   let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
   const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
   const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
@@ -2115,7 +2125,7 @@ if(TEST){
       else if(e.code!=='auth/popup-closed-by-user')banner('Sign-in failed: '+(e.code||e.message||e));
     }
   });
-  onAuthStateChanged(auth,u=>{
+  onAuthStateChanged(auth,u=>{SIGNED=!!u;
     const ok=!!u&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     setAuthLabel(u?'Sign out':'Sign in');
     commish(ok);meWatch(u,ok);
