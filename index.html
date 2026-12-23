@@ -674,20 +674,34 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 @media(max-width:560px){.lv-in{grid-template-columns:1fr}.lv-col+.lv-col{border-left:0;border-top:1px solid #23262e}}
 @media(prefers-reduced-motion:reduce){.page.on,.bt tbody tr.lead td:first-child,.lv-dot,.lv-box,.bh.lvh{animation:none}}
 /* Pick 5 */
-.p5-inv{min-height:40px;border-radius:999px;padding:0 18px;margin-left:auto}.p5 .news-h{align-items:center}
+.p5-inv{min-height:40px;border-radius:999px;padding:0 20px}
+/* Pick 5 page: header, sub-tabs, roomier cards */
+.p5-hero{position:relative;text-align:center;padding:26px 16px 22px;margin:6px 0 16px;border-radius:22px;border:1px solid rgba(167,139,250,.28);background:radial-gradient(70% 90% at 50% 0%,rgba(167,139,250,.22),transparent 70%),radial-gradient(60% 80% at 50% 100%,rgba(52,224,161,.12),transparent 70%),#0e1016;overflow:hidden}
+.p5-k{font:800 12px 'Saira Condensed',sans-serif;letter-spacing:.32em;color:#34e0a1}
+.p5-h{margin:2px 0 6px;font:800 clamp(48px,13vw,76px)/1 'Saira Condensed',sans-serif;letter-spacing:.02em;color:#fff}.p5-h b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p5-sub{margin:0 auto 16px;max-width:420px;color:#c4c9d4;font-size:15px}
+.p5-bar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.p5-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;border-radius:999px;background:#0e1016;border:1px solid #1f222b}.p5-tabs::-webkit-scrollbar{display:none}
+.p5-tabs button{flex:1 0 auto;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:#9399ab;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.p5-tabs button.on{background:var(--grad);color:#0b0c10}
+.p5-pane{display:none}.p5-pane.on{display:block;animation:spUp .25s both}
+.p5-rules{padding:16px 18px}.p5-rules ol{margin:0;padding-left:20px}.p5-rules li{margin:0 0 12px;line-height:1.5;color:#d6d9e0}.p5-rules li b{color:#fff}
+.p5-empty{padding:22px 18px;text-align:center;color:#9399ab}
+#p5sp{position:fixed;inset:0;z-index:1000;background:radial-gradient(60% 45% at 50% 46%,rgba(167,139,250,.22),transparent 70%),radial-gradient(40% 30% at 50% 60%,rgba(52,224,161,.14),transparent 70%),#000;display:grid;place-items:center;cursor:pointer;transition:opacity .45s ease}#p5sp.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.p5-pane.on{animation:none}}
 .p5-wk{display:flex;align-items:center;gap:8px}.p5-wk b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#fff;min-width:92px;text-align:center}
 .p5-wk button{width:40px;height:40px;border-radius:999px;border:1px solid #2a2d36;background:#12141a;color:#fff;font-size:22px;line-height:1;padding:0}
 .p5-wk button:disabled{opacity:.3}
-.p5 .bboard{margin-bottom:16px}
-.p5-me{padding:14px}.p5-me .p5-sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.p5 .bboard{margin-bottom:18px}
+.p5-me{padding:16px 16px 18px}.p5-me .p5-sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .p5-pk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#151821;border:1px solid #2a2d36;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.04em}
 .p5-pk.empty{color:#5f6573;border-style:dashed}.p5-pk.win{border-color:#34e0a1;background:rgba(52,224,161,.12)}.p5-pk.loss{border-color:#f87171;background:rgba(248,113,113,.1);opacity:.75}.p5-pk.push{border-color:#8a90a0}
 .p5-pk.cov{border-color:rgba(52,224,161,.5)}.p5-pk i{font-style:normal;font-size:12px;color:#8a90a0}
 .p5-tbr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.p5-tbr label{font-size:13px;color:#c4c9d4}
 .p5-tbr input.need{border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.35)}.p5-tbr input{width:96px;min-height:40px;border-radius:12px;background:#0e1016;border:1px solid #2a2d36;color:#fff;padding:0 12px;font:700 16px 'Saira Condensed',sans-serif}
 .p5-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.p5-act .mut{font-size:13px}
-.p5-g{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #1d2027}
-.p5-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:6px 12px;border-radius:14px;border:1px solid #2a2d36;background:#12141a;color:#fff;font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-align:left;cursor:pointer}
+.p5-g{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #1d2027}
+.p5-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:6px 12px;border-radius:14px;border:1px solid #2a2d36;background:#12141a;color:#fff;font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-align:left;cursor:pointer}
 .p5-t.h{flex-direction:row-reverse;text-align:right}.p5-t b{font-size:16px;color:#c4b5fd}.p5-t .sc{font-size:18px;color:#fff}
 .p5-t.on{border-color:#34e0a1;background:rgba(52,224,161,.14);box-shadow:0 0 0 1px #34e0a1 inset}
 .p5-t.on.win{background:rgba(52,224,161,.25)}.p5-t.on.loss{border-color:#f87171;background:rgba(248,113,113,.12);box-shadow:0 0 0 1px #f87171 inset}.p5-t.on.push{border-color:#8a90a0;box-shadow:none}
@@ -699,7 +713,7 @@ input,select,textarea,.bf-f select{border-radius:12px!important}
 .p5 .bt tr.win td{background:rgba(52,224,161,.08)}.p5-none{padding:16px;color:#8a90a0}
 .p5-foot{font-size:12.5px;line-height:1.55;margin-top:4px}
 .p5-as{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:#c4c9d4}.p5-as select{min-height:36px;border-radius:10px;background:#0e1016;color:#fff;border:1px solid #2a2d36;padding:0 8px}
-@media(max-width:560px){.p5-g{grid-template-columns:1fr 56px 1fr;padding:8px 6px;gap:6px}.p5-t{padding:6px 8px;font-size:14px}.p5-mid{min-width:0}}
+@media(max-width:560px){.p5-g{grid-template-columns:1fr 64px 1fr;padding:10px 8px;gap:8px}.p5-t{padding:6px 10px;font-size:14px}.p5-mid{min-width:0}.p5-hero{padding:22px 12px 18px}}
 /* Draft room: managers across the top, teams and players full width below */
 .split{grid-template-columns:minmax(0,1fr)!important;gap:12px}
 #half-m{max-height:none!important;padding-bottom:6px}#half-m h3{margin-bottom:6px}
@@ -826,10 +840,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <div class="page" id="pg-pick5">
   <section class="wrap p5">
-    <div class="news-h"><div><h2 style="margin-bottom:4px">Pick 5</h2><p class="mut" style="margin:0">Pick 5 teams against the spread each week. A cover is 1 point, a push is 0.</p></div>
-      <button type="button" class="go p5-inv" data-invite>Invite</button><div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div></div>
+    <div class="p5-hero">
+      <div class="p5-k">WEEKLY CHALLENGE</div>
+      <h2 class="p5-h">PICK <b>5</b></h2>
+      <p class="p5-sub">Pick 5 teams against the spread. Every cover is a point.</p>
+      <div class="p5-bar"><div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div><button type="button" class="go p5-inv" data-invite>Invite</button></div>
+    </div>
+    <div class="p5-tabs" id="p5-tabs" role="tablist"><button type="button" data-p="picks">My picks</button><button type="button" data-p="week">This week</button><button type="button" data-p="season">Season</button><button type="button" data-p="rules">How it works</button></div>
     <div id="p5-body"><p class="mut">Loading games&hellip;</p></div>
-    <p class="mut p5-foot">Lines lock each morning at 10 AM Eastern and never change after that, so everyone plays the same numbers. Each pick locks at its game&rsquo;s kickoff, and other players&rsquo; picks stay hidden until then. Most covers wins the week. Tie? Closest guess to the total points in the last game of the week (Monday night) wins. Most covers all season wins the year, with the season&rsquo;s tiebreaker misses added up as the tiebreaker.</p>
   </section>
 </div>
 
@@ -1545,7 +1563,7 @@ function render(){
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
   clearInterval(cdTimer);clearInterval(p5Timer);
-  if(site==='pick5'){rP5();p5Timer=setInterval(p5Poll,60000);return}
+  if(site==='pick5'){p5Splash();rP5();p5Timer=setInterval(p5Poll,60000);return}
   if(site==='home'){rHome();cdTimer=setInterval(rCd,1000);return}
   if(site==='rules'){rRules();return}
   if(site==='log'){rLog();return}
@@ -1569,7 +1587,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-invi
   try{if(navigator.share){await navigator.share({title:'Join WGMR',text,url:INV_URL});return}}catch(err){if(err?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+INV_URL);toast('Invite copied. Paste it into a text or group chat.')}catch{toast('Share this link: '+INV_URL)}});
 /* ---------- Pick 5 ---------- */
-let P5L={},P5D={},P5RES={},P5SUBS={},P5SUBU=undefined,p5DrawT=null,P5W=null,P5CUR=null,P5SB={},P5SEL=null,P5TB='',P5SELW=null,p5Timer=null,p5Busy=false;
+let P5TAB='picks',P5L={},P5D={},P5RES={},P5SUBS={},P5SUBU=undefined,p5DrawT=null,P5W=null,P5CUR=null,P5SB={},P5SEL=null,P5TB='',P5SELW=null,p5Timer=null,p5Busy=false;
 const p5Key=w=>`${SEASON}-w${w}`;
 const p5Me=()=>{const n=myName()||(isOwner&&AU?whoName():null);return n&&AU?{uid:AU.uid,name:n}:null};
 // Picks live one per game: p5g/<week>/<game or 'tb'>/<uid>. The database only lets you read someone
@@ -1642,7 +1660,20 @@ function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Ke
     const pc=vis.map(pk=>{const r=p5Res(pk,G,L),c=r?(r.fin?['loss','push','win'][r.r+1]:r.r===1?'cov':''):'';return`<span class="p5-pk ${c}">${tch(pk.t)}</span>`}).join('')+(hid?`<span class="p5-pk empty">🔒 ${hid} hidden</span>`:'');
     return`<tr class="${win.includes(x)?'win':''} ${own?'me':''}"><td class="bnm"><b>${win.includes(x)?'👑 ':''}${esc(x.d.name)}</b></td><td class="p5-pks">${pc||'<span class="mut">—</span>'}</td><td class="tbg">${tbG&&(own||p5Started(tbG))&&x.d.tb!=null&&x.d.tb!==''?'TB '+esc(x.d.tb):''}</td><td class="num">${x.pts}${x.live?`<small class="mut"> +${x.live}</small>`:''}</td></tr>`}).join('');
   const lb=`<section class="bboard"><div class="bh">WEEK ${w} STANDINGS<span>${B.done?(win.length?'FINAL · WINNER'+(win.length>1?'S: ':': ')+win.map(x=>esc(x.d.name).toUpperCase()).join(', '):'FINAL'):G.some(x=>x.st==='in')?'LIVE':'COVERS'}</span></div>${wk.length?`<table class="bt"><thead><tr><th>PLAYER</th><th>PICKS</th><th class="r">TB</th><th class="r">PTS</th></tr></thead><tbody>${wr}</tbody></table>`:'<div class="p5-none">No picks in yet for this week.</div>'}</section>`;
-  $('p5-body').innerHTML=my+gm+lb+'<div id="p5-season"></div>';p5Season()}
+  const rules=`<section class="bboard"><div class="bh">HOW IT WORKS<span>PICK 5</span></div><div class="p5-rules"><ol>
+    <li><b>Pick 5 teams each week</b> against the spread. Tap a team on the My picks tab, then Save.</li>
+    <li><b>A cover is 1 point.</b> A push is 0. Lines come from DraftKings, lock each morning at 10 AM Eastern, and never change, so everyone plays the same numbers.</li>
+    <li><b>Each pick locks at its game's kickoff.</b> Nobody can see your picks until that game starts.</li>
+    <li><b>Most covers wins the week.</b> Tie? The closest guess to the total points in the last game of the week wins.</li>
+    <li><b>Most covers all season wins the year.</b> Season ties go to the fewest tiebreaker points missed, added up.</li></ol></div></section>`;
+  const pane=(k,h)=>`<div class="p5-pane${P5TAB===k?' on':''}" data-p="${k}">${h}</div>`;
+  $('p5-body').innerHTML=pane('picks',my+gm)+pane('week',lb)+pane('season','<div id="p5-season"><section class="bboard"><div class="bh">SEASON STANDINGS<span>'+SEASON+'</span></div><div class="p5-empty">Season standings show here once the first week is final.</div></section></div>')+pane('rules',rules);
+  document.querySelectorAll('#p5-tabs [data-p]').forEach(b=>{const on=b.dataset.p===P5TAB;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});p5Season()}
+$('p5-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;P5TAB=b.dataset.p;document.querySelectorAll('#p5-body .p5-pane').forEach(x=>x.classList.toggle('on',x.dataset.p===P5TAB));document.querySelectorAll('#p5-tabs [data-p]').forEach(x=>{const on=x.dataset.p===P5TAB;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})});
+// Pick 5 splash: once per visit, like the home screen's
+function p5Splash(){if(document.getElementById('splash'))return;try{if(sessionStorage.getItem('wgmr-p5sp'))return;sessionStorage.setItem('wgmr-p5sp','1')}catch{}
+  const d=document.createElement('div');d.id='p5sp';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>PICK 5</b></span><span class="sp-n"><b>CHALLENGE</b></span></div><div class="sp-sub">'+(P5CUR?'WEEK '+P5CUR+' · ':'')+'AGAINST THE SPREAD</div></div>';
+  document.body.appendChild(d);const done=()=>{if(!d.isConnected||d.classList.contains('out'))return;d.classList.add('out');setTimeout(()=>d.remove(),450)};d.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?900:1800)}
 async function p5Season(){const R0=Object.values(P5RES).filter(r=>r.season===SEASON&&r.scores&&Object.keys(r.scores).length);if(!R0.length)return;
   const T={};R0.forEach(r=>Object.entries(r.scores).forEach(([uid,x])=>{const t=T[uid]||(T[uid]={name:x.name,pts:0,won:0,miss:0});t.name=x.name;t.pts+=x.pts||0;t.won+=x.won||0;t.miss+=x.miss??0}));
   if(site!=='pick5')return;const R=Object.values(T).sort((a,b)=>b.pts-a.pts||a.miss-b.miss||a.name.localeCompare(b.name)),me=p5Me(),weeks=R0.length;
