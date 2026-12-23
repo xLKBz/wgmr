@@ -69,7 +69,7 @@ body.ro .cm{display:none!important}
 .half{background:var(--chalk);border-radius:14px;padding:10px;max-height:78vh;overflow:auto}
 .half h3{font-size:22px;margin:2px 2px 8px}
 .mc{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer}
-.mc.clock{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.mc.clock{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.mc.tgt{border-color:#34e0a1;box-shadow:0 0 0 2px #34e0a1}
 .mc.over{background:var(--gold);color:var(--on);border-color:var(--gold)}
 .mc.full{opacity:.55}
 body.selecting .mc.clock{border-style:dashed;border-color:var(--turf)}body.selecting .mc:not(.clock){opacity:.4}
@@ -994,7 +994,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="acts" data-hq="league"><button class="go" id="save">Save setup</button></div>
   <div class="card" id="hq-draft" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
     <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize draft order</button></div>
-    <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team of the player picked, then drag the player onto the manager. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
+    <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team, then tap the player. He goes to the highlighted manager, who is whoever is on the clock. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
   <div class="card" id="hq-order" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
   <div class="card" id="sc-card" data-hq="scoring"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
@@ -1317,7 +1317,7 @@ function rDraft(){
 $('bd-fs').addEventListener('click',()=>{const w=$('bd-wrap');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(()=>toast('Full screen is not available on this device.'));else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else toast('Full screen is not available on this device. Turn the phone sideways instead.')});
 function rMgrs(ps,x){
   $('mg').innerHTML=S.order.map(o=>{const mine=ps.filter(p=>p.m===o),full=mine.length>=T();
-    return`<div class="mc${x&&x.mgr===o?' clock':''}${full?' full':''}" data-m="${esc(o)}"><div class="nm"><span>${esc(o)}</span><small>${mine.length}/${T()}${x&&x.mgr===o?' · up now':''}</small></div>
+    return`<div class="mc${x&&x.mgr===o?' clock':''}${selM===o&&!(x&&x.mgr===o)?' tgt':''}${full?' full':''}" data-m="${esc(o)}"><div class="nm"><span>${esc(o)}</span><small>${mine.length}/${T()}${x&&x.mgr===o?' · up now':''}</small></div>
     ${mine.length?`<div class="used">${mine.map(p=>`<span title="${esc(p.player)}">${esc(p.team)}</span>`).join('')}</div>`:''}</div>`}).join('');
 }
 function rTeams(ps){
@@ -1910,7 +1910,7 @@ async function assign(p,m){
   if(mine.some(x=>x.team===p.team))return toast(`${m} already has a ${TEAMS[p.team]} player.`);
   if(takenBy(p))return toast(`${p.name} was already drafted by ${takenBy(p)}.`);
   const exp=slot(n).mgr,d={n,m,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;
-  select(null);
+  select(null);selM=null;
   if(await w(()=>setDoc(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),d))){
     CU=CU.filter(c=>c!==p);$('ps').value='';
     toast(`${p.name} to ${m}`+(p.id?'':'. No Sleeper match, so enter his points by hand.'));
@@ -1919,9 +1919,12 @@ async function assign(p,m){
 $('tg').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;curTeam=b.dataset.team;$('ps').value='';select(null);rTeams(picks())});
 $('ps').addEventListener('input',rTeam);
 $('cu-add').addEventListener('click',()=>{const name=$('cu-name').value.trim();if(!name||!curTeam)return;
-  const p={id:null,team:curTeam,pos:$('cu-pos').value,rk:-1,name};CU.push(p);$('cu-name').value='';$('ps').value='';select(p)});
-$('mg').addEventListener('click',e=>{const c=e.target.closest('.mc');if(c&&selP&&!drag)assign(selP,c.dataset.m)});
-let drag=null,ghost=null,overEl=null;
+  const p={id:null,team:curTeam,pos:$('cu-pos').value,rk:-1,name};CU.push(p);$('cu-name').value='';$('ps').value='';const t=pickTo();if(t)assign(p,t);else select(p)});
+// Tap a manager to highlight him (tap again to go back to whoever is on the clock); tapping a player then drafts him to the highlighted manager
+$('mg').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c||drag)return;if(selP){assign(selP,c.dataset.m);return}
+  const m=c.dataset.m,n=picks().length,up=n<total()?slot(n).mgr:null;selM=(selM===m||m===up)?null:m;rMgrs(picks(),up?slot(n):null);if(selM)toast(`${m} highlighted. Tap a player to draft him to ${m}.`)});
+const pickTo=()=>{const n=picks().length;return selM||(n<total()&&M()?slot(n).mgr:null)};
+let drag=null,ghost=null,overEl=null,selM=null;
 const mcAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.mc');
 function endDrag(){if(drag)drag.id=-1;ghost?.remove();ghost=null;overEl?.classList.remove('over');overEl=null;setTimeout(()=>drag=null,0)}
 $('pl').addEventListener('pointerdown',e=>{const c=e.target.closest('.pc:not(.taken)');if(!c||e.button>0)return;drag={p:TL[+c.dataset.i],x:e.clientX,y:e.clientY,id:e.pointerId,moving:false}});
@@ -1934,7 +1937,7 @@ addEventListener('pointermove',e=>{
 addEventListener('pointerup',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   if(drag.moving){const m=mcAt(e.clientX,e.clientY);if(m)assign(drag.p,m.dataset.m)}
-  else{const p=drag.p;select(selP&&selP.team===p.team&&selP.name===p.name?null:p)}
+  else{const t=pickTo();if(t)assign(drag.p,t);else select(selP&&selP.team===drag.p.team&&selP.name===drag.p.name?null:drag.p)}
   endDrag();
 });
 addEventListener('pointercancel',endDrag);
@@ -2041,7 +2044,7 @@ $('sim-setup').addEventListener('click',async()=>{
   for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
   for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
   await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'WGMR Playoff Challenge',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
-  dirty=false;toast('Practice draft ready. Tap a team, then drag a player onto a manager.');location.hash='playoffs-draft';
+  dirty=false;toast('Practice draft ready. Tap a team, then tap a player to draft him to the manager on the clock.');location.hash='playoffs-draft';
 });
 $('sim-draft').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
