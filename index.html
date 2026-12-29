@@ -828,6 +828,9 @@ body.home .smack{margin-bottom:14px}.smack.short .cmt-list>.cmt:nth-child(n+4){d
 .p5-ltb{padding:12px 0 2px;font-size:14px;color:#c4c9d4}.p5-ltb b{color:#fff}.p5-ltb span{color:#9aa0ad}.p5-edit{margin-top:12px;font-size:14px}
 .p5-lnote{font-size:13px;text-align:center;margin:-6px 0 18px}
 .ob-l{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}.lnk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk select,.lnk input{min-height:38px;max-width:170px}
+.sgn-bug{display:block;margin:14px auto 0;font-size:13px}.bg-f{display:flex;gap:6px;margin:0 0 12px}.bg-f button{min-height:34px;padding:0 14px;border-radius:999px}.bg-f button.on{background:#a78bfa;color:#0a0b0e;border-color:#a78bfa}
+.bg-i{border:1px solid #2a2d36;border-radius:14px;padding:12px 14px;margin:0 0 10px}.bg-i.fixed{opacity:.65}.bg-t{white-space:pre-wrap;font-size:15px;color:#fff}.bg-meta{font-size:12px;color:#9aa0ad;margin:6px 0 0}
+.bg-e{margin:8px 0 0;font-size:12px}.bg-e code{font-size:12px;color:#fbbf24;word-break:break-word}.bg-ph{display:block;max-width:100%;max-height:420px;border-radius:10px;margin:10px 0 0}.bg-b{display:flex;gap:8px;margin:10px 0 0}.bg-b button{min-height:34px}
 </style>
 </head>
 <body class="ro">
@@ -1077,7 +1080,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <p class="hq-sub">League controls. Only commissioners can see this page.</p>
     <div class="hq-stats" id="hq-stats"></div>
     <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Game modes"><button type="button" data-s="playoffs">The Gauntlet</button><button type="button" data-s="pick5">Pick 5</button><button type="button" data-s="site">Site</button></div>
-    <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
+    <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="bugs">Bug reports</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
   </div>
   <div class="two" id="hq-league" data-hq="league">
     <div class="card">
@@ -1114,6 +1117,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <div class="acts"><button type="button" class="go" data-go="pick5">Open Pick 5</button><button type="button" id="p5c-lock">Lock lines now</button><button type="button" data-invite>Invite</button></div>
     <p class="mut" style="margin:10px 0 0;font-size:13px">The robot locks DraftKings lines and kickoff times every morning at 10 AM. "Lock lines now" does the same thing right away for any game that doesn't have a line yet. Locked lines never change. Pick 5 is yours alone: co-commishes can't see this section.</p></div>
   <div class="card" id="hq-p5r" data-hq="pick5"><h3 class="cond" style="font-size:24px">Weekly winners</h3><ul class="p5c-res" id="p5c-res"></ul></div>
+  <div class="card" id="hq-bugs" data-hq="bugs"><h3 class="cond" style="font-size:24px">Bug reports</h3><p class="mut" style="margin:6px 0 10px">What people sent from "Report a bug". Each one includes the page they were on, their phone and browser, and any errors the site hit just before.</p><div class="bg-f" id="bg-f" role="tablist" aria-label="Filter"><button type="button" data-bf="new" class="on">New</button><button type="button" data-bf="fixed">Fixed</button><button type="button" data-bf="all">All</button></div><div id="bg-list"></div></div>
   <div class="card" id="hq-health" data-hq="safety"><h3 class="cond" style="font-size:24px">Robot health</h3><p class="mut" style="margin:6px 0 8px">The last run of each robot job. Problems show here first, and GitHub emails the owner when a job fails.</p><div id="hl-list"></div></div>
   <div class="card" id="hq-backup" data-hq="safety"><h3 class="cond" style="font-size:24px">Backups</h3><p class="mut" style="margin:6px 0 10px">The robot backs up the whole league every night at 4 AM Eastern and keeps 90 days of copies on GitHub. They're locked, so only the robot can open them. You can also download a copy to your phone or computer any time.</p>
     <div class="acts"><button type="button" class="go" id="bk-dl">Download a copy now</button><button type="button" id="bk-gh">Backups on GitHub</button></div><p class="mut" id="bk-msg" style="margin:8px 0 0;font-size:13px"></p></div>
@@ -1143,9 +1147,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <p class="sgn-msg" id="sgn-m" role="status" aria-live="polite"></p>
   <button type="submit" class="go sgn-go" id="sgn-s">Sign in</button>
   <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
-</form></dialog>
+<button type="button" class="linkbtn sgn-bug" data-bug>Having trouble signing in? Report a bug</button></form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -1179,6 +1183,10 @@ const FAKE=(()=>{
 })();
 const {doc,collection,onSnapshot,setDoc,updateDoc,deleteDoc,writeBatch}=TEST?FAKE:FS;
 // Usernames: members pick one; it shows in place of their league name everywhere (claims/<name>.un)
+// Bug reports: keep the last few errors so a report can include them
+const ERRS=[],errPush=(m,w)=>{ERRS.push({m:String(m||'').slice(0,240),w:String(w||'').slice(0,120),at:Date.now()});if(ERRS.length>8)ERRS.shift()};
+addEventListener('error',e=>errPush(e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||'')));addEventListener('unhandledrejection',e=>errPush(e.reason?.message||e.reason,'promise'));
+let BUGS=[],bugUnsub=null,bugF='new',bugArm=null;const bugNew=()=>BUGS.filter(b=>b.status==='new').length;
 let CLUN={};const dn=n=>CLUN[String(n||'').trim().toLowerCase()]||n;
 
 const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
@@ -1509,12 +1517,12 @@ function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{
 /* ---------- Commish HQ (the Setup page) ---------- */
 let JP=null,jpUnsub=null;
 function jpNote(){$('jpw-m').textContent=JP?`League ID: ${LEAGUE_ID}. New members confirm their email, pick a username, then join with the league ID and this password. They show up below, and you link each one to his name. Your Invite text includes both.`:`Off: nobody can join until you set a password (4 characters or more). League ID: ${LEAGUE_ID}.`}
-function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';if(document.activeElement?.id!=='jpw')$('jpw').value=JP;jpNote()},()=>{jpUnsub=null});jpNote();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
+function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';if(document.activeElement?.id!=='jpw')$('jpw').value=JP;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
   let t=(location.hash.split('-')[2]||'league');if(t==='practice'&&$('sim').hidden)t='league';if(!isOwner&&!HQSEC.playoffs.includes(t))t='league';if(!Object.values(HQSEC).flat().includes(t))t='league';
   const sec=Object.keys(HQSEC).find(k=>HQSEC[k].includes(t));
   el.innerHTML=sec==='pick5'?st(P5CUR?'Week '+P5CUR:'—','current week')+st(P5HQ.lk??'—','lines locked')+st(Object.keys(P5RES).length,'weeks final')
-    :sec==='site'?st(pend,pend===1?'member waiting':'members waiting',pend>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
+    :sec==='site'?st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(bugNew(),bugNew()===1?'new bug report':'new bug reports',bugNew()>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
     :st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');rHealth();
   document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===sec;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>b.classList.toggle('hq-off',!HQSEC[sec].includes(b.dataset.t)));$('hq-jump').classList.toggle('hq-off',HQSEC[sec].length<2);
@@ -1527,7 +1535,7 @@ function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub
 $('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim();if(v&&v.length<4)return toast('Make the password at least 4 characters.');
   if(await w(()=>v?setDoc(doc(db,'secret','join'),{code:v,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))logIt('members',v?'Changed the league password.':'Turned off the league password (new members need approval).'),toast(v?'League password saved. New members can now join on their own.':'League password removed. New members need your approval.')});
 // Commissioner Tools sections: one per game mode, plus Site for what covers every mode. A new game mode = a new key here.
-const HQSEC={playoffs:['league','draft','scoring','badges','practice'],pick5:['pick5'],site:['members','safety']};let P5HQ={};
+const HQSEC={playoffs:['league','draft','scoring','badges','practice'],pick5:['pick5'],site:['members','safety','bugs']};let P5HQ={};
 $('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const t=HQSEC[b.dataset.s][0];try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ()});
 async function rP5c(){if(!isOwner)return;await p5Init();const w=P5CUR,B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],lk=G.filter(x=>L?.lines?.[x.id]!=null).length,ks=G.filter(x=>L?.starts?.[x.id]!=null).length,tb=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id));
   P5HQ={lk:G.length?lk+'/'+G.length:'—'};const el=$('p5c-stat');if(!el)return;
@@ -2039,6 +2047,32 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-rx]');if(r
   if(e.target.closest('[data-signin]'))$('auth').click()});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.cmf');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;
   if(await mw(()=>setDoc(doc(db,'comments','c'+Date.now()+Math.random().toString(36).slice(2,6)),{uid:AU.uid,name:whoName(),target:f.dataset.target,text:t.slice(0,500),at:Date.now()})))f.t.value=''});
+function devOf(ua){ua=ua||'';const d=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Other';const b=/CriOS|Chrome\//.test(ua)&&!/Edg/.test(ua)?'Chrome':/Edg/.test(ua)?'Edge':/FxiOS|Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'browser';return d+' · '+b}
+function openBug(){const b=$('bdg-in'),out=!AU;b.innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Report a bug</h3><p class="mut" style="margin:0 0 14px">Tell us what went wrong. We'll add the page you're on, your phone and browser, and the time for you.</p>
+  <label for="bg-t" style="display:block;margin:0 0 6px">What happened?</label><textarea id="bg-t" rows="4" maxlength="2000" style="width:100%" placeholder="I tapped Save on my picks and nothing happened" aria-describedby="bg-m"></textarea>
+  ${out?'<label for="bg-c" style="display:block;margin:12px 0 6px">Your email or phone (optional, so we can follow up)</label><input id="bg-c" maxlength="120" autocomplete="email" style="width:100%">':''}
+  <label for="bg-p" style="display:block;margin:12px 0 6px">Screenshot (optional)</label><input id="bg-p" type="file" accept="image/*">
+  <p class="sgn-msg" id="bg-m" role="status" aria-live="polite"></p><button type="button" class="go" id="bg-go" style="width:100%;min-height:46px">Send report</button>`;
+  if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('bg-t')?.focus(),50)}
+async function bugShrink(f){const im=await createImageBitmap(f);for(const [px,q] of [[1100,.6],[800,.5],[600,.4]]){const k=Math.min(1,px/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<380000)return u}return null}
+async function sendBug(){const m=t=>{const x=$('bg-m');if(x)x.textContent=t},t=($('bg-t').value||'').trim();if(t.length<3)return m('Tell us what happened first.');
+  const btn=$('bg-go');btn.disabled=true;m('Sending…');const at=Date.now();
+  const d={at,text:t,page:(location.hash||'#home').slice(0,80),path:(location.pathname+location.search).slice(0,120),ua:navigator.userAgent.slice(0,300),scr:`${innerWidth}x${innerHeight}`,uid:AU?.uid||'',who:String(myName()?dn(myName()):ME?.un?'@'+ME.un:AU?'signed in, not joined':'signed out').slice(0,60),errs:ERRS.slice(-8),status:'new'};
+  const c=$('bg-c')?.value.trim();if(c)d.contact=c.slice(0,120);
+  try{const f=$('bg-p').files[0];if(f){const u=await bugShrink(f);if(u)d.photo=u}}catch{}
+  try{await setDoc(doc(db,'bugs',`${at}_${Math.random().toString(36).slice(2,8)}`),d);$('bdg').close();toast('Thanks! The commish got your report.')}
+  catch(err){btn.disabled=false;m('Could not send: '+(err.message||err))}}
+function rBugs(){const el=$('bg-list');if(!el)return;document.querySelectorAll('#bg-f [data-bf]').forEach(b=>b.classList.toggle('on',b.dataset.bf===bugF));
+  const L=BUGS.filter(b=>bugF==='all'||b.status===bugF);
+  el.innerHTML=L.length?L.map(b=>`<div class="bg-i ${b.status}"><div class="bg-t">${esc(b.text)}</div><div class="bg-meta">${esc(b.who||'')} · ${esc(b.page||'')} · ${esc(devOf(b.ua))} ${esc(b.scr||'')} · ${ago(b.at)}${b.contact?` · contact: ${esc(b.contact)}`:''}</div>
+    ${b.errs?.length?`<details class="bg-e"><summary>${b.errs.length} error${b.errs.length>1?'s':''} before the report</summary>${b.errs.map(x=>`<div><code>${esc(x.m)}</code> <span class="mut">${esc(x.w)} · ${ago(x.at)}</span></div>`).join('')}</details>`:''}
+    ${b.photo?`<img class="bg-ph" src="${esc(b.photo)}" alt="Screenshot from the report">`:''}
+    <div class="bg-b"><button type="button" data-bfix="${esc(b.id)}">${b.status==='new'?'Mark fixed':'Reopen'}</button><button type="button" data-bdel="${esc(b.id)}">${bugArm===b.id?'Tap again to delete':'Delete'}</button></div></div>`).join('')
+    :`<p class="mut">${bugF==='new'?'No new bug reports. 🎉':'Nothing here.'}</p>`}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-bug]')){openBug();return}if(e.target.id==='bg-go'){sendBug();return}
+  const f=e.target.closest('#bg-f [data-bf]');if(f){bugF=f.dataset.bf;rBugs();return}
+  const x=e.target.closest('[data-bfix]');if(x&&isOwner){const b=BUGS.find(y=>y.id===x.dataset.bfix);if(b)await w(()=>updateDoc(doc(db,'bugs',b.id),{status:b.status==='new'?'fixed':'new'}));return}
+  const dl=e.target.closest('[data-bdel]');if(dl&&isOwner){const id=dl.dataset.bdel;if(bugArm!==id){bugArm=id;rBugs();setTimeout(()=>{if(bugArm===id){bugArm=null;rBugs()}},4000);return}bugArm=null;await w(()=>deleteDoc(doc(db,'bugs',id)))}});
 let CLAIMS={},clSel=null,CLOK=false,unAsked=false,UNREQ=false;
 // New members: confirm email, pick a username, join with the league ID + password, then the commish links them to their spot
 const LEAGUE_ID='WGMR';
