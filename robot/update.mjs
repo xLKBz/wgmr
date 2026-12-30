@@ -72,72 +72,80 @@ async function sleeper(kind, r) {
   return null;
 }
 
-const lgRef = db.doc(`playoffs/${SEASON}`);
-const lg = (await lgRef.get()).data();
-if (!lg) { console.log('No league set up yet.'); process.exit(0); }
-TW = +(lg.test?.wk) || 0;
-if (TW) console.log(`Test round: scoring regular-season week ${TW} as round 1`);
-// League scoring: points are worked out from Sleeper's raw stats. With no custom scoring saved, Sleeper's PPR total is used.
-const SCV = lg.scoring?.v || null;
-const score = st => { if (!st) return null; if (!SCV) return st.pts_ppr != null ? round2(st.pts_ppr) : null; let a = 0; for (const k in SCV) if (st[k]) a += st[k] * SCV[k]; return round2(a); };
-const picks = (await db.collection(`playoffs/${SEASON}/picks`).get()).docs.map(d => ({ id: d.id, ...d.data() }));
-const pts = Object.fromEntries((await db.collection(`playoffs/${SEASON}/points`).get()).docs.map(d => [d.id, d.data()]));
-const out = { ...(lg.out || {}) };
-let outChanged = false;
+// Every league's Gauntlet: WGMR's is playoffs/<season>; other leagues' are playoffs/<league id> (season field = this season).
+let lg, SCV, picks, pts, out, outChanged, score;
+async function runLeague(GK) {
+  const lgRef = db.doc(`playoffs/${GK}`);
+  lg = (await lgRef.get()).data();
+  if (!lg) { console.log(`${GK}: no league set up yet.`); return; }
+  TW = +(lg.test?.wk) || 0;
+  if (TW) console.log(`Test round: scoring regular-season week ${TW} as round 1`);
+  // League scoring: points are worked out from Sleeper's raw stats. With no custom scoring saved, Sleeper's PPR total is used.
+  SCV = lg.scoring?.v || null;
+  score = st => { if (!st) return null; if (!SCV) return st.pts_ppr != null ? round2(st.pts_ppr) : null; let a = 0; for (const k in SCV) if (st[k]) a += st[k] * SCV[k]; return round2(a); };
+  picks = (await db.collection(`playoffs/${GK}/picks`).get()).docs.map(d => ({ id: d.id, ...d.data() }));
+  pts = Object.fromEntries((await db.collection(`playoffs/${GK}/points`).get()).docs.map(d => [d.id, d.data()]));
+  out = { ...(lg.out || {}) };
+  outChanged = false;
 
-for (const r of TW ? [1] : [1, 2, 3, 4]) {
-  const evs = await games(r);
-  if (!evs.length) continue;
-  // Skip rounds that ended more than 3 days ago
-  if (evs.every(e => e.state === 'post' && now - e.t > 3 * 864e5)) continue;
+  for (const r of TW ? [1] : [1, 2, 3, 4]) {
+    const evs = await games(r);
+    if (!evs.length) continue;
+    // Skip rounds that ended more than 3 days ago
+    if (evs.every(e => e.state === 'post' && now - e.t > 3 * 864e5)) continue;
 
-  // --- projections ---
-  const rdRef = db.doc(`playoffs/${SEASON}/rounds/r${r}`);
-  const rd = (await rdRef.get()).data() || {};
-  rd.proj = rd.proj || {}; rd.locked = rd.locked || {}; rd.kick = rd.kick || {};
-  const open = new Set();
-  for (const e of evs) for (const t of e.teams) {
-    rd.kick[t] = e.t;
-    if (now >= e.t - LOCK_MINUTES * 60e3 || e.state !== 'pre') rd.locked[t] = true; else open.add(t);
-  }
-  if (open.size) {
-    const pj = await sleeper('proj', r);
-    if (pj) for (const p of picks) {
-      if (!open.has(p.team) || !p.sid) continue;
-      const v = pj[p.sid]?.pts_ppr != null ? score(pj[p.sid]) : null;
-      if (v != null) rd.proj[p.id] = v;
+    // --- projections ---
+    const rdRef = db.doc(`playoffs/${GK}/rounds/r${r}`);
+    const rd = (await rdRef.get()).data() || {};
+    rd.proj = rd.proj || {}; rd.locked = rd.locked || {}; rd.kick = rd.kick || {};
+    const open = new Set();
+    for (const e of evs) for (const t of e.teams) {
+      rd.kick[t] = e.t;
+      if (now >= e.t - LOCK_MINUTES * 60e3 || e.state !== 'pre') rd.locked[t] = true; else open.add(t);
     }
-    console.log(`Round ${r}: projections ${pj ? 'updated' : 'not posted by Sleeper yet'} for ${[...open].join(', ')}`);
-  }
-  rd.updated = now;
-  await rdRef.set(rd);
-
-  // --- final games: points + eliminations ---
-  const finals = evs.filter(e => e.state === 'post');
-  if (!finals.length) continue;
-  if (!TW) for (const e of finals) if (e.loser && !out[e.loser]) { out[e.loser] = r; outChanged = true; }
-  const st = await sleeper('stats', r);
-  if (!st) { console.log(`Round ${r}: Sleeper stats not ready yet`); continue; }
-  const finalTeams = new Set(finals.flatMap(e => e.teams));
-  const batch = db.batch(); let n = 0;
-  for (const p of picks) {
-    if (!finalTeams.has(p.team) || !p.sid) continue;
-    const cur = pts[p.id] || {};
-    const line = statLine(st[p.sid]);
-    if (cur['m' + r]) { // points typed in by hand: leave them alone, but still save the stat line
-      if (!cur['s' + r] && Object.keys(line).length) { batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['s' + r]: line }); n++; }
-      continue;
+    if (open.size) {
+      const pj = await sleeper('proj', r);
+      if (pj) for (const p of picks) {
+        if (!open.has(p.team) || !p.sid) continue;
+        const v = pj[p.sid]?.pts_ppr != null ? score(pj[p.sid]) : null;
+        if (v != null) rd.proj[p.id] = v;
+      }
+      console.log(`Round ${r}: projections ${pj ? 'updated' : 'not posted by Sleeper yet'} for ${[...open].join(', ')}`);
     }
-    const v = score(st[p.sid]) ?? 0;
-    if (cur['r' + r] === v && cur['s' + r]) continue;
-    batch.set(db.doc(`playoffs/${SEASON}/points/${p.id}`), { ...cur, ['r' + r]: v, ['s' + r]: line });
-    n++;
+    rd.updated = now;
+    await rdRef.set(rd);
+
+    // --- final games: points + eliminations ---
+    const finals = evs.filter(e => e.state === 'post');
+    if (!finals.length) continue;
+    if (!TW) for (const e of finals) if (e.loser && !out[e.loser]) { out[e.loser] = r; outChanged = true; }
+    const st = await sleeper('stats', r);
+    if (!st) { console.log(`Round ${r}: Sleeper stats not ready yet`); continue; }
+    const finalTeams = new Set(finals.flatMap(e => e.teams));
+    const batch = db.batch(); let n = 0;
+    for (const p of picks) {
+      if (!finalTeams.has(p.team) || !p.sid) continue;
+      const cur = pts[p.id] || {};
+      const line = statLine(st[p.sid]);
+      if (cur['m' + r]) { // points typed in by hand: leave them alone, but still save the stat line
+        if (!cur['s' + r] && Object.keys(line).length) { batch.set(db.doc(`playoffs/${GK}/points/${p.id}`), { ...cur, ['s' + r]: line }); n++; }
+        continue;
+      }
+      const v = score(st[p.sid]) ?? 0;
+      if (cur['r' + r] === v && cur['s' + r]) continue;
+      batch.set(db.doc(`playoffs/${GK}/points/${p.id}`), { ...cur, ['r' + r]: v, ['s' + r]: line });
+      n++;
+    }
+    if (n) await batch.commit();
+    console.log(`Round ${r}: wrote points for ${n} players`);
   }
-  if (n) await batch.commit();
-  console.log(`Round ${r}: wrote points for ${n} players`);
+
+  if (outChanged) { await lgRef.update({ out }); console.log('Eliminations:', out); }
 }
-
-if (outChanged) { await lgRef.update({ out }); console.log('Eliminations:', out); }
+const others = (await db.collection('playoffs').get()).docs.filter(d => d.id !== SEASON && d.data().season === SEASON).map(d => d.id);
+for (const id of others) { try { await runLeague(id); } catch (e) { console.log(`${id}: failed`, e.message); } }
+await runLeague(SEASON); // WGMR last: the recap below uses its data
+if (!lg) process.exit(0);
 
 // --- AI recap: once a round's games are all final, write a newsletter draft for the commish ---
 const RN = [TW ? `Week ${TW} test` : 'Wild Card', 'Divisional', 'Conference', 'Super Bowl'];
