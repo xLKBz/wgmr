@@ -878,11 +878,12 @@ label[hidden]{display:none!important}
 .tp-h{display:flex;align-items:center;gap:12px;padding-right:44px;margin-bottom:12px}.tp-av{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:14px;padding:4px 10px 4px 4px;border:1px solid rgba(255,255,255,.12)}.tp-av:hover,.tp-av:focus-visible{border-color:var(--turf)}.tp-av .av{width:44px;height:44px;font-size:16px}.tp-av b{display:block;font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}.tp-av small{display:block;color:#9aa1ae;font-size:12px}
 .tp-t{width:100%;border-collapse:collapse;font-size:14px}.tp-t th,.tp-t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:right}.tp-t th:first-child,.tp-t td:first-child{text-align:left}.tp-t tr.out td{opacity:.45}.tp-t tfoot td{font-weight:800}.tp-s{overflow-x:auto;max-height:60vh}#bdg .facts{display:flex;flex-wrap:wrap;gap:6px}#bdg .facts span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}#bdg .nick{color:var(--turf);font-weight:600}
 .lgdel{border-color:var(--red)!important;color:var(--red)!important}.lg-danger{border-color:rgba(248,113,113,.35)}
+.ow-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.ow-tabs button{min-height:40px;padding:0 14px;border-radius:999px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.ow-tabs button.on{background:var(--turf);color:#0b0c10;border-color:var(--turf)}#ow-body .card{margin-bottom:14px}#ow-body [data-owc][hidden]{display:none!important}.ow-r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}.ow-r small{display:block;color:#9aa1ae}
 .pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
 </style>
 </head>
-<body class="ro">
+<body class="ro nown">
 <div id="boot" role="status" aria-live="polite"><div class="boot-in"><div class="boot-lg">WGMR</div><div class="boot-sp" aria-hidden="true"></div><b id="boot-t">Loading…</b><div class="boot-bars" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>WGMR</b></span><span class="sp-n"><b>WE GET MAD RESPECT</b></span></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),force=/[?&]splash/.test(location.search);try{if(!force&&sessionStorage.getItem('wgmr-sp')){s.remove();return}sessionStorage.setItem('wgmr-sp','1')}catch(e){}
@@ -893,7 +894,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#owner" data-s="owner" class="own">Owner</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -943,6 +944,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </section>
 </div>
 
+<div class="page" id="pg-owner"><div class="band"><div class="wrap"><div class="lgs-k">SITE OWNER</div><h1>Owner</h1><div class="mut" style="margin-top:6px">Everything for the whole site in one place. Only you can see this page.</div></div></div>
+  <div class="wrap"><div class="ow-tabs" role="tablist"><button type="button" data-ow="bugs" class="on">Bug reports</button><button type="button" data-ow="leagues">Leagues</button><button type="button" data-ow="accounts">Accounts</button><button type="button" data-ow="robot">Robot &amp; backups</button><button type="button" data-ow="pick5">Pick 5 lines</button></div>
+  <div id="ow-body"><div class="card" id="ow-leagues" data-owc="leagues"><h3 class="cond" style="font-size:24px">Every league</h3><div id="ow-lg"></div></div><div class="card" id="ow-accts" data-owc="accounts"><h3 class="cond" style="font-size:24px">Every account</h3><div id="ow-ac"></div></div></div></div></div>
 <div class="page" id="pg-log">
   <section class="wrap">
     <div class="news-h"><div><h2 style="margin-bottom:4px">League log</h2><p class="mut" style="margin:0">Every change the commissioners and the robot make, newest first. Nobody can edit or delete an entry, not even the commish.</p></div></div>
@@ -1608,12 +1612,12 @@ let JP=null,jpUnsub=null;
 function jpNote(){$('jpw-m').textContent=JP?`On: anyone who makes an account and types League ID ${JLID} with this password joins right away. Your Invite text includes both.`:`Off: nobody new can join until you set a password (4 characters or more).`}
 function rHQ(){const el=$('hq-stats');if(!el)return;if(LG&&isC&&!TEST&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'leagues',LG,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';JLID=LGD?.code||LG.toUpperCase();$('jlid').disabled=true;if(document.activeElement?.id!=='jpw')$('jpw').value=JP;if(document.activeElement?.id!=='jlid')$('jlid').value=JLID;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
-  let t=(location.hash.split('-')[2]||'home');if(!HQT[t])t=Object.keys(HQT).find(k=>HQT[k].includes(t))||'home';if(t==='practice'&&$('sim').hidden)t='home';if(!isOwner&&HQOWN.includes(t))t='home';
+  let t=(location.hash.split('-')[2]||'home');if(!HQT[t])t=Object.keys(HQT).find(k=>HQT[k].includes(t))||'home';if(t==='practice'&&$('sim').hidden)t='home';if(HQGONE.includes(t))t='home';
   const sec=t==='pick5'?'pick5':t==='safety'?'site':'playoffs';
   el.innerHTML=sec==='pick5'?st(P5CUR?'Week '+P5CUR:'—','current week')+st(P5HQ.lk??'—','lines locked')+st(Object.keys(P5RES).length,'weeks final')
     :sec==='site'?st(bugNew(),bugNew()===1?'new bug report':'new bug reports',bugNew()>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
     :st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');rHealth();
-  document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.hidden=(HQOWN.includes(b.dataset.s)&&!isOwner)||(b.dataset.s==='practice'&&$('sim').hidden)});
+  document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.hidden=HQGONE.includes(b.dataset.s)||(b.dataset.s==='practice'&&$('sim').hidden)});
   document.querySelectorAll('[data-hqt][data-own]').forEach(b=>b.hidden=!isOwner);if(t==='home')rTodo();if(t==='draft')rDset();
   if(sec==='pick5')rP5c();
   $('hq-j-sim').hidden=$('sim').hidden;
@@ -1625,7 +1629,7 @@ $('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim(),l
   if(await w(()=>setDoc(doc(db,'leagues',LG,'secret','join'),{code:v||('x'+Math.random().toString(36).slice(2)),at:Date.now()})))logIt('members',v?`Set the league ID to ${lid} and changed the league password.`:'Turned off the league password (nobody new can join).'),toast(v?`Saved. Anyone with ID ${lid} and this password can join.`:'League password removed. Nobody new can join until you set one.')});
 // Commissioner Tools sections: one per game mode, plus Site for what covers every mode. A new game mode = a new key here.
 // Commissioner tabs, Yahoo/Sleeper style: each tab shows its own cards (data-hq). Owner-only tabs are hidden from co-commishes.
-const HQT={home:['home'],league:['league'],members:['members'],draft:['draft'],scoring:['scoring'],fixes:['fixes','badges'],pick5:['pick5'],safety:['safety','bugs'],practice:['practice']},HQOWN=['pick5','safety'];let P5HQ={};
+const HQT={home:['home'],league:['league'],members:['members'],draft:['draft'],scoring:['scoring'],fixes:['fixes','badges'],pick5:['pick5'],safety:['safety','bugs'],practice:['practice']},HQOWN=['pick5','safety'],HQGONE=['pick5','safety'];let P5HQ={};
 function hqGo(t){try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ();$('hq-sec').scrollIntoView({block:'nearest'})}
 $('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)hqGo(b.dataset.s)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hqt]');if(b)hqGo(b.dataset.hqt)});
@@ -1641,8 +1645,8 @@ function rTodo(){const el=$('todo');if(!el)return;const L=[],add=(l,t,b,g)=>L.pu
   if(!n&&M()<2)add('w',`${M()} manager${M()===1?'':'s'} so far. People are added as they join the league.`,'Open Members','members');
   if(!n&&M()>=2&&T())add('g',`Ready to draft: ${M()} managers × ${T()} rounds.${S.lockM?'':' Lock the team list first if everyone is in.'}`,'Open Draft','draft');
   if(tot&&n>=tot&&!S.published)add('w','The draft is done. Review and publish the rosters.','Open the draft room','#playoffs-draft');
-  if(bn)add('w',`${bn} new bug report${bn>1?'s':''}.`,'Open Safety','safety');
-  if(isOwner&&Object.keys(HEALTH).length&&hlProblems())add('w','A robot job had a problem.','Open Safety','safety');
+  if(bn)add('w',`${bn} new bug report${bn>1?'s':''}.`,'Open Owner','#owner');
+  if(isOwner&&Object.keys(HEALTH).length&&hlProblems())add('w','A robot job had a problem.','Open Owner','#owner');
   el.innerHTML=L.length?L.map(x=>`<div class="td td-${x.l}"><span>${x.t}</span><button type="button" ${x.g[0]==='#'?`data-go="${x.g.slice(1)}"`:`data-hqt="${x.g}"`}>${x.b}</button></div>`).join(''):'<p class="mut" style="margin:0">You\'re all set. Nothing needs you right now.</p>';
   const ci=$('cn-in');if(ci&&document.activeElement!==ci)ci.value=S.note||''}
 $('cn-save').addEventListener('click',async()=>{const v=$('cn-in').value.trim().slice(0,500);if(await w(()=>setDoc(doc(db,'playoffs',GK),{note:v},{merge:true}))){logIt('setup',v?`Posted a commissioner's note: "${v.slice(0,80)}"`:"Removed the commissioner's note.");toast(v?'Note posted on the Home page.':'Note removed.')}});
@@ -1746,6 +1750,7 @@ function render(){
   if(site==='leagues'){rLeagues();return}
   if(site==='rules'){rRules();return}
   if(site==='log'){rLog();return}
+  if(site==='owner'){rOwner();return}
   if(site==='badges'){rBadges();return}
   if(site==='badge-rules'){rBRules();return}
   if(site==='newsletter'){rNews();return}
@@ -1909,8 +1914,9 @@ function route(){
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(h.startsWith('bios')&&CFG.showBios){site='bios';prof='me'}
   else if(h.startsWith('leagues')){site='leagues';LGAME=GAMES[h.split('-')[1]]?h.split('-')[1]:'gauntlet'}
-  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
+  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log','owner'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
+  if(site==='owner'&&!isOwner)site='home';
   if(!LG&&['playoffs','newsletter','memoriam','log'].includes(site)){site='leagues';LGAME='gauntlet';if(AU)setTimeout(()=>toast('Open one of your leagues first.'),300)}
   
   document.body.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>document.body.classList.remove('enter'),1400);
@@ -2486,6 +2492,21 @@ function rAccts(){const el=$('accts');if(!el)return;
 }
 const isOwnerEmail=e=>!!e&&(CFG.commishEmails||[]).some(x=>x.toLowerCase()===String(e).toLowerCase());
 
+/* ---------- owner page: bug reports, every league, every account, robot health, backups, Pick 5 lines ---------- */
+let OWT='bugs',OWLG=null,OWAC=null;
+{const ob=$('ow-body');if(ob){[['hq-bugs','bugs'],['hq-health','robot'],['hq-backup','robot'],['hq-fix','robot'],['hq-p5','pick5'],['hq-p5r','pick5']].forEach(([id,t])=>{const el=$(id);if(el){el.removeAttribute('data-hq');el.classList.remove('hq-off');el.dataset.owc=t;ob.appendChild(el)}})}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ow]');if(b){OWT=b.dataset.ow;rOwner()}});
+async function rOwner(){if(!isOwner){location.hash='home';return}
+  document.querySelectorAll('[data-ow]').forEach(b=>b.classList.toggle('on',b.dataset.ow===OWT));
+  document.querySelectorAll('#ow-body [data-owc]').forEach(c=>c.hidden=c.dataset.owc!==OWT);
+  if(!bugUnsub&&!TEST)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='owner')rBugs()},()=>{bugUnsub=null});
+  if(!hlUnsub&&!TEST)hlUnsub=onSnapshot(collection(db,'status'),s=>{HEALTH={};s.docs.forEach(x=>HEALTH[x.id]=x.data());if(site==='owner')rHealth()},()=>{hlUnsub=null});
+  rBugs();rHealth();if(OWT==='pick5')rP5c();
+  if(OWT==='leagues'){const el=$('ow-lg');if(!OWLG){el.innerHTML='<p class="mut">Loading…</p>';try{const q=await FS.getDocs(FS.collection(db,'leagues'));OWLG=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}catch(err){el.innerHTML='<p class="mut">Could not load leagues.</p>';return}}
+    el.innerHTML=OWLG.length?OWLG.map(x=>`<div class="ow-r"><div><b>${esc(x.name)}</b><small>${x.game==='p5'?'Pick 5':'Playoff Challenge'} · League ID ${esc((x.code||x.id).toUpperCase())} · ${(x.mem||[]).length} member${(x.mem||[]).length===1?'':'s'} · made ${x.at?new Date(x.at).toLocaleDateString():'—'}</small></div>${x.game==='p5'?'':`<button type="button" data-lgo="${esc(x.id)}">Open</button>`}</div>`).join(''):'<p class="mut">No leagues yet.</p>'}
+  if(OWT==='accounts'){const el=$('ow-ac');if(!OWAC){el.innerHTML='<p class="mut">Loading…</p>';try{const q=await FS.getDocs(FS.collection(db,'users'));OWAC=q.docs.map(x=>({uid:x.id,...x.data()})).sort((a,b)=>(a.un||'').localeCompare(b.un||''))}catch(err){el.innerHTML='<p class="mut">Could not load accounts.</p>';return}}
+    el.innerHTML=OWAC.length?`<p class="mut" style="margin:0 0 6px">${OWAC.length} account${OWAC.length===1?'':'s'}</p>`+OWAC.map(u=>`<div class="ow-r"><div><b>${esc(u.un?'@'+u.un:'(no username yet)')}</b><small>${esc(u.email||'')} · made ${u.at?new Date(u.at).toLocaleDateString():'—'}</small></div></div>`).join(''):'<p class="mut">No accounts yet.</p>'}}
+
 /* ---------- events ---------- */
 
 $('hm-edit').addEventListener('click',()=>{const pad2=n=>String(n).padStart(2,'0'),d=HOME.at?new Date(HOME.at):null;
@@ -2579,12 +2600,13 @@ $('bk-gh').addEventListener('click',()=>open('https://github.com/xLKBz/wgmr/acti
 $('bk-dl').addEventListener('click',async()=>{const b=$('bk-dl'),m=$('bk-msg');b.disabled=true;m.textContent='Gathering everything…';
   try{let out={};
     if(TEST){out=JSON.parse(localStorage.getItem(PRACTICE?'wgmr-practice':'wgmr-test')||'{}')}
-    else{const cols=['site','posts','alumni','history','members','comments','reactions','beef','claims','p5lines','p5res','users','roles','log','drafts',`playoffs/${SEASON}/picks`,`playoffs/${SEASON}/rounds`,`playoffs/${SEASON}/points`];
-      for(const c of cols){try{const s=await FS.getDocs(FS.collection(db,...c.split('/')));s.docs.forEach(x=>out[c+'/'+x.id]=x.data())}catch(e){console.warn('backup',c,e)}}
-      const pd=await FS.getDoc(FS.doc(db,'playoffs',GK));if(pd.exists())out['playoffs/'+SEASON]=pd.data()}
+    else{const grab=async(...p)=>{try{const q=await FS.getDocs(FS.collection(db,...p));q.docs.forEach(x=>out[[...p,x.id].join('/')]=x.data());return q.docs.map(x=>x.id)}catch(e){console.warn('backup',p.join('/'),e);return[]}};
+      for(const c of ['users','handles','profiles','p5lines','p5res'])await grab(c);
+      for(const id of await grab('leagues'))for(const c of ['members','posts','comments','reactions','beef','history','alumni','site','log'])await grab('leagues',id,c);
+      for(const id of await grab('playoffs'))for(const c of ['picks','rounds','points'])await grab('playoffs',id,c)}
     const n=Object.keys(out).length,blob=new Blob([JSON.stringify({site:'wegetmadrespect.com',at:Date.now(),docs:out},null,1)],{type:'application/json'}),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download=`WGMR backup ${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-    m.textContent=`Downloaded ${n} items. Keep it somewhere safe, like Google Drive. (Pick 5 picks for games that haven't started stay hidden even from you; the nightly backup has them.)`;logIt('safety','Downloaded a backup copy of the league.')}
+    m.textContent=`Downloaded ${n} items. Keep it somewhere safe, like Google Drive. (Pick 5 picks for games that haven't started stay hidden even from you; the nightly backup has them.)`;toast('Backup downloaded.')}
   catch(e){m.textContent='Could not make the copy: '+(e.message||e)}finally{b.disabled=false}});
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
 function select(p){selP=p;document.body.classList.toggle('selecting',!!p);rTeam();if(p)toast(`Now drag or tap the manager who picked ${p.name}`)}
