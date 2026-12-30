@@ -32,18 +32,25 @@ service cloud.firestore {
     // Member accounts: private (email inside). A friend can claim a name; only a commissioner can approve it.
     match /users/{uid} {
       allow read: if isOwner() || (signedIn() && request.auth.uid == uid);
-      // Join one of two ways: ask for approval (pending), or type the league password and get in right away.
-      // The password lives in /secret/join, which only commissioners can read; the name must be claimed in the same write.
-      allow create: if signedIn() && request.auth.uid == uid && (
-        (request.resource.data.status == 'pending'
-          && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at']))
-        || (request.resource.data.status == 'approved'
-          && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at', 'code'])
+      // New members: confirm the email, pick a username (creates the account as 'new'), then join with the
+      // league ID + password and they're in (approved, league name = their username). No commish step.
+      allow create: if isOwner() || signedIn() && request.auth.uid == uid && request.auth.token.email_verified == true
+        && request.resource.data.status == 'new'
+        && request.resource.data.keys().hasOnly(['un', 'unAt', 'email', 'status', 'at'])
+        && request.resource.data.un is string && request.resource.data.un.matches('^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$')
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.un.lower())).data.uid == request.auth.uid;
+      allow update: if isOwner()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['un', 'unAt'])
+          && request.resource.data.un is string && request.resource.data.un.matches('^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$')
+          && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.un.lower())).data.uid == request.auth.uid)
+        || (signedIn() && request.auth.uid == uid && request.auth.token.email_verified == true
+          && resource.data.status == 'new' && request.resource.data.status == 'approved'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'name', 'lg', 'code', 'jat'])
+          && request.resource.data.name == resource.data.un
           && exists(/databases/$(database)/documents/secret/join)
-          && request.resource.data.code == get(/databases/$(database)/documents/secret/join).data.code
-          && getAfter(/databases/$(database)/documents/claims/$(request.resource.data.name.lower())).data.uid == request.auth.uid));
-      allow update: if isOwner() || (signedIn() && request.auth.uid == uid
-        && resource.data.status != 'approved' && request.resource.data.status == 'pending');
+          && request.resource.data.lg == get(/databases/$(database)/documents/secret/join).data.get('lid', 'WGMR').lower()
+          && request.resource.data.code == get(/databases/$(database)/documents/secret/join).data.code);
       allow delete: if isOwner();
     }
 
@@ -52,8 +59,12 @@ service cloud.firestore {
     // One account per name: a name can be claimed once (by its owner), and only a commissioner can free it
     match /claims/{key} {
       allow read: if true;
+      // The owner can link anyone; a new member gets a claim on their own username in the same write that joins them
       allow create: if isOwner() || (signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'at']));
+        && request.resource.data.keys().hasOnly(['uid', 'at', 'un', 'unAt'])
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'new'
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved'
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.name.lower() == key);
       // A member can set or change their own username (un); it must be reserved in /handles in the same write
       allow update: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
@@ -62,10 +73,20 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.un.lower())).data.uid == request.auth.uid);
       allow delete: if isOwner();
     }
+    // Bug reports: anyone (even signed out) can send one; only the owner can read or change them
+    match /bugs/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['at', 'text', 'page', 'path', 'ua', 'scr', 'uid', 'who', 'errs', 'status', 'photo', 'contact'])
+        && request.resource.data.text is string && request.resource.data.text.size() >= 3 && request.resource.data.text.size() <= 2000
+        && request.resource.data.status == 'new'
+        && (request.resource.data.uid == '' || (signedIn() && request.resource.data.uid == request.auth.uid))
+        && (!('photo' in request.resource.data) || (request.resource.data.photo is string && request.resource.data.photo.size() < 400000))
+        && (!('errs' in request.resource.data) || request.resource.data.errs.size() <= 8);
+      allow read, update, delete: if isOwner();
+    }
     // Usernames: one account per username (lowercase key). Anyone can read; you can only take a free one or release your own.
     match /handles/{h} {
       allow read: if true;
-      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
+      allow create, update: if isOwner() || signedIn() && request.resource.data.uid == request.auth.uid
         && (resource == null || resource.data.uid == request.auth.uid)
         && h.matches('^[a-z0-9][a-z0-9_.]{2,15}$')
         && request.resource.data.keys().hasOnly(['uid', 'name', 'at']);

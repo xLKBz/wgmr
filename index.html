@@ -827,6 +827,10 @@ body.home .smack{margin-bottom:14px}.smack.short .cmt-list>.cmt:nth-child(n+4){d
 .p5-lr em{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;font-style:normal;color:#9aa0ad}.p5-lr em.w,.p5-lr em.c{color:#34e0a1}.p5-lr em.l{color:#f87171}
 .p5-ltb{padding:12px 0 2px;font-size:14px;color:#c4c9d4}.p5-ltb b{color:#fff}.p5-ltb span{color:#9aa0ad}.p5-edit{margin-top:12px;font-size:14px}
 .p5-lnote{font-size:13px;text-align:center;margin:-6px 0 18px}
+.ob-l{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}.lnk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk select,.lnk input{min-height:38px;max-width:170px}
+.sgn-bug{display:block;margin:14px auto 0;font-size:13px}.bg-f{display:flex;gap:6px;margin:0 0 12px}.bg-f button{min-height:34px;padding:0 14px;border-radius:999px}.bg-f button.on{background:#a78bfa;color:#0a0b0e;border-color:#a78bfa}
+.bg-i{border:1px solid #2a2d36;border-radius:14px;padding:12px 14px;margin:0 0 10px}.bg-i.fixed{opacity:.65}.bg-t{white-space:pre-wrap;font-size:15px;color:#fff}.bg-meta{font-size:12px;color:#9aa0ad;margin:6px 0 0}
+.bg-e{margin:8px 0 0;font-size:12px}.bg-e code{font-size:12px;color:#fbbf24;word-break:break-word}.bg-ph{display:block;max-width:100%;max-height:420px;border-radius:10px;margin:10px 0 0}.bg-b{display:flex;gap:8px;margin:10px 0 0}.bg-b button{min-height:34px}
 </style>
 </head>
 <body class="ro">
@@ -1076,7 +1080,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <p class="hq-sub">League controls. Only commissioners can see this page.</p>
     <div class="hq-stats" id="hq-stats"></div>
     <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Game modes"><button type="button" data-s="playoffs">The Gauntlet</button><button type="button" data-s="pick5">Pick 5</button><button type="button" data-s="site">Site</button></div>
-    <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
+    <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="bugs">Bug reports</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
   </div>
   <div class="two" id="hq-league" data-hq="league">
     <div class="card">
@@ -1106,13 +1110,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
-    <div class="jpw"><label for="jpw">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
-    <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">Friends sign in and pick their name. With the league password they join on their own. Anyone who asks for approval instead shows up here. The owner can make one of them a co-commish: he gets Commissioner Tools only, never the website itself.</p><div id="accts"></div></div>
+    <div class="jpw"><label for="jlid">League ID</label><div class="jpw-r"><input id="jlid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="WGMR"></div><label for="jpw" style="margin-top:10px">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
+    <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">New members join on their own with the league ID and password, and show up here. The owner can make one of them a co-commish: he gets Commissioner Tools only, never the website itself.</p><div id="accts"></div></div>
   <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">This season's badges save to everyone's trophy case on their own once the Super Bowl is final, and update if you fix any points after that.</p><div class="acts"><button type="button" id="arch">Save now</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="hq-p5" data-hq="pick5"><h3 class="cond" style="font-size:24px">Pick 5 this week</h3><p class="p5c-wk" id="p5c-stat">Loading&hellip;</p>
     <div class="acts"><button type="button" class="go" data-go="pick5">Open Pick 5</button><button type="button" id="p5c-lock">Lock lines now</button><button type="button" data-invite>Invite</button></div>
     <p class="mut" style="margin:10px 0 0;font-size:13px">The robot locks DraftKings lines and kickoff times every morning at 10 AM. "Lock lines now" does the same thing right away for any game that doesn't have a line yet. Locked lines never change. Pick 5 is yours alone: co-commishes can't see this section.</p></div>
   <div class="card" id="hq-p5r" data-hq="pick5"><h3 class="cond" style="font-size:24px">Weekly winners</h3><ul class="p5c-res" id="p5c-res"></ul></div>
+  <div class="card" id="hq-bugs" data-hq="bugs"><h3 class="cond" style="font-size:24px">Bug reports</h3><p class="mut" style="margin:6px 0 10px">What people sent from "Report a bug". Each one includes the page they were on, their phone and browser, and any errors the site hit just before.</p><div class="bg-f" id="bg-f" role="tablist" aria-label="Filter"><button type="button" data-bf="new" class="on">New</button><button type="button" data-bf="fixed">Fixed</button><button type="button" data-bf="all">All</button></div><div id="bg-list"></div></div>
   <div class="card" id="hq-health" data-hq="safety"><h3 class="cond" style="font-size:24px">Robot health</h3><p class="mut" style="margin:6px 0 8px">The last run of each robot job. Problems show here first, and GitHub emails the owner when a job fails.</p><div id="hl-list"></div></div>
   <div class="card" id="hq-backup" data-hq="safety"><h3 class="cond" style="font-size:24px">Backups</h3><p class="mut" style="margin:6px 0 10px">The robot backs up the whole league every night at 4 AM Eastern and keeps 90 days of copies on GitHub. They're locked, so only the robot can open them. You can also download a copy to your phone or computer any time.</p>
     <div class="acts"><button type="button" class="go" id="bk-dl">Download a copy now</button><button type="button" id="bk-gh">Backups on GitHub</button></div><p class="mut" id="bk-msg" style="margin:8px 0 0;font-size:13px"></p></div>
@@ -1142,14 +1147,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <p class="sgn-msg" id="sgn-m" role="status" aria-live="polite"></p>
   <button type="submit" class="go sgn-go" id="sgn-s">Sign in</button>
   <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
-</form></dialog>
+<button type="button" class="linkbtn sgn-bug" data-bug>Having trouble signing in? Report a bug</button></form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import * as FS from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,updatePassword,getAdditionalUserInfo} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 /* ---------- test mode ----------
    Used when Firebase isn't set up yet, or when index.html is opened straight from the computer
@@ -1178,6 +1183,10 @@ const FAKE=(()=>{
 })();
 const {doc,collection,onSnapshot,setDoc,updateDoc,deleteDoc,writeBatch}=TEST?FAKE:FS;
 // Usernames: members pick one; it shows in place of their league name everywhere (claims/<name>.un)
+// Bug reports: keep the last few errors so a report can include them
+const ERRS=[],errPush=(m,w)=>{ERRS.push({m:String(m||'').slice(0,240),w:String(w||'').slice(0,120),at:Date.now()});if(ERRS.length>8)ERRS.shift()};
+addEventListener('error',e=>errPush(e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||'')));addEventListener('unhandledrejection',e=>errPush(e.reason?.message||e.reason,'promise'));
+let BUGS=[],bugUnsub=null,bugF='new',bugArm=null;const bugNew=()=>BUGS.filter(b=>b.status==='new').length;
 let CLUN={};const dn=n=>CLUN[String(n||'').trim().toLowerCase()]||n;
 
 const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
@@ -1507,13 +1516,13 @@ function rPts(){
 function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{if(document.activeElement===i)return;const v=(PT[i.dataset.id]||{})['r'+ptRound];i.value=v==null?'':v})}
 /* ---------- Commish HQ (the Setup page) ---------- */
 let JP=null,jpUnsub=null;
-function jpNote(){$('jpw-m').textContent=JP?'On: anyone who picks a name and types this password joins right away. Your Invite text includes it.':'Off: no password set, so you approve each new member below. Set one so your guys can join on their own (4 characters or more).'}
-function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';if(document.activeElement?.id!=='jpw')$('jpw').value=JP;jpNote()},()=>{jpUnsub=null});jpNote();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
+function jpNote(){$('jpw-m').textContent=JP?`On: anyone who makes an account and types League ID ${JLID} with this password joins right away. Your Invite text includes both.`:`Off: nobody new can join until you set a password (4 characters or more).`}
+function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';JLID=s.exists()&&s.data().lid?s.data().lid:LEAGUE_ID;if(document.activeElement?.id!=='jpw')$('jpw').value=JP;if(document.activeElement?.id!=='jlid')$('jlid').value=JLID;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
   let t=(location.hash.split('-')[2]||'league');if(t==='practice'&&$('sim').hidden)t='league';if(!isOwner&&!HQSEC.playoffs.includes(t))t='league';if(!Object.values(HQSEC).flat().includes(t))t='league';
   const sec=Object.keys(HQSEC).find(k=>HQSEC[k].includes(t));
   el.innerHTML=sec==='pick5'?st(P5CUR?'Week '+P5CUR:'—','current week')+st(P5HQ.lk??'—','lines locked')+st(Object.keys(P5RES).length,'weeks final')
-    :sec==='site'?st(pend,pend===1?'member waiting':'members waiting',pend>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
+    :sec==='site'?st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(bugNew(),bugNew()===1?'new bug report':'new bug reports',bugNew()>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
     :st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');rHealth();
   document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===sec;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>b.classList.toggle('hq-off',!HQSEC[sec].includes(b.dataset.t)));$('hq-jump').classList.toggle('hq-off',HQSEC[sec].length<2);
@@ -1523,10 +1532,10 @@ function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub
   const n=picks().length;$('hq-dstat').innerHTML=!M()?'Add managers in League first.':!T()?'Load the playoff teams in League first.':n>=tot?`<b>Draft complete</b> · ${n} of ${tot} picks`:n?`<b>Draft in progress</b> · ${n} of ${tot} picks · ${esc(S.order[n%M()]||'')} is up`:`<b>Ready to draft</b> · ${tot} picks · ${M()} managers × ${T()} rounds`;
   document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',el.dataset.hq!==t));
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
-$('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim();if(v&&v.length<4)return toast('Make the password at least 4 characters.');
-  if(await w(()=>v?setDoc(doc(db,'secret','join'),{code:v,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))logIt('members',v?'Changed the league password.':'Turned off the league password (new members need approval).'),toast(v?'League password saved. New members can now join on their own.':'League password removed. New members need your approval.')});
+$('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim(),lid=($('jlid').value.trim()||LEAGUE_ID).toUpperCase();if(v&&v.length<4)return toast('Make the password at least 4 characters.');if(!/^[A-Z0-9]{3,12}$/.test(lid))return toast('League ID: 3 to 12 letters or numbers, no spaces.');
+  if(await w(()=>v?setDoc(doc(db,'secret','join'),{code:v,lid,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))logIt('members',v?`Set the league ID to ${lid} and changed the league password.`:'Turned off the league password (nobody new can join).'),toast(v?`Saved. Anyone with ID ${lid} and this password can join.`:'League password removed. Nobody new can join until you set one.')});
 // Commissioner Tools sections: one per game mode, plus Site for what covers every mode. A new game mode = a new key here.
-const HQSEC={playoffs:['league','draft','scoring','badges','practice'],pick5:['pick5'],site:['members','safety']};let P5HQ={};
+const HQSEC={playoffs:['league','draft','scoring','badges','practice'],pick5:['pick5'],site:['members','safety','bugs']};let P5HQ={};
 $('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const t=HQSEC[b.dataset.s][0];try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ()});
 async function rP5c(){if(!isOwner)return;await p5Init();const w=P5CUR,B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],lk=G.filter(x=>L?.lines?.[x.id]!=null).length,ks=G.filter(x=>L?.starts?.[x.id]!=null).length,tb=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id));
   P5HQ={lk:G.length?lk+'/'+G.length:'—'};const el=$('p5c-stat');if(!el)return;
@@ -1623,7 +1632,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if
 // The Invite button opens the phone's share menu (Messages, etc.). On a computer it copies the invite instead.
 const INV_URL='https://wegetmadrespect.com/?join#pick5';
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-invite]');if(!b)return;
-  const me=myName()||(isC?whoName():''),text=`You're invited to WGMR · We Get Mad Respect. Pick 5 teams against the spread every week. Tap the link, sign in, and claim your name${isOwner&&JP?`. League password: ${JP}`:''}${me&&me!=='Commish'?`${isOwner&&JP?'':` and I'll approve you`}. – ${me}`:'.'}`;
+  const me=myName()||(isC?whoName():''),text=`You're invited to WGMR · We Get Mad Respect. Tap the link, make an account, confirm your email and pick a username. Then join with League ID ${JLID}${isOwner&&JP?` and password ${JP}`:' and the league password'}${me&&me!=='Commish'?`. – ${me}`:'.'}`;
   try{if(navigator.share){await navigator.share({title:'Join WGMR',text,url:INV_URL});return}}catch(err){if(err?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+INV_URL);toast('Invite copied. Paste it into a text or group chat.')}catch{toast('Share this link: '+INV_URL)}});
 /* ---------- Pick 5 ---------- */
@@ -2038,27 +2047,92 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-rx]');if(r
   if(e.target.closest('[data-signin]'))$('auth').click()});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.cmf');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;
   if(await mw(()=>setDoc(doc(db,'comments','c'+Date.now()+Math.random().toString(36).slice(2,6)),{uid:AU.uid,name:whoName(),target:f.dataset.target,text:t.slice(0,500),at:Date.now()})))f.t.value=''});
+function devOf(ua){ua=ua||'';const d=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Other';const b=/CriOS|Chrome\//.test(ua)&&!/Edg/.test(ua)?'Chrome':/Edg/.test(ua)?'Edge':/FxiOS|Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'browser';return d+' · '+b}
+function openBug(){const b=$('bdg-in'),out=!AU;b.innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Report a bug</h3><p class="mut" style="margin:0 0 14px">Tell us what went wrong. We'll add the page you're on, your phone and browser, and the time for you.</p>
+  <label for="bg-t" style="display:block;margin:0 0 6px">What happened?</label><textarea id="bg-t" rows="4" maxlength="2000" style="width:100%" placeholder="I tapped Save on my picks and nothing happened" aria-describedby="bg-m"></textarea>
+  ${out?'<label for="bg-c" style="display:block;margin:12px 0 6px">Your email or phone (optional, so we can follow up)</label><input id="bg-c" maxlength="120" autocomplete="email" style="width:100%">':''}
+  <label for="bg-p" style="display:block;margin:12px 0 6px">Screenshot (optional)</label><input id="bg-p" type="file" accept="image/*">
+  <p class="sgn-msg" id="bg-m" role="status" aria-live="polite"></p><button type="button" class="go" id="bg-go" style="width:100%;min-height:46px">Send report</button>`;
+  if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('bg-t')?.focus(),50)}
+async function bugShrink(f){const im=await createImageBitmap(f);for(const [px,q] of [[1100,.6],[800,.5],[600,.4]]){const k=Math.min(1,px/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<380000)return u}return null}
+async function sendBug(){const m=t=>{const x=$('bg-m');if(x)x.textContent=t},t=($('bg-t').value||'').trim();if(t.length<3)return m('Tell us what happened first.');
+  const btn=$('bg-go');btn.disabled=true;m('Sending…');const at=Date.now();
+  const d={at,text:t,page:(location.hash||'#home').slice(0,80),path:(location.pathname+location.search).slice(0,120),ua:navigator.userAgent.slice(0,300),scr:`${innerWidth}x${innerHeight}`,uid:AU?.uid||'',who:String(myName()?dn(myName()):ME?.un?'@'+ME.un:AU?'signed in, not joined':'signed out').slice(0,60),errs:ERRS.slice(-8),status:'new'};
+  const c=$('bg-c')?.value.trim();if(c)d.contact=c.slice(0,120);
+  try{const f=$('bg-p').files[0];if(f){const u=await bugShrink(f);if(u)d.photo=u}}catch{}
+  try{await setDoc(doc(db,'bugs',`${at}_${Math.random().toString(36).slice(2,8)}`),d);$('bdg').close();toast('Thanks! The commish got your report.')}
+  catch(err){btn.disabled=false;m('Could not send: '+(err.message||err))}}
+function rBugs(){const el=$('bg-list');if(!el)return;document.querySelectorAll('#bg-f [data-bf]').forEach(b=>b.classList.toggle('on',b.dataset.bf===bugF));
+  const L=BUGS.filter(b=>bugF==='all'||b.status===bugF);
+  el.innerHTML=L.length?L.map(b=>`<div class="bg-i ${b.status}"><div class="bg-t">${esc(b.text)}</div><div class="bg-meta">${esc(b.who||'')} · ${esc(b.page||'')} · ${esc(devOf(b.ua))} ${esc(b.scr||'')} · ${ago(b.at)}${b.contact?` · contact: ${esc(b.contact)}`:''}</div>
+    ${b.errs?.length?`<details class="bg-e"><summary>${b.errs.length} error${b.errs.length>1?'s':''} before the report</summary>${b.errs.map(x=>`<div><code>${esc(x.m)}</code> <span class="mut">${esc(x.w)} · ${ago(x.at)}</span></div>`).join('')}</details>`:''}
+    ${b.photo?`<img class="bg-ph" src="${esc(b.photo)}" alt="Screenshot from the report">`:''}
+    <div class="bg-b"><button type="button" data-bfix="${esc(b.id)}">${b.status==='new'?'Mark fixed':'Reopen'}</button><button type="button" data-bdel="${esc(b.id)}">${bugArm===b.id?'Tap again to delete':'Delete'}</button></div></div>`).join('')
+    :`<p class="mut">${bugF==='new'?'No new bug reports. 🎉':'Nothing here.'}</p>`}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-bug]')){openBug();return}if(e.target.id==='bg-go'){sendBug();return}
+  const f=e.target.closest('#bg-f [data-bf]');if(f){bugF=f.dataset.bf;rBugs();return}
+  const x=e.target.closest('[data-bfix]');if(x&&isOwner){const b=BUGS.find(y=>y.id===x.dataset.bfix);if(b)await w(()=>updateDoc(doc(db,'bugs',b.id),{status:b.status==='new'?'fixed':'new'}));return}
+  const dl=e.target.closest('[data-bdel]');if(dl&&isOwner){const id=dl.dataset.bdel;if(bugArm!==id){bugArm=id;rBugs();setTimeout(()=>{if(bugArm===id){bugArm=null;rBugs()}},4000);return}bugArm=null;await w(()=>deleteDoc(doc(db,'bugs',id)))}});
 let CLAIMS={},clSel=null,CLOK=false,unAsked=false,UNREQ=false;
+// New members: confirm email, pick a username, join with the league ID + password, then the commish links them to their spot
+const LEAGUE_ID='WGMR';let JLID=LEAGUE_ID;
+function onboard(){if(!AU)return;let np='';try{np=localStorage.getItem('wgmr-needpw')||''}catch{}if(np===AU.uid)return obShow('pw');
+  if(isC||ME===null)return;const st=ME===false?'none':ME.status;
+  if(st==='approved'||(st==='pending'&&ME.name))return;
+  if(AU.pw&&!AU.ver)return obShow('verify');
+  if(st==='none'||!ME.un)return openUn(true);
+  if(st==='new')return obShow('join');
+  if(UNREQ&&$('bdg').open){UNREQ=false;$('bdg').close()}}
+function obShow(step){const b=$('bdg-in');UNREQ=true;
+  b.innerHTML=step==='pw'?`<h3 style="font-size:28px;margin:0 0 6px">Choose your password</h3><p class="mut" style="margin:0 0 14px">Your email is confirmed. Pick a password so you can sign in with ${esc(AU.email||'your email')} next time.</p>
+    <label for="ob-p1" style="display:block;margin:0 0 6px">Password (8 or more characters)</label><input id="ob-p1" type="password" autocomplete="new-password" minlength="8" style="width:100%">
+    <label for="ob-p2" style="display:block;margin:12px 0 6px">Type it again</label><input id="ob-p2" type="password" autocomplete="new-password" minlength="8" style="width:100%">
+    <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-pwgo" style="width:100%;min-height:46px">Save password</button>
+    <div class="ob-l"><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
+  :step==='verify'?`<h3 style="font-size:28px;margin:0 0 6px">Confirm your email</h3><p class="mut" style="margin:0 0 16px">We sent a link to <b>${esc(AU.email||'your email')}</b>. Tap it, then come back here. Check spam if you don't see it.</p>
+    <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-ver" style="width:100%;min-height:46px">I've confirmed it</button>
+    <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
+  :`<h3 style="font-size:28px;margin:0 0 6px">Join your league</h3><p class="mut" style="margin:0 0 16px">Type the league ID and password your commish gave you. You're in right away.</p>
+    <label for="ob-lg" style="display:block;margin:0 0 6px">League ID</label><input id="ob-lg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. WGMR" style="width:100%">
+    <label for="ob-pw" style="display:block;margin:12px 0 6px">League password</label><input id="ob-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+    <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-join" style="width:100%;min-height:46px">Join the league</button>
+    <div class="ob-l"><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+document.addEventListener('click',async e=>{const id=e.target.id,m=t=>{const x=$('ob-m');if(x)x.textContent=t};
+  if(id==='ob-out'){UNREQ=false;$('bdg').close();try{if(!TEST)await signOut(getAuth(FBAPP))}catch{}return}
+  if(id==='ob-re'){try{await sendEmailVerification(getAuth(FBAPP).currentUser);m('Sent. Check your inbox (and spam).')}catch(err){m(err.code==='auth/too-many-requests'?'Sent a moment ago. Give it a minute.':'Could not send: '+(err.message||err))}return}
+  if(id==='ob-pwgo'){const p1=$('ob-p1').value,p2=$('ob-p2').value;if(p1.length<8)return m('Use at least 8 characters.');if(p1!==p2)return m("Those don't match. Type it again.");
+    e.target.disabled=true;try{await updatePassword(getAuth(FBAPP).currentUser,p1);try{localStorage.removeItem('wgmr-needpw')}catch{}AU.pw=true;AU.ver=true;UNREQ=false;$('bdg').close();toast('Password saved.');onboard()}
+    catch(err){e.target.disabled=false;m(err.code==='auth/requires-recent-login'?'For safety, sign out and use a new link to set your password.':'Could not save: '+(err.code||err.message))}return}
+  if(id==='ob-ver'){try{const u=getAuth(FBAPP).currentUser;await u.reload();if(!u.emailVerified)return m("Not confirmed yet. Tap the link in the email first.");await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();onboard()}catch(err){m('Could not check: '+(err.message||err))}return}
+  if(id==='ob-join'){const lg=($('ob-lg').value||'').trim(),pw=($('ob-pw').value||'').trim();
+    if(!lg)return m('Type the league ID.');if(!pw)return m('Type the league password.');const un=ME?.un;if(!un)return openUn(true);
+    e.target.disabled=true;const at=Date.now();
+    try{const b=writeBatch(db);b.update(doc(db,'users',AU.uid),{status:'approved',name:un,lg:lg.toLowerCase(),code:pw,jat:at});b.set(doc(db,'claims',un.toLowerCase()),{uid:AU.uid,at,un,unAt:at});await b.commit();
+      try{await setDoc(doc(db,'members',AU.uid),{name:un,nick:'',team:'',since:'',titles:'',bio:'',photo:null})}catch{}
+      if(TEST)ME={...ME,status:'approved',name:un};UNREQ=false;$('bdg').close();toast(`You're in! Welcome to the league, ${un}.`)}
+    catch(err){e.target.disabled=false;m(err.code==='permission-denied'?"That league ID or password isn't right. Check them with your commish.":'Could not join: '+(err.message||err))}}});
 const UNRE=/^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$/;
-function unCheck(){const me=myName();if(!me||unAsked||!CLOK||CLUN[ckey(me)]||!CLAIMS[ckey(me)]||$('bdg').open)return;unAsked=true;openUn(true)}
-function openUn(first){const me=myName();if(!me)return toast('Sign in and link your account first.');const cur=CLUN[ckey(me)]||'';UNREQ=!!first;
-  $('bdg-in').innerHTML=`${first?'':'<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button>'}<h3 style="font-size:28px;margin:0 40px 6px 0">${first?'Pick your username':'Change your username'}</h3><p class="mut" style="margin:0 0 16px">It shows instead of "${esc(me)}" on standings, Pick 5, smack talk and everywhere else. Your profile still shows your name. You can change it anytime.</p>
+function unCheck(){const me=myName();if(!me||unAsked||!CLOK||CLUN[ckey(me)]||ME?.un||!CLAIMS[ckey(me)]||$('bdg').open)return;unAsked=true;openUn(true)}
+function openUn(first){const me=myName();if(!AU)return toast('Sign in first.');const cur=(me&&CLUN[ckey(me)])||ME?.un||'';UNREQ=!!first;
+  $('bdg-in').innerHTML=`${first?'':'<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button>'}<h3 style="font-size:28px;margin:0 40px 6px 0">${first?'Pick your username':'Change your username'}</h3><p class="mut" style="margin:0 0 16px">${me?`It shows instead of "${esc(me)}" on standings, Pick 5, smack talk and everywhere else. Your profile still shows your name.`:"It's how you show up on standings, Pick 5, smack talk and everywhere else."} You can change it anytime.</p>
   <label for="un-in" style="display:block;margin:0 0 6px">Username</label><input id="un-in" maxlength="16" value="${esc(cur)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%" aria-describedby="un-m">
   <p class="mut" style="margin:6px 0 0;font-size:13px">3 to 16 letters, numbers, _ or . (no spaces)</p><p class="sgn-msg" id="un-m" role="status" aria-live="polite"></p>
   <button type="button" class="go" id="un-go" style="width:100%;min-height:46px">Save username</button>${first?'<p class="mut" style="margin:10px 0 0;font-size:13px">Every member needs a username to use the site.</p>':''}`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('un-in')?.focus(),50)}
-async function saveUn(){const me=myName(),m=t=>{const x=$('un-m');if(x)x.textContent=t};if(!me||!AU)return m('Sign in first.');
-  const un=($('un-in').value||'').trim(),h=un.toLowerCase(),old=CLUN[ckey(me)]||'';
+async function saveUn(){const me=myName(),m=t=>{const x=$('un-m');if(x)x.textContent=t};if(!AU)return m('Sign in first.');
+  const linked=!!(me&&CLAIMS[ckey(me)]===AU.uid),un=($('un-in').value||'').trim(),h=un.toLowerCase(),old=(linked&&CLUN[ckey(me)])||ME?.un||'';
   if(!UNRE.test(un))return m('Use 3 to 16 letters, numbers, _ or . and start with a letter or number.');
   if(un===old){UNREQ=false;$('bdg').close();return}
-  if(people().some(x=>ckey(x.name)===h&&ckey(x.name)!==ckey(me)))return m("That's another member's name. Pick something else.");
-  if(Object.entries(CLUN).some(([k,v])=>v.toLowerCase()===h&&k!==ckey(me)))return m('That username is taken.');
-  if(!CLAIMS[ckey(me)])return m("Your account isn't linked to a name yet. Ask the commish.");
+  if(people().some(x=>ckey(x.name)===h&&ckey(x.name)!==ckey(me||'')))return m("That's another member's name. Pick something else.");
+  if(Object.entries(CLUN).some(([k,v])=>v.toLowerCase()===h&&k!==ckey(me||'')))return m('That username is taken.');
   const b=$('un-go');b.disabled=true;const at=Date.now();
   try{const bt=writeBatch(db);if(old&&old.toLowerCase()!==h)bt.delete(doc(db,'handles',old.toLowerCase()));
-    bt.set(doc(db,'handles',h),{uid:AU.uid,name:me,at});bt.update(doc(db,'claims',ckey(me)),{un,unAt:at});
-    bt.set(doc(db,'log',`${at}_${AU.uid.slice(0,8)}_un`),{at,by:me,uid:AU.uid,kind:'name',text:old?`${me} changed their username from ${old} to ${un}.`:`${me} picked the username ${un}.`});
-    await bt.commit();UNREQ=false;$('bdg').close();toast(`You're ${un} now.`)}
+    bt.set(doc(db,'handles',h),{uid:AU.uid,name:linked?me:'',at});
+    if(ME)bt.update(doc(db,'users',AU.uid),{un,unAt:at});else bt.set(doc(db,'users',AU.uid),{un,unAt:at,email:AU.email||'',status:'new',at});
+    if(linked){bt.update(doc(db,'claims',ckey(me)),{un,unAt:at});
+      bt.set(doc(db,'log',`${at}_${AU.uid.slice(0,8)}_un`),{at,by:me,uid:AU.uid,kind:'name',text:old?`${me} changed their username from ${old} to ${un}.`:`${me} picked the username ${un}.`})}
+    await bt.commit();UNREQ=false;$('bdg').close();toast(`You're ${un} now.`);if(TEST&&!ME)ME={un,status:'new',uid:AU.uid};setTimeout(onboard,300)}
   catch(e){b.disabled=false;m(e.code==='permission-denied'?'Someone already has that username. Try another.':'Could not save: '+(e.message||e))}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-un]'))openUn(false);else if(e.target.id==='un-go')saveUn();else if(e.target.id==='un-later')$('bdg').close()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in'){e.preventDefault();saveUn()}});const ckey=n=>String(n||'').trim().toLowerCase();
@@ -2079,16 +2153,25 @@ $('bdg').addEventListener('click',async e=>{if(!AU)return;const b=e.target.close
   if(e.target.id==='cl-ask'){if(!clSel)return m('Tap your name first.');
     try{await setDoc(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'pending',at:Date.now()});if(isOwner){await updateDoc(doc(db,'users',AU.uid),{status:'approved'});await setDoc(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at:Date.now()})}$('bdg').close();toast(isC?`You're linked as ${clSel}.`:`Thanks! The commish will approve you as ${clSel}.`)}catch(err){m('Could not save: '+(err.message||err))}}});
 function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUnsub?.();rolesUnsub=null;ROLES={};
-  if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email}:null;ME=null;
+  if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email,ver:!!u.emailVerified,pw:(u.providerData||[]).some(x=>x.providerId==='password')&&!(u.providerData||[]).some(x=>x.providerId==='google.com')}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
-    if(ME===false&&first&&!ok)openClaim();if(ME&&ME.status==='pending')banner(ok?`Approve yourself as ${ME.name} in Commissioner Tools > Site > Members.`:`Thanks! Waiting for the commish to approve you as ${ME.name}.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
-  if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.name.localeCompare(b.name));if(site==='playoffs'&&view==='setup')rAccts();
+    onboard();if(ME&&ME.status==='pending')banner(ok?`Approve yourself in Commissioner Tools > Site > Members.`:ME.name?`Thanks! Waiting for the commish to approve you as ${ME.name}.`:`You're in line. The commish will confirm you and link your spot in the league.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
+  if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
     USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
-  el.innerHTML=(AU&&!ME?`<div class="acct"><div><b>Your account isn't linked to a team yet.</b></div><button class="go" data-linkme>Link my account to my team</button></div>`:'')+(USERS.length?USERS.map(u=>`<div class="acct"><div><b>${esc(u.name)}</b> <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':'Waiting'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>')}
+  const nm=u=>u.name||(u.un?'@'+u.un:'New sign-up');el.innerHTML=(AU&&!ME?`<div class="acct"><div><b>Your account isn't linked to a team yet.</b></div><button class="go" data-linkme>Link my account to my team</button></div>`:'')+(USERS.length?USERS.filter(u=>u.status!=='new').map(u=>`<div class="acct"><div><b>${esc(nm(u))}</b>${u.name&&u.un?` <span class="mut">@${esc(u.un)}</span>`:''} <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':u.name?'Waiting':'Needs linking'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status==='pending'&&!u.name?lnkPick(u):u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>')}
+function lnkPick(u){const free=people().map(m=>m.name).filter(n=>!CLAIMS[ckey(n)]);
+  return`<span class="lnk"><label class="sr-only" for="lk-${esc(u.uid)}">Link ${esc(u.un||'this account')} to</label><select id="lk-${esc(u.uid)}" data-lks="${esc(u.uid)}"><option value="">Who is this?</option>${free.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}<option value="__new">Someone new…</option></select><input data-lkn="${esc(u.uid)}" placeholder="Their name" hidden autocomplete="off"><button class="go" data-lk="${esc(u.uid)}">Link &amp; approve</button></span>`}
 const isOwnerEmail=e=>!!e&&(CFG.commishEmails||[]).some(x=>x.toLowerCase()===String(e).toLowerCase());
-$('accts').addEventListener('click',async e=>{if(e.target.closest('[data-linkme]')){openClaim();return}const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]'),c=e.target.closest('[data-cc]');
+$('accts').addEventListener('change',e=>{const s=e.target.closest('[data-lks]');if(!s)return;const i=document.querySelector(`[data-lkn="${CSS.escape(s.dataset.lks)}"]`);if(i){i.hidden=s.value!=='__new';if(!i.hidden)i.focus()}});
+$('accts').addEventListener('click',async e=>{if(e.target.closest('[data-linkme]')){openClaim();return}
+  const lk=e.target.closest('[data-lk]');if(lk&&isOwner){const uid=lk.dataset.lk,u=USERS.find(x=>x.uid===uid);if(!u)return;
+    const sel=document.querySelector(`[data-lks="${CSS.escape(uid)}"]`)?.value||'',nw=sel==='__new',name=(nw?document.querySelector(`[data-lkn="${CSS.escape(uid)}"]`)?.value:sel||'').trim();
+    if(!name)return toast(nw?'Type their name first.':'Pick who this is first.');if(CLAIMS[ckey(name)])return toast(`${name} is already linked to another account.`);
+    const at=Date.now();if(await w(async()=>{const b=writeBatch(db);b.update(doc(db,'users',uid),{name,status:'approved'});b.set(doc(db,'claims',ckey(name)),{uid,at,...(u.un?{un:u.un,unAt:at}:{})});
+      if(u.un)b.set(doc(db,'handles',u.un.toLowerCase()),{uid,name,at});if(!people().some(m=>ckey(m.name)===ckey(name)))b.set(doc(db,'members','m'+at),{name,nick:'',team:'',since:'',titles:'',bio:'',photo:null});await b.commit()}))
+      {logIt('members',`Linked ${u.un?'@'+u.un:'a new account'} to ${name} and approved them.`);toast(`${u.un||name} is in, linked to ${name}.`)}return}const a=e.target.closest('[data-appr]'),r=e.target.closest('[data-unappr]'),c=e.target.closest('[data-cc]');
   if(c&&isOwner){const uid=c.dataset.cc,u=USERS.find(x=>x.uid===uid);if(!u)return;
     if(ccArm!==uid){ccArm=uid;rAccts();setTimeout(()=>{if(ccArm===uid){ccArm=null;rAccts()}},4000);return}ccArm=null;const on=!ROLES[uid]?.c;
     if(await w(()=>on?setDoc(doc(db,'roles',uid),{c:true,name:u.name,at:Date.now()}):deleteDoc(doc(db,'roles',uid)))){if(TEST){if(on)ROLES[uid]={c:true,name:u.name};else delete ROLES[uid]}logIt('members',on?`Made ${u.name} a co-commissioner (Commissioner Tools only).`:`Removed ${u.name} as co-commissioner.`);toast(on?`${u.name} is now a co-commish. He gets Commissioner Tools next time the site loads.`:`${u.name} is no longer a co-commish.`)}rAccts();return}
@@ -2443,15 +2526,27 @@ if(TEST){
   // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
   openSign=n=>{sgMode(!!n);sg.showModal()};
   let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
-  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
+  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Email me a link':'Sign in';$('sgn-p').hidden=n;document.querySelector('label[for="sgn-p"]').hidden=n;$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
   const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
   $('sgn-x').addEventListener('click',()=>sg.close());sg.addEventListener('click',e=>{if(e.target===sg)sg.close()});
   $('sgn-t').addEventListener('click',()=>sgMode(!sgNew));
   $('sgn-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('sgn-e').value.trim(),pw=$('sgn-p').value;
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');if(pw.length<8)return sgM('Password needs at least 8 characters.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');
+    if(sgNew){$('sgn-s').disabled=true;sgM('Sending your link…',1);
+      try{await sendSignInLinkToEmail(auth,em,{url:location.origin+'/?finish=1',handleCodeInApp:true});try{localStorage.setItem('wgmr-em',em)}catch{}
+        sgM(`Check your email. We sent a link to ${em}. Tap it on this phone to finish making your account. Check spam if you don't see it.`,1)}
+      catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}return}
+    if(pw.length<8)return sgM('Password needs at least 8 characters.');
     $('sgn-s').disabled=true;sgM(sgNew?'Creating your account…':'Signing in…',1);
-    try{await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Now pick your name.':'Signed in.')}
+    try{const cr=await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);if(sgNew)try{await sendEmailVerification(cr.user)}catch{}$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Check your email for the confirmation link.':'Signed in.');if(sgNew&&AU){AU.pw=true;AU.ver=false;onboard()}}
     catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}});
+  async function finishLink(em){try{const cr=await signInWithEmailLink(auth,em,location.href);history.replaceState(null,'',location.pathname+location.hash);
+      try{localStorage.removeItem('wgmr-em');if(getAdditionalUserInfo(cr)?.isNewUser||!cr.user.providerData.some(x=>x.providerId==='google.com'))localStorage.setItem('wgmr-needpw',cr.user.uid)}catch{}
+      toast('Email confirmed. Now choose your password.');setTimeout(onboard,600)}
+    catch(err){history.replaceState(null,'',location.pathname+location.hash);toast(err.code==='auth/invalid-action-code'||err.code==='auth/expired-action-code'?'That link expired or was already used. Tap Sign in, then Create an account to get a new one.':err.code==='auth/invalid-email'?"That email doesn't match the link. Try again.":'Could not finish: '+(err.code||err.message))}}
+  if(!TEST&&isSignInWithEmailLink(auth,location.href)){let em='';try{em=localStorage.getItem('wgmr-em')||''}catch{}
+    if(em)finishLink(em);else{const b=$('bdg-in');b.innerHTML=`<h3 style="font-size:28px;margin:0 0 6px">Finish making your account</h3><p class="mut" style="margin:0 0 14px">You opened the link on a different phone or browser. Type the email you used.</p><label for="fl-e" style="display:block;margin:0 0 6px">Email</label><input id="fl-e" type="email" autocomplete="email" autocapitalize="off" style="width:100%"><button type="button" class="go" id="fl-go" style="width:100%;min-height:46px;margin-top:12px">Continue</button>`;
+      $('bdg').showModal();$('fl-go').addEventListener('click',()=>{const v=$('fl-e').value.trim();if(!v)return;$('bdg').close();finishLink(v)})}}
   $('sgn-r').addEventListener('click',async()=>{const em=$('sgn-e').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){sgM('Type your email above, then tap Forgot password.');$('sgn-e').focus();return}
     try{await sendPasswordResetEmail(auth,em)}catch(err){if(!['auth/user-not-found','auth/invalid-credential'].includes(err.code))return sgM(sgErr(err))}
     sgM('If that email has an account, a reset link is on its way. Check your spam folder too.',1)});
