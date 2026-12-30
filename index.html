@@ -2474,12 +2474,16 @@ async function saveUn(){const me=myName(),m=t=>{const x=$('un-m');if(x)x.textCon
   if(un===old){UNREQ=false;$('bdg').close();return}
   if(people().some(x=>ckey(x.name)===h&&ckey(x.name)!==ckey(me||'')))return m("That's another member's name. Pick something else.");
   const b=$('un-go');b.disabled=true;const at=Date.now();
+  // The database checks that your email is confirmed using your sign-in pass, which can be out of date right after you confirm.
+  // Get a fresh one first; if the email still isn't confirmed, show that step instead of failing.
+  if(!TEST)try{const cu=getAuth(FBAPP).currentUser;if(cu){await cu.reload();if(!cu.emailVerified){b.disabled=false;UNREQ=false;AU.ver=false;return obShow('verify')}await cu.getIdToken(true);AU.ver=true}}catch{}
+  try{const hd=await FS.getDoc(doc(db,'handles',h));if(hd.exists()&&hd.data().uid!==AU.uid){b.disabled=false;return m('Someone already has that username. Try another.')}}catch{}
   try{const bt=writeBatch(db);if(old&&old.toLowerCase()!==h)bt.delete(doc(db,'handles',old.toLowerCase()));
     bt.set(doc(db,'handles',h),{uid:AU.uid,name:'',at});
     if(ME)bt.update(doc(db,'users',AU.uid),{un,unAt:at});else bt.set(doc(db,'users',AU.uid),{un,unAt:at,email:AU.email||'',status:'new',at});
     bt.set(doc(db,'profiles',AU.uid),{un,at},{merge:true});
     await bt.commit();UNREQ=false;$('bdg').close();toast(`You're ${un} now.`);if(TEST&&!ME)ME={un,status:'new',uid:AU.uid};setTimeout(onboard,300)}
-  catch(e){b.disabled=false;m(e.code==='permission-denied'?'Someone already has that username. Try another.':'Could not save: '+(e.message||e))}}
+  catch(e){b.disabled=false;errPush('saveUn '+(e.code||e.message),'un');m(e.code==='permission-denied'?"Couldn't save that username. Refresh the page and try again. If it keeps happening, tap Report a bug.":'Could not save: '+(e.message||e))}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-un]'))openUn(false);else if(e.target.id==='un-go')saveUn();else if(e.target.id==='un-later')$('bdg').close()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in'){e.preventDefault();saveUn()}});const ckey=n=>String(n||'').trim().toLowerCase();
 function meWatch(u){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;pfUnsub?.();pfUnsub=null;
@@ -2892,6 +2896,8 @@ if(TEST){
   onAuthStateChanged(auth,u=>{SIGNED=!!u;roleUnsub?.();roleUnsub=null;
     const own=!!u&&u.emailVerified!==false&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     isOwner=own;setAuthLabel(u?'Sign out':'Sign in');
+    // A sign-in pass saved before the email was confirmed still says "not confirmed"; swap it for a fresh one
+    if(u&&u.emailVerified)u.getIdTokenResult().then(t=>{if(t.claims.email_verified!==true)return u.getIdToken(true)}).catch(()=>{});
     // Co-commissioners: the owner turns this on in Members (roles/<uid>); it takes effect right away
     // Commish powers come only from the league you have open; the site owner just gets the site tools (bug reports, backups)
     LGU=u;meWatch(u);realC(lgIsC());lgMine();if(P5LG)p5Use(P5LG);
