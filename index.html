@@ -869,11 +869,17 @@ label[hidden]{display:none!important}
 .gt-lms{background:linear-gradient(160deg,rgba(232,121,249,.18),rgba(10,11,14,.2) 65%)}.gt-lms small{color:#e879f9}.gt-lms b{white-space:normal}
 .lgs-k{font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.14em;color:#34e0a1;margin:0 0 4px}
 #p5-sw{margin:10px 0 4px}
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0a0b0e;transition:opacity .25s;animation:bootoff 0s 10s forwards}#boot.off{opacity:0;pointer-events:none}@keyframes bootoff{to{opacity:0;visibility:hidden;pointer-events:none}}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(320px,80vw)}.boot-lg{font:800 30px 'Saira Condensed',sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,#34d399,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.boot-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#34d399;animation:bootsp .8s linear infinite}#boot-t{font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4c9d4;text-align:center}
+.boot-bars{display:grid;gap:8px;width:100%}.boot-bars i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:bootsh 1.2s ease-in-out infinite}.boot-bars i:nth-child(2){width:80%}.boot-bars i:nth-child(3){width:60%}
+@keyframes bootsp{to{transform:rotate(360deg)}}@keyframes bootsh{0%{background-position:100% 0}100%{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.boot-sp,.boot-bars i{animation:none}}
 .pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
 </style>
 </head>
 <body class="ro">
+<div id="boot" role="status" aria-live="polite"><div class="boot-in"><div class="boot-lg">WGMR</div><div class="boot-sp" aria-hidden="true"></div><b id="boot-t">Loading…</b><div class="boot-bars" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>WGMR</b></span><span class="sp-n"><b>WE GET MAD RESPECT</b></span></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),force=/[?&]splash/.test(location.search);try{if(!force&&sessionStorage.getItem('wgmr-sp')){s.remove();return}sessionStorage.setItem('wgmr-sp','1')}catch(e){}
 var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){s.remove()},450)};s.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?900:2000)})();</script>
@@ -1258,6 +1264,11 @@ const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
 let LG='wgmr';try{const q=new URLSearchParams(location.search).get('lg');if(q)localStorage.setItem('wgmr-lg',q.toLowerCase());LG=(q||localStorage.getItem('wgmr-lg')||'wgmr').toLowerCase().replace(/[^a-z0-9]/g,'')||'wgmr'}catch{}
 if(/[?&]practice|[?&]test/.test(location.search))LG='wgmr';
 const GK=LG==='wgmr'?SEASON:LG,isLG=()=>LG!=='wgmr';let LGD=null,LMB=[],LGU=null,MYLG=[];
+// Loading screen: covers the page until the league's data arrives, so nobody sees placeholder text
+const BOOT={p:0,l:!isLG(),m:!isLG()};
+function bootDone(k){if(k)BOOT[k]=1;if(!(BOOT.p&&BOOT.l&&BOOT.m))return;const b=$('boot');if(b&&!b.classList.contains('off')){b.classList.add('off');setTimeout(()=>b.remove(),300)}}
+{const t=$('boot-t');let n='';try{n=isLG()?localStorage.getItem('wgmr-lgn-'+LG)||'':''}catch{}if(t)t.textContent=isLG()?(n?`Loading ${n}…`:'Loading your league…'):'Loading…'}
+if(TEST)BOOT.p=BOOT.l=BOOT.m=1;setTimeout(()=>{BOOT.p=BOOT.l=BOOT.m=1;bootDone()},TEST?0:7000);
 if(!CFG.showBios)document.getElementById('ft-bios').hidden=true;
 if(!CFG.showMemoriam)document.getElementById('ft-rip').hidden=true;
 const $=i=>document.getElementById(i);
@@ -1965,8 +1976,8 @@ async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.que
 function lgBtn(){const b=$('lg-sw');if(!b)return;const L=myLeagues();b.hidden=TEST||!AU||!L.length;if(b.hidden)return;if(L.some(x=>!TINFO[x.id])&&!lgBtn.busy){lgBtn.busy=1;lgInfo(L).finally(()=>lgBtn.busy=0)}
   b.innerHTML=L.map(x=>{const I=TINFO[x.id]||{};return`<button type="button" class="${x.id===LG?'on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||x.name)}</b><small>${esc(x.name)}</small></button>`}).join('')+'<button type="button" class="lg-add" data-go="leagues"><b>+ Join or create</b><small>a league</small></button>'}
 function lgWatch(){if(TEST||!isLG())return;
-  onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){toast("That league doesn't exist anymore.");setTimeout(()=>goLg('wgmr'),1200);return}lgBtn();if(LGU)realC(lgIsC());render()},()=>{});
-  onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;setTimeout(syncMgrs,400);render()},()=>{})}
+  onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){bootDone('l');toast("That league doesn't exist anymore.");setTimeout(()=>goLg('wgmr'),1200);return}try{localStorage.setItem('wgmr-lgn-'+LG,LGD.name||'')}catch{}lgBtn();if(LGU)realC(lgIsC());render();bootDone('l')},()=>bootDone('l'));
+  onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;setTimeout(syncMgrs,400);render();bootDone('m')},()=>bootDone('m'))}
 function openLgs(){const me=myName(),inW=ME?.status==='approved'||isOwner;
   const L=[...(inW?[{id:'wgmr',name:'WGMR'}]:[]),...MYLG.filter(x=>x.id!=='wgmr')];
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Your leagues</h3>
@@ -2883,7 +2894,7 @@ if(TEST){
   onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'p5res'),s=>{P5RES={};s.docs.forEach(x=>P5RES[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
-  onSnapshot(doc(db,'playoffs',GK),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();RN[0]=S.test?.wk?`Week ${S.test.wk} test`:'Wild Card';RS[0]=S.test?.wk?'TEST':'WC';render();setTimeout(syncMgrs,400);dsSoon()},fail);
+  onSnapshot(doc(db,'playoffs',GK),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();RN[0]=S.test?.wk?`Week ${S.test.wk} test`:'Wild Card';RS[0]=S.test?.wk?'TEST':'WC';render();bootDone('p');setTimeout(syncMgrs,400);dsSoon()},e=>{bootDone('p');fail(e)});
   onSnapshot(collection(db,'playoffs',GK,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render();dsSoon()},fail);
   onSnapshot(collection(db,'playoffs',GK,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
   onSnapshot(collection(db,'playoffs',GK,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
