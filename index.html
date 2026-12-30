@@ -869,6 +869,8 @@ label[hidden]{display:none!important}
 .gt-lms{background:linear-gradient(160deg,rgba(232,121,249,.18),rgba(10,11,14,.2) 65%)}.gt-lms small{color:#e879f9}.gt-lms b{white-space:normal}
 .lgs-k{font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.14em;color:#34e0a1;margin:0 0 4px}
 #p5-sw{margin:10px 0 4px}
+.pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
 </style>
 </head>
 <body class="ro">
@@ -1165,7 +1167,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
-    <div class="jpw"><label for="jlid">League ID</label><div class="jpw-r"><input id="jlid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="WGMR"></div><label for="jpw" style="margin-top:10px">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
+    <div class="jpw"><label for="jlid">League ID</label><div class="jpw-r"><input id="jlid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="WGMR"></div><label for="jpw" style="margin-top:10px">League password</label><div class="jpw-r"><input id="jpw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
     <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">New members join on their own with the league ID and password, and show up here. The owner can make one of them a co-commish: he gets Commissioner Tools only, never the website itself.</p><div id="accts"></div></div>
   <div class="card" data-hq="fixes"><h3 class="cond" style="font-size:24px">Fix things</h3><ul class="fx">
     <li><span><b>Change a score.</b> Type a player's points on the Points page. Typed points are never overwritten by the robot.</span><button type="button" data-go="playoffs-points">Open Points</button></li>
@@ -1934,7 +1936,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(
 async function p5Admin(id){const L=MYLG.find(x=>x.id===id);if(!L)return;const own=L.owner===AU?.uid;let pw='';try{const d=await FS.getDoc(doc(db,'leagues',id,'secret','join'));pw=d.exists()?d.data().code||'':''}catch{}
   const q=await FS.getDocs(FS.collection(db,'leagues',id,'members')),M=q.docs.map(x=>({...x.data(),uid:x.id}));const fresh=(await FS.getDoc(doc(db,'leagues',id))).data()||L;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="hq-k" style="margin:0 0 4px"><i>★</i>COMMISH ONLY</div><h3 style="font-size:28px;margin:0 40px 6px 0">${esc(L.name)}</h3><p class="mut" style="margin:0 0 14px">League ID <b>${esc(L.code||id.toUpperCase())}</b>. Share it with the password so people can join.</p>
-  <label for="p5a-pw" style="display:block;margin:0 0 6px">League password</label><div style="display:flex;gap:8px"><input id="p5a-pw" value="${esc(pw)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1"><button type="button" class="go" id="p5a-pws" data-id="${esc(id)}">Save</button></div>
+  <label for="p5a-pw" style="display:block;margin:0 0 6px">League password</label><div style="display:flex;gap:8px"><input id="p5a-pw" type="password" value="${esc(pw)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1"><button type="button" class="go" id="p5a-pws" data-id="${esc(id)}">Save</button></div>
   <h4 style="margin:18px 0 8px;font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.06em">MEMBERS (${M.length})</h4><div class="accts">${M.map(m=>`<div class="acct"><div><b>${esc(m.name)}</b>${m.uid===fresh.owner?' <span class="pill-s cc">Commish</span>':(fresh.cc||[]).includes(m.uid)?' <span class="pill-s cc">Co-commish</span>':''}</div>${own&&m.uid!==fresh.owner?`<button data-p5cc="${esc(id)}|${esc(m.uid)}">${(fresh.cc||[]).includes(m.uid)?'Remove co-commish':'Make co-commish'}</button>`:''}${m.uid!==fresh.owner?`<button data-p5rm="${esc(id)}|${esc(m.uid)}">Remove</button>`:''}</div>`).join('')}</div><p class="sgn-msg" id="p5a-m" role="status" aria-live="polite"></p>`;
   if(!$('bdg').open)$('bdg').showModal()}
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-p5a]');if(a){p5Admin(a.dataset.p5a);return}
@@ -1944,6 +1946,11 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-p5a]
   try{if(c){const L=(await FS.getDoc(doc(db,'leagues',id))).data(),on=!(L.cc||[]).includes(u);await updateDoc(doc(db,'leagues',id),{cc:on?FS.arrayUnion(u):FS.arrayRemove(u)})}
     else{if(r.dataset.arm!=='1'){r.dataset.arm='1';r.textContent='Tap again to remove';return}const b=writeBatch(db);b.delete(doc(db,'leagues',id,'members',u));b.update(doc(db,'leagues',id),{mem:FS.arrayRemove(u),cc:FS.arrayRemove(u)});await b.commit()}
     p5Admin(id)}catch(err){m('Could not save: '+(err.message||err))}});
+function pwEnh(root){(root||document).querySelectorAll('input[type=password]:not([data-pwe]),input[data-pwt]:not([data-pwe])').forEach(i=>{i.dataset.pwe='1';i.dataset.pwt='1';
+  const w=document.createElement('span');w.className='pw-w';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  const b=document.createElement('button');b.type='button';b.className='pw-eye';b.textContent='Show';b.setAttribute('aria-label','Show password');b.setAttribute('aria-pressed','false');w.appendChild(b);
+  b.addEventListener('click',()=>{const on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',on?'Hide password':'Show password');b.setAttribute('aria-pressed',String(on));i.focus()})})}
+new MutationObserver(()=>pwEnh()).observe(document.body,{childList:true,subtree:true});pwEnh();
 function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[LGAME];$('lgs-k').textContent=GM.k;$('lgs-h').textContent=GM.h;$('lgs-sub').textContent=GM.sub;
   if(!AU&&SIGNED==null&&!TEST){el.innerHTML='<p class="mut">Loading your teams…</p>';document.querySelector('.lgs-act').hidden=true;return}
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
@@ -1970,7 +1977,7 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Create a ${NLGAME==='p5'?'Pick 5':'Gauntlet'} league</h3><p class="mut" style="margin:0 0 14px">You'll be the commish. Share the league ID and password with your friends so they can join.</p>
   <label for="nl-name" style="display:block;margin:0 0 6px">League name</label><input id="nl-name" maxlength="40" autocomplete="off" style="width:100%" placeholder="e.g. Sunday Funday">
   <label for="nl-id" style="display:block;margin:12px 0 6px">League ID <span class="mut">(3 to 12 letters or numbers)</span></label><input id="nl-id" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%" placeholder="e.g. FUNDAY">
-  <label for="nl-pw" style="display:block;margin:12px 0 6px">League password <span class="mut">(4+ characters, you share this)</span></label><input id="nl-pw" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+  <label for="nl-pw" style="display:block;margin:12px 0 6px">League password <span class="mut">(4+ characters, you share this)</span></label><input id="nl-pw" type="password" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
   <label for="nl-tm" style="display:block;margin:12px 0 6px">Your team name <span class="mut">(optional)</span></label><input id="nl-tm" maxlength="30" autocomplete="off" style="width:100%">
   <p class="sgn-msg" id="nl-m" role="status" aria-live="polite"></p><button type="button" class="go" id="nl-go" style="width:100%;min-height:48px">Create league</button>`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
@@ -2353,7 +2360,7 @@ function obShow(step){const b=$('bdg-in');UNREQ=step!=='join';
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Use a different email</button></div>`
   :`<h3 style="font-size:28px;margin:0 0 6px">Join your league</h3><p class="mut" style="margin:0 0 16px">Type the league ID and password your commish gave you. You're in right away.</p>
     <label for="ob-lg" style="display:block;margin:0 0 6px">League ID</label><input id="ob-lg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. WGMR" style="width:100%">
-    <label for="ob-pw" style="display:block;margin:12px 0 6px">League password</label><input id="ob-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+    <label for="ob-pw" style="display:block;margin:12px 0 6px">League password</label><input id="ob-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
     <label for="ob-tm" style="display:block;margin:12px 0 6px">Team name <span class="mut">(optional, change it anytime)</span></label><input id="ob-tm" maxlength="30" autocomplete="off" placeholder="e.g. South End Swagger" style="width:100%">
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-join" style="width:100%;min-height:46px">Join the league</button>
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-skip">Not now</button></div>`;
@@ -2426,7 +2433,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in
 function openClaim(){const L=people().map(m=>m.name);clSel=null;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Welcome to WGMR</h3><p class="mut" style="margin:0 0 16px">Tap your name, then enter the league password from the commish.</p>
   <div class="claim">${L.map(n=>{const t=CLAIMS[ckey(n)]&&CLAIMS[ckey(n)]!==AU?.uid;return`<button type="button" data-claim="${esc(n)}"${t?' disabled title="Already claimed"':''}>${esc(n)}${t?' <small>taken</small>':''}</button>`}).join('')}</div>
-  <label for="cl-pw" style="display:block;margin:16px 0 6px">League password</label><input id="cl-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+  <label for="cl-pw" style="display:block;margin:16px 0 6px">League password</label><input id="cl-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
   <p class="sgn-msg" id="cl-m" role="status" aria-live="polite"></p>
   <button type="button" class="go" id="cl-go" style="width:100%;min-height:46px">Join the league</button>
   <button type="button" class="linkbtn" id="cl-ask" style="margin-top:10px">No password? Ask the commish to approve you</button>`;
