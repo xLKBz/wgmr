@@ -28,10 +28,90 @@ service cloud.firestore {
     // Newsletter drafts the robot writes: only the owner can see or change them
     match /drafts/{id} { allow read, write: if isOwner(); }
     match /playoffs/{rest=**} { allow read: if true; allow write: if isC(); }
+    // ---------- Leagues: anyone with a confirmed email can create one and becomes its commish ----------
+    // leagues/<id>: name, code (the League ID), owner, cc (co-commishes), mem (member uids). WGMR itself is 'wgmr' and
+    // keeps using the original collections; another league's Gauntlet lives at playoffs/<id>.
+    function lgd(l) { return get(/databases/$(database)/documents/leagues/$(l)).data; }
+    function lgC(l) { return signedIn() && exists(/databases/$(database)/documents/leagues/$(l))
+      && (lgd(l).owner == request.auth.uid || request.auth.uid in lgd(l).get('cc', [])); }
+    function lgM(l) { return signedIn() && exists(/databases/$(database)/documents/leagues/$(l)/members/$(request.auth.uid)); }
+    function lgName(l) { return get(/databases/$(database)/documents/leagues/$(l)/members/$(request.auth.uid)).data.name; }
+    function newLgOwner(l) { return signedIn() && !exists(/databases/$(database)/documents/leagues/$(l))
+      && getAfter(/databases/$(database)/documents/leagues/$(l)).data.owner == request.auth.uid; }
+    match /leagues/{l} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.token.email_verified == true
+        && l.matches('^[a-z0-9]{3,12}$') && !l.matches('^[0-9]+$') && l != 'wgmr'
+        && request.resource.data.keys().hasOnly(['name', 'code', 'owner', 'cc', 'mem', 'at', 'season'])
+        && request.resource.data.owner == request.auth.uid && request.resource.data.code.lower() == l
+        && request.resource.data.cc == [] && request.resource.data.mem == [request.auth.uid]
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40;
+      // The owner changes anything but the owner and the ID; co-commishes rename it or remove members;
+      // a new member adds only themselves, in the same write that creates their member record.
+      allow update: if (signedIn() && resource.data.owner == request.auth.uid
+            && request.resource.data.owner == resource.data.owner && request.resource.data.code == resource.data.code)
+        || (lgC(l) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'mem']))
+        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mem'])
+            && !(request.auth.uid in resource.data.mem)
+            && request.resource.data.mem.toSet() == resource.data.mem.toSet().union([request.auth.uid].toSet())
+            && existsAfter(/databases/$(database)/documents/leagues/$(l)/members/$(request.auth.uid)));
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+      // League password: only the commishes see it
+      match /secret/{d} { allow read, write: if lgC(l) || newLgOwner(l); }
+      // Join ticket: the password a new member typed; the member record checks it against the league password
+      match /joins/{uid} {
+        allow read: if lgC(l);
+        allow create, update: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['code', 'at']);
+      }
+      match /members/{uid} {
+        allow read: if true;
+        allow create: if signedIn() && request.auth.uid == uid && request.auth.token.email_verified == true
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'tm', 'at'])
+          && request.resource.data.uid == uid
+          && request.resource.data.name is string
+          && get(/databases/$(database)/documents/handles/$(request.resource.data.name.lower())).data.uid == uid
+          && request.resource.data.get('tm', '') is string && request.resource.data.get('tm', '').size() <= 30
+          && (newLgOwner(l)
+            || getAfter(/databases/$(database)/documents/leagues/$(l)/joins/$(uid)).data.code
+               == get(/databases/$(database)/documents/leagues/$(l)/secret/join).data.code);
+        allow update: if (lgC(l) || (signedIn() && request.auth.uid == uid))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tm'])
+          && request.resource.data.tm is string && request.resource.data.tm.size() <= 30;
+        allow delete: if lgC(l) || (signedIn() && request.auth.uid == uid);
+      }
+      match /log/{id} { allow read: if true; allow create: if lgC(l) || lgM(l) || newLgOwner(l); }
+    }
+    // A league's Gauntlet: its commishes run it (WGMR's is playoffs/<season>, covered above)
+    match /playoffs/{pid} {
+      allow create: if pid != '2026' && newLgOwner(pid);
+      allow update, delete: if pid != '2026' && lgC(pid);
+      match /{rest=**} { allow write: if pid != '2026' && lgC(pid); }
+    }
+    // Phone draft in a league: a member picks only on their own turn (same checks as WGMR's below)
+    match /playoffs/{pid} {
+      allow update: if pid != '2026' && lgM(pid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dn', 'dat'])
+        && resource.data.get('pause', false) != true
+        && resource.data.dn is int && request.resource.data.dn == resource.data.dn + 1
+        && existsAfter(/databases/$(database)/documents/playoffs/$(pid)/picks/$('k' + string(1000 + resource.data.dn)))
+        && getAfter(/databases/$(database)/documents/playoffs/$(pid)/picks/$('k' + string(1000 + resource.data.dn))).data.m == lgName(pid);
+    }
+    match /playoffs/{pid}/picks/{k} {
+      allow create: if pid != '2026' && lgM(pid)
+        && request.resource.data.keys().hasOnly(['n', 'm', 'team', 'pos', 'player', 'at', 'sid', 'rk', 'auto'])
+        && request.resource.data.n is int
+        && get(/databases/$(database)/documents/playoffs/$(pid)).data.get('pause', false) != true
+        && k == 'k' + string(1000 + request.resource.data.n)
+        && request.resource.data.n == get(/databases/$(database)/documents/playoffs/$(pid)).data.dn
+        && request.resource.data.m == get(/databases/$(database)/documents/playoffs/$(pid)).data.seq[request.resource.data.n]
+        && request.resource.data.m == lgName(pid)
+        && request.resource.data.team in get(/databases/$(database)/documents/playoffs/$(pid)).data.teams
+        && getAfter(/databases/$(database)/documents/playoffs/$(pid)).data.dn == request.resource.data.n + 1;
+    }
     // Phone draft: a league member makes their own pick, only when the draft order (seq) says it's their turn.
     // The pick and the draft counter (dn) are saved together, and the counter only moves forward by one.
     match /playoffs/{season} {
-      allow update: if approved()
+      allow update: if season == '2026' && approved()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dn', 'dat'])
         && resource.data.get('pause', false) != true
         && resource.data.dn is int && request.resource.data.dn == resource.data.dn + 1
@@ -39,7 +119,7 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/playoffs/$(season)/picks/$('k' + string(1000 + resource.data.dn))).data.m == me().name;
     }
     match /playoffs/{season}/picks/{pid} {
-      allow create: if approved()
+      allow create: if season == '2026' && approved()
         && request.resource.data.keys().hasOnly(['n', 'm', 'team', 'pos', 'player', 'at', 'sid', 'rk', 'auto'])
         && request.resource.data.n is int
         && get(/databases/$(database)/documents/playoffs/$(season)).data.get('pause', false) != true
