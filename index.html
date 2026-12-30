@@ -848,6 +848,7 @@ label[hidden]{display:none!important}
 @media(max-width:600px){.td,.fx li{flex-direction:column;align-items:stretch}.td button,.fx li button{width:100%;min-height:44px}}
 .lg-sw{margin:8px 0 0;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.5);background:rgba(11,12,16,.6);color:#f5e3b0;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.08em}
 .lgl{display:grid;gap:8px}.lgl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:56px}.lgl button small{color:#9aa0ad}.lgl button.on{outline:2px solid #34e0a1}
+.my-q{margin:4px 0 12px;display:grid;gap:6px}.my-q small{color:#9aa0ad;letter-spacing:.08em}.my-qr{display:flex;align-items:center;gap:8px}.my-qr span{flex:1;min-width:0}.my-qr em{color:#9aa0ad;font-style:normal}.my-qr button{min-height:40px}
 </style>
 </head>
 <body class="ro">
@@ -1926,22 +1927,30 @@ async function makePick(p,m,auto){const n=picks().length;if(n>=total()||ckey(slo
     if(isC)logIt('draft',`Pick ${n+1}: ${d.m} ${auto?'auto-picked':'drafted'} ${p.name} (${p.team} ${p.pos}).`);return true}
   catch(e){toast(e.code==='permission-denied'?"That pick didn't go through. It may not be your turn anymore.":'Could not draft: '+(e.message||e));return false}}
 async function autoPick(){const ps=picks(),n=ps.length;if(n>=total())return;const m=slot(n).mgr,has=new Set(ps.filter(p=>p.m===m).map(p=>p.team));
-  await loadPlayers();if(!PL)return;const c=S.teams.filter(t=>!has.has(t)).flatMap(t=>teamList(t)).filter(p=>!takenBy(p)).sort((a,b)=>a.rk-b.rk)[0];
+  await loadPlayers();if(!PL)return;const mineQ=ckey(m)===ckey(myName()||'')?qGet().find(p=>!takenBy(p)&&!has.has(p.team)&&S.teams.includes(p.team)):null;const c=mineQ||S.teams.filter(t=>!has.has(t)).flatMap(t=>teamList(t)).filter(p=>!takenBy(p)).sort((a,b)=>a.rk-b.rk)[0];
   if(c&&await makePick(c,m,true))toast(`Time's up. Auto-picked ${c.name} for ${tn(m)}.`)}
 var myT=null,myP=null,myL=[],ocPrev=false,apBusy=false;
+const QK='wgmr-q-'+GK,qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch{return[]}},qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch{}},pk=p=>(p.id||'')+'|'+p.team+'|'+p.name;
 function rMy(){const el=$('mydr');if(!el)return;const me=myName(),ps=picks(),n=ps.length;
   if(!me||!T()||n>=total()||!S.order.some(o=>ckey(o)===ckey(me))||(isC&&!onClock())){el.hidden=true;return}
-  el.hidden=false;const mine=ps.filter(p=>ckey(p.m)===ckey(me)),has=new Set(mine.map(p=>p.team));
+  el.hidden=false;const oc=onClock(),mine=ps.filter(p=>ckey(p.m)===ckey(me)),has=new Set(mine.map(p=>p.team));
   const ro=mine.length?`<div class="my-ro"><small>YOUR PICKS</small>${mine.map(p=>`<span>${tch(p.team)} ${esc(p.player)} <em>${esc(p.pos)}</em></span>`).join('')}</div>`:'';
-  if(!onClock()){let k=0;for(let i=n;i<total()&&ckey(slot(i).mgr)!==ckey(me);i++)k++;
-    el.innerHTML=`<div class="my-h">YOUR DRAFT</div><p class="mut" style="margin:0">${esc(tn(slot(n).mgr))} is picking. You're up in <b>${k}</b> pick${k===1?'':'s'}. Keep this page open and it will tell you when it's your turn.</p>${ro}`;return}
+  const Q=qGet(),Qok=Q.filter(p=>!takenBy(p)&&!has.has(p.team)),inQ=new Set(Q.map(pk));
+  const qh=Qok.length?`<div class="my-q"><small>YOUR QUEUE${oc?'':' · auto-pick takes the first one that fits'}</small>${Qok.map(p=>`<div class="my-qr"><span>${tch(p.team)} ${esc(p.name)} <em>${esc(p.pos==='DEF'?'D/ST':p.pos)}</em></span>${oc&&!S.pause?`<button type="button" class="go" data-qd="${esc(pk(p))}">Draft</button>`:''}<button type="button" data-qx="${esc(pk(p))}" aria-label="Take ${esc(p.name)} out of your queue">✕</button></div>`).join('')}</div>`:'';
   loadPlayers();if(myT&&has.has(myT)){myT=null;myP=null}
   const teams=S.teams.filter(t=>!has.has(t)).sort();myL=myT?teamList(myT).filter(p=>!takenBy(p)):[];
-  const list=!myT?'':myL.length?myL.map((p,i)=>`<button type="button" class="my-pl${myP&&myP.team===p.team&&myP.name===p.name?' on':''}" data-myp="${i}"><b>${esc(p.name)}</b><small>${esc(p.pos==='DEF'?'D/ST':p.pos)}</small></button>`).join(''):PL?'<p class="mut">No players left on this team.</p>':'<p class="mut">Loading players…</p>';
-  if(S.pause){el.innerHTML=`<div class="my-h">YOU'RE UP NEXT</div><p class="mut" style="margin:0">The commish paused the draft. You can pick as soon as it resumes.</p>${ro}`;return}
-  el.innerHTML=`<div class="my-h on">YOU'RE ON THE CLOCK <span class="clk-t" id="my-t"></span></div><p class="mut" style="margin:0 0 10px">Round ${slot(n).round} · pick ${n+1} of ${total()}. Tap a team you don't have yet, then a player.</p>
-  <div class="my-tm">${teams.map(t=>`<button type="button" class="${t===myT?'on':''}" data-myt="${t}">${t}</button>`).join('')}</div>
-  ${myT?`<div class="my-list">${list}</div>`:''}${myP?`<button type="button" class="go" id="my-go" style="width:100%;min-height:52px;margin-top:12px">Draft ${esc(myP.name)}</button>`:''}${ro}`;drTick()}
+  const list=!myT?'':myL.length?myL.map((p,i)=>oc&&!S.pause?`<button type="button" class="my-pl${myP&&myP.team===p.team&&myP.name===p.name?' on':''}" data-myp="${i}"><b>${esc(p.name)}</b><small>${esc(p.pos==='DEF'?'D/ST':p.pos)}</small></button>`
+    :`<button type="button" class="my-pl${inQ.has(pk(p))?' on':''}" data-mqa="${i}"><b>${esc(p.name)}</b><small>${inQ.has(pk(p))?'★ Queued':'☆ Queue'} · ${esc(p.pos==='DEF'?'D/ST':p.pos)}</small></button>`).join(''):PL?'<p class="mut">No players left on this team.</p>':'<p class="mut">Loading players…</p>';
+  const pick=`<div class="my-tm">${teams.map(t=>`<button type="button" class="${t===myT?'on':''}" data-myt="${t}">${t}</button>`).join('')}</div>${myT?`<div class="my-list">${list}</div>`:''}`;
+  if(!oc){let k=0;for(let i=n;i<total()&&ckey(slot(i).mgr)!==ckey(me);i++)k++;
+    el.innerHTML=`<div class="my-h">YOUR DRAFT</div><p class="mut" style="margin:0 0 10px">${esc(tn(slot(n).mgr))} is picking. You're up in <b>${k}</b> pick${k===1?'':'s'}. Keep this page open and it will tell you when it's your turn. Meanwhile, tap a team and queue the players you want.</p>${qh}${pick}${ro}`;return}
+  if(S.pause){el.innerHTML=`<div class="my-h">YOU'RE UP NEXT</div><p class="mut" style="margin:0">The commish paused the draft. You can pick as soon as it resumes.</p>${qh}${ro}`;return}
+  el.innerHTML=`<div class="my-h on">YOU'RE ON THE CLOCK <span class="clk-t" id="my-t"></span></div><p class="mut" style="margin:0 0 10px">Round ${slot(n).round} · pick ${n+1} of ${total()}. Draft from your queue, or tap a team you don't have yet, then a player.</p>
+  ${qh}${pick}${myP?`<button type="button" class="go" id="my-go" style="width:100%;min-height:52px;margin-top:12px">Draft ${esc(myP.name)}</button>`:''}${ro}`;drTick()}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-mqa]'),x=e.target.closest('[data-qx]'),d=e.target.closest('[data-qd]');if(!a&&!x&&!d)return;
+  if(a){const p=myL[+a.dataset.mqa];if(!p)return;const Q=qGet(),k=pk(p),i=Q.findIndex(q=>pk(q)===k);if(i>=0)Q.splice(i,1);else Q.push({id:p.id,team:p.team,name:p.name,pos:p.pos,rk:p.rk,ry:p.ry});qSet(Q);rMy();return}
+  if(x){qSet(qGet().filter(q=>pk(q)!==x.dataset.qx));rMy();return}
+  const p=qGet().find(q=>pk(q)===d.dataset.qd);if(!p)return;d.disabled=true;if(await makePick(p,myName())){toast(`You drafted ${p.name}.`);qSet(qGet().filter(q=>pk(q)!==pk(p)));myP=null;myT=null}else d.disabled=false});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-myt]');if(t){myT=t.dataset.myt;myP=null;rMy();return}
   const pb=e.target.closest('[data-myp]');if(pb){myP=myL[+pb.dataset.myp]||null;rMy();$('my-go')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
   if(e.target.id==='my-go'&&myP){e.target.disabled=true;const nm=myP.name;if(await makePick(myP,myName())){toast(`You drafted ${nm}.`);myP=null;myT=null}else e.target.disabled=false}});
