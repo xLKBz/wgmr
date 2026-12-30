@@ -995,7 +995,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <section class="wrap" style="padding-top:24px;padding-bottom:60px">
     <div class="news-h" id="bios-h"><h2>My profile</h2>
       <div class="acts" hidden><button class="go" id="bi-new">Add a member</button><button id="bi-seed">Add everyone from the league</button></div></div>
-    <form id="bi" class="card cm own" hidden>
+    <form id="bi" class="card" hidden>
       <div class="bi-form">
         <div class="bi-ph"><div class="av big" id="bi-prev"></div><label class="up">Choose photo<input type="file" id="bi-photo" accept="image/*"></label><button type="button" id="bi-rmph">Remove photo</button></div>
         <div class="bi-f">
@@ -2535,7 +2535,7 @@ $('rp-del').addEventListener('click',async()=>{if(!rpId)return;
   if(await w(()=>deleteDoc(doc(db,'leagues',LG,'alumni',rpId)))){$('rp').hidden=true;rpId=null}});
 $('graves').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b)openRp(RIP.find(m=>m.id===b.dataset.rp))});
 $('bi-new').addEventListener('click',()=>openBi(null));
-function endMine(){if(biMine){biMine=false;$('bi').classList.add('cm');$('bi-name').disabled=false}}
+function endMine(){if(biMine){biMine=false;$('bi-name').disabled=false}}
 $('bi-cancel').addEventListener('click',()=>{$('bi').hidden=true;biId=null;endMine()});
 $('bios').addEventListener('click',e=>{if(!e.target.closest('[data-mine]'))return;if(!AU)return;
   openBi({...(PROF[AU.uid]||{}),name:ME?.un||'',id:AU.uid});biId=AU.uid;biMine=true;$('bi').classList.remove('cm');$('bi-name').disabled=true;$('bi-del').hidden=true});
