@@ -72,7 +72,7 @@ async function sleeper(kind, r) {
   return null;
 }
 
-// Every league's Gauntlet: WGMR's is playoffs/<season>; other leagues' are playoffs/<league id> (season field = this season).
+// Every league is the same: its Playoff Challenge lives at playoffs/<league id> (season field = this season).
 let lg, SCV, picks, pts, out, outChanged, score;
 async function runLeague(GK) {
   const lgRef = db.doc(`playoffs/${GK}`);
@@ -144,18 +144,16 @@ async function runLeague(GK) {
 
   if (outChanged) { await lgRef.update({ out }); console.log('Eliminations:', out); }
 }
-const others = (await db.collection('playoffs').get()).docs.filter(d => d.id !== SEASON && d.data().season === SEASON).map(d => d.id);
-for (const id of others) { try { await runLeague(id); } catch (e) { console.log(`${id}: failed`, e.message); } }
-await runLeague(SEASON); // WGMR last: the recap below uses its data
-if (!lg) process.exit(0);
+const leagues = (await db.collection('playoffs').get()).docs.filter(d => d.id !== SEASON && d.data().season === SEASON).map(d => d.id);
 
 // --- AI recap: once a round's games are all final, write a newsletter draft for the commish ---
 const RN = [TW ? `Week ${TW} test` : 'Wild Card', 'Divisional', 'Conference', 'Super Bowl'];
+let GK0 = '';
 async function writeRecap(r) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) { console.log('Recap: no ANTHROPIC_API_KEY secret, skipping'); return; }
-  const P = Object.fromEntries((await db.collection(`playoffs/${SEASON}/points`).get()).docs.map(d => [d.id, d.data()]));
-  const rd = (await db.doc(`playoffs/${SEASON}/rounds/r${r}`).get()).data() || {};
+  const P = Object.fromEntries((await db.collection(`playoffs/${GK0}/points`).get()).docs.map(d => [d.id, d.data()]));
+  const rd = (await db.doc(`playoffs/${GK0}/rounds/r${r}`).get()).data() || {};
   const raw = (p, k) => +((P[p.id] || {})['r' + k]) || 0;
   const mgrs = lg.order || lg.managers || [];
   const tot = (m, upTo) => picks.filter(p => p.m === m).reduce((s, p) => { for (let k = 1; k <= upTo; k++) s += raw(p, k) * k; return s; }, 0);
@@ -166,17 +164,17 @@ async function writeRecap(r) {
   const top = [...scored].sort((a, b) => raw(b, r) - raw(a, r)).slice(0, 5).map(p => ({ player: p.player, team: p.team, pos: p.pos, manager: p.m, points: round2(raw(p, r)), projected: rd.proj?.[p.id] ?? null, stats: (P[p.id] || {})['s' + r] || {} }));
   const vs = scored.filter(p => rd.proj?.[p.id] != null).map(p => ({ player: p.player, team: p.team, manager: p.m, points: round2(raw(p, r)), projected: rd.proj[p.id], diff: round2(raw(p, r) - rd.proj[p.id]) }));
   const beat = [...vs].sort((a, b) => b.diff - a.diff).slice(0, 2), bust = [...vs].filter(x => x.projected >= 8).sort((a, b) => a.diff - b.diff).slice(0, 2);
-  const beef = (await db.collection('beef').where('season', '==', SEASON).where('r', '==', r).get()).docs.map(d => d.data())
+  const beef = (await db.collection(`leagues/${GK0}/beef`).where('season', '==', SEASON).where('r', '==', r).get()).docs.map(d => d.data())
     .map(b => ({ from: b.from, to: b.to, accepted: b.status === 'on', fromPts: round2(round(b.from)), toPts: round2(round(b.to)) }));
   const facts = {
-    league: `WGMR Playoff Challenge (a friends league: one player from every playoff team, ${lg.scoring?.name || 'PPR'} scoring, round multipliers 1x/2x/3x/4x)`,
+    league: `${lg.name || 'Playoff Challenge'} (a friends league: one player from every playoff team, ${lg.scoring?.name || 'PPR'} scoring, round multipliers 1x/2x/3x/4x)`,
     round: RN[r - 1], multiplier: r,
     standings: now_.map((m, i) => ({ rank: i + 1, manager: m, total: round2(tot(m, r)), thisRound: round2(round(m)), rankBefore: before ? before.indexOf(m) + 1 : null })),
     topPlayers: top, beatProjection: beat, missedProjection: bust,
     eliminatedTeams: Object.entries(out).filter(([, v]) => v === r).map(([t]) => t),
     beef,
   };
-  const prompt = `You write the WGMR newsletter, a fun sports-column recap for a group of friends in a fantasy playoff league. Write the ${RN[r - 1]} round recap from these facts (JSON):\n\n${JSON.stringify(facts)}\n\nRules:\n- 170 to 260 words, 3 to 5 short paragraphs, plain text (no markdown, no bullet points, no emojis).\n- Sound like a sharp, funny sports columnist. Light trash talk is good; nothing mean-spirited, no profanity.\n- Lead with the biggest story (who won the round, a big move in the standings, a player who went off).\n- Mention who beat or missed their projection, and any showdown results (the league's one-on-one call-outs; a showdown that was not accepted means the other guy ducked it).\n- Use only the facts given. Never invent stats, quotes, injuries or events.\n- Points shown are already multiplied for the round.\nReply with only JSON: {"title": "short punchy headline", "body": "paragraphs separated by a blank line"}`;
+  const prompt = `You write the ${lg.name || 'league'} newsletter, a fun sports-column recap for a group of friends in a fantasy playoff league. Write the ${RN[r - 1]} round recap from these facts (JSON):\n\n${JSON.stringify(facts)}\n\nRules:\n- 170 to 260 words, 3 to 5 short paragraphs, plain text (no markdown, no bullet points, no emojis).\n- Sound like a sharp, funny sports columnist. Light trash talk is good; nothing mean-spirited, no profanity.\n- Lead with the biggest story (who won the round, a big move in the standings, a player who went off).\n- Mention who beat or missed their projection, and any showdown results (the league's one-on-one call-outs; a showdown that was not accepted means the other guy ducked it).\n- Use only the facts given. Never invent stats, quotes, injuries or events.\n- Points shown are already multiplied for the round.\nReply with only JSON: {"title": "short punchy headline", "body": "paragraphs separated by a blank line"}`;
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
@@ -187,17 +185,23 @@ async function writeRecap(r) {
   let out_;
   try { out_ = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch { console.log('Recap: could not read reply'); return; }
   if (!out_.title || !out_.body) { console.log('Recap: empty reply'); return; }
-  await db.doc(`drafts/${SEASON}-r${r}`).set({ title: String(out_.title).slice(0, 140), body: String(out_.body).slice(0, 6000), at: Date.now(), r, season: SEASON, by: 'robot' });
-  await db.doc(`playoffs/${SEASON}/rounds/r${r}`).set({ recap: Date.now() }, { merge: true });
+  await db.doc(`leagues/${GK0}/drafts/${SEASON}-r${r}`).set({ title: String(out_.title).slice(0, 140), body: String(out_.body).slice(0, 6000), at: Date.now(), r, season: SEASON, by: 'robot' });
+  await db.doc(`playoffs/${GK0}/rounds/r${r}`).set({ recap: Date.now() }, { merge: true });
   console.log(`Recap: ${RN[r - 1]} draft written`);
 }
-for (const r of [1, 2, 3, 4]) {
-  const rd = (await db.doc(`playoffs/${SEASON}/rounds/r${r}`).get()).data();
+async function recapLeague(GK) {
+ GK0 = GK;
+ for (const r of [1, 2, 3, 4]) {
+  const rd = (await db.doc(`playoffs/${GK0}/rounds/r${r}`).get()).data();
   if (!rd || rd.recap || !rd.kick || !Object.keys(rd.kick).length) continue;
   const evs = await games(r);
   if (!evs.length || !evs.every(e => e.state === 'post')) continue;
   const last = Math.max(...evs.map(e => e.t));
   if (now - last < 4 * 36e5) continue; // give the stats a few hours to settle after the last kickoff
   try { await writeRecap(r); } catch (e) { console.log('Recap failed:', e.message); }
+ }
+}
+for (const id of leagues) {
+  try { await runLeague(id); if (lg?.recap === true && !TWS.length) await recapLeague(id); } catch (e) { console.log(`${id}: failed`, e.message); }
 }
 console.log('Done.');

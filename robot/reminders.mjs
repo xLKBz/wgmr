@@ -24,7 +24,7 @@ try {
   let sent = 0;
   for (const s of subs) {
     const u = (await db.doc(`users/${s.uid}`).get()).data();
-    if (!u || u.status !== 'approved') continue;
+    if (!u || !u.un) continue; // anyone with an account and a username who asked for reminders
     const remRef = db.doc(`rem/${key}__${s.uid}`), rem = (await remRef.get()).data() || { slots: [] };
     if (rem.slots.includes(soon) || rem.slots.length >= 4) continue;
     let made = 0;
