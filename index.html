@@ -1343,13 +1343,16 @@ async function loadPlayers(){
   if(PL||plLoading)return;
   if(PRACTICE){PL=fakePlayers();rTeam();return}
   plLoading=true;
-  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers3')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();return}}catch{}
+  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers4')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();return}}catch{}
   $('pl-note').textContent='Loading Sleeper players (one time, about 5 MB)…';
   try{
-    const j=await (await fetch('https://api.sleeper.app/v1/players/nfl')).json();
+    const [j,st]=await Promise.all([fetch('https://api.sleeper.app/v1/players/nfl').then(r=>r.json()),fetch(`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}`).then(r=>r.json()).catch(()=>null)]);
     const keep=new Set(['QB','RB','WR','TE','K','DEF']);
-    PL=Object.entries(j).filter(([,p])=>p.team&&keep.has(p.position)&&p.active!==false).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,ry:p.years_exp===0,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`)}));
-    try{localStorage.setItem('sleeperPlayers3',JSON.stringify({at:Date.now(),list:PL}))}catch{}
+    // Sleeper still lists some retired players on a team. Keep only players who played this season (stats), rookies, and team defenses.
+    const played=id=>{const x=st?.[id];return !!x&&((x.gp||0)>0||(x.gms_active||0)>0||(x.pts_ppr||0)!==0)};
+    const real=(id,p)=>!st||p.position==='DEF'||p.years_exp===0||played(id);
+    PL=Object.entries(j).filter(([id,p])=>p.team&&keep.has(p.position)&&p.active!==false&&real(id,p)).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,ry:p.years_exp===0,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`)}));
+    try{localStorage.removeItem('sleeperPlayers3');localStorage.setItem('sleeperPlayers4',JSON.stringify({at:Date.now(),list:PL}))}catch{}
     $('pl-note').textContent='';
   }catch(e){PL=[];$('pl-note').textContent="Couldn't reach Sleeper. Use \"Player not listed?\" to add players by name, and enter their points by hand."}
   plLoading=false;rTeam();
