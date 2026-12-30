@@ -849,6 +849,9 @@ label[hidden]{display:none!important}
 .lg-sw{margin:8px 0 0;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.5);background:rgba(11,12,16,.6);color:#f5e3b0;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.08em}
 .lgl{display:grid;gap:8px}.lgl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:56px}.lgl button small{color:#9aa0ad}.lgl button.on{outline:2px solid #34e0a1}
 .my-q{margin:4px 0 12px;display:grid;gap:6px}.my-q small{color:#9aa0ad;letter-spacing:.08em}.my-qr{display:flex;align-items:center;gap:8px}.my-qr span{flex:1;min-width:0}.my-qr em{color:#9aa0ad;font-style:normal}.my-qr button{min-height:40px}
+.lgs{display:grid;gap:10px;margin:18px 0 0}.lgs-c{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 12px;text-align:left;padding:16px 18px;min-height:72px;border-radius:16px}
+.lgs-c b{font:800 24px 'Saira Condensed',sans-serif;letter-spacing:.04em;grid-column:1}.lgs-c small{color:#9aa0ad;grid-column:1}.lgs-c em{grid-column:2;grid-row:1/3;align-self:center;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#f5c451;font-style:normal}.lgs-c.on{outline:2px solid #34e0a1}
+.lgs-act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}.lgs-act button{flex:1;min-height:50px}
 </style>
 </head>
 <body class="ro">
@@ -861,12 +864,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#playoffs-standings" data-s="playoffs">The Gauntlet</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">The Gauntlet</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
 <div id="toast" role="status"></div>
 
+<div class="page" id="pg-leagues"><div class="band"><div class="wrap"><h1>The Gauntlet</h1><div class="mut" style="margin-top:6px">Your leagues. Tap one to open it.</div></div></div>
+<main class="wrap"><div id="lgs-list" class="lgs"></div><div class="lgs-act"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" id="lg-new">Create a league</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">To join, you need the league ID and password from that league's commish.</p></main></div>
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
     <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
@@ -1692,13 +1697,14 @@ async function lvSeed(){
 function render(){
   rTicker();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
-  {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?'playoffs':site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
   clearInterval(cdTimer);clearInterval(p5Timer);
   if(site==='pick5'){p5Splash();rP5();p5Timer=setInterval(p5Poll,60000);return}
   if(site==='home'){rHome();cdTimer=setInterval(rCd,1000);return}
+  if(site==='leagues'){rLeagues();return}
   if(site==='rules'){rRules();return}
   if(site==='log'){rLog();return}
   if(site==='badges'){rBadges();return}
@@ -1863,7 +1869,7 @@ function route(){
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(h.startsWith('bios-')&&CFG.showBios){site='bios';prof=decodeURIComponent(h.slice(5))}
-  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
+  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log','leagues'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   
   document.body.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>document.body.classList.remove('enter'),1400);
@@ -1881,10 +1887,17 @@ async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length||
   const sh=[...j];for(let i=sh.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%(i+1);[sh[i],sh[k]]=[sh[k],sh[i]]}
   try{await setDoc(doc(db,'playoffs',GK),{managers:j,order:sh},{merge:true});logIt('setup',j.length?`Managers updated automatically (${j.length}): ${j.join(', ')}. Draft order re-drawn.`:'Cleared the placeholder managers.')}catch{}mgSyncing=false}
 /* ---------- leagues: create, join, switch ---------- */
+function rLeagues(){const el=$('lgs-list');if(!el)return;
+  if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your leagues.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
+  document.querySelector('.lgs-act').hidden=false;
+  const inW=ME?.status==='approved'||isOwner,L=[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')];
+  el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid);
+    return`<button type="button" class="lgs-c${x.id===LG?' on':''}" data-lgo="${esc(x.id)}"><b>${esc(x.name)}</b><small>League ID ${esc((x.code||x.id).toUpperCase())} · ${own?'Commish':co?'Co-commish':'Member'}${x.w?'':` · ${(x.mem||[]).length} member${(x.mem||[]).length===1?'':'s'}`}</small><em>OPEN ›</em></button>`}).join('')
+    :'<div class="card"><p style="margin:0">You\'re not in a league yet. Join one with the ID and password from its commish, or start your own.</p></div>'}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#playoffs'}
-async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn()}
-function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST;b.textContent=(isLG()?(LGD?.name||LG.toUpperCase()):'WGMR')+' ▾'}
+async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();if(site==='leagues')rLeagues()}
+function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST;b.textContent=(isLG()?(LGD?.name||LG.toUpperCase()):'WGMR')+' · Switch league'}
 function lgWatch(){if(TEST||!isLG())return;
   onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){toast("That league doesn't exist anymore.");setTimeout(()=>goLg('wgmr'),1200);return}lgBtn();if(LGU)realC(lgIsC());render()},()=>{});
   onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;setTimeout(syncMgrs,400);render()},()=>{})}
@@ -1903,8 +1916,8 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   <p class="sgn-msg" id="nl-m" role="status" aria-live="polite"></p><button type="button" class="go" id="nl-go" style="width:100%;min-height:48px">Create league</button>`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#lg-sw')){openLgs();return}
-  const o=e.target.closest('[data-lgo]');if(o){$('bdg').close();if(o.dataset.lgo!==LG)goLg(o.dataset.lgo);return}
+  if(e.target.closest('#lg-sw')){location.hash='leagues';return}
+  const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();if(o.dataset.lgo!==LG)goLg(o.dataset.lgo);else location.hash='playoffs';return}
   if(e.target.id==='lg-new'){openNewLg();return}
   if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
   if(!nm)return m('Give your league a name.');if(!/^[A-Z0-9]{3,12}$/.test(code))return m('League ID: 3 to 12 letters or numbers, no spaces.');if(lid==='wgmr'||/^[0-9]+$/.test(lid))return m(lid==='wgmr'?'That ID is taken. Try another.':'Use at least one letter in the league ID.');if(pw.length<4)return m('Make the password at least 4 characters.');if(!un)return openUn(true);
@@ -2076,7 +2089,7 @@ function rCd(){
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 let SIGNED=null,openSign=null;
-function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=TEST||!AU||!ME||ME.status!=='new'||isLG()||MYLG.length>0;
+function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=true;
   rCd();
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
@@ -2110,7 +2123,7 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#playoffs-standings',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
@@ -2370,7 +2383,7 @@ $('bdg').addEventListener('click',async e=>{if(!AU)return;const b=e.target.close
     try{await setDoc(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'pending',at:Date.now()});if(isOwner){await updateDoc(doc(db,'users',AU.uid),{status:'approved'});await setDoc(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at:Date.now()})}$('bdg').close();toast(isC?`You're linked as ${clSel}.`:`Thanks! The commish will approve you as ${clSel}.`)}catch(err){m('Could not save: '+(err.message||err))}}});
 function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUnsub?.();rolesUnsub=null;ROLES={};
   if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email,ver:!!u.emailVerified,pw:(u.providerData||[]).some(x=>x.providerId==='password')&&!(u.providerData||[]).some(x=>x.providerId==='google.com')}:null;ME=null;
-  if(!u){render();return}
+  if(!u){MYLG=[];render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
     onboard();if(ME&&ME.status==='pending')banner(ok?`Approve yourself in Commissioner Tools > Site > Members.`:ME.name?`Thanks! Waiting for the commish to approve you as ${ME.name}.`:`You're in line. The commish will confirm you and link your spot in the league.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
@@ -2783,7 +2796,7 @@ if(TEST){
     const own=!!u&&u.emailVerified!==false&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     isOwner=own;setAuthLabel(u?'Sign out':'Sign in');
     // Co-commissioners: the owner turns this on in Members (roles/<uid>); it takes effect right away
-    LGU=u;let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(isLG()?lgIsC():ok);meWatch(u,ok);if(isLG())lgMine()};
+    LGU=u;let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(isLG()?lgIsC():ok);meWatch(u,ok);lgMine()};
     if(u&&!own)roleUnsub=onSnapshot(doc(db,'roles',u.uid),s=>apply(s.exists()&&s.data().c===true),()=>apply(false));else apply(own);
     if(JOIN&&!u&&!joinDone){joinDone=true;setTimeout(()=>{if(!auth.currentUser&&!sg.open){sgMode(true);sg.showModal();toast('Welcome to WGMR! Make your account to join the league.')}},700)}
   });
