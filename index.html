@@ -855,6 +855,10 @@ label[hidden]{display:none!important}
 .lgs-w{display:grid;gap:6px}.lgs-t{justify-self:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.5);color:#f5c451;font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.08em;background:transparent}
 [hidden]{display:none!important}
 #sc-grid{max-width:680px}
+.lgs-c .lgs-st{grid-column:1;color:#c4c9d4;font-size:14px}.lgs-c.hot{outline:2px solid #34e0a1;background:#12251d}.lgs-c.hot .lgs-st{color:#34e0a1;font-weight:700}
+.lg-strip{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding-bottom:4px;scrollbar-width:none}.lg-strip::-webkit-scrollbar{display:none}
+.lg-strip button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(11,12,16,.55);text-align:left}
+.lg-strip button b{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#fff}.lg-strip button small{font-size:11px;color:#9aa0ad}.lg-strip button.on{border-color:#34e0a1;box-shadow:inset 0 -3px 0 #34e0a1}.lg-strip button.hot{border-color:#34e0a1;background:#12251d}.lg-strip .lg-add b{color:#f5c451}
 </style>
 </head>
 <body class="ro">
@@ -873,7 +877,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div id="banner"></div>
 <div id="toast" role="status"></div>
 
-<div class="page" id="pg-leagues"><div class="band"><div class="wrap"><h1>The Gauntlet</h1><div class="mut" style="margin-top:6px">Your leagues. Tap one to open it.</div></div></div>
+<div class="page" id="pg-leagues"><div class="band"><div class="wrap"><h1>My teams</h1><div class="mut" style="margin-top:6px">Every Gauntlet team you have. Tap one to open its league.</div></div></div>
 <main class="wrap"><div id="lgs-list" class="lgs"></div><div class="lgs-act"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" id="lg-new">Create a league</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">To join, you need the league ID and password from that league's commish.</p></main></div>
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
@@ -1011,7 +1015,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-playoffs">
 <div class="band">
   <div class="wrap">
-    <h1 id="lgname">The Gauntlet</h1><button type="button" class="lg-sw" id="lg-sw" hidden aria-label="Switch league">WGMR ▾</button>
+    <h1 id="lgname">The Gauntlet</h1><div class="lg-strip" id="lg-sw" hidden></div>
     <div id="status">Loading the league…</div>
     <div class="tr-ban" id="tr-ban" hidden></div>
     <div class="steps" id="steps"></div>
@@ -1890,17 +1894,24 @@ async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length||
   const sh=[...j];for(let i=sh.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%(i+1);[sh[i],sh[k]]=[sh[k],sh[i]]}
   try{await setDoc(doc(db,'playoffs',GK),{managers:j,order:sh},{merge:true});logIt('setup',j.length?`Managers updated automatically (${j.length}): ${j.join(', ')}. Draft order re-drawn.`:'Cleared the placeholder managers.')}catch{}mgSyncing=false}
 /* ---------- leagues: create, join, switch ---------- */
-function rLeagues(){const el=$('lgs-list');if(!el)return;
-  if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your leagues.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
-  document.querySelector('.lgs-act').hidden=false;
-  const inW=ME?.status==='approved'||isOwner,L=[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')];
-  el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid);
-    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}" data-lgo="${esc(x.id)}"><b>${esc(x.name)}</b><small>League ID ${esc((x.code||x.id).toUpperCase())} · ${own?'Commish':co?'Co-commish':'Member'}${x.w?'':` · ${(x.mem||[]).length} member${(x.mem||[]).length===1?'':'s'}`}</small><em>OPEN ›</em></button>${own||co?`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`:''}</div>`}).join('')
-    :'<div class="card"><p style="margin:0">You\'re not in a league yet. Join one with the ID and password from its commish, or start your own.</p></div>'}
+var TINFO={};
+async function lgInfo(L){if(!AU||TEST)return;await Promise.all(L.map(async x=>{try{const gk=x.w?SEASON:x.id,[g,m]=await Promise.all([FS.getDoc(doc(db,'playoffs',gk)),x.w?Promise.resolve(null):FS.getDoc(doc(db,'leagues',x.id,'members',AU.uid))]);
+  const d=g.exists()?g.data():{},nm=x.w?(ME?.name||ME?.un||''):(m?.exists()?m.data().name:''),tm=x.w?(CLTM[ckey(nm)]||''):(m?.exists()?m.data().tm||'':''),ord=d.order||[],tot=(ord.length||0)*((d.teams||[]).length||0),dn=d.dn||0;
+  let st,hot=false;if(!tot)st=`Setting up · ${ord.length} manager${ord.length===1?'':'s'}`;else if(dn>=tot)st='Draft done';else if(!dn)st=`Draft not started · ${ord.length} managers`;
+  else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?"You're on the clock!":`Drafting · pick ${dn+1} of ${tot} · ${up} is up`}
+  TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
+function myLeagues(){const inW=ME?.status==='approved'||isOwner;return[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')]}
+function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;
+  if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
+  document.querySelector('.lgs-act').hidden=false;const L=myLeagues();if(!fromInfo)lgInfo(L);
+  el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid),I=TINFO[x.id]||{};
+    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||'Loading…')}</b><small>${esc(x.name)} · ${own?'Commish':co?'Co-commish':'Member'}${I.test?' · test round':''}</small><span class="lgs-st">${esc(I.st||'')}</span><em>OPEN ›</em></button>${own||co?`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`:''}</div>`}).join('')
+    :'<div class="card"><p style="margin:0">You don\'t have a team yet. Join a league with the ID and password from its commish, or start your own.</p></div>'}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
 async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();if(site==='leagues')rLeagues()}
-function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST;b.textContent=(isLG()?(LGD?.name||LG.toUpperCase()):'WGMR')+' · Switch league'}
+function lgBtn(){const b=$('lg-sw');if(!b)return;const L=myLeagues();b.hidden=TEST||!AU||!L.length;if(b.hidden)return;if(L.some(x=>!TINFO[x.id])&&!lgBtn.busy){lgBtn.busy=1;lgInfo(L).finally(()=>lgBtn.busy=0)}
+  b.innerHTML=L.map(x=>{const I=TINFO[x.id]||{};return`<button type="button" class="${x.id===LG?'on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||x.name)}</b><small>${esc(x.name)}</small></button>`}).join('')+'<button type="button" class="lg-add" data-go="leagues"><b>+ Join or create</b><small>a league</small></button>'}
 function lgWatch(){if(TEST||!isLG())return;
   onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){toast("That league doesn't exist anymore.");setTimeout(()=>goLg('wgmr'),1200);return}lgBtn();if(LGU)realC(lgIsC());render()},()=>{});
   onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;setTimeout(syncMgrs,400);render()},()=>{})}
@@ -1919,7 +1930,6 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   <p class="sgn-msg" id="nl-m" role="status" aria-live="polite"></p><button type="button" class="go" id="nl-go" style="width:100%;min-height:48px">Create league</button>`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#lg-sw')){location.hash='leagues';return}
   const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();const t=o.dataset.lgt?'playoffs-setup-home':'playoffs';if(o.dataset.lgo!==LG)goLg(o.dataset.lgo,t);else location.hash=t;return}
   if(e.target.id==='lg-new'){openNewLg();return}
   if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
@@ -2386,7 +2396,7 @@ $('bdg').addEventListener('click',async e=>{if(!AU)return;const b=e.target.close
     try{await setDoc(doc(db,'users',AU.uid),{name:clSel,email:AU.email||'',status:'pending',at:Date.now()});if(isOwner){await updateDoc(doc(db,'users',AU.uid),{status:'approved'});await setDoc(doc(db,'claims',ckey(clSel)),{uid:AU.uid,at:Date.now()})}$('bdg').close();toast(isC?`You're linked as ${clSel}.`:`Thanks! The commish will approve you as ${clSel}.`)}catch(err){m('Could not save: '+(err.message||err))}}});
 function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;usUnsub?.();usUnsub=null;rolesUnsub?.();rolesUnsub=null;ROLES={};
   if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email,ver:!!u.emailVerified,pw:(u.providerData||[]).some(x=>x.providerId==='password')&&!(u.providerData||[]).some(x=>x.providerId==='google.com')}:null;ME=null;
-  if(!u){MYLG=[];render();return}
+  if(!u){MYLG=[];TINFO={};lgBtn();render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
     onboard();if(ME&&ME.status==='pending')banner(ok?`Approve yourself in Commissioner Tools > Site > Members.`:ME.name?`Thanks! Waiting for the commish to approve you as ${ME.name}.`:`You're in line. The commish will confirm you and link your spot in the league.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
