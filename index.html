@@ -833,6 +833,22 @@ body.home .smack{margin-bottom:14px}.smack.short .cmt-list>.cmt:nth-child(n+4){d
 .bg-e{margin:8px 0 0;font-size:12px}.bg-e code{font-size:12px;color:#fbbf24;word-break:break-word}.bg-ph{display:block;max-width:100%;max-height:420px;border-radius:10px;margin:10px 0 0}.bg-b{display:flex;gap:8px;margin:10px 0 0}.bg-b button{min-height:34px}
 .pf-tm{font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.04em;margin:0 0 4px}
 label[hidden]{display:none!important}
+.tr-ban{display:inline-block;margin-top:10px;background:#f5c451;color:#111;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;padding:6px 12px;border-radius:8px}
+.clk-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.clk-t{font:800 22px 'Saira Condensed',sans-serif;color:#f5c451;min-width:0}
+.mydr{border:2px solid #34e0a1}.my-h{font:800 22px 'Saira Condensed',sans-serif;letter-spacing:.06em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}.my-h.on{color:#34e0a1}
+.my-tm{display:flex;flex-wrap:wrap;gap:6px}.my-tm button{min-width:56px;min-height:44px;font-weight:700}.my-tm button.on{background:#34e0a1;color:#111;border-color:#34e0a1}
+.my-list{display:grid;gap:6px;margin-top:12px;max-height:46vh;overflow:auto}.my-pl{display:flex;justify-content:space-between;align-items:center;min-height:48px;text-align:left;padding:8px 12px}.my-pl small{color:#9aa0ad}.my-pl.on{outline:2px solid #34e0a1;background:#12251d}
+.my-ro{margin-top:14px;display:grid;gap:4px;font-size:14px}.my-ro small{color:#9aa0ad;letter-spacing:.08em}.my-ro em{color:#9aa0ad;font-style:normal}.gt-oc{color:#34e0a1}
+.trc{margin-top:16px;padding-top:12px;border-top:1px solid #23262e}.trc-l{display:flex;gap:8px;align-items:center}
+.td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #23262e}.td:last-child{border-bottom:0}.td span{flex:1;min-width:0}.td button{flex:none}
+.td-w span:before{content:'●';color:#f5c451;margin-right:8px}.td-g span:before{content:'●';color:#34e0a1;margin-right:8px}.td-i span:before{content:'●';color:#60a5fa;margin-right:8px}
+.fx{list-style:none;margin:8px 0 0;padding:0}.fx li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #23262e}.fx li:last-child{border-bottom:0}.fx li span{flex:1;min-width:0;color:#c4c9d4}.fx li button{flex:none}
+.order li{display:flex;align-items:center;justify-content:space-between;gap:8px}.ord-b{display:flex;gap:4px}.ord-b button{min-width:40px;min-height:36px;padding:0}
+.cn-b p{margin:0;padding:12px 16px 14px;font-size:16px;line-height:1.45;white-space:pre-wrap}
+@media(max-width:600px){.td,.fx li{flex-direction:column;align-items:stretch}.td button,.fx li button{width:100%;min-height:44px}}
+.lg-sw{margin:8px 0 0;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.5);background:rgba(11,12,16,.6);color:#f5e3b0;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.08em}
+.lgl{display:grid;gap:8px}.lgl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:56px}.lgl button small{color:#9aa0ad}.lgl button.on{outline:2px solid #34e0a1}
+.my-q{margin:4px 0 12px;display:grid;gap:6px}.my-q small{color:#9aa0ad;letter-spacing:.08em}.my-qr{display:flex;align-items:center;gap:8px}.my-qr span{flex:1;min-width:0}.my-qr em{color:#9aa0ad;font-style:normal}.my-qr button{min-height:40px}
 </style>
 </head>
 <body class="ro">
@@ -854,7 +870,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
     <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
-    <div class="join-box" id="jlbox" hidden><div><b>You're not in a league yet</b><span>Got a league ID and password from your commish? Join and you're in right away.</span></div><div class="join-btns"><button type="button" class="go" data-jl="1">Join a league</button></div></div>
+    <div class="join-box" id="jlbox" hidden><div><b>You're not in a league yet</b><span>Got a league ID and password from your commish? Join and you're in right away.</span></div><div class="join-btns"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" class="join-si" id="lg-new">Create a league</button></div></div>
     <div class="bhero"><small id="hh-k">THE GAUNTLET</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
     <div class="bstrip" id="hh-s"></div>
     <div class="cd" id="cd"></div>
@@ -987,8 +1003,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <div class="page" id="pg-playoffs">
 <div class="band">
   <div class="wrap">
-    <h1 id="lgname">The Gauntlet</h1>
+    <h1 id="lgname">The Gauntlet</h1><button type="button" class="lg-sw" id="lg-sw" hidden aria-label="Switch league">WGMR ▾</button>
     <div id="status">Loading the league…</div>
+    <div class="tr-ban" id="tr-ban" hidden></div>
     <div class="steps" id="steps"></div>
   </div>
 </div>
@@ -1014,8 +1031,10 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <section data-v="draft">
   <div class="clockbar card">
     <div><div class="mut" id="clk-pick">—</div><div class="who cond" id="clk-who">—</div></div>
-    <button id="undo" class="cm">Undo last pick</button>
+    <div class="clk-r"><span class="clk-t" id="clk-t" aria-live="polite"></span><select id="clk-set" class="cm" aria-label="Pick timer"><option value="0">No pick timer</option><option value="1">1 min per pick</option><option value="2">2 min per pick</option><option value="3">3 min per pick</option><option value="5">5 min per pick</option><option value="10">10 min per pick</option></select>
+    <button id="undo" class="cm">Undo last pick</button></div>
   </div>
+  <div class="card mydr" id="mydr" hidden></div>
   <div class="drep cm" id="drep" hidden><span id="drep-t"></span><button type="button" id="drep-x">Cancel</button></div>
   <div class="drev cm" id="drev" hidden>
     <div class="drev-h"><div><b>Draft complete</b><span id="drev-sub"></span></div><div class="drev-act"><button type="button" id="drev-edit">Edit rosters</button><button type="button" class="go" id="drev-pub">Publish rosters</button></div></div>
@@ -1082,9 +1101,11 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <h2 class="hq-h">Commissioner Tools</h2>
     <p class="hq-sub">League controls. Only commissioners can see this page.</p>
     <div class="hq-stats" id="hq-stats"></div>
-    <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Game modes"><button type="button" data-s="playoffs">The Gauntlet</button><button type="button" data-s="pick5">Pick 5</button><button type="button" data-s="site">Site</button></div>
-    <div class="hq-jump" id="hq-jump" role="tablist"><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="bugs">Bug reports</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
+    <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Commissioner sections"><button type="button" data-s="home">Home</button><button type="button" data-s="league">League</button><button type="button" data-s="members" data-own>Members</button><button type="button" data-s="draft">Draft</button><button type="button" data-s="scoring">Scoring</button><button type="button" data-s="fixes">Fixes</button><button type="button" data-s="pick5" data-own>Pick 5</button><button type="button" data-s="safety" data-own>Safety</button><button type="button" data-s="practice" id="hq-s-sim">Practice</button></div>
+    <div class="hq-jump" id="hq-jump" role="tablist" hidden><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="bugs">Bug reports</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
   </div>
+  <div class="card" data-hq="home"><h3 class="cond" style="font-size:24px">Needs your attention</h3><div id="todo"></div></div>
+  <div class="card" data-hq="home"><h3 class="cond" style="font-size:24px">Commissioner's note</h3><p class="mut" style="margin:6px 0 10px">Shows at the top of the Home page for everyone. Leave it empty to hide it.</p><label for="cn-in" class="sr-only">Commissioner's note</label><textarea id="cn-in" maxlength="500" rows="3" style="width:100%" placeholder="e.g. Mock draft tonight at 8. Be on time!"></textarea><div class="acts"><button type="button" class="go" id="cn-save">Post note</button></div></div>
   <div class="two" id="hq-league" data-hq="league">
     <div class="card">
       <label for="lg-name">League name</label>
@@ -1094,6 +1115,10 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       <div id="mg-boxes" class="mgb"></div>
       <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button><p class="mut" id="mg-auto" hidden style="margin:6px 0 0;font-size:14px"></p>
       <textarea id="mgrs" hidden aria-hidden="true"></textarea>
+      <div class="trc"><label class="trc-l"><input type="checkbox" id="tr-on"> <span><b>Test round</b>: score a regular-season week</span></label>
+        <div id="tr-box" hidden><label for="tr-wk" style="margin-top:8px">NFL week to score</label><input id="tr-wk" type="number" min="1" max="18" inputmode="numeric" style="width:100px">
+        <p class="mut" style="font-size:14px;margin:6px 0 0">Pick any 14 teams that play that week, save, then run the draft. Points come from that week's real games. When you're done, end the test to wipe the test draft and points.</p></div>
+        <button type="button" id="tr-end" hidden style="margin-top:10px">End test round and wipe test data</button></div>
     </div>
     <div class="card">
       <label>Playoff teams</label>
@@ -1108,13 +1133,23 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="card" id="hq-draft" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
     <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize draft order</button></div>
     <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team, then tap the player. He goes to the highlighted manager, who is whoever is on the clock. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
-  <div class="card" id="hq-order" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft order</h3><ol class="order" id="order"></ol></div>
+  <div class="card" id="hq-dset" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft settings</h3>
+    <label class="trc-l"><input type="checkbox" id="dl-lock"> <span><b>Lock the team list.</b> New people can still join the league, but they aren't added to this draft.</span></label>
+    <label for="hq-clk" style="margin-top:14px">Pick timer</label><select id="hq-clk" class="clk-sel"><option value="0">No pick timer</option><option value="1">1 min per pick</option><option value="2">2 min per pick</option><option value="3">3 min per pick</option><option value="5">5 min per pick</option><option value="10">10 min per pick</option></select>
+    <p class="mut" style="margin:6px 0 0;font-size:13px">When time runs out, the best player left (by Sleeper rank) is picked for them.</p>
+    <div class="acts" style="margin-top:14px"><button type="button" id="dl-pause">Pause the draft</button><button type="button" id="dl-reset">Reset the draft</button></div><p class="mut" id="dl-m" style="margin:6px 0 0;font-size:13px"></p></div>
+  <div class="card" id="hq-order" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft order</h3><p class="mut" id="ord-note" style="margin:4px 0 8px;font-size:13px"></p><ol class="order" id="order"></ol></div>
   <div class="card" id="sc-card" data-hq="scoring"><h3 class="cond" style="font-size:24px">Scoring</h3><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
     <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div>
     <div class="acts"><button type="button" class="go" id="sc-save">Save scoring</button></div></div>
   <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
     <div class="jpw"><label for="jlid">League ID</label><div class="jpw-r"><input id="jlid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="WGMR"></div><label for="jpw" style="margin-top:10px">League password</label><div class="jpw-r"><input id="jpw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
     <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">New members join on their own with the league ID and password, and show up here. The owner can make one of them a co-commish: he gets Commissioner Tools only, never the website itself.</p><div id="accts"></div></div>
+  <div class="card" data-hq="fixes"><h3 class="cond" style="font-size:24px">Fix things</h3><ul class="fx">
+    <li><span><b>Change a score.</b> Type a player's points on the Points page. Typed points are never overwritten by the robot.</span><button type="button" data-go="playoffs-points">Open Points</button></li>
+    <li><span><b>Change a pick.</b> During the draft, use Undo last pick. After it, tap Edit rosters in the draft room to swap any player.</span><button type="button" data-go="playoffs-draft">Open the draft room</button></li>
+    <li><span><b>Rename someone's team or remove them.</b> In Members, next to their name.</span><button type="button" data-hqt="members" data-own>Open Members</button></li>
+    <li><span><b>See every change.</b> The League log shows who changed what, and when.</span><button type="button" data-go="log">Open League log</button></li></ul></div>
   <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">This season's badges save to everyone's trophy case on their own once the Super Bowl is final, and update if you fix any points after that.</p><div class="acts"><button type="button" id="arch">Save now</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="hq-p5" data-hq="pick5"><h3 class="cond" style="font-size:24px">Pick 5 this week</h3><p class="p5c-wk" id="p5c-stat">Loading&hellip;</p>
     <div class="acts"><button type="button" class="go" data-go="pick5">Open Pick 5</button><button type="button" id="p5c-lock">Lock lines now</button><button type="button" data-invite>Invite</button></div>
@@ -1177,10 +1212,10 @@ const FAKE=(()=>{
     doc:(db,...p)=>({path:p.join('/'),id:p[p.length-1]}),
     collection:(db,...p)=>({path:p.join('/'),coll:true}),
     onSnapshot:(r,cb)=>{subs.push([r,cb]);setTimeout(fire,0);return()=>{}},
-    setDoc:async(r,d)=>{st[r.path]=clone(d);save();fire()},
+    setDoc:async(r,d,o)=>{st[r.path]=o?.merge?{...(st[r.path]||{}),...clone(d)}:clone(d);save();fire()},
     updateDoc:async(r,d)=>{st[r.path]={...(st[r.path]||{}),...clone(d)};save();fire()},
     deleteDoc:async r=>{delete st[r.path];save();fire()},
-    writeBatch:()=>{const ops=[];return{set:(r,d)=>ops.push([r,d]),update:(r,d)=>ops.push([r,{...(st[r.path]||{}),...clone(d)}]),delete:r=>ops.push([r,null]),commit:async()=>{ops.forEach(([r,d])=>{if(d===null)delete st[r.path];else st[r.path]=clone(d)});save();fire()}}},
+    writeBatch:()=>{const ops=[];return{set:(r,d,o)=>ops.push([r,o?.merge?{...(st[r.path]||{}),...clone(d)}:d]),update:(r,d)=>ops.push([r,{...(st[r.path]||{}),...clone(d)}]),delete:r=>ops.push([r,null]),commit:async()=>{ops.forEach(([r,d])=>{if(d===null)delete st[r.path];else st[r.path]=clone(d)});save();fire()}}},
     reset:()=>{st={};save();fire()}
   };
 })();
@@ -1195,6 +1230,10 @@ let CLUN={};const dn=n=>CLUN[String(n||'').trim().toLowerCase()]||n;
 let CLTM={};const tn=n=>CLTM[String(n||'').trim().toLowerCase()]||dn(n);
 
 const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
+// Leagues: WGMR is league 'wgmr' (its Gauntlet lives at playoffs/<season>); every other league's Gauntlet lives at playoffs/<league id>.
+let LG='wgmr';try{const q=new URLSearchParams(location.search).get('lg');if(q)localStorage.setItem('wgmr-lg',q.toLowerCase());LG=(q||localStorage.getItem('wgmr-lg')||'wgmr').toLowerCase().replace(/[^a-z0-9]/g,'')||'wgmr'}catch{}
+if(/[?&]practice|[?&]test/.test(location.search))LG='wgmr';
+const GK=LG==='wgmr'?SEASON:LG,isLG=()=>LG!=='wgmr';let LGD=null,LMB=[],LGU=null,MYLG=[];
 if(!CFG.showBios)document.getElementById('ft-bios').hidden=true;
 if(!CFG.showMemoriam)document.getElementById('ft-rip').hidden=true;
 const $=i=>document.getElementById(i);
@@ -1276,13 +1315,14 @@ async function fetchStats(r){
 /* ---------- render ---------- */
 function head(){
   $('lgname').textContent=lgName();
+  $('tr-ban').hidden=!S.test?.wk;if(S.test?.wk)$('tr-ban').textContent=`TEST ROUND · scoring NFL week ${S.test.wk} · nothing here counts`;
   const cr=curRound(),n=picks().length;
   let sr=cr;try{if(cr<4&&rFinal(cr))sr=cr+1}catch{} // once a round is final, the next one is "now"
   $('steps').innerHTML=RN.map((r,i)=>`<div class="step${i+1==sr&&total()&&n>=total()?' on':''}" style="height:${66+i*14}px"><b>${i+1}x</b><span>${r}</span></div>`).join('');
   let s;
   if(!M()||!T())s=isC?'Start in Setup: add managers and playoff teams, then randomize the draft order.':'The commissioner is still setting up the league.';
-  else if(n<total()){const x=slot(n);s=`Draft live · pick ${n+1} of ${total()} · ${x.mgr} is on the clock`}
-  else{const top=stand()[0];s=!top?'Draft complete':done()?`${top.m} wins the ${SEASON} Gauntlet with ${fmt(top.tot)} points`:`${top.m} leads with ${fmt(top.tot)} points`}
+  else if(n<total()){const x=slot(n);s=`Draft live · pick ${n+1} of ${total()} · ${tn(x.mgr)} is on the clock`}
+  else{const top=stand()[0];s=!top?'Draft complete':done()?`${tn(top.m)} wins the ${SEASON} Gauntlet with ${fmt(top.tot)} points`:`${tn(top.m)} leads with ${fmt(top.tot)} points`}
   $('status').textContent=s;
 }
 function stand(){
@@ -1450,7 +1490,7 @@ function rDraft(){
   let h='<thead><tr><th>Rd</th>'+S.order.map(o=>`<th>${esc(tn(o))}</th>`).join('')+'</tr></thead><tbody>';
   for(let r=0;r<T();r++){h+=`<tr><td class="rd">${r+1}</td>`;S.order.forEach(o=>{const p=by[o][r],now=x&&x.mgr===o&&by[o].length===r;
     h+=`<td class="${now?'now':''}">${p?`<b>${esc(p.player)}</b><small>${tch(p.team)} ${esc(p.pos)}</small>`:''}</td>`});h+='</tr>'}
-  $('board').innerHTML=h+'</tbody>';
+  $('board').innerHTML=h+'</tbody>';rMy();
 }
 $('bd-fs').addEventListener('click',()=>{const w=$('bd-wrap');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(()=>toast('Full screen is not available on this device.'));else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else toast('Full screen is not available on this device. Turn the phone sideways instead.')});
 let mgClock=null;
@@ -1474,7 +1514,7 @@ function teamList(t){
   return [...CU.filter(p=>p.team===t),...l].sort((a,b)=>PO.indexOf(a.pos)-PO.indexOf(b.pos)||a.rk-b.rk||a.name.localeCompare(b.name));
 }
 function takenBy(p){const x=picks().find(k=>(p.id&&k.sid===p.id)||(k.team===p.team&&norm(k.player)===norm(p.name)));return x?x.m:null}
-function rTeam(){
+function rTeam(){if(myT&&!myL.length&&PL&&!$('mydr').hidden)setTimeout(rMy,0);
   $('tp').hidden=!curTeam;$('tp-empty').hidden=!!curTeam;if(!curTeam)return;
   $('tp-name').textContent=`${curTeam} ${TEAMS[curTeam]}`;
   const q=norm($('ps').value),all=teamList(curTeam).filter(p=>!q||norm(p.name).includes(q));
@@ -1522,26 +1562,65 @@ function patchPts(){document.querySelectorAll('#pt input[data-id]').forEach(i=>{
 /* ---------- Commish HQ (the Setup page) ---------- */
 let JP=null,jpUnsub=null;
 function jpNote(){$('jpw-m').textContent=JP?`On: anyone who makes an account and types League ID ${JLID} with this password joins right away. Your Invite text includes both.`:`Off: nobody new can join until you set a password (4 characters or more).`}
-function rHQ(){const el=$('hq-stats');if(!el)return;if(isOwner&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';JLID=s.exists()&&s.data().lid?s.data().lid:LEAGUE_ID;if(document.activeElement?.id!=='jpw')$('jpw').value=JP;if(document.activeElement?.id!=='jlid')$('jlid').value=JLID;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
+function rHQ(){const el=$('hq-stats');if(!el)return;if((isLG()?isC:isOwner)&&!jpUnsub)jpUnsub=onSnapshot(isLG()?doc(db,'leagues',LG,'secret','join'):doc(db,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';JLID=isLG()?(LGD?.code||LG.toUpperCase()):s.exists()&&s.data().lid?s.data().lid:LEAGUE_ID;$('jlid').disabled=isLG();if(document.activeElement?.id!=='jpw')$('jpw').value=JP;if(document.activeElement?.id!=='jlid')$('jlid').value=JLID;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const pend=(USERS||[]).filter(u=>u.status==='pending').length,mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
-  let t=(location.hash.split('-')[2]||'league');if(t==='practice'&&$('sim').hidden)t='league';if(!isOwner&&!HQSEC.playoffs.includes(t))t='league';if(!Object.values(HQSEC).flat().includes(t))t='league';
-  const sec=Object.keys(HQSEC).find(k=>HQSEC[k].includes(t));
+  let t=(location.hash.split('-')[2]||'home');if(!HQT[t])t=Object.keys(HQT).find(k=>HQT[k].includes(t))||'home';if(t==='practice'&&$('sim').hidden)t='home';if(isLG()?['pick5','safety'].includes(t):(!isOwner&&HQOWN.includes(t)))t='home';
+  const sec=t==='pick5'?'pick5':['members','safety'].includes(t)?'site':'playoffs';
   el.innerHTML=sec==='pick5'?st(P5CUR?'Week '+P5CUR:'—','current week')+st(P5HQ.lk??'—','lines locked')+st(Object.keys(P5RES).length,'weeks final')
     :sec==='site'?st(pend,pend===1?'member waiting':'members waiting',pend>0)+st(bugNew(),bugNew()===1?'new bug report':'new bug reports',bugNew()>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
     :st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');rHealth();
-  document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===sec;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  document.querySelectorAll('#hq-jump [data-t]').forEach(b=>b.classList.toggle('hq-off',!HQSEC[sec].includes(b.dataset.t)));$('hq-jump').classList.toggle('hq-off',HQSEC[sec].length<2);
+  document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.hidden=(isLG()?['pick5','safety'].includes(b.dataset.s):(b.hasAttribute('data-own')&&!isOwner))||(b.dataset.s==='practice'&&$('sim').hidden)});
+  document.querySelectorAll('[data-hqt][data-own]').forEach(b=>b.hidden=!isOwner&&!isLG());if(t==='home')rTodo();if(t==='draft')rDset();
   if(sec==='pick5')rP5c();
   $('hq-j-sim').hidden=$('sim').hidden;
   {const h=HIST[SEASON],am=$('arch-msg');if(am&&!archBusy)am.textContent=h?.badges?.length?`Saved ${h.badges.length} badges${h.auto?' automatically':''} on ${new Date(h.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:done()?'Saving now…':'Not saved yet. It saves on its own when the Super Bowl is final.'}
   const n=picks().length;$('hq-dstat').innerHTML=!M()?'Add managers in League first.':!T()?'Load the playoff teams in League first.':n>=tot?`<b>Draft complete</b> · ${n} of ${tot} picks`:n?`<b>Draft in progress</b> · ${n} of ${tot} picks · ${esc(S.order[n%M()]||'')} is up`:`<b>Ready to draft</b> · ${tot} picks · ${M()} managers × ${T()} rounds`;
-  document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',el.dataset.hq!==t));
+  document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',!HQT[t].includes(el.dataset.hq)));
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 $('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim(),lid=($('jlid').value.trim()||LEAGUE_ID).toUpperCase();if(v&&v.length<4)return toast('Make the password at least 4 characters.');if(!/^[A-Z0-9]{3,12}$/.test(lid))return toast('League ID: 3 to 12 letters or numbers, no spaces.');
-  if(await w(()=>v?setDoc(doc(db,'secret','join'),{code:v,lid,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))logIt('members',v?`Set the league ID to ${lid} and changed the league password.`:'Turned off the league password (nobody new can join).'),toast(v?`Saved. Anyone with ID ${lid} and this password can join.`:'League password removed. Nobody new can join until you set one.')});
+  if(await w(()=>isLG()?setDoc(doc(db,'leagues',LG,'secret','join'),{code:v||('x'+Math.random().toString(36).slice(2)),at:Date.now()}):v?setDoc(doc(db,'secret','join'),{code:v,lid,at:Date.now()}):deleteDoc(doc(db,'secret','join'))))logIt('members',v?`Set the league ID to ${lid} and changed the league password.`:'Turned off the league password (nobody new can join).'),toast(v?`Saved. Anyone with ID ${lid} and this password can join.`:'League password removed. Nobody new can join until you set one.')});
 // Commissioner Tools sections: one per game mode, plus Site for what covers every mode. A new game mode = a new key here.
-const HQSEC={playoffs:['league','draft','scoring','badges','practice'],pick5:['pick5'],site:['members','safety','bugs']};let P5HQ={};
-$('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const t=HQSEC[b.dataset.s][0];try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ()});
+// Commissioner tabs, Yahoo/Sleeper style: each tab shows its own cards (data-hq). Owner-only tabs are hidden from co-commishes.
+const HQT={home:['home'],league:['league'],members:['members'],draft:['draft'],scoring:['scoring'],fixes:['fixes','badges'],pick5:['pick5'],safety:['safety','bugs'],practice:['practice']},HQOWN=['members','pick5','safety'];let P5HQ={};
+function hqGo(t){try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ();$('hq-sec').scrollIntoView({block:'nearest'})}
+$('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)hqGo(b.dataset.s)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hqt]');if(b)hqGo(b.dataset.hqt)});
+/* ---------- commish home: what needs attention ---------- */
+function rTodo(){const el=$('todo');if(!el)return;const L=[],add=(l,t,b,g)=>L.push({l,t,b,g});
+  const n=picks().length,tot=total(),jn=MB.filter(m=>m.id&&CLAIMS[ckey(m.name)]===m.id).length,bn=isOwner?bugNew():0,pend=(USERS||[]).filter(u=>u.status==='pending').length;
+  if(S.pause&&n<tot)add('w','The draft is paused. Nobody can pick until you resume it.','Open Draft','draft');
+  if(n&&n<tot)add('g',`Draft in progress: ${esc(tn(slot(n).mgr))} is on the clock (pick ${n+1} of ${tot}).`,'Open the draft room','#playoffs-draft');
+  if(isOwner&&!JP)add('w','Set a league password so people can join.','Open Members','members');
+  if(isOwner&&!jn)add('w','Nobody has joined the league yet. Send the invite.','Open Members','members');
+  if(isOwner&&pend)add('w',`${pend} member${pend>1?'s':''} waiting on you.`,'Open Members','members');
+  if(S.test?.wk)add('i',`Test round is on (NFL week ${S.test.wk}). End it before the real playoffs start.`,'Open League','league');
+  if(!n&&T()!==14)add('w',`${T()} of 14 teams picked for The Gauntlet.`,'Open League','league');
+  if(!n&&M()<2)add('w',`${M()} manager${M()===1?'':'s'} so far. People are added as they join the league.`,'Open Members',isOwner?'members':'league');
+  if(!n&&M()>=2&&T())add('g',`Ready to draft: ${M()} managers × ${T()} rounds.${S.lockM?'':' Lock the team list first if everyone is in.'}`,'Open Draft','draft');
+  if(tot&&n>=tot&&!S.published)add('w','The draft is done. Review and publish the rosters.','Open the draft room','#playoffs-draft');
+  if(bn)add('w',`${bn} new bug report${bn>1?'s':''}.`,'Open Safety','safety');
+  if(isOwner&&Object.keys(HEALTH).length&&hlProblems())add('w','A robot job had a problem.','Open Safety','safety');
+  el.innerHTML=L.length?L.map(x=>`<div class="td td-${x.l}"><span>${x.t}</span><button type="button" ${x.g[0]==='#'?`data-go="${x.g.slice(1)}"`:`data-hqt="${x.g}"`}>${x.b}</button></div>`).join(''):'<p class="mut" style="margin:0">You\'re all set. Nothing needs you right now.</p>';
+  const ci=$('cn-in');if(ci&&document.activeElement!==ci)ci.value=S.note||''}
+$('cn-save').addEventListener('click',async()=>{const v=$('cn-in').value.trim().slice(0,500);if(await w(()=>setDoc(doc(db,'playoffs',GK),{note:v},{merge:true}))){logIt('setup',v?`Posted a commissioner's note: "${v.slice(0,80)}"`:"Removed the commissioner's note.");toast(v?'Note posted on the Home page.':'Note removed.')}});
+/* ---------- draft settings: lock list, timer, pause, reset, order ---------- */
+var dlArm=false;
+function rDset(){const n=picks().length,tot=total();$('dl-lock').checked=!!S.lockM;$('dl-lock').disabled=n>0;
+  const hc=$('hq-clk');if(document.activeElement!==hc)hc.value=String(S.clk||0);
+  $('dl-pause').textContent=S.pause?'Resume the draft':'Pause the draft';$('dl-pause').disabled=!tot||n>=tot;
+  $('dl-reset').disabled=!n;if(!dlArm)$('dl-reset').textContent='Reset the draft';
+  $('ord-note').textContent=n?'The draft has started, so the order is set.':S.lockM?'Use the arrows to change the order, or tap Randomize draft order.':'The order re-draws itself each time someone joins. Lock the team list to set it for good.'}
+$('dl-lock').addEventListener('change',async e=>{const v=e.target.checked;if(await w(()=>setDoc(doc(db,'playoffs',GK),{lockM:v},{merge:true}))){logIt('draft',v?`Locked the team list (${M()} managers).`:'Unlocked the team list.');toast(v?'Team list locked. Now set the draft order.':'Team list unlocked. New members are added again.')}});
+$('hq-clk').addEventListener('change',async e=>{const v=+e.target.value;if(await w(()=>setDoc(doc(db,'playoffs',GK),{clk:v,dat:Date.now()},{merge:true}))){logIt('draft',v?`Set the pick timer to ${v} min.`:'Turned off the pick timer.');toast(v?`Pick timer: ${v} min per pick.`:'Pick timer off.')}});
+$('dl-pause').addEventListener('click',async()=>{const on=!S.pause;if(await w(()=>setDoc(doc(db,'playoffs',GK),{pause:on,...(on?{}:{dat:Date.now()})},{merge:true}))){logIt('draft',on?'Paused the draft.':'Resumed the draft.');toast(on?'Draft paused.':'Draft resumed. The clock restarted.')}});
+$('dl-reset').addEventListener('click',async()=>{const b=$('dl-reset');
+  if(!dlArm){dlArm=true;b.textContent='Tap again: deletes every pick. It cannot be undone.';setTimeout(()=>{dlArm=false;rDset()},6000);return}
+  dlArm=false;b.disabled=true;const k=picks().length;
+  try{for(const c of ['picks','points']){const q=await FS.getDocs(FS.collection(db,'playoffs',GK,c));for(const x of q.docs)await deleteDoc(x.ref)}
+    await setDoc(doc(db,'playoffs',GK),{dn:0,dat:Date.now(),published:null,pause:false},{merge:true});logIt('draft',`Reset the draft (deleted ${k} picks).`);toast('Draft reset. Everyone starts over.')}
+  catch(e){toast('Could not reset: '+(e.message||e))}rDset()});
+$('order').addEventListener('click',async e=>{const b=e.target.closest('[data-ou],[data-od]');if(!b||picks().length)return;const i=+(b.dataset.ou??b.dataset.od),j=b.dataset.ou!=null?i-1:i+1,o=[...S.order];if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];
+  if(await w(()=>setDoc(doc(db,'playoffs',GK),{order:o,lockM:true},{merge:true})))logIt('draft',`Moved ${o[j]} to pick ${j+1} in the draft order.`)});
 async function rP5c(){if(!isOwner)return;await p5Init();const w=P5CUR,B=await p5Board(w),G=B.g,L=P5L[p5Key(w)],lk=G.filter(x=>L?.lines?.[x.id]!=null).length,ks=G.filter(x=>L?.starts?.[x.id]!=null).length,tb=G.find(x=>x.id===(L?.tb||G[G.length-1]?.id));
   P5HQ={lk:G.length?lk+'/'+G.length:'—'};const el=$('p5c-stat');if(!el)return;
   el.innerHTML=!G.length?'No games found for this week yet.':`<b>Week ${w}</b> · ${lk} of ${G.length} lines locked · ${ks===G.length?'kickoff times saved':`${ks} of ${G.length} kickoff times saved`}${tb?` · tiebreaker: ${esc(tb.a)} @ ${esc(tb.h)}`:''}${HEALTH.pick5?` · robot ${HEALTH.pick5.ok?'last ran':'<b>failed</b>'} ${ago(HEALTH.pick5.at)}`:''}`;
@@ -1556,9 +1635,10 @@ function rSetup(){rSc();rHQ();
   const chip=t=>`<button class="chip${selB.includes(t)?' bye':selT.includes(t)?' on':''}" data-tm="${t}">${t}</button>`;
   $('tm-pick').innerHTML=`<div class="conf">AFC</div><div class="chips">${AFC.map(chip).join('')}</div><div class="conf">NFC</div><div class="chips">${NFC.map(chip).join('')}</div>`;
   $('tm-count').textContent=`${selT.length} of 14 teams`;
-  $('order').innerHTML=S.order.length?S.order.map(o=>`<li>${esc(tn(o))}</li>`).join(''):'<p class="mut">Not drawn yet. Save setup, then randomize.</p>';
+  {const ed=!picks().length&&S.order.length>1;$('order').innerHTML=S.order.length?S.order.map((o,i)=>`<li><span>${esc(tn(o))}</span>${ed?`<span class="ord-b"><button type="button" data-ou="${i}" aria-label="Move ${esc(tn(o))} up"${i?'':' disabled'}>▲</button><button type="button" data-od="${i}" aria-label="Move ${esc(tn(o))} down"${i<S.order.length-1?'':' disabled'}>▼</button></span>`:''}</li>`).join(''):'<p class="mut">Nobody yet. The order fills in as people join.</p>'}
   $('shuffle').disabled=!S.managers.length||picks().length>0;
   $('acct-card').hidden=TEST;if(!TEST)rAccts();
+  if(!dirty){$('tr-on').checked=!!S.test?.wk;$('tr-wk').value=S.test?.wk||''}$('tr-box').hidden=!$('tr-on').checked;$('tr-end').hidden=!S.test?.wk;if(!trArm)$('tr-end').textContent='End test round and wipe test data';
   $('mg-boxes').hidden=!TEST;$('mg-add').hidden=!TEST;$('mg-auto').hidden=TEST;if(!TEST){$('mg-count').textContent=`· ${S.managers.length} of 14`;$('mg-auto').innerHTML=S.managers.length?S.managers.map(n=>`<span class="chip on">${esc(tn(n))}</span>`).join(' '):'Nobody yet. Everyone who joins with the league ID and password is added here automatically, and the draft order re-draws itself.'}
 }
 function rTicker(){
@@ -1606,7 +1686,7 @@ async function lvSeed(){
     const by={},used={};for(const x of j){if(x.team&&x.player)(by[x.team]=by[x.team]||[]).push(x)}
     for(const t in by)by[t].sort((a,b)=>(b.stats?.pts_ppr||0)-(a.stats?.pts_ppr||0));
     for(const p of picks()){const x=(by[p.team]||[]).find(y=>!used[y.player_id]);if(!x)continue;used[x.player_id]=1;const{id,...d}=p;
-      await setDoc(doc(db,'playoffs',SEASON,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id,rk:x.player.years_exp===0?1:0})}
+      await setDoc(doc(db,'playoffs',GK,'picks',id),{...d,player:`${x.player.first_name} ${x.player.last_name}`,pos:x.player.position,sid:x.player_id,rk:x.player.years_exp===0?1:0})}
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
@@ -1795,11 +1875,108 @@ const avatar=(m,cls='')=>m.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(m.
 function people(){const L=MB.map(m=>({...m})),have=new Set(L.map(m=>m.name.toLowerCase()));
   (S.managers||[]).forEach(n=>{if(!have.has(n.toLowerCase())){L.push({name:n,id:null});have.add(n.toLowerCase())}});const me=(myName()||'').toLowerCase();return L.sort((a,b)=>(b.name.toLowerCase()===me)-(a.name.toLowerCase()===me)||a.name.localeCompare(b.name))}
 function badgesOf(name){const n=name.toLowerCase();return allBadges().filter(b=>(b.m||'').toLowerCase()===n)}
-const joined=()=>MB.filter(m=>m.id&&CLAIMS[ckey(m.name)]===m.id).map(m=>m.name).slice(0,14);
+const joined=()=>isLG()?LMB.map(m=>m.name).slice(0,14):MB.filter(m=>m.id&&CLAIMS[ckey(m.name)]===m.id).map(m=>m.name).slice(0,14);
 let mgSyncing=false;
-async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length)return;const j=joined(),cur=S.managers||[];if(j.length===cur.length&&j.every((x,i)=>x===cur[i]))return;mgSyncing=true;
+async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length||S.lockM)return;const j=joined(),cur=S.managers||[];if(j.length===cur.length&&j.every((x,i)=>x===cur[i]))return;mgSyncing=true;
   const sh=[...j];for(let i=sh.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%(i+1);[sh[i],sh[k]]=[sh[k],sh[i]]}
-  try{await setDoc(doc(db,'playoffs',SEASON),{managers:j,order:sh},{merge:true});logIt('setup',j.length?`Managers updated automatically (${j.length}): ${j.join(', ')}. Draft order re-drawn.`:'Cleared the placeholder managers.')}catch{}mgSyncing=false}
+  try{await setDoc(doc(db,'playoffs',GK),{managers:j,order:sh},{merge:true});logIt('setup',j.length?`Managers updated automatically (${j.length}): ${j.join(', ')}. Draft order re-drawn.`:'Cleared the placeholder managers.')}catch{}mgSyncing=false}
+/* ---------- leagues: create, join, switch ---------- */
+function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
+function goLg(id){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#playoffs'}
+async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn()}
+function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST;b.textContent=(isLG()?(LGD?.name||LG.toUpperCase()):'WGMR')+' ▾'}
+function lgWatch(){if(TEST||!isLG())return;
+  onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){toast("That league doesn't exist anymore.");setTimeout(()=>goLg('wgmr'),1200);return}lgBtn();if(LGU)realC(lgIsC());render()},()=>{});
+  onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;setTimeout(syncMgrs,400);render()},()=>{})}
+function openLgs(){const me=myName(),inW=ME?.status==='approved'||isOwner;
+  const L=[...(inW?[{id:'wgmr',name:'WGMR'}]:[]),...MYLG.filter(x=>x.id!=='wgmr')];
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Your leagues</h3>
+  ${L.length?`<div class="lgl">${L.map(x=>`<button type="button" class="${x.id===LG?'on':''}" data-lgo="${esc(x.id)}"><b>${esc(x.name)}</b><small>League ID ${esc((x.code||x.id).toUpperCase())}${x.owner===AU?.uid?' · you run it':''}</small></button>`).join('')}</div>`:'<p class="mut">You\'re not in a league yet.</p>'}
+  <div class="acts" style="margin-top:14px"><button type="button" class="go" id="lg-new">Create a league</button><button type="button" data-jl="1">Join a league</button></div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(true);
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Create a league</h3><p class="mut" style="margin:0 0 14px">You'll be the commish. Share the league ID and password with your friends so they can join.</p>
+  <label for="nl-name" style="display:block;margin:0 0 6px">League name</label><input id="nl-name" maxlength="40" autocomplete="off" style="width:100%" placeholder="e.g. Sunday Funday">
+  <label for="nl-id" style="display:block;margin:12px 0 6px">League ID <span class="mut">(3 to 12 letters or numbers)</span></label><input id="nl-id" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%" placeholder="e.g. FUNDAY">
+  <label for="nl-pw" style="display:block;margin:12px 0 6px">League password <span class="mut">(4+ characters, you share this)</span></label><input id="nl-pw" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
+  <label for="nl-tm" style="display:block;margin:12px 0 6px">Your team name <span class="mut">(optional)</span></label><input id="nl-tm" maxlength="30" autocomplete="off" style="width:100%">
+  <p class="sgn-msg" id="nl-m" role="status" aria-live="polite"></p><button type="button" class="go" id="nl-go" style="width:100%;min-height:48px">Create league</button>`;
+  if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#lg-sw')){openLgs();return}
+  const o=e.target.closest('[data-lgo]');if(o){$('bdg').close();if(o.dataset.lgo!==LG)goLg(o.dataset.lgo);return}
+  if(e.target.id==='lg-new'){openNewLg();return}
+  if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
+  if(!nm)return m('Give your league a name.');if(!/^[A-Z0-9]{3,12}$/.test(code))return m('League ID: 3 to 12 letters or numbers, no spaces.');if(lid==='wgmr'||/^[0-9]+$/.test(lid))return m(lid==='wgmr'?'That ID is taken. Try another.':'Use at least one letter in the league ID.');if(pw.length<4)return m('Make the password at least 4 characters.');if(!un)return openUn(true);
+  e.target.disabled=true;try{const ex=await FS.getDoc(doc(db,'leagues',lid));if(ex.exists()){e.target.disabled=false;return m('That league ID is taken. Try another.')}
+    const at=Date.now(),b=writeBatch(db);b.set(doc(db,'leagues',lid),{name:nm,code,owner:AU.uid,cc:[],mem:[AU.uid],at,season:SEASON});b.set(doc(db,'leagues',lid,'secret','join'),{code:pw,at});
+    b.set(doc(db,'leagues',lid,'members',AU.uid),{uid:AU.uid,name:un,tm,at});b.set(doc(db,'playoffs',lid),{name:nm,managers:[un],order:[un],teams:[],byes:[],out:{},season:SEASON,dn:0});await b.commit();
+    try{await setDoc(doc(db,'leagues',lid,'log',`${at}_${AU.uid.slice(0,8)}_new`),{at,by:un,uid:AU.uid,kind:'setup',text:`${un} created ${nm}.`})}catch{}
+    $('bdg').close();toast(`${nm} is ready. You're the commish.`);setTimeout(()=>goLg(lid),700)}
+  catch(err){e.target.disabled=false;m('Could not create it: '+(err.code==='permission-denied'?'confirm your email first, then try again.':(err.message||err)))}});
+/* ---------- phone draft: everyone picks on their own phone when they're on the clock ---------- */
+function kid(n){return'k'+(1000+n)}
+function onClock(){const me=myName();if(!me||!M()||!T())return false;const n=picks().length;return n<total()&&ckey(slot(n).mgr)===ckey(me)}
+function draftSeq(){const t=total();return t&&S.order.length?Array.from({length:t},(_,n)=>slot(n).mgr):[]}
+var dsT=null,dsBusy=false;function dsSoon(){clearTimeout(dsT);dsT=setTimeout(syncDraft,1500)}
+async function syncDraft(){if(TEST||!isC||dsBusy||!db)return;const sq=draftSeq(),n=picks().length,same=Array.isArray(S.seq)&&S.seq.length===sq.length&&sq.every((x,i)=>x===S.seq[i]);
+  if(same&&S.dn===n)return;dsBusy=true;try{await setDoc(doc(db,'playoffs',GK),{seq:sq,dn:n,...(S.dn!==n?{dat:Date.now()}:{})},{merge:true})}catch{}dsBusy=false}
+async function makePick(p,m,auto){const n=picks().length;if(n>=total()||ckey(slot(n).mgr)!==ckey(m))return false;if(S.pause&&!isC){toast('The commish paused the draft. Hang tight.');return false}
+  const d={n,m:slot(n).mgr,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;if(auto)d.auto=1;
+  try{const b=writeBatch(db);b.set(doc(db,'playoffs',GK,'picks',kid(n)),d);b.set(doc(db,'playoffs',GK),{dn:n+1,dat:Date.now()},{merge:true});await b.commit();
+    if(isC)logIt('draft',`Pick ${n+1}: ${d.m} ${auto?'auto-picked':'drafted'} ${p.name} (${p.team} ${p.pos}).`);return true}
+  catch(e){toast(e.code==='permission-denied'?"That pick didn't go through. It may not be your turn anymore.":'Could not draft: '+(e.message||e));return false}}
+async function autoPick(){const ps=picks(),n=ps.length;if(n>=total())return;const m=slot(n).mgr,has=new Set(ps.filter(p=>p.m===m).map(p=>p.team));
+  await loadPlayers();if(!PL)return;const mineQ=ckey(m)===ckey(myName()||'')?qGet().find(p=>!takenBy(p)&&!has.has(p.team)&&S.teams.includes(p.team)):null;const c=mineQ||S.teams.filter(t=>!has.has(t)).flatMap(t=>teamList(t)).filter(p=>!takenBy(p)).sort((a,b)=>a.rk-b.rk)[0];
+  if(c&&await makePick(c,m,true))toast(`Time's up. Auto-picked ${c.name} for ${tn(m)}.`)}
+var myT=null,myP=null,myL=[],ocPrev=false,apBusy=false;
+const QK='wgmr-q-'+GK,qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch{return[]}},qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a))}catch{}},pk=p=>(p.id||'')+'|'+p.team+'|'+p.name;
+function rMy(){const el=$('mydr');if(!el)return;const me=myName(),ps=picks(),n=ps.length;
+  if(!me||!T()||n>=total()||!S.order.some(o=>ckey(o)===ckey(me))||(isC&&!onClock())){el.hidden=true;return}
+  el.hidden=false;const oc=onClock(),mine=ps.filter(p=>ckey(p.m)===ckey(me)),has=new Set(mine.map(p=>p.team));
+  const ro=mine.length?`<div class="my-ro"><small>YOUR PICKS</small>${mine.map(p=>`<span>${tch(p.team)} ${esc(p.player)} <em>${esc(p.pos)}</em></span>`).join('')}</div>`:'';
+  const Q=qGet(),Qok=Q.filter(p=>!takenBy(p)&&!has.has(p.team)),inQ=new Set(Q.map(pk));
+  const qh=Qok.length?`<div class="my-q"><small>YOUR QUEUE${oc?'':' · auto-pick takes the first one that fits'}</small>${Qok.map(p=>`<div class="my-qr"><span>${tch(p.team)} ${esc(p.name)} <em>${esc(p.pos==='DEF'?'D/ST':p.pos)}</em></span>${oc&&!S.pause?`<button type="button" class="go" data-qd="${esc(pk(p))}">Draft</button>`:''}<button type="button" data-qx="${esc(pk(p))}" aria-label="Take ${esc(p.name)} out of your queue">✕</button></div>`).join('')}</div>`:'';
+  loadPlayers();if(myT&&has.has(myT)){myT=null;myP=null}
+  const teams=S.teams.filter(t=>!has.has(t)).sort();myL=myT?teamList(myT).filter(p=>!takenBy(p)):[];
+  const list=!myT?'':myL.length?myL.map((p,i)=>oc&&!S.pause?`<button type="button" class="my-pl${myP&&myP.team===p.team&&myP.name===p.name?' on':''}" data-myp="${i}"><b>${esc(p.name)}</b><small>${esc(p.pos==='DEF'?'D/ST':p.pos)}</small></button>`
+    :`<button type="button" class="my-pl${inQ.has(pk(p))?' on':''}" data-mqa="${i}"><b>${esc(p.name)}</b><small>${inQ.has(pk(p))?'★ Queued':'☆ Queue'} · ${esc(p.pos==='DEF'?'D/ST':p.pos)}</small></button>`).join(''):PL?'<p class="mut">No players left on this team.</p>':'<p class="mut">Loading players…</p>';
+  const pick=`<div class="my-tm">${teams.map(t=>`<button type="button" class="${t===myT?'on':''}" data-myt="${t}">${t}</button>`).join('')}</div>${myT?`<div class="my-list">${list}</div>`:''}`;
+  if(!oc){let k=0;for(let i=n;i<total()&&ckey(slot(i).mgr)!==ckey(me);i++)k++;
+    el.innerHTML=`<div class="my-h">YOUR DRAFT</div><p class="mut" style="margin:0 0 10px">${esc(tn(slot(n).mgr))} is picking. You're up in <b>${k}</b> pick${k===1?'':'s'}. Keep this page open and it will tell you when it's your turn. Meanwhile, tap a team and queue the players you want.</p>${qh}${pick}${ro}`;return}
+  if(S.pause){el.innerHTML=`<div class="my-h">YOU'RE UP NEXT</div><p class="mut" style="margin:0">The commish paused the draft. You can pick as soon as it resumes.</p>${qh}${ro}`;return}
+  el.innerHTML=`<div class="my-h on">YOU'RE ON THE CLOCK <span class="clk-t" id="my-t"></span></div><p class="mut" style="margin:0 0 10px">Round ${slot(n).round} · pick ${n+1} of ${total()}. Draft from your queue, or tap a team you don't have yet, then a player.</p>
+  ${qh}${pick}${myP?`<button type="button" class="go" id="my-go" style="width:100%;min-height:52px;margin-top:12px">Draft ${esc(myP.name)}</button>`:''}${ro}`;drTick()}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-mqa]'),x=e.target.closest('[data-qx]'),d=e.target.closest('[data-qd]');if(!a&&!x&&!d)return;
+  if(a){const p=myL[+a.dataset.mqa];if(!p)return;const Q=qGet(),k=pk(p),i=Q.findIndex(q=>pk(q)===k);if(i>=0)Q.splice(i,1);else Q.push({id:p.id,team:p.team,name:p.name,pos:p.pos,rk:p.rk,ry:p.ry});qSet(Q);rMy();return}
+  if(x){qSet(qGet().filter(q=>pk(q)!==x.dataset.qx));rMy();return}
+  const p=qGet().find(q=>pk(q)===d.dataset.qd);if(!p)return;d.disabled=true;if(await makePick(p,myName())){toast(`You drafted ${p.name}.`);qSet(qGet().filter(q=>pk(q)!==pk(p)));myP=null;myT=null}else d.disabled=false});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-myt]');if(t){myT=t.dataset.myt;myP=null;rMy();return}
+  const pb=e.target.closest('[data-myp]');if(pb){myP=myL[+pb.dataset.myp]||null;rMy();$('my-go')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  if(e.target.id==='my-go'&&myP){e.target.disabled=true;const nm=myP.name;if(await makePick(myP,myName())){toast(`You drafted ${nm}.`);myP=null;myT=null}else e.target.disabled=false}});
+$('clk-set').addEventListener('change',async e=>{const v=+e.target.value;if(await w(()=>setDoc(doc(db,'playoffs',GK),{clk:v,dat:Date.now()},{merge:true})))toast(v?`Pick timer: ${v} min. When time runs out, the best player left is picked for them.`:'Pick timer off.')});
+function fmtT(ms){const s=Math.ceil(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function drTick(){const n=picks().length,live=!!(M()&&T()&&n<total()),oc=live&&onClock();
+  if(oc&&!ocPrev){toast("You're on the clock in The Gauntlet draft!");try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.([200,100,200])}catch{}if(site==='home')rHome()}
+  if(!oc&&ocPrev&&site==='home')rHome();ocPrev=oc;
+  if(oc)document.title="🟢 Your pick · WGMR";else if(document.title.startsWith('🟢'))document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
+  for(const id of ['clk-set','hq-clk']){const cs=$(id);if(cs&&document.activeElement!==cs)cs.value=String(S.clk||0)}
+  let txt=live&&S.pause?'Paused':'';const tm=live&&!S.pause&&S.clk&&S.dat&&S.dn===n;
+  if(tm){const left=S.dat+S.clk*6e4-Date.now();txt=left>0?fmtT(left):"Time's up";
+    if(left<=0&&!apBusy&&!TEST&&(oc||(isC&&left<-8000))){apBusy=true;autoPick().finally(()=>setTimeout(()=>apBusy=false,5000))}}
+  for(const id of ['clk-t','my-t']){const x=$(id);if(x)x.textContent=txt}}
+setInterval(drTick,1000);
+/* ---------- test round ---------- */
+var trArm=false;
+$('tr-on').addEventListener('change',()=>{dirty=true;$('tr-box').hidden=!$('tr-on').checked;if($('tr-on').checked&&!$('tr-wk').value)$('tr-wk').value=P5CUR||'';banner('Unsaved changes. Tap Save setup.')});
+$('tr-wk').addEventListener('input',()=>{dirty=true});
+$('tr-end').addEventListener('click',async()=>{const b=$('tr-end');
+  if(!trArm){trArm=true;b.textContent='Tap again: this deletes every test pick and point. It cannot be undone.';setTimeout(()=>{trArm=false;if(S.test?.wk)b.textContent='End test round and wipe test data'},6000);return}
+  trArm=false;b.disabled=true;
+  try{for(const c of ['picks','points','rounds']){const q=await FS.getDocs(FS.collection(db,'playoffs',GK,c));for(const x of q.docs)await deleteDoc(x.ref)}
+    await setDoc(doc(db,'playoffs',GK),{test:null,out:{},published:null,dn:0,dat:Date.now()},{merge:true});
+    logIt('setup',`Ended the test round (week ${S.test?.wk}). Deleted the test draft and points.`);toast('Test round ended. The league is ready for the real playoffs.')}
+  catch(e){toast('Could not finish: '+(e.message||e))}b.disabled=false});
 const isMe=n=>!!myName()&&myName().toLowerCase()===(n||'').toLowerCase();
 function rBios(){
   $('bios-h').hidden=!!prof;$('bios').classList.toggle('one',!!prof);
@@ -1853,7 +2030,7 @@ $('bdg').addEventListener('click',e=>{if(UNREQ)return;if(e.target.id==='bdg'||e.
 $('bdg').addEventListener('close',()=>{lastBadge=null});
 // Badge history saves itself: once the Super Bowl is final, the commish's browser keeps history/<season> in step with the badges
 let archBusy=false;
-async function autoArch(){if(!isC||archBusy||!done())return;const B=seasonBadges();if(!B.length)return;
+async function autoArch(){if(isLG()||!isC||archBusy||!done())return;const B=seasonBadges();if(!B.length)return;
   if(JSON.stringify(HIST[SEASON]?.badges||null)===JSON.stringify(B))return;archBusy=true;
   try{await setDoc(doc(db,'history',SEASON),{badges:B,at:Date.now(),auto:true});logIt('badges',`Saved ${B.length} badges to everyone's ${SEASON} trophy case.`);const m=$('arch-msg');if(m)m.textContent=`Saved ${B.length} badges for the ${SEASON} season automatically.`}catch(e){console.warn('badge history',e)}finally{archBusy=false}}
 $('arch').addEventListener('click',async()=>{const B=seasonBadges(),m=$('arch-msg');if(!B.length){m.textContent='No badges to save yet.';return}
@@ -1899,7 +2076,7 @@ function rCd(){
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 let SIGNED=null,openSign=null;
-function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=TEST||!AU||!ME||ME.status!=='new';
+function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=TEST||!AU||!ME||ME.status!=='new'||isLG()||MYLG.length>0;
   rCd();
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
@@ -1933,10 +2110,11 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const GT=[{k:'playoffs',h:'#playoffs-standings',kk:'PLAYOFF FANTASY',n:'THE GAUNTLET',st:gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#playoffs-standings',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
-  $('hgrid').innerHTML=live+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span>${GT.length>2?'SWIPE FOR MORE ›':''}</span></div><div class="gt-row">${GT.map(g=>`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+news;
+  const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
+  $('hgrid').innerHTML=cnote+live+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span>${GT.length>2?'SWIPE FOR MORE ›':''}</span></div><div class="gt-row">${GT.map(g=>`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+news;
   hmP5();rSmack();
 }
 function hmP5(){const el=$('gt-p5');if(!el)return;
@@ -1963,7 +2141,7 @@ function beefBadges(){const B=[],wins={},ducks=[];
     (wins[x.w]=wins[x.w]||[]).push({r:b.r,season:b.season,m:x.w,det:`Beat ${lo} ${fmt(wp)} to ${fmt(lp)}`})}
   for(const [m,L] of Object.entries(wins)){const lv=Math.min(5,1+Math.floor(L.length/3));L.forEach(b=>B.push({...b,k:'beef'+lv}))}
   return[...B,...ducks]}
-function rBeef(){const el=$('beef');if(!el)return;
+function rBeef(){const el=$('beef');if(!el)return;if(isLG()){el.innerHTML='';return}
   const set=M()&&T();if(!set){el.innerHTML='';el.hidden=true;return}el.hidden=false;
   const cr=beefRound(),me=myName(),meIn=me&&S.order.includes(me);
   const has=r=>BEEF.some(b=>b.season===SEASON&&b.r===r),prev=[4,3,2,1].find(r=>(!cr||r<cr)&&has(r));
@@ -2034,7 +2212,7 @@ addEventListener('hashchange',route);addEventListener('scroll',()=>document.body
 async function w(fn){if(!isC){banner('Sign in as the commissioner to make changes.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: this account isn\'t allowed to make that change.':'Could not save: '+(e.message||e));return false}}
 
 
-const myName=()=>ME&&ME.status==='approved'?ME.name:null;
+const myName=()=>isLG()?(LMB.find(m=>m.uid&&m.uid===AU?.uid)?.name||null):(ME&&ME.status==='approved'?ME.name:null);
 const canSocial=()=>!!(myName()||(isC&&AU));
 const whoName=()=>myName()||(isC?(ME?.name||'Commish'):'');
 async function mw(fn){if(!canSocial()){toast(AU?'Join a league first. Tap Join a league on the home page.':'Sign in first.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: your account isn\'t allowed to do that yet.':'Could not save: '+(e.message||e));return false}}
@@ -2099,37 +2277,57 @@ function obShow(step){const b=$('bdg-in');UNREQ=step!=='join';
     <label for="ob-p2" style="display:block;margin:12px 0 6px">Type it again</label><input id="ob-p2" type="password" autocomplete="new-password" minlength="8" style="width:100%">
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-pwgo" style="width:100%;min-height:46px">Save password</button>
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
-  :step==='verify'?`<h3 style="font-size:28px;margin:0 0 6px">Confirm your email</h3><p class="mut" style="margin:0 0 16px">We sent a link to <b>${esc(AU.email||'your email')}</b>. Tap it, then come back here. Check spam if you don't see it.</p>
+  :step==='verify'?`<h3 style="font-size:28px;margin:0 0 6px">Confirm your email</h3><p class="mut" style="margin:0 0 16px">We sent a link to <b>${esc(AU.email||'your email')}</b>. Open it on any phone or computer. This screen moves on by itself once it's confirmed. Check spam if you don't see it.</p>
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-ver" style="width:100%;min-height:46px">I've confirmed it</button>
-    <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
+    <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Use a different email</button></div>`
   :`<h3 style="font-size:28px;margin:0 0 6px">Join your league</h3><p class="mut" style="margin:0 0 16px">Type the league ID and password your commish gave you. You're in right away.</p>
     <label for="ob-lg" style="display:block;margin:0 0 6px">League ID</label><input id="ob-lg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. WGMR" style="width:100%">
     <label for="ob-pw" style="display:block;margin:12px 0 6px">League password</label><input id="ob-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
     <label for="ob-tm" style="display:block;margin:12px 0 6px">Team name <span class="mut">(optional, change it anytime)</span></label><input id="ob-tm" maxlength="30" autocomplete="off" placeholder="e.g. South End Swagger" style="width:100%">
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-join" style="width:100%;min-height:46px">Join the league</button>
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-skip">Not now</button></div>`;
-  if(!$('bdg').open)$('bdg').showModal()}
+  if(!$('bdg').open)$('bdg').showModal();if(step==='verify')verPoll()}
+async function sendVer(u,loud){try{await sendEmailVerification(u,{url:location.origin+'/'})}catch(e){if(e.code==='auth/too-many-requests'){if(loud)throw e;return}try{await sendEmailVerification(u)}catch(e2){if(loud)throw e2}}}
+let verT=null;function verPoll(){clearInterval(verT);verT=setInterval(async()=>{if(!$('ob-ver')||!$('bdg').open||TEST){clearInterval(verT);return}
+  try{const u=getAuth(FBAPP).currentUser;if(!u){clearInterval(verT);return}await u.reload();if(u.emailVerified){clearInterval(verT);await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();toast('Email confirmed.');if((CFG.commishEmails||[CFG.commishEmail]).some(x=>x&&x.toLowerCase()===(u.email||'').toLowerCase()))return setTimeout(()=>location.reload(),800);onboard()}}catch{}},4000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('ob-ver'))verPoll()});
 document.addEventListener('click',async e=>{const id=e.target.id,m=t=>{const x=$('ob-m');if(x)x.textContent=t};
   if(id==='ob-out'){UNREQ=false;$('bdg').close();try{if(!TEST)await signOut(getAuth(FBAPP))}catch{}return}
-  if(id==='ob-re'){try{await sendEmailVerification(getAuth(FBAPP).currentUser);m('Sent. Check your inbox (and spam).')}catch(err){m(err.code==='auth/too-many-requests'?'Sent a moment ago. Give it a minute.':'Could not send: '+(err.message||err))}return}
+  if(id==='ob-re'){try{await sendVer(getAuth(FBAPP).currentUser,true);m('Sent. Check your inbox (and spam).')}catch(err){m(err.code==='auth/too-many-requests'?'Sent a moment ago. Give it a minute.':'Could not send: '+(err.message||err))}return}
   if(id==='ob-pwgo'){const p1=$('ob-p1').value,p2=$('ob-p2').value;if(p1.length<8)return m('Use at least 8 characters.');if(p1!==p2)return m("Those don't match. Type it again.");
     e.target.disabled=true;try{await updatePassword(getAuth(FBAPP).currentUser,p1);try{localStorage.removeItem('wgmr-needpw')}catch{}AU.pw=true;AU.ver=true;UNREQ=false;$('bdg').close();toast('Password saved.');onboard()}
     catch(err){e.target.disabled=false;m(err.code==='auth/requires-recent-login'?'For safety, sign out and use a new link to set your password.':'Could not save: '+(err.code||err.message))}return}
-  if(id==='ob-ver'){try{const u=getAuth(FBAPP).currentUser;await u.reload();if(!u.emailVerified)return m("Not confirmed yet. Tap the link in the email first.");await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();onboard()}catch(err){m('Could not check: '+(err.message||err))}return}
+  if(id==='ob-ver'){try{const u=getAuth(FBAPP).currentUser;await u.reload();if(!u.emailVerified)return m("Not confirmed yet. Tap the link in the email first.");await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();if((CFG.commishEmails||[CFG.commishEmail]).some(x=>x&&x.toLowerCase()===(u.email||'').toLowerCase()))return location.reload();onboard()}catch(err){m('Could not check: '+(err.message||err))}return}
   if(id==='ob-join'){const lg=($('ob-lg').value||'').trim(),pw=($('ob-pw').value||'').trim();
     if(!lg)return m('Type the league ID.');if(!pw)return m('Type the league password.');const un=ME?.un;if(!un)return openUn(true);
+    {const lid=lg.toLowerCase().replace(/[^a-z0-9]/g,'');let L=null;try{const d=await FS.getDoc(doc(db,'leagues',lid));if(d.exists())L=d.data()}catch{}
+      if(L){if((L.mem||[]).includes(AU.uid)){goLg(lid);return}e.target.disabled=true;const at=Date.now(),tm=($('ob-tm')?.value||'').trim().slice(0,30);
+        try{const b=writeBatch(db);b.set(doc(db,'leagues',lid,'joins',AU.uid),{code:pw,at});b.set(doc(db,'leagues',lid,'members',AU.uid),{uid:AU.uid,name:un,tm,at});b.update(doc(db,'leagues',lid),{mem:FS.arrayUnion(AU.uid)});await b.commit();
+          try{await setDoc(doc(db,'leagues',lid,'log',`${at}_${AU.uid.slice(0,8)}_join`),{at,by:un,uid:AU.uid,kind:'members',text:`${un} joined the league.`})}catch{}
+          UNREQ=false;$('bdg').close();toast(`You're in ${L.name}!`);setTimeout(()=>goLg(lid),700)}
+        catch(err){e.target.disabled=false;m(err.code==='permission-denied'?"That password doesn't match. Check it with your commish.":'Could not join: '+(err.message||err))}return}}
     e.target.disabled=true;const at=Date.now();
     try{const b=writeBatch(db);b.update(doc(db,'users',AU.uid),{status:'approved',name:un,lg:lg.toLowerCase(),code:pw,jat:at});const tm=($('ob-tm')?.value||'').trim().slice(0,30);b.set(doc(db,'claims',un.toLowerCase()),{uid:AU.uid,at,un,unAt:at,...(tm?{tm}:{})});await b.commit();
       try{await setDoc(doc(db,'members',AU.uid),{name:un,nick:'',team:'',since:'',titles:'',bio:'',photo:null})}catch{}
       if(TEST)ME={...ME,status:'approved',name:un};UNREQ=false;$('bdg').close();toast(`You're in! Welcome to the league, ${un}.`)}
     catch(err){e.target.disabled=false;m(err.code==='permission-denied'?"That league ID or password isn't right. Check them with your commish.":'Could not join: '+(err.message||err))}}});
 const UNRE=/^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$/;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rtm]');if(!b||!(isOwner||(isLG()&&isC)))return;const who=b.dataset.rtm,cur=CLTM[ckey(who)]||'';
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Rename ${esc(tn(who))}'s team</h3><p class="mut" style="margin:0 0 14px">Leave it empty to show their username.</p><label for="rtm-in" style="display:block;margin:0 0 6px">Team name</label><input id="rtm-in" maxlength="30" value="${esc(cur)}" autocomplete="off" style="width:100%"><p class="sgn-msg" id="rtm-m" role="status" aria-live="polite"></p><button type="button" class="go" id="rtm-go" data-who="${esc(who)}" style="width:100%;min-height:46px">Save</button>`;
+  if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('rtm-in')?.focus(),50)});
+document.addEventListener('click',async e=>{if(e.target.id!=='rtm-go')return;const who=e.target.dataset.who,v=($('rtm-in').value||'').trim().slice(0,30);e.target.disabled=true;
+  try{await updateDoc(isLG()?doc(db,'leagues',LG,'members',LMB.find(x=>ckey(x.name)===ckey(who))?.uid||'x'):doc(db,'claims',ckey(who)),{tm:v});logIt('members',v?`Renamed ${who}'s team to ${v}.`:`Cleared ${who}'s team name.`);$('bdg').close();toast('Team name saved.')}catch(err){e.target.disabled=false;$('rtm-m').textContent='Could not save: '+(err.message||err)}});
+var lrmArm=null;
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-lcc]'),r=e.target.closest('[data-lrm]');if(!isLG()||(!c&&!r))return;
+  if(c){const u=c.dataset.lcc,on=!(LGD.cc||[]).includes(u),nm=LMB.find(x=>x.uid===u)?.name||'';if(await w(()=>updateDoc(doc(db,'leagues',LG),{cc:on?FS.arrayUnion(u):FS.arrayRemove(u)}))){logIt('members',on?`Made ${nm} a co-commish.`:`Removed ${nm} as co-commish.`);toast(on?`${nm} is a co-commish now.`:`${nm} is no longer a co-commish.`)}return}
+  const u=r.dataset.lrm;if(lrmArm!==u){lrmArm=u;rAccts();setTimeout(()=>{lrmArm=null;rAccts()},5000);return}lrmArm=null;const nm=LMB.find(x=>x.uid===u)?.name||'';
+  if(await w(async()=>{const b=writeBatch(db);b.delete(doc(db,'leagues',LG,'members',u));b.update(doc(db,'leagues',LG),{mem:FS.arrayRemove(u),cc:FS.arrayRemove(u)});await b.commit()})){logIt('members',`Removed ${nm} from the league.`);toast(`${nm} removed.`)}});
 function openTm(){const me=myName();if(!me||!CLAIMS[ckey(me)])return toast('Join the league first.');const cur=CLTM[ckey(me)]||'';UNREQ=false;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Team name</h3><p class="mut" style="margin:0 0 14px">Shows on The Gauntlet standings, draft and rosters. Your username still shows everywhere else. Leave it empty to use your username.</p><label for="tm-in" style="display:block;margin:0 0 6px">Team name</label><input id="tm-in" maxlength="30" value="${esc(cur)}" autocomplete="off" style="width:100%" aria-describedby="tm-m"><p class="sgn-msg" id="tm-m" role="status" aria-live="polite"></p><button type="button" class="go" id="tm-go" style="width:100%;min-height:46px">Save team name</button>`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('tm-in')?.focus(),50)}
 document.addEventListener('click',async e=>{if(e.target.closest('[data-tmb]')){openTm();return}if(e.target.id!=='tm-go')return;const me=myName(),v=($('tm-in').value||'').trim().slice(0,30),old=CLTM[ckey(me)]||'',m=t=>{const x=$('tm-m');if(x)x.textContent=t};
   if(v===old){$('bdg').close();return}e.target.disabled=true;const at=Date.now();
-  try{const b=writeBatch(db);b.update(doc(db,'claims',ckey(me)),{tm:v});b.set(doc(db,'log',`${at}_${AU.uid.slice(0,8)}_tm`),{at,by:me,uid:AU.uid,kind:'name',text:v?`${dn(me)} named their team ${v}.`:`${dn(me)} cleared their team name.`});await b.commit();$('bdg').close();toast(v?`Team name saved: ${v}`:'Team name cleared.')}
+  try{const b=writeBatch(db);if(isLG())b.update(doc(db,'leagues',LG,'members',AU.uid),{tm:v});else b.update(doc(db,'claims',ckey(me)),{tm:v});b.set(isLG()?doc(db,'leagues',LG,'log',`${at}_${AU.uid.slice(0,8)}_tm`):doc(db,'log',`${at}_${AU.uid.slice(0,8)}_tm`),{at,by:me,uid:AU.uid,kind:'name',text:v?`${dn(me)} named their team ${v}.`:`${dn(me)} cleared their team name.`});await b.commit();$('bdg').close();toast(v?`Team name saved: ${v}`:'Team name cleared.')}
   catch(err){e.target.disabled=false;m('Could not save: '+(err.message||err))}});
 function unCheck(){const me=myName();if(!me||unAsked||!CLOK||CLUN[ckey(me)]||ME?.un||!CLAIMS[ckey(me)]||$('bdg').open)return;unAsked=true;openUn(true)}
 function openUn(first){const me=myName();if(!AU)return toast('Sign in first.');const cur=(me&&CLUN[ckey(me)])||ME?.un||'';UNREQ=!!first;
@@ -2178,7 +2376,9 @@ function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
     USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
-  const nm=u=>u.name||(u.un?'@'+u.un:'New sign-up');el.innerHTML=(USERS.length?USERS.filter(u=>u.status!=='new').map(u=>`<div class="acct"><div><b>${esc(nm(u))}</b>${u.name&&u.un?` <span class="mut">@${esc(u.un)}</span>`:''} <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':u.name?'Waiting':'Needs linking'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status==='pending'&&!u.name?lnkPick(u):u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site. They tap Create account, then join with the league ID and password.</p>')}
+  if(isLG()){const own=LGD?.owner===AU?.uid;el.innerHTML=LMB.length?LMB.map(m=>`<div class="acct"><div><b>${esc(m.name)}</b>${m.tm?` <span class="mut">· ${esc(m.tm)}</span>`:''}${m.uid===LGD?.owner?' <span class="pill-s cc">Commish</span>':(LGD?.cc||[]).includes(m.uid)?' <span class="pill-s cc">Co-commish</span>':''}</div>
+    <button data-rtm="${esc(m.name)}">Rename team</button>${own&&m.uid!==LGD.owner?`<button data-lcc="${esc(m.uid)}">${(LGD.cc||[]).includes(m.uid)?'Remove co-commish':'Make co-commish'}</button>`:''}${m.uid!==LGD?.owner?`<button data-lrm="${esc(m.uid)}">${lrmArm===m.uid?'Tap again to remove':'Remove'}</button>`:''}</div>`).join(''):'<p class="mut">Nobody yet.</p>';return}
+  const nm=u=>u.name||(u.un?'@'+u.un:'New sign-up');el.innerHTML=(USERS.length?USERS.filter(u=>u.status!=='new').map(u=>`<div class="acct"><div><b>${esc(nm(u))}</b>${u.name&&u.un?` <span class="mut">@${esc(u.un)}</span>`:''}${u.name&&CLTM[ckey(u.name)]?` <span class="mut">· ${esc(CLTM[ckey(u.name)])}</span>`:''} <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':u.name?'Waiting':'Needs linking'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status==='pending'&&!u.name?lnkPick(u):u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwner&&!isLG()&&u.status==='approved'&&u.name&&CLAIMS[ckey(u.name)]?`<button data-rtm="${esc(u.name)}">Rename team</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site. They tap Create account, then join with the league ID and password.</p>')}
 function lnkPick(u){const free=people().map(m=>m.name).filter(n=>!CLAIMS[ckey(n)]);
   return`<span class="lnk"><label class="sr-only" for="lk-${esc(u.uid)}">Link ${esc(u.un||'this account')} to</label><select id="lk-${esc(u.uid)}" data-lks="${esc(u.uid)}"><option value="">Who is this?</option>${free.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}<option value="__new">Someone new…</option></select><input data-lkn="${esc(u.uid)}" placeholder="Their name" hidden autocomplete="off"><button class="go" data-lk="${esc(u.uid)}">Link &amp; approve</button></span>`}
 const isOwnerEmail=e=>!!e&&(CFG.commishEmails||[]).some(x=>x.toLowerCase()===String(e).toLowerCase());
@@ -2270,8 +2470,8 @@ $('posts').addEventListener('click',async e=>{
 /* ---------- league log ---------- */
 const LOGK={setup:'Setup',draft:'Draft',roster:'Rosters',points:'Points',members:'Members',pick5:'Pick 5',badges:'Badges',news:'News',safety:'Safety'};
 function logIt(kind,text){if(!isC)return;const at=Date.now(),uid=AU?.uid||'test';
-  setDoc(doc(db,'log',`${at}_${uid.slice(0,8)}_${Math.random().toString(36).slice(2,6)}`),{at,by:whoName()||'Commish',uid,kind,text:String(text).slice(0,400)}).catch(e=>console.warn('log',e))}
-function rLog(){if(!db){setTimeout(()=>{if(site==='log')rLog()},300);return}if(!logUnsub)logUnsub=onSnapshot(collection(db,'log'),s=>{LOG=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='log')rLog()},()=>{logUnsub=null;$('lg-body').innerHTML='<p class="mut">Could not load the log.</p>'});
+  setDoc(isLG()?doc(db,'leagues',LG,'log',`${at}_${uid.slice(0,8)}_${Math.random().toString(36).slice(2,6)}`):doc(db,'log',`${at}_${uid.slice(0,8)}_${Math.random().toString(36).slice(2,6)}`),{at,by:whoName()||'Commish',uid,kind,text:String(text).slice(0,400)}).catch(e=>console.warn('log',e))}
+function rLog(){if(!db){setTimeout(()=>{if(site==='log')rLog()},300);return}if(!logUnsub)logUnsub=onSnapshot(isLG()?collection(db,'leagues',LG,'log'):collection(db,'log'),s=>{LOG=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='log')rLog()},()=>{logUnsub=null;$('lg-body').innerHTML='<p class="mut">Could not load the log.</p>'});
   const ks=[...new Set(LOG.map(e=>e.kind))].filter(k=>LOGK[k]);if(logF!=='all'&&!ks.includes(logF))logF='all';
   $('lg-f').innerHTML=ks.length>1?['all',...ks].map(k=>`<button type="button" data-k="${k}" class="${logF===k?'on':''}">${k==='all'?'Everything':LOGK[k]}</button>`).join(''):'';
   const L=LOG.filter(e=>logF==='all'||e.kind===logF).slice(0,300);let day='';
@@ -2294,7 +2494,7 @@ $('bk-dl').addEventListener('click',async()=>{const b=$('bk-dl'),m=$('bk-msg');b
     if(TEST){out=JSON.parse(localStorage.getItem(PRACTICE?'wgmr-practice':'wgmr-test')||'{}')}
     else{const cols=['site','posts','alumni','history','members','comments','reactions','beef','claims','p5lines','p5res','users','roles','log','drafts',`playoffs/${SEASON}/picks`,`playoffs/${SEASON}/rounds`,`playoffs/${SEASON}/points`];
       for(const c of cols){try{const s=await FS.getDocs(FS.collection(db,...c.split('/')));s.docs.forEach(x=>out[c+'/'+x.id]=x.data())}catch(e){console.warn('backup',c,e)}}
-      const pd=await FS.getDoc(FS.doc(db,'playoffs',SEASON));if(pd.exists())out['playoffs/'+SEASON]=pd.data()}
+      const pd=await FS.getDoc(FS.doc(db,'playoffs',GK));if(pd.exists())out['playoffs/'+SEASON]=pd.data()}
     const n=Object.keys(out).length,blob=new Blob([JSON.stringify({site:'wegetmadrespect.com',at:Date.now(),docs:out},null,1)],{type:'application/json'}),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download=`WGMR backup ${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
     m.textContent=`Downloaded ${n} items. Keep it somewhere safe, like Google Drive. (Pick 5 picks for games that haven't started stay hidden even from you; the nightly backup has them.)`;logIt('safety','Downloaded a backup copy of the league.')}
@@ -2310,7 +2510,7 @@ async function assign(p,m){
   if(takenBy(p))return toast(`${p.name} was already drafted by ${takenBy(p)}.`);
   const exp=slot(n).mgr,d={n,m,team:p.team,pos:p.pos,player:p.name,at:Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;
   select(null);selM=null;rTeams(picks());
-  if(await w(()=>setDoc(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),d))){
+  if(await w(async()=>{const b=writeBatch(db);b.set(doc(db,'playoffs',GK,'picks',kid(n)),d);b.set(doc(db,'playoffs',GK),{dn:n+1,dat:Date.now()},{merge:true});await b.commit()})){
     logIt('draft',`Pick ${n+1}: ${m} drafted ${p.name} (${p.team} ${p.pos}).`);CU=CU.filter(c=>c!==p);$('ps').value='';
     toast(`${p.name} to ${m}`+(p.id?'':'. No Sleeper match, so enter his points by hand.'));
   }
@@ -2341,13 +2541,13 @@ async function replacePick(p){const ep=editPick;if(!ep)return;const ps=picks();
   if(ps.some(x=>x.m===ep.m&&x.id!==ep.id&&x.team===p.team))return toast(`${ep.m} already has a ${TEAMS[p.team]} player.`);
   const tb=takenBy(p);if(tb)return toast(`${p.name} was already drafted by ${tb}.`);
   const d={n:ep.n,m:ep.m,team:p.team,pos:p.pos,player:p.name,at:ep.at||Date.now()};if(p.id)d.sid=p.id;if(p.ry)d.rk=1;
-  if(await w(async()=>{await setDoc(doc(db,'playoffs',SEASON,'picks',ep.id),d);if(PT[ep.id])await deleteDoc(doc(db,'playoffs',SEASON,'points',ep.id))})){
+  if(await w(async()=>{await setDoc(doc(db,'playoffs',GK,'picks',ep.id),d);if(PT[ep.id])await deleteDoc(doc(db,'playoffs',GK,'points',ep.id))})){
     logIt('roster',`Changed ${ep.m}'s roster: ${ep.player} replaced by ${p.name} (${p.team} ${p.pos}).${PT[ep.id]?' His old points were cleared.':''}`);editPick=null;CU=CU.filter(c=>c!==p);$('ps').value='';toast(`${ep.m}: ${ep.player} replaced by ${p.name}.`);rDraft()}}
 $('drev-pub').addEventListener('click',async()=>{const b=$('drev-pub');if(S.published)return;
   if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to publish';setTimeout(()=>{b.dataset.arm='';if(!S.published)b.textContent='Publish rosters'},4000);return}
   b.dataset.arm='';const ps=picks(),at=Date.now();
   const body=`The draft is complete and the rosters are official. Here's every team:\n\n`+S.order.map(o=>o+'\n'+ps.filter(p=>p.m===o).map((p,i)=>`R${i+1}  ${p.player} (${p.team} ${p.pos})`).join('\n')).join('\n\n');
-  if(await w(async()=>{await updateDoc(doc(db,'playoffs',SEASON),{published:at});await setDoc(doc(db,'posts','n'+at),{title:'The draft is in',body,at})})){logIt('roster','Published the final rosters and posted them in News.');toast('Rosters published and posted in News.')}});
+  if(await w(async()=>{await updateDoc(doc(db,'playoffs',GK),{published:at});if(!isLG())await setDoc(doc(db,'posts','n'+at),{title:'The draft is in',body,at})})){logIt('roster','Published the final rosters and posted them in News.');toast('Rosters published and posted in News.')}});
 const pickTo=()=>{const n=picks().length;return selM||(n<total()&&M()?slot(n).mgr:null)};
 let drag=null,ghost=null,overEl=null,selM=null;
 const mcAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.mc');
@@ -2370,7 +2570,7 @@ addEventListener('pointercancel',endDrag);
 $('undo').addEventListener('click',async()=>{
   const ps=picks(),last=ps[ps.length-1];if(!last)return;
   if(!undoArm){undoArm=true;$('undo').textContent=`Tap again to remove ${last.player}`;setTimeout(()=>{undoArm=false;if(view==='draft')rDraft()},4000);return}
-  undoArm=false;if(await w(async()=>{await deleteDoc(doc(db,'playoffs',SEASON,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',SEASON,'points',last.id))}))logIt('draft',`Undid pick ${last.n+1}: ${last.player} (${last.m}).`);
+  undoArm=false;if(await w(async()=>{await deleteDoc(doc(db,'playoffs',GK,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',GK,'points',last.id))}))logIt('draft',`Undid pick ${last.n+1}: ${last.player} (${last.m}).`);
 });
 $('ro-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){roM=b.dataset.m;rRost()}});
 $('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;rPlay()}});
@@ -2380,11 +2580,11 @@ $('pt').addEventListener('change',e=>{const i=e.target.closest('input[data-id]')
   const id=i.dataset.id,raw=i.value.trim(),v=raw===''?null:parseFloat(raw);
   if(raw!==''&&isNaN(v)){i.value='';return}
   const was=PT[id]?.['r'+ptRound],cur={...(PT[id]||{}),['m'+ptRound]:true};if(v==null)delete cur['r'+ptRound];else cur['r'+ptRound]=v;PT[id]=cur;
-  const pl=picks().find(x=>x.id===id),r0=ptRound;w(()=>setDoc(doc(db,'playoffs',SEASON,'points',id),cur)).then(ok=>{if(ok&&was!==v)logIt('points',`${v==null?'Cleared':'Set'} ${pl?.player||'a player'}'s ${RN[r0-1]} points${v==null?'':` to ${v}`}${was!=null?` (was ${was})`:''}, by hand.`)});head();
+  const pl=picks().find(x=>x.id===id),r0=ptRound;w(()=>setDoc(doc(db,'playoffs',GK,'points',id),cur)).then(ok=>{if(ok&&was!==v)logIt('points',`${v==null?'Cleared':'Set'} ${pl?.player||'a player'}'s ${RN[r0-1]} points${v==null?'':` to ${v}`}${was!=null?` (was ${was})`:''}, by hand.`)});head();
 });
 $('pt').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
   const t=b.dataset.t,out={...S.out},undo=out[t]===ptRound;if(undo)delete out[t];else out[t]=ptRound;const r0=ptRound;
-  w(()=>updateDoc(doc(db,'playoffs',SEASON),{out})).then(ok=>{if(ok)logIt('points',undo?`Undid: ${TEAMS[t]} back in the playoffs.`:`Marked the ${TEAMS[t]} eliminated in the ${RN[r0-1]} round.`)});
+  w(()=>updateDoc(doc(db,'playoffs',GK),{out})).then(ok=>{if(ok)logIt('points',undo?`Undid: ${TEAMS[t]} back in the playoffs.`:`Marked the ${TEAMS[t]} eliminated in the ${RN[r0-1]} round.`)});
 });
 $('pull').addEventListener('click',async()=>{
   const r=ptRound,msg=$('pull-msg');msg.className='mut';msg.textContent=`Getting ${RN[r-1]} stats from Sleeper…`;$('pull').disabled=true;
@@ -2393,7 +2593,7 @@ $('pull').addEventListener('click',async()=>{
   const todo=picks().filter(p=>plays(p.team,r)),miss=[];let filled=0;const b=writeBatch(db);
   for(const p of todo){const s=p.sid&&st[p.sid];const v=s&&s.pts_ppr!=null?scoreOf(s):null;
     if(v==null){miss.push(p.player);continue}
-    const cur={...(PT[p.id]||{}),['r'+r]:v,['s'+r]:STK(s)};b.set(doc(db,'playoffs',SEASON,'points',p.id),cur);filled++}
+    const cur={...(PT[p.id]||{}),['r'+r]:v,['s'+r]:STK(s)};b.set(doc(db,'playoffs',GK,'points',p.id),cur);filled++}
   if(filled&&!(await w(()=>b.commit())))return;if(filled)logIt('points',`Filled ${filled} players' ${RN[r-1]} points from Sleeper.`);
   msg.className=miss.length?'err':'ok';
   msg.textContent=`Filled ${filled} player${filled==1?'':'s'}.`+(miss.length?` No Sleeper points for: ${miss.join(', ')}. Check those by hand (it's 0 if they didn't play).`:'');
@@ -2437,7 +2637,7 @@ $('sc-save').addEventListener('click',async()=>{if(scLocked())return;const v={..
   if(bad)return $('sc-err').textContent='Check the number for: '+bad;
   if(!S.managers.length&&!S.teams.length)return $('sc-err').textContent='Save the league setup first, then the scoring.';
   const ks=Object.keys(SC_BASE),hit=Object.values(SC_PRE).find(([,o])=>ks.every(k=>Math.abs(({...SC_BASE,...o})[k]-v[k])<1e-9)),name=hit?hit[0]:'Custom';
-  if(await w(()=>updateDoc(doc(db,'playoffs',SEASON),{scoring:{name,v,at:Date.now()}}))){scDirty=false;logIt('setup',`Changed scoring to ${name}.`);toast(`Scoring saved: ${name}.`);rSc()}});
+  if(await w(()=>updateDoc(doc(db,'playoffs',GK),{scoring:{name,v,at:Date.now()}}))){scDirty=false;logIt('setup',`Changed scoring to ${name}.`);toast(`Scoring saved: ${name}.`);rSc()}});
 $('save').addEventListener('click',async()=>{
   const err=t=>$('set-err').textContent=t;
   const mg=[...new Set($('mgrs').value.split('\n').map(s=>s.trim()).filter(Boolean))];
@@ -2446,13 +2646,14 @@ $('save').addEventListener('click',async()=>{
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
-  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{}),...(S.published?{published:S.published}:{})};
-  if(await w(()=>setDoc(doc(db,'playoffs',SEASON),d))){dirty=false;banner('');logIt('setup',`Saved league setup: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}${S.name!==d.name&&d.name?`, name "${d.name}"`:''}.`);toast(`Setup saved: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}.`)}
+  const trOn=$('tr-on').checked,trWk=+$('tr-wk').value;if(trOn&&!(trWk>=1&&trWk<=18))return err('Type the NFL week to score for the test round (1 to 18).');
+  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{}),...(S.published?{published:S.published}:{}),...(S.clk?{clk:S.clk}:{}),test:trOn?{wk:trWk}:null};
+  if(await w(()=>setDoc(doc(db,'playoffs',GK),d,{merge:true}))){dirty=false;banner('');logIt('setup',`Saved league setup: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}${S.name!==d.name&&d.name?`, name "${d.name}"`:''}.`);toast(`Setup saved: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}.`)}
 });
 $('shuffle').addEventListener('click',async()=>{
   if(picks().length)return;const a=[...S.managers];
   for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
-  if(await w(()=>updateDoc(doc(db,'playoffs',SEASON),{order:a})))logIt('draft',`Randomized the draft order: ${a.join(', ')}.`);
+  if(await w(()=>updateDoc(doc(db,'playoffs',GK),{order:a})))logIt('draft',`Randomized the draft order: ${a.join(', ')}.`);
 });
 
 
@@ -2467,16 +2668,16 @@ function fakePlayers(){const out=[];let k=0;
   return out}
 $('sim-setup').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
-  for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
-  for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
-  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'The Gauntlet',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
+  for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',GK,'picks',id));
+  for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',GK,'points',id));
+  await setDoc(doc(db,'playoffs',GK),{name:S.name||'The Gauntlet',managers:[...mgrs],teams:shuf(Object.keys(TEAMS)).slice(0,14),byes:[],order:shuf(mgrs),out:{}});
   dirty=false;toast('Practice draft ready. Tap a team, then tap a player to draft him to the manager on the clock.');location.hash='playoffs-draft';
 });
 $('sim-draft').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
   const teams=shuf(Object.keys(TEAMS)).slice(0,14),order=shuf(mgrs),m=order.length;
-  for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',SEASON,'picks',id));
-  for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',SEASON,'points',id));
+  for(const id of Object.keys(P))await deleteDoc(doc(db,'playoffs',GK,'picks',id));
+  for(const id of Object.keys(PT))await deleteDoc(doc(db,'playoffs',GK,'points',id));
   const used=new Set(),pool={};
   for(const t of teams){pool[t]=[];for(const pos of ['QB','QB','RB','RB','RB','WR','WR','WR','WR','WR','TE','TE','TE','K','DEF']){
     if(pos==='DEF'){pool[t].push({name:`${TEAMS[t]} D/ST`,pos});continue}
@@ -2484,8 +2685,8 @@ $('sim-draft').addEventListener('click',async()=>{
   const has={};order.forEach(o=>has[o]=new Set());const b=writeBatch(db);
   for(let n=0;n<m*14;n++){const r=Math.floor(n/m),i=n%m,mgr=order[r%2?m-1-i:i];
     const open=teams.filter(t=>!has[mgr].has(t)),t=open[rnd(open.length)],pl=pool[t].splice(rnd(pool[t].length),1)[0];has[mgr].add(t);
-    b.set(doc(db,'playoffs',SEASON,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n,...(pl.pos!=='DEF'&&pl.pos!=='K'&&Math.random()<.18?{rk:1}:{})})}
-  await setDoc(doc(db,'playoffs',SEASON),{name:S.name||'The Gauntlet',managers:[...mgrs],teams,byes:[],order,out:{}});
+    b.set(doc(db,'playoffs',GK,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,at:Date.now()+n,...(pl.pos!=='DEF'&&pl.pos!=='K'&&Math.random()<.18?{rk:1}:{})})}
+  await setDoc(doc(db,'playoffs',GK),{name:S.name||'The Gauntlet',managers:[...mgrs],teams,byes:[],order,out:{}});
   await b.commit();dirty=false;toast(`Draft simulated: ${m*14} picks.`);location.hash='playoffs-draft';
 });
 const rr=(a,z)=>a+Math.random()*(z-a),r1=x=>Math.round(x*10)/10;
@@ -2498,9 +2699,9 @@ function fakeStats(pos){const o={};
   Object.keys(o).forEach(k=>{if(!o[k]&&k!=='pa')delete o[k]});return o}
 const ptsOf=(o,pos)=>pos==='K'?r1(rr(2,15)):pos==='DEF'?r1(rr(-2,18)):r1(scoreOf({pass_yd:o.pyd,pass_td:o.ptd,pass_int:o.int,rush_yd:o.ryd,rush_td:o.rtd,rec:o.rec,rec_yd:o.cyd,rec_td:o.ctd,pts_ppr:(o.pyd||0)*.04+(o.ptd||0)*4-(o.int||0)*2+(o.ryd||0)*.1+(o.rtd||0)*6+(o.rec||0)+(o.cyd||0)*.1+(o.ctd||0)*6}));
 async function simRound(r){const b=writeBatch(db);
-  for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',SEASON,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
+  for(const p of picks()){if(!plays(p.team,r))continue;const o=fakeStats(p.pos);b.set(doc(db,'playoffs',GK,'points',p.id),{...(PT[p.id]||{}),['r'+r]:ptsOf(o,p.pos),['s'+r]:o})}
   await b.commit();const alive=S.teams.filter(t=>!S.out[t]),n={1:6,2:4,3:2,4:1}[r],out={...S.out};shuf(alive).slice(0,n).forEach(t=>out[t]=r);
-  await updateDoc(doc(db,'playoffs',SEASON),{out})}
+  await updateDoc(doc(db,'playoffs',GK),{out})}
 $('sim-pts').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');await simRound(1);toast('Wild Card points and stats added. 6 random teams lost.');location.hash='playoffs-awards'});
 $('sim-rest').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');
   if(!Object.keys(PT).length)await simRound(1);for(const r of [2,3,4])await simRound(r);toast('Playoffs played out. Check the Season awards and Profiles.');location.hash='playoffs-awards'});
@@ -2544,23 +2745,19 @@ if(TEST){
   // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
   openSign=n=>{sgMode(!!n);sg.showModal()};
   let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
-  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Email me a link':'Sign in';$('sgn-p').hidden=n;document.querySelector('label[for="sgn-p"]').hidden=n;$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
-  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
+  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-p').hidden=false;const pl=document.querySelector('label[for="sgn-p"]');pl.hidden=false;pl.textContent=n?'Password (8 or more characters)':'Password';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
+  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Tap Sign in below (use Continue with Google if you made it with Google), or Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
   $('sgn-x').addEventListener('click',()=>sg.close());sg.addEventListener('click',e=>{if(e.target===sg)sg.close()});
   $('sgn-t').addEventListener('click',()=>sgMode(!sgNew));
   $('sgn-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('sgn-e').value.trim(),pw=$('sgn-p').value;
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');
-    if(sgNew){$('sgn-s').disabled=true;sgM('Sending your link…',1);
-      try{await sendSignInLinkToEmail(auth,em,{url:location.origin+'/?finish=1',handleCodeInApp:true});try{localStorage.setItem('wgmr-em',em)}catch{}
-        sgM(`Check your email. We sent a link to ${em}. Tap it on this phone to finish making your account. Check spam if you don't see it.`,1)}
-      catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}return}
     if(pw.length<8)return sgM('Password needs at least 8 characters.');
     $('sgn-s').disabled=true;sgM(sgNew?'Creating your account…':'Signing in…',1);
-    try{const cr=await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);if(sgNew)try{await sendEmailVerification(cr.user)}catch{}$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Check your email for the confirmation link.':'Signed in.');if(sgNew&&AU){AU.pw=true;AU.ver=false;onboard()}}
+    try{const cr=await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);if(sgNew)await sendVer(cr.user);$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Confirm your email to finish.':'Signed in.');if(sgNew&&AU){AU.pw=true;AU.ver=false;onboard()}}
     catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}});
   async function finishLink(em){try{const cr=await signInWithEmailLink(auth,em,location.href);history.replaceState(null,'',location.pathname+location.hash);
-      try{localStorage.removeItem('wgmr-em');if(getAdditionalUserInfo(cr)?.isNewUser||!cr.user.providerData.some(x=>x.providerId==='google.com'))localStorage.setItem('wgmr-needpw',cr.user.uid)}catch{}
-      toast('Email confirmed. Now choose your password.');setTimeout(onboard,600)}
+      try{localStorage.removeItem('wgmr-em');if(getAdditionalUserInfo(cr)?.isNewUser)localStorage.setItem('wgmr-needpw',cr.user.uid)}catch{}
+      toast('Signed in.');setTimeout(onboard,600)}
     catch(err){history.replaceState(null,'',location.pathname+location.hash);toast(err.code==='auth/invalid-action-code'||err.code==='auth/expired-action-code'?'That link expired or was already used. Tap Sign in, then Create an account to get a new one.':err.code==='auth/invalid-email'?"That email doesn't match the link. Try again.":'Could not finish: '+(err.code||err.message))}}
   if(!TEST&&isSignInWithEmailLink(auth,location.href)){let em='';try{em=localStorage.getItem('wgmr-em')||''}catch{}
     if(em)finishLink(em);else{const b=$('bdg-in');b.innerHTML=`<h3 style="font-size:28px;margin:0 0 6px">Finish making your account</h3><p class="mut" style="margin:0 0 14px">You opened the link on a different phone or browser. Type the email you used.</p><label for="fl-e" style="display:block;margin:0 0 6px">Email</label><input id="fl-e" type="email" autocomplete="email" autocapitalize="off" style="width:100%"><button type="button" class="go" id="fl-go" style="width:100%;min-height:46px;margin-top:12px">Continue</button>`;
@@ -2586,7 +2783,7 @@ if(TEST){
     const own=!!u&&u.emailVerified!==false&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     isOwner=own;setAuthLabel(u?'Sign out':'Sign in');
     // Co-commissioners: the owner turns this on in Members (roles/<uid>); it takes effect right away
-    let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(ok);meWatch(u,ok)};
+    LGU=u;let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(isLG()?lgIsC():ok);meWatch(u,ok);if(isLG())lgMine()};
     if(u&&!own)roleUnsub=onSnapshot(doc(db,'roles',u.uid),s=>apply(s.exists()&&s.data().c===true),()=>apply(false));else apply(own);
     if(JOIN&&!u&&!joinDone){joinDone=true;setTimeout(()=>{if(!auth.currentUser&&!sg.open){sgMode(true);sg.showModal();toast('Welcome to WGMR! Make your account to join the league.')}},700)}
   });
@@ -2602,14 +2799,15 @@ if(TEST){
   onSnapshot(collection(db,'beef'),s=>{BEEF=s.docs.map(x=>({...x.data(),id:x.id}));if(site==='playoffs'&&view==='standings')rBeef();if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));setTimeout(syncMgrs,400);if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
-  onSnapshot(collection(db,'claims'),s=>{CLAIMS={};CLUN={};CLTM={};s.docs.forEach(x=>{const d=x.data();CLAIMS[x.id]=d.uid;if(d.un)CLUN[x.id]=d.un;if(d.tm)CLTM[x.id]=d.tm});CLOK=true;unCheck();setTimeout(syncMgrs,400);if(!document.activeElement?.matches?.('input,textarea,select'))render()},()=>{});
+  lgWatch();
+  onSnapshot(collection(db,'claims'),s=>{if(isLG()){CLOK=true;return}CLAIMS={};CLUN={};CLTM={};s.docs.forEach(x=>{const d=x.data();CLAIMS[x.id]=d.uid;if(d.un)CLUN[x.id]=d.un;if(d.tm)CLTM[x.id]=d.tm});CLOK=true;unCheck();setTimeout(syncMgrs,400);if(!document.activeElement?.matches?.('input,textarea,select'))render()},()=>{});
   onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'p5res'),s=>{P5RES={};s.docs.forEach(x=>P5RES[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
-  onSnapshot(doc(db,'playoffs',SEASON),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();render();setTimeout(syncMgrs,400)},fail);
-  onSnapshot(collection(db,'playoffs',SEASON,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render()},fail);
-  onSnapshot(collection(db,'playoffs',SEASON,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
-  onSnapshot(collection(db,'playoffs',SEASON,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
+  onSnapshot(doc(db,'playoffs',GK),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();RN[0]=S.test?.wk?`Week ${S.test.wk} test`:'Wild Card';RS[0]=S.test?.wk?'TEST':'WC';render();setTimeout(syncMgrs,400);dsSoon()},fail);
+  onSnapshot(collection(db,'playoffs',GK,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render();dsSoon()},fail);
+  onSnapshot(collection(db,'playoffs',GK,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
+  onSnapshot(collection(db,'playoffs',GK,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
   if(LT&&PRACTICE)setTimeout(lvSeed,2500);else setTimeout(lvTick,3000);
 }
 </script>
