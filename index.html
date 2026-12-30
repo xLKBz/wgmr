@@ -2076,9 +2076,9 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-bug]')){o
 let CLAIMS={},clSel=null,CLOK=false,unAsked=false,UNREQ=false;
 // New members: confirm email, pick a username, join with the league ID + password, then the commish links them to their spot
 const LEAGUE_ID='WGMR';let JLID=LEAGUE_ID;
-function onboard(){if(!AU||isC||ME===null)return;const st=ME===false?'none':ME.status;
+function onboard(){if(!AU)return;let np='';try{np=localStorage.getItem('wgmr-needpw')||''}catch{}if(np===AU.uid)return obShow('pw');
+  if(isC||ME===null)return;const st=ME===false?'none':ME.status;
   if(st==='approved'||(st==='pending'&&ME.name))return;
-  let np='';try{np=localStorage.getItem('wgmr-needpw')||''}catch{}if(np===AU.uid)return obShow('pw');
   if(AU.pw&&!AU.ver)return obShow('verify');
   if(st==='none'||!ME.un)return openUn(true);
   if(st==='new')return obShow('join');
@@ -2156,7 +2156,7 @@ function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg
   if(ok&&u)rolesUnsub=onSnapshot(collection(db,'roles'),s=>{ROLES={};s.docs.forEach(x=>ROLES[x.id]=x.data());if(site==='playoffs'&&view==='setup')rAccts()},()=>{});AU=u?{uid:u.uid,email:u.email,ver:!!u.emailVerified,pw:(u.providerData||[]).some(x=>x.providerId==='password')&&!(u.providerData||[]).some(x=>x.providerId==='google.com')}:null;ME=null;
   if(!u){render();return}
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{const first=ME===null;ME=s.exists()?{...s.data(),uid:u.uid}:false;
-    if(!ok)onboard();if(ME&&ME.status==='pending')banner(ok?`Approve yourself in Commissioner Tools > Site > Members.`:ME.name?`Thanks! Waiting for the commish to approve you as ${ME.name}.`:`You're in line. The commish will confirm you and link your spot in the league.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
+    onboard();if(ME&&ME.status==='pending')banner(ok?`Approve yourself in Commissioner Tools > Site > Members.`:ME.name?`Thanks! Waiting for the commish to approve you as ${ME.name}.`:`You're in line. The commish will confirm you and link your spot in the league.`);else if(ME&&ME.status==='approved'){banner('');unCheck()}render()},()=>{});
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
     USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
