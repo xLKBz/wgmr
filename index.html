@@ -880,6 +880,7 @@ label[hidden]{display:none!important}
 .lgdel{border-color:var(--red)!important;color:var(--red)!important}.lg-danger{border-color:rgba(248,113,113,.35)}
 .ow-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.ow-tabs button{min-height:40px;padding:0 14px;border-radius:999px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.ow-tabs button.on{background:var(--turf);color:#0b0c10;border-color:var(--turf)}#ow-body .card{margin-bottom:14px}#ow-body [data-owc][hidden]{display:none!important}.ow-r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}.ow-r small{display:block;color:#9aa1ae}
 .cmd-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(10,11,14,.6);font-size:14px}.cmd-bar.on{border:2px solid #fbbf24;background:rgba(251,191,36,.08)}.cmd-bar.on #cmd-tg{border-color:#fbbf24;color:#fbbf24}#cm-split[hidden]{display:none!important}
+.dl-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#34d399,#a78bfa);color:#0b0c10;text-decoration:none;font:700 14px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}.dl-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dl-bar em{font-style:normal;font-weight:800;white-space:nowrap}.dl-bar.oc{background:linear-gradient(90deg,#fbbf24,#f97316)}.dl-dot{width:9px;height:9px;border-radius:50%;background:#0b0c10;animation:dlp 1.2s ease-in-out infinite}@keyframes dlp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.dl-dot{animation:none}}
 .pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
 </style>
@@ -897,6 +898,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </div>
   <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a><a href="#owner" data-s="owner" class="own">Owner</a></div></nav>
 </header>
+<a class="dl-bar" id="dl-bar" href="#playoffs-draft" hidden><i class="dl-dot"></i><span id="dl-t"></span><em>GO TO DRAFT ›</em></a>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
 <div id="toast" role="status"></div>
@@ -1693,6 +1695,12 @@ function rSetup(){rSc();rHQ();
   if(!dirty){$('tr-on').checked=!!S.test?.wk;$('tr-wk').value=S.test?.wk||'';$('tr-wk2').value=tWk(2)||''}$('tr-box').hidden=!$('tr-on').checked;$('tr-end').hidden=!S.test?.wk;if(!trArm)$('tr-end').textContent='End test round and wipe test data';
   $('mg-boxes').hidden=!TEST;$('mg-add').hidden=!TEST;$('mg-auto').hidden=TEST;if(!TEST){$('mg-count').textContent=`· ${S.managers.length} of 14`;$('mg-auto').innerHTML=S.managers.length?S.managers.map(n=>`<span class="chip on">${esc(tn(n))}</span>`).join(' '):'Nobody yet. Everyone who joins with the league ID and password is added here automatically, and the draft order re-draws itself.'}
 }
+// Draft banner: while a league you're in is drafting, a bar on every page takes you back to the draft room
+function rDlBar(){const b=$('dl-bar');if(!b)return;let on=false,oc=false,txt='',href='#playoffs-draft';
+  const n=picks().length,tot=total(),inDraft=site==='playoffs'&&view==='draft';
+  if(LG&&M()&&T()&&n<tot&&(n>0||S.seq?.length||onClock())){on=true;oc=onClock();const up=slot(n).mgr;txt=`${esc(LGD?.name||lgName())} · drafting now · ${oc?"you're on the clock!":`pick ${n+1} of ${tot} · ${esc(tn(up))} is up`}`}
+  else{const hot=MYLG.find(x=>x.id!==LG&&TINFO[x.id]?.hot);if(hot){on=true;oc=true;txt=`${esc(hot.name)} · drafting now · you're on the clock!`;href='?lg='+hot.id+'#playoffs-draft'}}
+  b.hidden=!on||inDraft;b.classList.toggle('oc',oc);if(on){$('dl-t').innerHTML=txt;b.setAttribute('href',href)}}
 function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(tn(x.m))} <em>${fmt(x.tot)}</em></span>`));
@@ -1744,7 +1752,7 @@ async function lvSeed(){
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
-  rTicker();setTimeout(autoArch,1500);
+  rTicker();rDlBar();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?(LGAME==='p5'?'pick5':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
