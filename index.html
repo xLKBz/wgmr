@@ -877,6 +877,7 @@ label[hidden]{display:none!important}
 .tmo{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;border-bottom:1px dashed rgba(255,255,255,.25)}.tmo:hover,.tmo:focus-visible{color:var(--turf);outline:none}
 .tp-h{display:flex;align-items:center;gap:12px;padding-right:44px;margin-bottom:12px}.tp-av{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:14px;padding:4px 10px 4px 4px;border:1px solid rgba(255,255,255,.12)}.tp-av:hover,.tp-av:focus-visible{border-color:var(--turf)}.tp-av .av{width:44px;height:44px;font-size:16px}.tp-av b{display:block;font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}.tp-av small{display:block;color:#9aa1ae;font-size:12px}
 .tp-t{width:100%;border-collapse:collapse;font-size:14px}.tp-t th,.tp-t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:right}.tp-t th:first-child,.tp-t td:first-child{text-align:left}.tp-t tr.out td{opacity:.45}.tp-t tfoot td{font-weight:800}.tp-s{overflow-x:auto;max-height:60vh}#bdg .facts{display:flex;flex-wrap:wrap;gap:6px}#bdg .facts span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}#bdg .nick{color:var(--turf);font-weight:600}
+.lgdel{border-color:var(--red)!important;color:var(--red)!important}.lg-danger{border-color:rgba(248,113,113,.35)}
 .pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
 </style>
@@ -1163,6 +1164,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </div>
   <div class="err" id="set-err" data-hq="league"></div>
   <div class="acts" data-hq="league"><button class="go" id="save">Save setup</button></div>
+  <div class="card lg-danger" id="lgdel-card" data-hq="league" hidden><h3 class="cond" style="font-size:22px;margin:0 0 6px">Delete this league</h3><p class="mut" style="margin:0 0 10px">Removes the league for everyone: members, draft, picks and points. This can't be undone.</p><button type="button" class="lgdel" data-lgdel="">Delete league</button><p class="sgn-msg" id="lgdel-m" role="status" aria-live="polite"></p></div>
   <div class="card" id="hq-draft" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
     <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize draft order</button></div>
     <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team, then tap the player. He goes to the highlighted manager, who is whoever is on the clock. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
@@ -1355,7 +1357,7 @@ async function fetchStats(r){
 
 /* ---------- render ---------- */
 function head(){
-  $('lgname').textContent=lgName();
+  $('lgname').textContent=lgName();{const c=$('lgdel-card');if(c){const own=isLG()&&!!AU&&LGD?.owner===AU.uid;c.hidden=!own;const b=c.querySelector('[data-lgdel]');if(b)b.dataset.lgdel=own?LG:''}}
   $('tr-ban').hidden=!S.test?.wk;if(S.test?.wk)$('tr-ban').textContent=`TEST ROUND · scoring ${tTxt()} · nothing here counts`;
   const cr=curRound(),n=picks().length;
   let sr=cr;try{if(cr<4&&rFinal(cr))sr=cr+1}catch{} // once a round is final, the next one is "now"
@@ -1955,7 +1957,7 @@ async function p5Admin(id){const L=MYLG.find(x=>x.id===id);if(!L)return;const ow
   const q=await FS.getDocs(FS.collection(db,'leagues',id,'members')),M=q.docs.map(x=>({...x.data(),uid:x.id}));const fresh=(await FS.getDoc(doc(db,'leagues',id))).data()||L;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="hq-k" style="margin:0 0 4px"><i>★</i>COMMISH ONLY</div><h3 style="font-size:28px;margin:0 40px 6px 0">${esc(L.name)}</h3><p class="mut" style="margin:0 0 14px">League ID <b>${esc(L.code||id.toUpperCase())}</b>. Share it with the password so people can join.</p>
   <label for="p5a-pw" style="display:block;margin:0 0 6px">League password</label><div style="display:flex;gap:8px"><input id="p5a-pw" type="password" value="${esc(pw)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1"><button type="button" class="go" id="p5a-pws" data-id="${esc(id)}">Save</button></div>
-  <h4 style="margin:18px 0 8px;font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.06em">MEMBERS (${M.length})</h4><div class="accts">${M.map(m=>`<div class="acct"><div><b>${esc(m.name)}</b>${m.uid===fresh.owner?' <span class="pill-s cc">Commish</span>':(fresh.cc||[]).includes(m.uid)?' <span class="pill-s cc">Co-commish</span>':''}</div>${own&&m.uid!==fresh.owner?`<button data-p5cc="${esc(id)}|${esc(m.uid)}">${(fresh.cc||[]).includes(m.uid)?'Remove co-commish':'Make co-commish'}</button>`:''}${m.uid!==fresh.owner?`<button data-p5rm="${esc(id)}|${esc(m.uid)}">Remove</button>`:''}</div>`).join('')}</div><p class="sgn-msg" id="p5a-m" role="status" aria-live="polite"></p>`;
+  <h4 style="margin:18px 0 8px;font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.06em">MEMBERS (${M.length})</h4><div class="accts">${M.map(m=>`<div class="acct"><div><b>${esc(m.name)}</b>${m.uid===fresh.owner?' <span class="pill-s cc">Commish</span>':(fresh.cc||[]).includes(m.uid)?' <span class="pill-s cc">Co-commish</span>':''}</div>${own&&m.uid!==fresh.owner?`<button data-p5cc="${esc(id)}|${esc(m.uid)}">${(fresh.cc||[]).includes(m.uid)?'Remove co-commish':'Make co-commish'}</button>`:''}${m.uid!==fresh.owner?`<button data-p5rm="${esc(id)}|${esc(m.uid)}">Remove</button>`:''}</div>`).join('')}</div><p class="sgn-msg" id="p5a-m" role="status" aria-live="polite"></p>${own?`<div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)"><button type="button" class="lgdel" data-lgdel="${esc(id)}">Delete league</button><p class="mut" style="font-size:13px;margin:6px 0 0">Removes it for everyone. This can't be undone.</p></div>`:''}`;
   if(!$('bdg').open)$('bdg').showModal()}
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-p5a]');if(a){p5Admin(a.dataset.p5a);return}
   const m=t=>{const x=$('p5a-m');if(x)x.textContent=t};
@@ -1985,6 +1987,18 @@ function openProfPop(m){const P=mgrPerson(m),B=badgesOf(m),won=[...SK,...BK,...W
   <div class="mut" style="font-size:14px;margin-bottom:8px">${B.length} badge${B.length===1?'':'s'}</div>${won.length?`<div class="mini" style="display:flex;gap:6px;flex-wrap:wrap">${won.slice(0,10).map(k=>hexB(k,{size:40,count:B.filter(b=>b.k===k).length})).join('')}</div>`:''}`;
   if(!$('bdg').open)$('bdg').showModal()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tmo]');if(t){e.preventDefault();openTeamPop(t.dataset.tmo);return}const p=e.target.closest('[data-pfo]');if(p){e.preventDefault();openProfPop(p.dataset.pfo)}});
+// Delete a league (owner only, tap twice): its draft data first, then members and password, then the league itself
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-lgdel]');if(!b||!b.dataset.lgdel)return;const id=b.dataset.lgdel;
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete for good';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete league'},5000);return}
+  b.disabled=true;b.textContent='Deleting…';const nm=(MYLG.find(x=>x.id===id)||LGD||{}).name||id;
+  try{for(const c of ['picks','points','rounds']){const q=await FS.getDocs(FS.collection(db,'playoffs',id,c));for(const x of q.docs)await deleteDoc(x.ref)}
+    try{await deleteDoc(doc(db,'playoffs',id))}catch{}
+    for(const c of ['members','secret']){const q=await FS.getDocs(FS.collection(db,'leagues',id,c));for(const x of q.docs)await deleteDoc(x.ref)}
+    await deleteDoc(doc(db,'leagues',id));
+    try{localStorage.removeItem('wgmr-lgn-'+id);if(localStorage.getItem('wgmr-lg')===id)localStorage.setItem('wgmr-lg','wgmr');if(localStorage.getItem('wgmr-p5lg')===id)localStorage.removeItem('wgmr-p5lg')}catch{}
+    MYLG=MYLG.filter(x=>x.id!==id);if($('bdg').open)$('bdg').close();toast(`Deleted ${nm}.`);
+    if(id===LG)setTimeout(()=>goLg('wgmr','leagues'),900);else if(site==='leagues')rLeagues()}
+  catch(err){b.disabled=false;b.dataset.arm='';b.textContent='Delete league';toast('Could not delete: '+(err.message||err))}});
 function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[LGAME];$('lgs-k').textContent=GM.k;$('lgs-h').textContent=GM.h;$('lgs-sub').textContent=GM.sub;
   if(!AU&&SIGNED==null&&!TEST){el.innerHTML='<p class="mut">Loading your teams…</p>';document.querySelector('.lgs-act').hidden=true;return}
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
