@@ -1149,8 +1149,8 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button><p class="mut" id="mg-auto" hidden style="margin:6px 0 0;font-size:14px"></p>
       <textarea id="mgrs" hidden aria-hidden="true"></textarea>
       <div class="trc"><label class="trc-l"><input type="checkbox" id="tr-on"> <span><b>Test round</b>: score a regular-season week</span></label>
-        <div id="tr-box" hidden><label for="tr-wk" style="margin-top:8px">NFL week to score</label><input id="tr-wk" type="number" min="1" max="18" inputmode="numeric" style="width:100px">
-        <p class="mut" style="font-size:14px;margin:6px 0 0">Pick any 14 teams that play that week, save, then run the draft. Points come from that week's real games. When you're done, end the test to wipe the test draft and points.</p></div>
+        <div id="tr-box" hidden><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><div><label for="tr-wk">Week for round 1 (1x)</label><input id="tr-wk" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div><div><label for="tr-wk2">Week for round 2 (2x, optional)</label><input id="tr-wk2" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div></div>
+        <p class="mut" style="font-size:14px;margin:6px 0 0">Pick any 14 teams that play those weeks, save, then run the draft. Points come from those weeks' real games, doubled in round 2. When you're done, end the test to wipe the test draft and points.</p></div>
         <button type="button" id="tr-end" hidden style="margin-top:10px">End test round and wipe test data</button></div>
     </div>
     <div class="card">
@@ -1276,6 +1276,10 @@ function bootDone(k){if(k)BOOT[k]=1;if(!(BOOT.p&&BOOT.l&&BOOT.m))return;const b=
 if(TEST)BOOT.p=BOOT.l=BOOT.m=1;setTimeout(()=>{BOOT.p=BOOT.l=BOOT.m=1;bootDone()},TEST?0:7000);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RN=['Wild Card','Divisional','Conference','Super Bowl'],RS=['WC','DIV','CONF','SB'];
+// Test rounds: regular-season weeks scored as round 1 (and round 2, doubled). test.wks lists them; test.wk is round 1's week
+const tWks=()=>{const t=S?.test;if(!t?.wk)return[];return(Array.isArray(t.wks)&&t.wks.length?t.wks:[t.wk]).map(Number).filter(Boolean)};
+const tWk=r=>tWks()[r-1]||0;
+const tTxt=()=>{const w=tWks();return w.length>1?`NFL weeks ${w[0]} (1x) and ${w[1]} (2x)`:`NFL week ${w[0]}`};
 // Team colors for the little team chips (colors and letters only, no logos)
 const TC={ARI:['#97233F','#FFB612'],ATL:['#A71930','#000000'],BAL:['#241773','#9E7C0C'],BUF:['#00338D','#C60C30'],CAR:['#0085CA','#101820'],CHI:['#0B162A','#C83803'],CIN:['#FB4F14','#000000'],CLE:['#311D00','#FF3C00'],DAL:['#003594','#869397'],DEN:['#FB4F14','#002244'],DET:['#0076B6','#B0B7BC'],GB:['#203731','#FFB612'],HOU:['#03202F','#A71930'],IND:['#002C5F','#A2AAAD'],JAX:['#006778','#D7A22A'],KC:['#E31837','#FFB81C'],LAC:['#0080C6','#FFC20E'],LAR:['#003594','#FFA300'],LV:['#000000','#A5ACAF'],MIA:['#008E97','#FC4C02'],MIN:['#4F2683','#FFC62F'],NE:['#002244','#C60C30'],NO:['#D3BC8D','#101820'],NYG:['#0B2265','#A71930'],NYJ:['#125740','#FFFFFF'],PHI:['#004C54','#A5ACAF'],PIT:['#FFB612','#101820'],SEA:['#002244','#69BE28'],SF:['#AA0000','#B3995D'],TB:['#D50A0A','#34302B'],TEN:['#0C2340','#4B92DB'],WAS:['#5A1414','#FFB612']};
 const tch=t=>{const c=TC[t];return c?`<span class="tch" style="--t1:${c[0]};--t2:${c[1]}">${esc(t)}</span>`:`<span class="tch">${esc(t)}</span>`};
@@ -1352,7 +1356,7 @@ async function fetchStats(r){
 /* ---------- render ---------- */
 function head(){
   $('lgname').textContent=lgName();
-  $('tr-ban').hidden=!S.test?.wk;if(S.test?.wk)$('tr-ban').textContent=`TEST ROUND · scoring NFL week ${S.test.wk} · nothing here counts`;
+  $('tr-ban').hidden=!S.test?.wk;if(S.test?.wk)$('tr-ban').textContent=`TEST ROUND · scoring ${tTxt()} · nothing here counts`;
   const cr=curRound(),n=picks().length;
   let sr=cr;try{if(cr<4&&rFinal(cr))sr=cr+1}catch{} // once a round is final, the next one is "now"
   $('steps').innerHTML=RN.map((r,i)=>`<div class="step${i+1==sr&&total()&&n>=total()?' on':''}" style="height:${66+i*14}px"><b>${i+1}x</b><span>${r}</span></div>`).join('');
@@ -1630,7 +1634,7 @@ function rTodo(){const el=$('todo');if(!el)return;const L=[],add=(l,t,b,g)=>L.pu
   if(isOwner&&!JP)add('w','Set a league password so people can join.','Open Members','members');
   if(isOwner&&!jn)add('w','Nobody has joined the league yet. Send the invite.','Open Members','members');
   if(isOwner&&pend)add('w',`${pend} member${pend>1?'s':''} waiting on you.`,'Open Members','members');
-  if(S.test?.wk)add('i',`Test round is on (NFL week ${S.test.wk}). End it before the real playoffs start.`,'Open League','league');
+  if(S.test?.wk)add('i',`Test round is on (${tTxt()}). End it before the real playoffs start.`,'Open League','league');
   if(!n&&T()!==14)add('w',`${T()} of 14 teams picked for the Playoff Challenge.`,'Open League','league');
   if(!n&&M()<2)add('w',`${M()} manager${M()===1?'':'s'} so far. People are added as they join the league.`,'Open Members',isOwner?'members':'league');
   if(!n&&M()>=2&&T())add('g',`Ready to draft: ${M()} managers × ${T()} rounds.${S.lockM?'':' Lock the team list first if everyone is in.'}`,'Open Draft','draft');
@@ -1675,7 +1679,7 @@ function rSetup(){rSc();rHQ();
   {const ed=!picks().length&&S.order.length>1;$('order').innerHTML=S.order.length?S.order.map((o,i)=>`<li><span>${esc(tn(o))}</span>${ed?`<span class="ord-b"><button type="button" data-ou="${i}" aria-label="Move ${esc(tn(o))} up"${i?'':' disabled'}>▲</button><button type="button" data-od="${i}" aria-label="Move ${esc(tn(o))} down"${i<S.order.length-1?'':' disabled'}>▼</button></span>`:''}</li>`).join(''):'<p class="mut">Nobody yet. The order fills in as people join.</p>'}
   $('shuffle').disabled=!S.managers.length||picks().length>0;
   $('acct-card').hidden=TEST;if(!TEST)rAccts();
-  if(!dirty){$('tr-on').checked=!!S.test?.wk;$('tr-wk').value=S.test?.wk||''}$('tr-box').hidden=!$('tr-on').checked;$('tr-end').hidden=!S.test?.wk;if(!trArm)$('tr-end').textContent='End test round and wipe test data';
+  if(!dirty){$('tr-on').checked=!!S.test?.wk;$('tr-wk').value=S.test?.wk||'';$('tr-wk2').value=tWk(2)||''}$('tr-box').hidden=!$('tr-on').checked;$('tr-end').hidden=!S.test?.wk;if(!trArm)$('tr-end').textContent='End test round and wipe test data';
   $('mg-boxes').hidden=!TEST;$('mg-add').hidden=!TEST;$('mg-auto').hidden=TEST;if(!TEST){$('mg-count').textContent=`· ${S.managers.length} of 14`;$('mg-auto').innerHTML=S.managers.length?S.managers.map(n=>`<span class="chip on">${esc(tn(n))}</span>`).join(' '):'Nobody yet. Everyone who joins with the league ID and password is added here automatically, and the draft order re-draws itself.'}
 }
 function rTicker(){
@@ -1698,7 +1702,8 @@ async function lvRound(){
   if(LT&&PRACTICE)return{r:2,espn:'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',slp:async()=>{const s=await(await fetch('https://api.sleeper.app/v1/state/nfl')).json();return`https://api.sleeper.app/v1/stats/nfl/regular/${s.season}/${s.week}`}};
   const now=Date.now();let r=0;
   for(const k of[1,2,3,4]){const ks=Object.values((RD['r'+k]||{}).kick||{});if(ks.some(t=>t-15*6e4<=now&&now-t<8*36e5))r=k}
-  return r?{r,espn:`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=3&week=${EW[r]}`,slp:async()=>`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`}:null}
+  if(!r)return null;const w=tWk(r);
+  return w?{r,espn:`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=2&week=${w}`,slp:async()=>`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}/${w}`}:{r,espn:`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=3&week=${EW[r]}`,slp:async()=>`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`}}
 async function lvTick(){
   clearTimeout(lvT);let wait=5*6e4;
   if(PRACTICE&&new URLSearchParams(location.search).has('livedemo')){const R=curRound()<4&&rFinal(curRound())?curRound()+1:curRound(),al=[...new Set(picks().map(p=>p.team))].filter(t=>plays(t,R)).slice(0,6),pts={},st={};
@@ -2076,13 +2081,13 @@ setInterval(drTick,1000);
 /* ---------- test round ---------- */
 var trArm=false;
 $('tr-on').addEventListener('change',()=>{dirty=true;$('tr-box').hidden=!$('tr-on').checked;if($('tr-on').checked&&!$('tr-wk').value)$('tr-wk').value=P5CUR||'';banner('Unsaved changes. Tap Save setup.')});
-$('tr-wk').addEventListener('input',()=>{dirty=true});
+$('tr-wk').addEventListener('input',()=>{dirty=true});$('tr-wk2').addEventListener('input',()=>{dirty=true});
 $('tr-end').addEventListener('click',async()=>{const b=$('tr-end');
   if(!trArm){trArm=true;b.textContent='Tap again: this deletes every test pick and point. It cannot be undone.';setTimeout(()=>{trArm=false;if(S.test?.wk)b.textContent='End test round and wipe test data'},6000);return}
   trArm=false;b.disabled=true;
   try{for(const c of ['picks','points','rounds']){const q=await FS.getDocs(FS.collection(db,'playoffs',GK,c));for(const x of q.docs)await deleteDoc(x.ref)}
     await setDoc(doc(db,'playoffs',GK),{test:null,out:{},published:null,dn:0,dat:Date.now()},{merge:true});
-    logIt('setup',`Ended the test round (week ${S.test?.wk}). Deleted the test draft and points.`);toast('Test round ended. The league is ready for the real playoffs.')}
+    logIt('setup',`Ended the test round (${tTxt()}). Deleted the test draft and points.`);toast('Test round ended. The league is ready for the real playoffs.')}
   catch(e){toast('Could not finish: '+(e.message||e))}b.disabled=false});
 const isMe=n=>!!myName()&&myName().toLowerCase()===(n||'').toLowerCase();
 function rBios(){
@@ -2754,8 +2759,8 @@ $('save').addEventListener('click',async()=>{
   const same=mg.length===S.managers.length&&mg.every(x=>S.managers.includes(x));
   if(picks().length&&(!same||selT.length!==S.teams.length||selT.some(t=>!S.teams.includes(t))))return err('The draft has started, so managers and teams are locked. Undo every pick to change them.');
   err('');
-  const trOn=$('tr-on').checked,trWk=+$('tr-wk').value;if(trOn&&!(trWk>=1&&trWk<=18))return err('Type the NFL week to score for the test round (1 to 18).');
-  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{}),...(S.published?{published:S.published}:{}),...(S.clk?{clk:S.clk}:{}),test:trOn?{wk:trWk}:null};
+  const trOn=$('tr-on').checked,trWk=+$('tr-wk').value,trWk2=+$('tr-wk2').value||0;if(trOn&&!(trWk>=1&&trWk<=18))return err('Type the NFL week to score for round 1 of the test (1 to 18).');if(trOn&&trWk2&&!(trWk2>=1&&trWk2<=18&&trWk2!==trWk))return err('Round 2 week must be 1 to 18 and different from round 1, or left empty.');
+  const d={name:$('lg-name').value.trim(),managers:mg,teams:selT,byes:[],order:same?S.order:[],out:S.out||{},...(S.scoring?{scoring:S.scoring}:{}),...(S.published?{published:S.published}:{}),...(S.clk?{clk:S.clk}:{}),test:trOn?{wk:trWk,...(trWk2?{wks:[trWk,trWk2]}:{})}:null};
   if(await w(()=>setDoc(doc(db,'playoffs',GK),d,{merge:true}))){dirty=false;banner('');logIt('setup',`Saved league setup: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}${S.name!==d.name&&d.name?`, name "${d.name}"`:''}.`);toast(`Setup saved: ${mg.length} manager${mg.length>1?'s':''}, ${selT.length} playoff team${selT.length===1?'':'s'}.`)}
 });
 $('shuffle').addEventListener('click',async()=>{
@@ -2912,7 +2917,7 @@ if(TEST){
   onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'p5res'),s=>{P5RES={};s.docs.forEach(x=>P5RES[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
-  onSnapshot(doc(db,'playoffs',GK),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();RN[0]=S.test?.wk?`Week ${S.test.wk} test`:'Wild Card';RS[0]=S.test?.wk?'TEST':'WC';render();bootDone('p');setTimeout(syncMgrs,400);dsSoon()},e=>{bootDone('p');fail(e)});
+  onSnapshot(doc(db,'playoffs',GK),s=>{clearTimeout(tm);const x=s.exists()?s.data():null;S=x?{...blank(),...x,out:{...(x.out||{})}}:blank();{const w=tWks();RN[0]=w[0]?`Week ${w[0]} test`:'Wild Card';RS[0]=w[0]?`WK${w[0]}`:'WC';RN[1]=w[1]?`Week ${w[1]} test`:'Divisional';RS[1]=w[1]?`WK${w[1]}`:'DIV'}render();bootDone('p');setTimeout(syncMgrs,400);dsSoon()},e=>{bootDone('p');fail(e)});
   onSnapshot(collection(db,'playoffs',GK,'picks'),s=>{P={};s.docs.forEach(x=>P[x.id]=x.data());render();dsSoon()},fail);
   onSnapshot(collection(db,'playoffs',GK,'rounds'),s=>{RD={};s.docs.forEach(x=>RD[x.id]=x.data());if(site==='home')rHome();if(document.activeElement?.closest?.('#pt'))return;if(site==='playoffs'&&(view==='awards'||view==='points'))(view==='awards'?rAwards:rPts)()},fail);
   onSnapshot(collection(db,'playoffs',GK,'points'),s=>{PT={};s.docs.forEach(x=>PT[x.id]=x.data());if(site==='playoffs'&&view==='points'){head();patchPts()}else render()},fail);
