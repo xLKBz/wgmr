@@ -811,7 +811,7 @@ body.cmhq section[data-v=setup] .chip.on{background:linear-gradient(90deg,#f5c45
   #pg-playoffs .steps .step b{font-size:21px!important}
   #pg-playoffs .steps .step span{font-size:9.5px;letter-spacing:.06em}}
 .gt-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gt-row::-webkit-scrollbar{display:none}
-.gt{flex:0 0 calc(50% - 5px);min-width:148px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:14px 14px 12px;border:1px solid #2a2d36;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(52,224,161,.16),rgba(10,11,14,.2) 65%);transition:border-color .15s}
+.gt{flex:0 0 calc(42% - 6px);min-width:150px;max-width:260px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:14px 14px 12px;border:1px solid #2a2d36;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(52,224,161,.16),rgba(10,11,14,.2) 65%);transition:border-color .15s}
 .gt-pick5{background:linear-gradient(160deg,rgba(167,139,250,.2),rgba(10,11,14,.2) 65%)}.gt:hover{border-color:#34e0a1}.gt-pick5:hover{border-color:#a78bfa}
 .gt small{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}.gt-pick5 small{color:#a78bfa}
 .gt b{font:800 23px/1 'Saira Condensed',sans-serif;letter-spacing:.02em;white-space:nowrap}.gt>span{font-size:13px;color:#c4c9d4;line-height:1.35;min-height:2.7em}
@@ -860,6 +860,12 @@ label[hidden]{display:none!important}
 .lg-strip button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(11,12,16,.55);text-align:left}
 .lg-strip button b{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#fff}.lg-strip button small{font-size:11px;color:#9aa0ad}.lg-strip button.on{border-color:#34e0a1;box-shadow:inset 0 -3px 0 #34e0a1}.lg-strip button.hot{border-color:#34e0a1;background:#12251d}.lg-strip .lg-add b{color:#f5c451}
 #hq-tag{display:none!important}
+.gt-row{scroll-padding:0 12px;overscroll-behavior-x:contain}.gt-row:after{content:'';flex:0 0 2px}
+.gt-surv{background:linear-gradient(160deg,rgba(248,113,113,.18),rgba(10,11,14,.2) 65%)}.gt-surv small{color:#f87171}.gt-pickem{background:linear-gradient(160deg,rgba(96,165,250,.2),rgba(10,11,14,.2) 65%)}.gt-pickem small{color:#60a5fa}
+.gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
+.gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
+@media(hover:hover) and (pointer:fine){.gt-sw{display:none}.gt-ar{display:inline-block}}
+.gt-sw{font-style:normal}
 </style>
 </head>
 <body class="ro">
@@ -1902,6 +1908,7 @@ async function lgInfo(L){if(!AU||TEST)return;await Promise.all(L.map(async x=>{t
   else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?`You're on the clock! (pick ${dn+1} of ${tot})`:dn?`Drafting · pick ${dn+1} of ${tot} · ${up} is up`:`Ready to draft · ${mg} · ${up} picks first`}
   TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
 function myLeagues(){const inW=ME?.status==='approved'||isOwner;return[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')]}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;const r=$('gt-row');if(!r)return;const t=r.querySelector('.gt');r.scrollBy({left:(+b.dataset.gts)*((t?.offsetWidth||200)+10),behavior:'smooth'})});
 function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;
   if(!AU&&SIGNED==null&&!TEST){el.innerHTML='<p class="mut">Loading your teams…</p>';document.querySelector('.lgs-act').hidden=true;return}
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
@@ -2138,11 +2145,11 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'LAST ONE STANDING',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
-  $('hgrid').innerHTML=cnote+live+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span>${GT.length>2?'SWIPE FOR MORE ›':''}</span></div><div class="gt-row">${GT.map(g=>`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+news;
+  $('hgrid').innerHTML=cnote+live+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+news;
   hmP5();rSmack();
 }
 function hmP5(){const el=$('gt-p5');if(!el)return;
