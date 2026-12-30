@@ -33,6 +33,7 @@ service cloud.firestore {
     match /playoffs/{season} {
       allow update: if approved()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dn', 'dat'])
+        && resource.data.get('pause', false) != true
         && resource.data.dn is int && request.resource.data.dn == resource.data.dn + 1
         && existsAfter(/databases/$(database)/documents/playoffs/$(season)/picks/$('k' + string(1000 + resource.data.dn)))
         && getAfter(/databases/$(database)/documents/playoffs/$(season)/picks/$('k' + string(1000 + resource.data.dn))).data.m == me().name;
@@ -41,6 +42,7 @@ service cloud.firestore {
       allow create: if approved()
         && request.resource.data.keys().hasOnly(['n', 'm', 'team', 'pos', 'player', 'at', 'sid', 'rk', 'auto'])
         && request.resource.data.n is int
+        && get(/databases/$(database)/documents/playoffs/$(season)).data.get('pause', false) != true
         && pid == 'k' + string(1000 + request.resource.data.n)
         && request.resource.data.n == get(/databases/$(database)/documents/playoffs/$(season)).data.dn
         && request.resource.data.m == get(/databases/$(database)/documents/playoffs/$(season)).data.seq[request.resource.data.n]
