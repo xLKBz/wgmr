@@ -1695,7 +1695,7 @@ function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Ke
   if(!G.length){$('p5-body').innerHTML='<section class="bboard"><div class="p5-none">No games found for this week yet.</div></section>';return}
   // my card
   let my='';const asSel=PRACTICE?`<div class="p5-as">Playing as <select id="p5-as"><option value="">Pick a manager</option>${people().map(m=>`<option value="${esc(m.name)}"${me&&m.name===me.name?' selected':''}>${esc(dn(m.name))}</option>`).join('')}</select><span class="mut">(practice only)</span></div>`:'';
-  if(!me)my=`<section class="bboard"><div class="bh">YOUR PICKS<span>WEEK ${w}</span></div><div class="p5-me">${asSel}${PRACTICE?'':`<p class="mut" style="margin:0 0 10px">${AU?'Your account is waiting on the commish to approve it.':'Sign in to make your picks.'}</p>${AU?'':'<button class="go" type="button" id="p5-in">Sign in</button>'}`}</div></section>`;
+  if(!me)my=`<section class="bboard"><div class="bh">YOUR PICKS<span>WEEK ${w}</span></div><div class="p5-me">${asSel}${PRACTICE?'':`<p class="mut" style="margin:0 0 10px">${AU?'Join a league to make your picks.':'Sign in to make your picks.'}</p>${AU?'<button type="button" class="go" data-jl="1" style="margin-top:10px">Join a league</button>':'<button class="go" type="button" id="p5-in">Sign in</button>'}`}</div></section>`;
   else{const chips=[0,1,2,3,4].map(i=>{const pk=sel[i];if(!pk)return'<span class="p5-pk empty">Pick '+(i+1)+'</span>';const x=G.find(y=>y.id===pk.g),r=p5Res(pk,G,L),c=r?(r.fin?['loss','push','win'][r.r+1]:r.r===1?'cov':''):'';
       return`<span class="p5-pk ${c}">${tch(pk.t)} ${x?p5Fmt(ln(x,pk.t===x.h?'h':'a')):''}${p5Started(x)?' <i>🔒</i>':''}</span>`}).join('');
     const saved=mine&&JSON.stringify((mine.picks||[]).map(x=>x.g+x.t).sort())===JSON.stringify(sel.map(x=>x.g+x.t).sort())&&String(mine.tb??'')===String(P5TB??''),sc=mine?p5Score(mine,G,L):null;
@@ -1813,7 +1813,7 @@ function rBios(){
 function rProfile(){
   const name=prof==='me'?myName():prof;
   const m=name&&people().find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(!m){$('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a><div class="empty">${prof==='me'?'Sign in and link your account to see your profile.':'No profile found.'}</div></div>`;return}
+  if(!m){$('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a><div class="empty">${prof==='me'?(AU?'Join a league to get your profile.<button type="button" class="go" data-jl="1" style="margin-top:10px">Join a league</button>':'Sign in to see your profile.'):'No profile found.'}</div></div>`;return}
   const br=beefRec(m.name);
   const f=[br.w+br.l+br.t?`Showdown record ${br.w}-${br.l}${br.t?'-'+br.t:''}`:'',m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
   const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...BK,...WK].filter(k=>cnt(k)),miss=[...SK,...(BK.slice(0,5).some(k=>cnt(k))?[]:['beef1']),...WK].filter(k=>!cnt(k));
@@ -1942,7 +1942,7 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
 function hmP5(){const el=$('gt-p5');if(!el)return;
   if(P5CUR==null){el.textContent='Pick 5 teams against the spread';p5Init().then(()=>{if(site==='home')hmP5()});return}
   const w=P5CUR,B=P5SB[w];if(!B){el.textContent=`Week ${w} · pick 5 against the spread`;p5Board(w).then(()=>{if(site==='home')hmP5()});return}
-  const me=p5Me();if(!me){el.textContent=`Week ${w} · sign in to play`;el.className='';return}
+  const me=p5Me();if(!me){el.textContent=AU?`Week ${w} · join a league to play`:`Week ${w} · sign in to play`;el.className='';return}
   if(B.g.length)p5Watch(w,B.g);const c=(p5Docs(w).find(d=>d.uid===me.uid)?.picks||[]).length,lk=B.g.length&&B.g.every(p5Started);
   el.textContent=c>=5?`Week ${w} · all 5 picks in ✓`:lk?`Week ${w} · picks are locked`:`Week ${w} · ${c} of 5 picked`;el.className=c>=5?'ok':lk?'':'due'}
 /* ---------- beef ---------- */
@@ -2037,7 +2037,7 @@ async function w(fn){if(!isC){banner('Sign in as the commissioner to make change
 const myName=()=>ME&&ME.status==='approved'?ME.name:null;
 const canSocial=()=>!!(myName()||(isC&&AU));
 const whoName=()=>myName()||(isC?(ME?.name||'Commish'):'');
-async function mw(fn){if(!canSocial()){toast('Sign in and get approved by the commish first.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: your account isn\'t allowed to do that yet.':'Could not save: '+(e.message||e));return false}}
+async function mw(fn){if(!canSocial()){toast(AU?'Join a league first. Tap Join a league on the home page.':'Sign in first.');return false}try{await fn();return true}catch(e){banner(e.code==='permission-denied'?'Could not save: your account isn\'t allowed to do that yet.':'Could not save: '+(e.message||e));return false}}
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 function cmtList(target,newestFirst){const L=CMT.filter(c=>c.target===target).sort((a,b)=>newestFirst?b.at-a.at:a.at-b.at);
   return L.map(c=>`<div class="cmt"><div class="av sm">${esc(initials(c.name||'?'))}</div><div class="cmt-b"><div class="cmt-h"><b>${esc(dn(c.name))}</b><span class="mut">${ago(c.at)}</span>${(AU&&c.uid===AU.uid)||isOwner?`<button class="cmt-x" data-cdel="${esc(c.id)}" aria-label="Delete comment">✕</button>`:''}</div><div class="cmt-t">${esc(c.text)}</div></div></div>`).join('')}
@@ -2050,7 +2050,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#sm-all')){smAll=!smA
 const RXE=['🔥','😂','🤡','💀'];
 function rxBar(target){return"";const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
   return`<div class="rx">${RXE.map(e=>{const n=RX.filter(r=>r.target===target&&r.emoji===e).length;return`<button class="rx-b${mine&&mine.emoji===e?' on':''}" data-rx="${esc(target)}" data-e="${e}" aria-label="React ${e}${n?`, ${n}`:''}">${e}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>`}
-async function react(target,e){if(!canSocial()){toast(AU?'Waiting on the commish to approve your account.':'Sign in to react.');return}
+async function react(target,e){if(!canSocial()){toast(AU?'Join a league to react.':'Sign in to react.');return}
   const id=target+'__'+AU.uid,mine=RX.find(r=>r.id===id);
   await mw(()=>mine&&mine.emoji===e?deleteDoc(doc(db,'reactions',id)):setDoc(doc(db,'reactions',id),{uid:AU.uid,name:whoName(),target,emoji:e,at:Date.now()}))}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rx]');if(r){react(r.dataset.rx,r.dataset.e);return}
@@ -2178,7 +2178,7 @@ function meWatch(u,ok){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg
   if(ok&&isOwner)usUnsub=onSnapshot(collection(db,'users'),s=>{USERS=s.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||(a.name||a.un||'').localeCompare(b.name||b.un||''));if(site==='playoffs'&&view==='setup')rAccts();
     USERS.forEach(u=>{if(u.status==='approved'&&u.name&&!CLAIMS[ckey(u.name)])setDoc(doc(db,'claims',ckey(u.name)),{uid:u.uid,at:Date.now()}).catch(()=>{})})},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
-  const nm=u=>u.name||(u.un?'@'+u.un:'New sign-up');el.innerHTML=(USERS.length?USERS.filter(u=>u.status!=='new').map(u=>`<div class="acct"><div><b>${esc(nm(u))}</b>${u.name&&u.un?` <span class="mut">@${esc(u.un)}</span>`:''} <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':u.name?'Waiting':'Needs linking'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status==='pending'&&!u.name?lnkPick(u):u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site and tell them to tap Sign in.</p>')}
+  const nm=u=>u.name||(u.un?'@'+u.un:'New sign-up');el.innerHTML=(USERS.length?USERS.filter(u=>u.status!=='new').map(u=>`<div class="acct"><div><b>${esc(nm(u))}</b>${u.name&&u.un?` <span class="mut">@${esc(u.un)}</span>`:''} <span class="mut">${esc(u.email||'')}</span></div><span class="pill-s ${u.status}">${u.status==='approved'?'Approved':u.name?'Waiting':'Needs linking'}</span>${ROLES[u.uid]?.c?'<span class="pill-s cc">Co-commish</span>':''}${u.status==='pending'&&!u.name?lnkPick(u):u.status!=='approved'?`<button class="go" data-appr="${esc(u.uid)}">Approve</button>`:''}${isOwner&&u.status==='approved'&&u.uid!==AU?.uid?`<button data-cc="${esc(u.uid)}">${ccArm===u.uid?(ROLES[u.uid]?.c?'Tap again to remove':'Tap again to confirm'):ROLES[u.uid]?.c?'Remove co-commish':'Make co-commish'}</button>`:''}${isOwnerEmail(u.email)&&!isOwner?'':`<button data-unappr="${esc(u.uid)}">Remove</button>`}</div>`).join(''):'<p class="mut">No one has signed in yet. Send your friends the site. They tap Create account, then join with the league ID and password.</p>')}
 function lnkPick(u){const free=people().map(m=>m.name).filter(n=>!CLAIMS[ckey(n)]);
   return`<span class="lnk"><label class="sr-only" for="lk-${esc(u.uid)}">Link ${esc(u.un||'this account')} to</label><select id="lk-${esc(u.uid)}" data-lks="${esc(u.uid)}"><option value="">Who is this?</option>${free.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}<option value="__new">Someone new…</option></select><input data-lkn="${esc(u.uid)}" placeholder="Their name" hidden autocomplete="off"><button class="go" data-lk="${esc(u.uid)}">Link &amp; approve</button></span>`}
 const isOwnerEmail=e=>!!e&&(CFG.commishEmails||[]).some(x=>x.toLowerCase()===String(e).toLowerCase());
