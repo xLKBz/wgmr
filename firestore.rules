@@ -42,7 +42,8 @@ service cloud.firestore {
       allow read: if true;
       allow create: if signedIn() && request.auth.token.email_verified == true
         && l.matches('^[a-z0-9]{3,12}$') && !l.matches('^[0-9]+$') && l != 'wgmr'
-        && request.resource.data.keys().hasOnly(['name', 'code', 'owner', 'cc', 'mem', 'at', 'season'])
+        && request.resource.data.keys().hasOnly(['name', 'code', 'owner', 'cc', 'mem', 'at', 'season', 'game'])
+        && request.resource.data.get('game', 'gauntlet') in ['gauntlet', 'p5']
         && request.resource.data.owner == request.auth.uid && request.resource.data.code.lower() == l
         && request.resource.data.cc == [] && request.resource.data.mem == [request.auth.uid]
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40;
@@ -265,12 +266,16 @@ service cloud.firestore {
     // robot's locked lines), so nobody can change a pick late.
     function p5L(key) { return get(/databases/$(database)/documents/p5lines/$(key)).data; }
     function p5Start(key, g) { return g == 'tb' ? p5L(key).starts[p5L(key).tb] : p5L(key).starts[g]; }
+    // Pick 5 players: WGMR members, plus anyone with a confirmed email and a username (their picks count in their Pick 5 leagues)
+    function p5Player() { return approved() || isOwner() || (signedIn() && request.auth.token.email_verified == true
+      && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().get('un', '') != ''); }
+    function p5Name(n) { return isOwner() || n == me().get('name', '') || n == me().get('un', ''); }
     match /p5g/{key}/{g}/{uid} {
       allow read: if (request.auth != null && request.auth.uid == uid) || request.time.toMillis() >= p5Start(key, g);
-      allow create, update: if (approved() || isOwner()) && request.auth.uid == uid
+      allow create, update: if p5Player() && request.auth.uid == uid
         && request.time.toMillis() < p5Start(key, g)
         && request.resource.data.keys().hasOnly(['t', 'tb', 'name', 'at'])
-        && (isOwner() || request.resource.data.name == me().name)
+        && p5Name(request.resource.data.name)
         && (g == 'tb'
           ? (request.resource.data.tb is int && request.resource.data.tb >= 0 && request.resource.data.tb <= 150)
           : (request.resource.data.t is string && p5L(key).lines[g] != null));
