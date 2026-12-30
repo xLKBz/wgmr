@@ -9,6 +9,7 @@ const SEASON = process.env.SEASON || '2026';
 const LOCK_MINUTES = 15;
 const ESPN_WEEK = { 1: 1, 2: 2, 3: 3, 4: 5 }; // ESPN postseason weeks: 4 is the Pro Bowl, 5 the Super Bowl
 const ESPN_FIX = { WSH: 'WAS' };
+let TW = 0; // test round: the commish can score a regular-season week as round 1 (playoffs doc: test.wk)
 
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
 const db = admin.firestore();
@@ -26,9 +27,10 @@ async function getJSON(url) {
 }
 
 async function games(r) {
+  const st_ = TW ? 2 : 3, wk = TW || ESPN_WEEK[r];
   for (const url of [
-    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=3&week=${ESPN_WEEK[r]}`,
-    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3&week=${ESPN_WEEK[r]}`,
+    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${SEASON}&seasontype=${st_}&week=${wk}`,
+    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=${st_}&week=${wk}`,
   ]) {
     try {
       const d = await getJSON(url);
@@ -50,7 +52,12 @@ async function games(r) {
 
 // Sleeper data as { player_id: stats }
 async function sleeper(kind, r) {
-  const urls = kind === 'proj'
+  const urls = TW ? (kind === 'proj'
+    ? [`https://api.sleeper.com/projections/nfl/${SEASON}/${TW}?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF`,
+       `https://api.sleeper.app/v1/projections/nfl/regular/${SEASON}/${TW}`]
+    : [`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}/${TW}`,
+       `https://api.sleeper.com/stats/nfl/${SEASON}/${TW}?season_type=regular`])
+    : kind === 'proj'
     ? [`https://api.sleeper.com/projections/nfl/${SEASON}/${r}?season_type=post&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF`,
        `https://api.sleeper.app/v1/projections/nfl/post/${SEASON}/${r}`]
     : [`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`,
@@ -68,6 +75,8 @@ async function sleeper(kind, r) {
 const lgRef = db.doc(`playoffs/${SEASON}`);
 const lg = (await lgRef.get()).data();
 if (!lg) { console.log('No league set up yet.'); process.exit(0); }
+TW = +(lg.test?.wk) || 0;
+if (TW) console.log(`Test round: scoring regular-season week ${TW} as round 1`);
 // League scoring: points are worked out from Sleeper's raw stats. With no custom scoring saved, Sleeper's PPR total is used.
 const SCV = lg.scoring?.v || null;
 const score = st => { if (!st) return null; if (!SCV) return st.pts_ppr != null ? round2(st.pts_ppr) : null; let a = 0; for (const k in SCV) if (st[k]) a += st[k] * SCV[k]; return round2(a); };
@@ -76,7 +85,7 @@ const pts = Object.fromEntries((await db.collection(`playoffs/${SEASON}/points`)
 const out = { ...(lg.out || {}) };
 let outChanged = false;
 
-for (const r of [1, 2, 3, 4]) {
+for (const r of TW ? [1] : [1, 2, 3, 4]) {
   const evs = await games(r);
   if (!evs.length) continue;
   // Skip rounds that ended more than 3 days ago
@@ -106,7 +115,7 @@ for (const r of [1, 2, 3, 4]) {
   // --- final games: points + eliminations ---
   const finals = evs.filter(e => e.state === 'post');
   if (!finals.length) continue;
-  for (const e of finals) if (e.loser && !out[e.loser]) { out[e.loser] = r; outChanged = true; }
+  if (!TW) for (const e of finals) if (e.loser && !out[e.loser]) { out[e.loser] = r; outChanged = true; }
   const st = await sleeper('stats', r);
   if (!st) { console.log(`Round ${r}: Sleeper stats not ready yet`); continue; }
   const finalTeams = new Set(finals.flatMap(e => e.teams));
@@ -131,7 +140,7 @@ for (const r of [1, 2, 3, 4]) {
 if (outChanged) { await lgRef.update({ out }); console.log('Eliminations:', out); }
 
 // --- AI recap: once a round's games are all final, write a newsletter draft for the commish ---
-const RN = ['Wild Card', 'Divisional', 'Conference', 'Super Bowl'];
+const RN = [TW ? `Week ${TW} test` : 'Wild Card', 'Divisional', 'Conference', 'Super Bowl'];
 async function writeRecap(r) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) { console.log('Recap: no ANTHROPIC_API_KEY secret, skipping'); return; }
