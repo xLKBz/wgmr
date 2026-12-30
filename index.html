@@ -852,6 +852,7 @@ label[hidden]{display:none!important}
 .lgs{display:grid;gap:10px;margin:18px 0 0}.lgs-c{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 12px;text-align:left;padding:16px 18px;min-height:72px;border-radius:16px}
 .lgs-c b{font:800 24px 'Saira Condensed',sans-serif;letter-spacing:.04em;grid-column:1}.lgs-c small{color:#9aa0ad;grid-column:1}.lgs-c em{grid-column:2;grid-row:1/3;align-self:center;font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.1em;color:#f5c451;font-style:normal}.lgs-c.on{outline:2px solid #34e0a1}
 .lgs-act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}.lgs-act[hidden]{display:none}.lgs-act button{flex:1;min-height:50px}
+.lgs-w{display:grid;gap:6px}.lgs-t{justify-self:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,196,81,.5);color:#f5c451;font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.08em;background:transparent}
 </style>
 </head>
 <body class="ro">
@@ -1892,10 +1893,10 @@ function rLeagues(){const el=$('lgs-list');if(!el)return;
   document.querySelector('.lgs-act').hidden=false;
   const inW=ME?.status==='approved'||isOwner,L=[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')];
   el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid);
-    return`<button type="button" class="lgs-c${x.id===LG?' on':''}" data-lgo="${esc(x.id)}"><b>${esc(x.name)}</b><small>League ID ${esc((x.code||x.id).toUpperCase())} · ${own?'Commish':co?'Co-commish':'Member'}${x.w?'':` · ${(x.mem||[]).length} member${(x.mem||[]).length===1?'':'s'}`}</small><em>OPEN ›</em></button>`}).join('')
+    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}" data-lgo="${esc(x.id)}"><b>${esc(x.name)}</b><small>League ID ${esc((x.code||x.id).toUpperCase())} · ${own?'Commish':co?'Co-commish':'Member'}${x.w?'':` · ${(x.mem||[]).length} member${(x.mem||[]).length===1?'':'s'}`}</small><em>OPEN ›</em></button>${own||co?`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`:''}</div>`}).join('')
     :'<div class="card"><p style="margin:0">You\'re not in a league yet. Join one with the ID and password from its commish, or start your own.</p></div>'}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
-function goLg(id){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#playoffs'}
+function goLg(id,h){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
 async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();if(site==='leagues')rLeagues()}
 function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST;b.textContent=(isLG()?(LGD?.name||LG.toUpperCase()):'WGMR')+' · Switch league'}
 function lgWatch(){if(TEST||!isLG())return;
@@ -1917,7 +1918,7 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
 document.addEventListener('click',async e=>{
   if(e.target.closest('#lg-sw')){location.hash='leagues';return}
-  const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();if(o.dataset.lgo!==LG)goLg(o.dataset.lgo);else location.hash='playoffs';return}
+  const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();const t=o.dataset.lgt?'playoffs-setup-home':'playoffs';if(o.dataset.lgo!==LG)goLg(o.dataset.lgo,t);else location.hash=t;return}
   if(e.target.id==='lg-new'){openNewLg();return}
   if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
   if(!nm)return m('Give your league a name.');if(!/^[A-Z0-9]{3,12}$/.test(code))return m('League ID: 3 to 12 letters or numbers, no spaces.');if(lid==='wgmr'||/^[0-9]+$/.test(lid))return m(lid==='wgmr'?'That ID is taken. Try another.':'Use at least one letter in the league ID.');if(pw.length<4)return m('Make the password at least 4 characters.');if(!un)return openUn(true);
