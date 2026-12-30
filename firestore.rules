@@ -61,14 +61,16 @@ service cloud.firestore {
       allow read: if true;
       // The owner can link anyone; a new member gets a claim on their own username in the same write that joins them
       allow create: if isOwner() || (signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'at', 'un', 'unAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'at', 'un', 'unAt', 'tm'])
+        && (!('tm' in request.resource.data) || (request.resource.data.tm is string && request.resource.data.tm.size() <= 30))
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'new'
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved'
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.name.lower() == key);
       // A member can set or change their own username (un); it must be reserved in /handles in the same write
       allow update: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['un', 'unAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['un', 'unAt', 'tm'])
+        && (!('tm' in request.resource.data) || (request.resource.data.tm is string && request.resource.data.tm.size() <= 30))
         && request.resource.data.un is string && request.resource.data.un.matches('^[A-Za-z0-9][A-Za-z0-9_.]{2,15}$')
         && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.un.lower())).data.uid == request.auth.uid);
       allow delete: if isOwner();
