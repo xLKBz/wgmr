@@ -866,6 +866,7 @@ label[hidden]{display:none!important}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
 @media(hover:hover) and (pointer:fine){.gt-sw{display:none}.gt-ar{display:inline-block}}
 .gt-sw{font-style:normal}
+.gt-lms{background:linear-gradient(160deg,rgba(245,196,81,.2),rgba(10,11,14,.2) 65%)}.gt-lms small{color:#f5c451}.gt-lms b{white-space:normal}
 </style>
 </head>
 <body class="ro">
@@ -2145,7 +2146,7 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'LAST ONE STANDING',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LEAGUE',n:'LAST MAN STANDING',st:'A new kind of league. Details soon.',soon:1}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
