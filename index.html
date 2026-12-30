@@ -867,6 +867,8 @@ label[hidden]{display:none!important}
 @media(hover:hover) and (pointer:fine){.gt-sw{display:none}.gt-ar{display:inline-block}}
 .gt-sw{font-style:normal}
 .gt-lms{background:linear-gradient(160deg,rgba(232,121,249,.18),rgba(10,11,14,.2) 65%)}.gt-lms small{color:#e879f9}.gt-lms b{white-space:normal}
+.lgs-k{font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.14em;color:#34e0a1;margin:0 0 4px}
+#p5-sw{margin:10px 0 4px}
 </style>
 </head>
 <body class="ro">
@@ -879,14 +881,14 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">The Gauntlet</a><a href="#pick5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">The Gauntlet</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
 <div id="toast" role="status"></div>
 
-<div class="page" id="pg-leagues"><div class="band"><div class="wrap"><h1>My teams</h1><div class="mut" style="margin-top:6px">Every Gauntlet team you have. Tap one to open its league.</div></div></div>
-<main class="wrap"><div id="lgs-list" class="lgs"></div><div class="lgs-act"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" id="lg-new">Create a league</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">To join, you need the league ID and password from that league's commish.</p></main></div>
+<div class="page" id="pg-leagues"><div class="band"><div class="wrap"><div class="lgs-k" id="lgs-k">THE GAUNTLET</div><h1 id="lgs-h">My teams</h1><div class="mut" style="margin-top:6px" id="lgs-sub">Every team you have. Tap one to open its league.</div></div></div>
+<main class="wrap"><div id="lgs-list" class="lgs"></div><div class="lgs-act"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" id="lg-new" data-newg="1">Create a league</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">To join, you need the league ID and password from that league's commish.</p></main></div>
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
     <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
@@ -920,7 +922,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <section class="wrap p5">
     <div class="p5-hero">
       <div class="p5-k">WEEKLY CHALLENGE</div>
-      <h2 class="p5-h">PICK <b>5</b></h2>
+      <h2 class="p5-h">PICK <b>5</b></h2><div class="lg-strip" id="p5-sw" hidden></div>
       <p class="p5-sub">Pick 5 teams against the spread. Every cover is a point.</p>
       <div class="p5-bar"><div class="p5-wk"><button type="button" id="p5-prev" aria-label="Previous week">&lsaquo;</button><b id="p5-wn">WEEK</b><button type="button" id="p5-next" aria-label="Next week">&rsaquo;</button></div><button type="button" class="go p5-inv" data-invite>Invite</button></div>
     </div>
@@ -1712,7 +1714,7 @@ async function lvSeed(){
 function render(){
   rTicker();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
-  {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?'playoffs':site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?(LGAME==='p5'?'pick5':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
   document.body.classList.toggle('drafting',site==='playoffs'&&view==='draft'&&isC);
   document.body.classList.toggle('cmhq',site==='playoffs'&&view==='setup'&&isC);
@@ -1745,7 +1747,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-invi
 /* ---------- Pick 5 ---------- */
 let P5TAB='picks',P5L={},P5D={},P5RES={},P5SUBS={},P5SUBU=undefined,p5DrawT=null,P5W=null,P5CUR=null,P5SB={},P5SEL=null,P5TB='',P5SELW=null,p5Timer=null,p5Busy=false,P5EDIT=false;
 const p5Key=w=>`${SEASON}-w${w}`;
-const p5Me=()=>{const n=myName()||(isOwner&&AU?whoName():null);return n&&AU?{uid:AU.uid,name:n}:null};
+const p5Me=()=>{const n=(ME?.status==='approved'?ME.name:null)||(isOwner&&AU?whoName():null)||ME?.un;return n&&AU?{uid:AU.uid,name:n}:null};
 // Picks live one per game: p5g/<week>/<game or 'tb'>/<uid>. The database only lets you read someone
 // else's pick once that game has kicked off, so we listen to whole games that started and only our own
 // pick for games that haven't.
@@ -1761,7 +1763,7 @@ function p5Watch(w,G){const k=p5Key(w),uid=AU?.uid||null,L=P5L[k];
       :onSnapshot(doc(db,'p5g',k,g,uid),s=>{const b=box();if(s.exists())b[uid]=s.data();else delete b[uid];p5Soon()},()=>{})}}}
 function p5Docs(w){const k=p5Key(w),D=P5D[k]||{},U={};
   for(const g in D)for(const uid in D[g]){const d=D[g][uid],u=U[uid]||(U[uid]={uid,name:d.name,season:SEASON,week:w,picks:[],tb:null});if(d.name)u.name=d.name;if(g==='tb')u.tb=d.tb;else u.picks.push({g,t:d.t,at:d.at||0})}
-  return Object.values(U).map(u=>({...u,picks:u.picks.sort((a,b)=>a.at-b.at).slice(0,5)}))}
+  return Object.values(U).filter(u=>p5In(u.uid)).map(u=>({...u,picks:u.picks.sort((a,b)=>a.at-b.at).slice(0,5)}))}
 const p5Fmt=x=>x==null?'—':x===0?'PK':(x>0?'+':'')+x;
 async function p5Board(w,force){const c=P5SB[w];if(c&&!force&&(c.done||Date.now()-c.at<55000))return c;
   try{const j=await(await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${SEASON}&t=${Date.now()}`)).json();
@@ -1785,7 +1787,7 @@ async function p5Freeze(w,B){const me=p5Me();if(!me||!isOwner||p5Busy)return;con
   try{if(!cur)await setDoc(doc(db,'p5lines',k),{season:SEASON,week:w,lines:add,starts:st,tb,at:Date.now()});else await updateDoc(doc(db,'p5lines',k),{lines:{...cur.lines,...add},starts:st});
     if(n)logIt('pick5',`Locked ${n} Week ${w} line${n>1?'s':''} from DraftKings (commish backup for the robot).`)}
   catch(e){console.warn('lines',e)}finally{p5Busy=false}}
-async function rP5(){await p5Init();const w=P5W;$('p5-wn').textContent='WEEK '+w;$('p5-prev').disabled=w<=1;$('p5-next').disabled=w>=18;
+async function rP5(){p5Strip();await p5Init();const w=P5W;$('p5-wn').textContent='WEEK '+w;$('p5-prev').disabled=w<=1;$('p5-next').disabled=w>=18;
   const B=await p5Board(w);if(site!=='pick5'||w!==P5W)return;
   if(document.activeElement?.id==='p5-tb')return;p5Draw()}
 function p5Draw(){if(P5W==null)return;const w=P5W,B=P5SB[w]||{g:[]},G=B.g,k=p5Key(w),L=P5L[k],me=p5Me();if(G.length)p5Watch(w,G);const all=p5Docs(w),docs=all.filter(d=>d.picks.length),mine=me&&all.find(d=>d.uid===me.uid);
@@ -1840,7 +1842,7 @@ function p5Splash(){if(document.getElementById('splash'))return;try{const day=ne
   const d=document.createElement('div');d.id='p5sp';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="sp-in"><div class="sp-bug"><span class="sp-k"><b>PICK 5</b></span><span class="sp-n"><b>CHALLENGE</b></span></div><div class="sp-sub">'+(P5CUR?'WEEK '+P5CUR+' · ':'')+'AGAINST THE SPREAD</div></div>';
   document.body.appendChild(d);const done=()=>{if(!d.isConnected||d.classList.contains('out'))return;d.classList.add('out');setTimeout(()=>d.remove(),450)};d.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?900:1800)}
 async function p5Season(){const R0=Object.values(P5RES).filter(r=>r.season===SEASON&&r.scores&&Object.keys(r.scores).length);if(!R0.length)return;
-  const T={};R0.forEach(r=>Object.entries(r.scores).forEach(([uid,x])=>{const t=T[uid]||(T[uid]={name:x.name,pts:0,won:0,miss:0});t.name=x.name;t.pts+=x.pts||0;t.won+=x.won||0;t.miss+=x.miss??0}));
+  const T={};R0.forEach(r=>Object.entries(r.scores).forEach(([uid,x])=>{if(!p5In(uid))return;const t=T[uid]||(T[uid]={name:x.name,pts:0,won:0,miss:0});t.name=x.name;t.pts+=x.pts||0;t.won+=x.won||0;t.miss+=x.miss??0}));
   if(site!=='pick5')return;const R=Object.values(T).sort((a,b)=>b.pts-a.pts||a.miss-b.miss||a.name.localeCompare(b.name)),me=p5Me(),weeks=R0.length;
   const el=$('p5-season');if(el)el.innerHTML=`<section class="bboard"><div class="bh">SEASON STANDINGS<span>${weeks} WEEK${weeks>1?'S':''} FINAL</span></div><table class="bt"><thead><tr><th>RK</th><th>PLAYER</th><th class="r">WEEKS WON</th><th class="r">PTS</th></tr></thead><tbody>${R.map((t,i)=>`<tr class="${i===0?'lead':''} ${me&&t.name===me.name?'me':''}"><td>${i+1}</td><td class="bnm"><b>${esc(dn(t.name))}</b></td><td class="tbg">${t.won}</td><td class="num">${t.pts}</td></tr>`).join('')}</tbody></table><p class="mut" style="margin:8px 14px 12px;font-size:13px">Adds each week once it's final (the robot updates it the next morning).</p></section>`}
 /* ---------- reminders (push notifications through Firebase) ---------- */
@@ -1884,7 +1886,8 @@ function route(){
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
   else if(h.startsWith('bios-')&&CFG.showBios){site='bios';prof=decodeURIComponent(h.slice(5))}
-  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log','leagues'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
+  else if(h.startsWith('leagues')){site='leagues';LGAME=GAMES[h.split('-')[1]]?h.split('-')[1]:'gauntlet'}
+  else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
   
   document.body.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>document.body.classList.remove('enter'),1400);
@@ -1902,24 +1905,56 @@ async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length||
   const sh=[...j];for(let i=sh.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%(i+1);[sh[i],sh[k]]=[sh[k],sh[i]]}
   try{await setDoc(doc(db,'playoffs',GK),{managers:j,order:sh},{merge:true});logIt('setup',j.length?`Managers updated automatically (${j.length}): ${j.join(', ')}. Draft order re-drawn.`:'Cleared the placeholder managers.')}catch{}mgSyncing=false}
 /* ---------- leagues: create, join, switch ---------- */
+// Every game mode works the same way: tap the game, see your leagues for it, open one, or join/create at the bottom.
+// WGMR is league 'wgmr' in every game. A new game mode = a new entry here.
+const GAMES={gauntlet:{k:'THE GAUNTLET',h:'My teams',sub:'Every Gauntlet team you have. Tap one to open its league.',hub:'leagues'},
+  p5:{k:'PICK 5',h:'My Pick 5 leagues',sub:'Make your 5 picks once a week. They count in every Pick 5 league you are in.',hub:'leagues-p5'}};
+var LGAME='gauntlet',NLGAME='gauntlet',CLAIMS0={};
+let P5LG='wgmr';try{P5LG=localStorage.getItem('wgmr-p5lg')||'wgmr'}catch{}if(TEST)P5LG='wgmr';
+let P5LD=null,P5MB=null,p5mUnsub=null,p5lUnsub=null;
+const lgGame=x=>x.w?'both':(x.game||'gauntlet');
+function p5In(uid){if(P5LG==='wgmr')return !Object.keys(CLAIMS0).length||Object.values(CLAIMS0).includes(uid);return !!P5MB&&P5MB.some(m=>m.uid===uid)}
+function p5Use(id,go){P5LG=id||'wgmr';try{localStorage.setItem('wgmr-p5lg',P5LG)}catch{}p5mUnsub?.();p5lUnsub?.();p5mUnsub=p5lUnsub=null;P5MB=null;P5LD=null;
+  if(P5LG!=='wgmr'&&!TEST){p5lUnsub=onSnapshot(doc(db,'leagues',P5LG),d=>{P5LD=d.exists()?d.data():null;if(!P5LD&&P5LG!=='wgmr'){p5Use('wgmr');return}p5Strip();if(site==='pick5')p5Draw()},()=>{});
+    p5mUnsub=onSnapshot(collection(db,'leagues',P5LG,'members'),q=>{P5MB=q.docs.map(x=>({...x.data(),uid:x.id}));if(site==='pick5'){p5Draw();p5Season()}},()=>{})}
+  p5Strip();if(go)location.hash='pick5';else if(site==='pick5'){p5Draw();p5Season()}}
+function p5Strip(){const b=$('p5-sw');if(!b)return;const L=myLeagues('p5');b.hidden=TEST||!AU;if(b.hidden)return;
+  b.innerHTML=L.map(x=>`<button type="button" class="${x.id===P5LG?'on':''}" data-p5o="${esc(x.id)}"><b>${esc(x.name)}</b><small>${x.w?'WGMR':'League ID '+esc(x.code||x.id.toUpperCase())}</small></button>`).join('')+'<button type="button" class="lg-add" data-go="leagues-p5"><b>+ Join or create</b><small>a Pick 5 league</small></button>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p5o]');if(!b)return;p5Use(b.dataset.p5o,true)});
 var TINFO={};
-async function lgInfo(L){if(!AU||TEST)return;await Promise.all(L.map(async x=>{try{const gk=x.w?SEASON:x.id,[g,m]=await Promise.all([FS.getDoc(doc(db,'playoffs',gk)),x.w?Promise.resolve(null):FS.getDoc(doc(db,'leagues',x.id,'members',AU.uid))]);
+async function lgInfo(L,game){if(!AU||TEST)return;if(game==='p5'){await Promise.all(L.map(async x=>{try{let n=0,tm='';if(x.w){n=Object.keys(CLAIMS0).length}else{const q=await FS.getDocs(FS.collection(db,'leagues',x.id,'members'));n=q.size;tm=q.docs.find(d=>d.id===AU.uid)?.data().tm||''}
+    TINFO['p5:'+x.id]={tm:x.name,un:'',st:`${n} player${n===1?'':'s'} · week ${P5CUR||'—'}`}}catch{TINFO['p5:'+x.id]={tm:x.name,st:''}}}));if(site==='leagues')rLeagues(true);return}
+  await Promise.all(L.map(async x=>{try{const gk=x.w?SEASON:x.id,[g,m]=await Promise.all([FS.getDoc(doc(db,'playoffs',gk)),x.w?Promise.resolve(null):FS.getDoc(doc(db,'leagues',x.id,'members',AU.uid))]);
   const d=g.exists()?g.data():{},nm=x.w?(ME?.name||ME?.un||''):(m?.exists()?m.data().name:''),tm=x.w?(CLTM[ckey(nm)]||''):(m?.exists()?m.data().tm||'':''),ord=d.order||[],tot=(ord.length||0)*((d.teams||[]).length||0),dn=d.dn||0;
   const mg=`${ord.length} manager${ord.length===1?'':'s'}`;let st,hot=false;if(!tot)st=`Setting up · ${mg}`;else if(dn>=tot)st='Draft done';
   else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?`You're on the clock! (pick ${dn+1} of ${tot})`:dn?`Drafting · pick ${dn+1} of ${tot} · ${up} is up`:`Ready to draft · ${mg} · ${up} picks first`}
   TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
-function myLeagues(){const inW=ME?.status==='approved'||isOwner;return[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')]}
+function myLeagues(g){g=g||'gauntlet';const inW=ME?.status==='approved'||isOwner;return[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr'&&(x.game||'gauntlet')===g)]}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;const r=$('gt-row');if(!r)return;const t=r.querySelector('.gt');r.scrollBy({left:(+b.dataset.gts)*((t?.offsetWidth||200)+10),behavior:'smooth'})});
-function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;
+async function p5Admin(id){const L=MYLG.find(x=>x.id===id);if(!L)return;const own=L.owner===AU?.uid;let pw='';try{const d=await FS.getDoc(doc(db,'leagues',id,'secret','join'));pw=d.exists()?d.data().code||'':''}catch{}
+  const q=await FS.getDocs(FS.collection(db,'leagues',id,'members')),M=q.docs.map(x=>({...x.data(),uid:x.id}));const fresh=(await FS.getDoc(doc(db,'leagues',id))).data()||L;
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="hq-k" style="margin:0 0 4px"><i>★</i>COMMISH ONLY</div><h3 style="font-size:28px;margin:0 40px 6px 0">${esc(L.name)}</h3><p class="mut" style="margin:0 0 14px">League ID <b>${esc(L.code||id.toUpperCase())}</b>. Share it with the password so people can join.</p>
+  <label for="p5a-pw" style="display:block;margin:0 0 6px">League password</label><div style="display:flex;gap:8px"><input id="p5a-pw" value="${esc(pw)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1"><button type="button" class="go" id="p5a-pws" data-id="${esc(id)}">Save</button></div>
+  <h4 style="margin:18px 0 8px;font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.06em">MEMBERS (${M.length})</h4><div class="accts">${M.map(m=>`<div class="acct"><div><b>${esc(m.name)}</b>${m.uid===fresh.owner?' <span class="pill-s cc">Commish</span>':(fresh.cc||[]).includes(m.uid)?' <span class="pill-s cc">Co-commish</span>':''}</div>${own&&m.uid!==fresh.owner?`<button data-p5cc="${esc(id)}|${esc(m.uid)}">${(fresh.cc||[]).includes(m.uid)?'Remove co-commish':'Make co-commish'}</button>`:''}${m.uid!==fresh.owner?`<button data-p5rm="${esc(id)}|${esc(m.uid)}">Remove</button>`:''}</div>`).join('')}</div><p class="sgn-msg" id="p5a-m" role="status" aria-live="polite"></p>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-p5a]');if(a){p5Admin(a.dataset.p5a);return}
+  const m=t=>{const x=$('p5a-m');if(x)x.textContent=t};
+  if(e.target.id==='p5a-pws'){const id=e.target.dataset.id,v=$('p5a-pw').value.trim();if(v.length<4)return m('Make the password at least 4 characters.');try{await setDoc(doc(db,'leagues',id,'secret','join'),{code:v,at:Date.now()});m('Password saved.')}catch(err){m('Could not save: '+(err.message||err))}return}
+  const c=e.target.closest('[data-p5cc]'),r=e.target.closest('[data-p5rm]');if(!c&&!r)return;const [id,u]=(c||r).dataset[c?'p5cc':'p5rm'].split('|');
+  try{if(c){const L=(await FS.getDoc(doc(db,'leagues',id))).data(),on=!(L.cc||[]).includes(u);await updateDoc(doc(db,'leagues',id),{cc:on?FS.arrayUnion(u):FS.arrayRemove(u)})}
+    else{if(r.dataset.arm!=='1'){r.dataset.arm='1';r.textContent='Tap again to remove';return}const b=writeBatch(db);b.delete(doc(db,'leagues',id,'members',u));b.update(doc(db,'leagues',id),{mem:FS.arrayRemove(u),cc:FS.arrayRemove(u)});await b.commit()}
+    p5Admin(id)}catch(err){m('Could not save: '+(err.message||err))}});
+function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[LGAME];$('lgs-k').textContent=GM.k;$('lgs-h').textContent=GM.h;$('lgs-sub').textContent=GM.sub;
   if(!AU&&SIGNED==null&&!TEST){el.innerHTML='<p class="mut">Loading your teams…</p>';document.querySelector('.lgs-act').hidden=true;return}
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
-  document.querySelector('.lgs-act').hidden=false;const L=myLeagues();if(!fromInfo)lgInfo(L);
-  el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid),I=TINFO[x.id]||{};
-    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||'Loading…')}</b><small>${esc(x.name)} · ${own?'Commish':co?'Co-commish':'Member'}${I.test?' · test round':''}</small><span class="lgs-st">${esc(I.st||'')}</span><em>OPEN ›</em></button>${own||co?`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`:''}</div>`}).join('')
-    :'<div class="card"><p style="margin:0">You don\'t have a team yet. Join a league with the ID and password from its commish, or start your own.</p></div>'}
+  document.querySelector('.lgs-act').hidden=false;const L=myLeagues(LGAME);if(!fromInfo)lgInfo(L,LGAME);
+  el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid),I=TINFO[(LGAME==='p5'?'p5:':'')+x.id]||{};
+    const cur=LGAME==='p5'?x.id===P5LG:x.id===LG;
+    return`<div class="lgs-w"><button type="button" class="lgs-c${cur?' on':''}${I.hot?' hot':''}" ${LGAME==='p5'?`data-p5o="${esc(x.id)}"`:`data-lgo="${esc(x.id)}"`}><b>${esc(I.tm||'Loading…')}</b><small>${esc(x.name)} · ${own?'Commish':co?'Co-commish':'Member'}${I.test?' · test round':''}</small><span class="lgs-st">${esc(I.st||'')}</span><em>OPEN ›</em></button>${own||co?(LGAME==='p5'?`<button type="button" class="lgs-t" data-p5a="${esc(x.id)}">★ Commish tools</button>`:`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`):''}</div>`}).join('')
+    :`<div class="card"><p style="margin:0">You're not in a ${esc(GM.k==='PICK 5'?'Pick 5':'Gauntlet')} league yet. Join one with the ID and password from its commish, or start your own.</p></div>`}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
-async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();if(site==='leagues')rLeagues()}
+async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();p5Strip();if(site==='leagues')rLeagues()}
 function lgBtn(){const b=$('lg-sw');if(!b)return;const L=myLeagues();b.hidden=TEST||!AU||!L.length;if(b.hidden)return;if(L.some(x=>!TINFO[x.id])&&!lgBtn.busy){lgBtn.busy=1;lgInfo(L).finally(()=>lgBtn.busy=0)}
   b.innerHTML=L.map(x=>{const I=TINFO[x.id]||{};return`<button type="button" class="${x.id===LG?'on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||x.name)}</b><small>${esc(x.name)}</small></button>`}).join('')+'<button type="button" class="lg-add" data-go="leagues"><b>+ Join or create</b><small>a league</small></button>'}
 function lgWatch(){if(TEST||!isLG())return;
@@ -1932,7 +1967,7 @@ function openLgs(){const me=myName(),inW=ME?.status==='approved'||isOwner;
   <div class="acts" style="margin-top:14px"><button type="button" class="go" id="lg-new">Create a league</button><button type="button" data-jl="1">Join a league</button></div>`;
   if(!$('bdg').open)$('bdg').showModal()}
 function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(true);
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Create a league</h3><p class="mut" style="margin:0 0 14px">You'll be the commish. Share the league ID and password with your friends so they can join.</p>
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 style="font-size:28px;margin:0 40px 6px 0">Create a ${NLGAME==='p5'?'Pick 5':'Gauntlet'} league</h3><p class="mut" style="margin:0 0 14px">You'll be the commish. Share the league ID and password with your friends so they can join.</p>
   <label for="nl-name" style="display:block;margin:0 0 6px">League name</label><input id="nl-name" maxlength="40" autocomplete="off" style="width:100%" placeholder="e.g. Sunday Funday">
   <label for="nl-id" style="display:block;margin:12px 0 6px">League ID <span class="mut">(3 to 12 letters or numbers)</span></label><input id="nl-id" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%" placeholder="e.g. FUNDAY">
   <label for="nl-pw" style="display:block;margin:12px 0 6px">League password <span class="mut">(4+ characters, you share this)</span></label><input id="nl-pw" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
@@ -1941,14 +1976,14 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
 document.addEventListener('click',async e=>{
   const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();const t=o.dataset.lgt?'playoffs-setup-home':'playoffs';if(o.dataset.lgo!==LG)goLg(o.dataset.lgo,t);else location.hash=t;return}
-  if(e.target.id==='lg-new'){openNewLg();return}
+  if(e.target.id==='lg-new'){NLGAME=site==='leagues'?LGAME:'gauntlet';openNewLg();return}
   if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
   if(!nm)return m('Give your league a name.');if(!/^[A-Z0-9]{3,12}$/.test(code))return m('League ID: 3 to 12 letters or numbers, no spaces.');if(lid==='wgmr'||/^[0-9]+$/.test(lid))return m(lid==='wgmr'?'That ID is taken. Try another.':'Use at least one letter in the league ID.');if(pw.length<4)return m('Make the password at least 4 characters.');if(!un)return openUn(true);
   e.target.disabled=true;try{const ex=await FS.getDoc(doc(db,'leagues',lid));if(ex.exists()){e.target.disabled=false;return m('That league ID is taken. Try another.')}
-    const at=Date.now(),b=writeBatch(db);b.set(doc(db,'leagues',lid),{name:nm,code,owner:AU.uid,cc:[],mem:[AU.uid],at,season:SEASON});b.set(doc(db,'leagues',lid,'secret','join'),{code:pw,at});
-    b.set(doc(db,'leagues',lid,'members',AU.uid),{uid:AU.uid,name:un,tm,at});b.set(doc(db,'playoffs',lid),{name:nm,managers:[un],order:[un],teams:[],byes:[],out:{},season:SEASON,dn:0});await b.commit();
+    const at=Date.now(),b=writeBatch(db);b.set(doc(db,'leagues',lid),{name:nm,code,owner:AU.uid,cc:[],mem:[AU.uid],at,season:SEASON,game:NLGAME});b.set(doc(db,'leagues',lid,'secret','join'),{code:pw,at});
+    b.set(doc(db,'leagues',lid,'members',AU.uid),{uid:AU.uid,name:un,tm,at});if(NLGAME==='gauntlet')b.set(doc(db,'playoffs',lid),{name:nm,managers:[un],order:[un],teams:[],byes:[],out:{},season:SEASON,dn:0});await b.commit();
     try{await setDoc(doc(db,'leagues',lid,'log',`${at}_${AU.uid.slice(0,8)}_new`),{at,by:un,uid:AU.uid,kind:'setup',text:`${un} created ${nm}.`})}catch{}
-    $('bdg').close();toast(`${nm} is ready. You're the commish.`);setTimeout(()=>goLg(lid),700)}
+    $('bdg').close();toast(`${nm} is ready. You're the commish.`);if(NLGAME==='p5'){MYLG.push({id:lid,name:nm,code,owner:AU.uid,cc:[],mem:[AU.uid],game:'p5'});setTimeout(()=>p5Use(lid,true),500)}else setTimeout(()=>goLg(lid),700)}
   catch(err){e.target.disabled=false;m('Could not create it: '+(err.code==='permission-denied'?'confirm your email first, then try again.':(err.message||err)))}});
 /* ---------- phone draft: everyone picks on their own phone when they're on the clock ---------- */
 function kid(n){return'k'+(1000+n)}
@@ -2146,7 +2181,7 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#pick5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LEAGUE',n:'LAST MAN STANDING',st:'A new kind of league. Details soon.',soon:1}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:isLG()?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'THE GAUNTLET',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":gs},{k:'pick5',h:'#leagues-p5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LEAGUE',n:'LAST MAN STANDING',st:'A new kind of league. Details soon.',soon:1}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
@@ -2337,10 +2372,10 @@ document.addEventListener('click',async e=>{const id=e.target.id,m=t=>{const x=$
   if(id==='ob-join'){const lg=($('ob-lg').value||'').trim(),pw=($('ob-pw').value||'').trim();
     if(!lg)return m('Type the league ID.');if(!pw)return m('Type the league password.');const un=ME?.un;if(!un)return openUn(true);
     {const lid=lg.toLowerCase().replace(/[^a-z0-9]/g,'');let L=null;try{const d=await FS.getDoc(doc(db,'leagues',lid));if(d.exists())L=d.data()}catch{}
-      if(L){if((L.mem||[]).includes(AU.uid)){goLg(lid);return}e.target.disabled=true;const at=Date.now(),tm=($('ob-tm')?.value||'').trim().slice(0,30);
+      if(L){const g5=L.game==='p5';if((L.mem||[]).includes(AU.uid)){$('bdg').close();g5?p5Use(lid,true):goLg(lid);return}e.target.disabled=true;const at=Date.now(),tm=($('ob-tm')?.value||'').trim().slice(0,30);
         try{const b=writeBatch(db);b.set(doc(db,'leagues',lid,'joins',AU.uid),{code:pw,at});b.set(doc(db,'leagues',lid,'members',AU.uid),{uid:AU.uid,name:un,tm,at});b.update(doc(db,'leagues',lid),{mem:FS.arrayUnion(AU.uid)});await b.commit();
           try{await setDoc(doc(db,'leagues',lid,'log',`${at}_${AU.uid.slice(0,8)}_join`),{at,by:un,uid:AU.uid,kind:'members',text:`${un} joined the league.`})}catch{}
-          UNREQ=false;$('bdg').close();toast(`You're in ${L.name}!`);setTimeout(()=>goLg(lid),700)}
+          UNREQ=false;$('bdg').close();toast(`You're in ${L.name}!`);if(g5){MYLG.push({id:lid,...L,mem:[...(L.mem||[]),AU.uid]});setTimeout(()=>p5Use(lid,true),500)}else setTimeout(()=>goLg(lid),700)}
         catch(err){e.target.disabled=false;m(err.code==='permission-denied'?"That password doesn't match. Check it with your commish.":'Could not join: '+(err.message||err))}return}}
     e.target.disabled=true;const at=Date.now();
     try{const b=writeBatch(db);b.update(doc(db,'users',AU.uid),{status:'approved',name:un,lg:lg.toLowerCase(),code:pw,jat:at});const tm=($('ob-tm')?.value||'').trim().slice(0,30);b.set(doc(db,'claims',un.toLowerCase()),{uid:AU.uid,at,un,unAt:at,...(tm?{tm}:{})});await b.commit();
@@ -2819,7 +2854,7 @@ if(TEST){
     const own=!!u&&u.emailVerified!==false&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     isOwner=own;setAuthLabel(u?'Sign out':'Sign in');
     // Co-commissioners: the owner turns this on in Members (roles/<uid>); it takes effect right away
-    LGU=u;let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(isLG()?lgIsC():ok);meWatch(u,ok);lgMine()};
+    LGU=u;let cc=null;const apply=ok=>{if(ok===cc)return;cc=ok;realC(isLG()?lgIsC():ok);meWatch(u,ok);lgMine();if(P5LG!=='wgmr')p5Use(P5LG)};
     if(u&&!own)roleUnsub=onSnapshot(doc(db,'roles',u.uid),s=>apply(s.exists()&&s.data().c===true),()=>apply(false));else apply(own);
     if(JOIN&&!u&&!joinDone){joinDone=true;setTimeout(()=>{if(!auth.currentUser&&!sg.open){sgMode(true);sg.showModal();toast('Welcome to WGMR! Make your account to join the league.')}},700)}
   });
@@ -2836,7 +2871,7 @@ if(TEST){
   onSnapshot(collection(db,'history'),s=>{HIST={};s.docs.forEach(x=>HIST[x.id]=x.data());if(site==='bios')rBios()},fail);
   onSnapshot(collection(db,'members'),s=>{MB=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.name.localeCompare(b.name));setTimeout(syncMgrs,400);if(site==='home')rHome();if(site==='bios'&&!(document.activeElement?.closest?.('#bi')))rBios()},fail);
   lgWatch();
-  onSnapshot(collection(db,'claims'),s=>{if(isLG()){CLOK=true;return}CLAIMS={};CLUN={};CLTM={};s.docs.forEach(x=>{const d=x.data();CLAIMS[x.id]=d.uid;if(d.un)CLUN[x.id]=d.un;if(d.tm)CLTM[x.id]=d.tm});CLOK=true;unCheck();setTimeout(syncMgrs,400);if(!document.activeElement?.matches?.('input,textarea,select'))render()},()=>{});
+  onSnapshot(collection(db,'claims'),s=>{CLAIMS0={};s.docs.forEach(x=>{if(x.data().uid)CLAIMS0[x.id]=x.data().uid});if(isLG()){CLOK=true;return}CLAIMS={};CLUN={};CLTM={};s.docs.forEach(x=>{const d=x.data();CLAIMS[x.id]=d.uid;if(d.un)CLUN[x.id]=d.un;if(d.tm)CLTM[x.id]=d.tm});CLOK=true;unCheck();setTimeout(syncMgrs,400);if(!document.activeElement?.matches?.('input,textarea,select'))render()},()=>{});
   onSnapshot(collection(db,'p5lines'),s=>{P5L={};s.docs.forEach(x=>P5L[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'p5res'),s=>{P5RES={};s.docs.forEach(x=>P5RES[x.id]=x.data());if(site==='pick5'&&document.activeElement?.id!=='p5-tb')p5Draw()},()=>{});
   onSnapshot(collection(db,'posts'),s=>{POSTS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);rTicker();if(site==='newsletter')rNews();if(site==='home')rHome()},fail);
