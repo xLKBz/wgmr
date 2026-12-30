@@ -2099,23 +2099,27 @@ function obShow(step){const b=$('bdg-in');UNREQ=step!=='join';
     <label for="ob-p2" style="display:block;margin:12px 0 6px">Type it again</label><input id="ob-p2" type="password" autocomplete="new-password" minlength="8" style="width:100%">
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-pwgo" style="width:100%;min-height:46px">Save password</button>
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
-  :step==='verify'?`<h3 style="font-size:28px;margin:0 0 6px">Confirm your email</h3><p class="mut" style="margin:0 0 16px">We sent a link to <b>${esc(AU.email||'your email')}</b>. Tap it, then come back here. Check spam if you don't see it.</p>
+  :step==='verify'?`<h3 style="font-size:28px;margin:0 0 6px">Confirm your email</h3><p class="mut" style="margin:0 0 16px">We sent a link to <b>${esc(AU.email||'your email')}</b>. Open it on any phone or computer. This screen moves on by itself once it's confirmed. Check spam if you don't see it.</p>
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-ver" style="width:100%;min-height:46px">I've confirmed it</button>
-    <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Sign out</button></div>`
+    <div class="ob-l"><button type="button" class="linkbtn" id="ob-re">Send the link again</button><button type="button" class="linkbtn" id="ob-out">Use a different email</button></div>`
   :`<h3 style="font-size:28px;margin:0 0 6px">Join your league</h3><p class="mut" style="margin:0 0 16px">Type the league ID and password your commish gave you. You're in right away.</p>
     <label for="ob-lg" style="display:block;margin:0 0 6px">League ID</label><input id="ob-lg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. WGMR" style="width:100%">
     <label for="ob-pw" style="display:block;margin:12px 0 6px">League password</label><input id="ob-pw" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%">
     <label for="ob-tm" style="display:block;margin:12px 0 6px">Team name <span class="mut">(optional, change it anytime)</span></label><input id="ob-tm" maxlength="30" autocomplete="off" placeholder="e.g. South End Swagger" style="width:100%">
     <p class="sgn-msg" id="ob-m" role="status" aria-live="polite"></p><button type="button" class="go" id="ob-join" style="width:100%;min-height:46px">Join the league</button>
     <div class="ob-l"><button type="button" class="linkbtn" id="ob-skip">Not now</button></div>`;
-  if(!$('bdg').open)$('bdg').showModal()}
+  if(!$('bdg').open)$('bdg').showModal();if(step==='verify')verPoll()}
+async function sendVer(u,loud){try{await sendEmailVerification(u,{url:location.origin+'/'})}catch(e){if(e.code==='auth/too-many-requests'){if(loud)throw e;return}try{await sendEmailVerification(u)}catch(e2){if(loud)throw e2}}}
+let verT=null;function verPoll(){clearInterval(verT);verT=setInterval(async()=>{if(!$('ob-ver')||!$('bdg').open||TEST){clearInterval(verT);return}
+  try{const u=getAuth(FBAPP).currentUser;if(!u){clearInterval(verT);return}await u.reload();if(u.emailVerified){clearInterval(verT);await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();toast('Email confirmed.');if((CFG.commishEmails||[CFG.commishEmail]).some(x=>x&&x.toLowerCase()===(u.email||'').toLowerCase()))return setTimeout(()=>location.reload(),800);onboard()}}catch{}},4000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('ob-ver'))verPoll()});
 document.addEventListener('click',async e=>{const id=e.target.id,m=t=>{const x=$('ob-m');if(x)x.textContent=t};
   if(id==='ob-out'){UNREQ=false;$('bdg').close();try{if(!TEST)await signOut(getAuth(FBAPP))}catch{}return}
-  if(id==='ob-re'){try{await sendEmailVerification(getAuth(FBAPP).currentUser);m('Sent. Check your inbox (and spam).')}catch(err){m(err.code==='auth/too-many-requests'?'Sent a moment ago. Give it a minute.':'Could not send: '+(err.message||err))}return}
+  if(id==='ob-re'){try{await sendVer(getAuth(FBAPP).currentUser,true);m('Sent. Check your inbox (and spam).')}catch(err){m(err.code==='auth/too-many-requests'?'Sent a moment ago. Give it a minute.':'Could not send: '+(err.message||err))}return}
   if(id==='ob-pwgo'){const p1=$('ob-p1').value,p2=$('ob-p2').value;if(p1.length<8)return m('Use at least 8 characters.');if(p1!==p2)return m("Those don't match. Type it again.");
     e.target.disabled=true;try{await updatePassword(getAuth(FBAPP).currentUser,p1);try{localStorage.removeItem('wgmr-needpw')}catch{}AU.pw=true;AU.ver=true;UNREQ=false;$('bdg').close();toast('Password saved.');onboard()}
     catch(err){e.target.disabled=false;m(err.code==='auth/requires-recent-login'?'For safety, sign out and use a new link to set your password.':'Could not save: '+(err.code||err.message))}return}
-  if(id==='ob-ver'){try{const u=getAuth(FBAPP).currentUser;await u.reload();if(!u.emailVerified)return m("Not confirmed yet. Tap the link in the email first.");await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();onboard()}catch(err){m('Could not check: '+(err.message||err))}return}
+  if(id==='ob-ver'){try{const u=getAuth(FBAPP).currentUser;await u.reload();if(!u.emailVerified)return m("Not confirmed yet. Tap the link in the email first.");await u.getIdToken(true);AU.ver=true;UNREQ=false;$('bdg').close();if((CFG.commishEmails||[CFG.commishEmail]).some(x=>x&&x.toLowerCase()===(u.email||'').toLowerCase()))return location.reload();onboard()}catch(err){m('Could not check: '+(err.message||err))}return}
   if(id==='ob-join'){const lg=($('ob-lg').value||'').trim(),pw=($('ob-pw').value||'').trim();
     if(!lg)return m('Type the league ID.');if(!pw)return m('Type the league password.');const un=ME?.un;if(!un)return openUn(true);
     e.target.disabled=true;const at=Date.now();
@@ -2544,23 +2548,19 @@ if(TEST){
   // Sign-in box: Google, or email + password (Firebase stores and checks passwords; the site never sees them)
   openSign=n=>{sgMode(!!n);sg.showModal()};
   let sgNew=false;const sg=$('sgn'),sgM=(t,ok)=>{$('sgn-m').textContent=t;$('sgn-m').classList.toggle('ok',!!ok)};
-  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Email me a link':'Sign in';$('sgn-p').hidden=n;document.querySelector('label[for="sgn-p"]').hidden=n;$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
-  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Sign in instead, or tap Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
+  const sgMode=n=>{sgNew=n;$('sgn-h').textContent=n?'CREATE ACCOUNT':'SIGN IN';$('sgn-s').textContent=n?'Create account':'Sign in';$('sgn-p').hidden=false;const pl=document.querySelector('label[for="sgn-p"]');pl.hidden=false;pl.textContent=n?'Password (8 or more characters)':'Password';$('sgn-t').textContent=n?'Have an account? Sign in':'New here? Create an account';$('sgn-p').autocomplete=n?'new-password':'current-password';$('sgn-r').hidden=n;sgM('')};
+  const sgErr=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'That email doesn’t look right.','auth/email-already-in-use':'That email already has an account. Tap Sign in below (use Continue with Google if you made it with Google), or Forgot password.','auth/weak-password':'Use at least 8 characters.','auth/password-does-not-meet-requirements':'Use at least 8 characters.','auth/too-many-requests':'Too many tries. Wait a few minutes, or reset your password.','auth/network-request-failed':'No connection. Try again.','auth/operation-not-allowed':'Email sign-in isn’t switched on yet. Tell the commish.'}[e.code]||'Something went wrong: '+(e.code||e.message));
   $('sgn-x').addEventListener('click',()=>sg.close());sg.addEventListener('click',e=>{if(e.target===sg)sg.close()});
   $('sgn-t').addEventListener('click',()=>sgMode(!sgNew));
   $('sgn-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('sgn-e').value.trim(),pw=$('sgn-p').value;
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return sgM('Enter your email.');
-    if(sgNew){$('sgn-s').disabled=true;sgM('Sending your link…',1);
-      try{await sendSignInLinkToEmail(auth,em,{url:location.origin+'/?finish=1',handleCodeInApp:true});try{localStorage.setItem('wgmr-em',em)}catch{}
-        sgM(`Check your email. We sent a link to ${em}. Tap it on this phone to finish making your account. Check spam if you don't see it.`,1)}
-      catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}return}
     if(pw.length<8)return sgM('Password needs at least 8 characters.');
     $('sgn-s').disabled=true;sgM(sgNew?'Creating your account…':'Signing in…',1);
-    try{const cr=await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);if(sgNew)try{await sendEmailVerification(cr.user)}catch{}$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Check your email for the confirmation link.':'Signed in.');if(sgNew&&AU){AU.pw=true;AU.ver=false;onboard()}}
+    try{const cr=await(sgNew?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw);if(sgNew)await sendVer(cr.user);$('sgn-p').value='';sg.close();toast(sgNew?'Account created. Confirm your email to finish.':'Signed in.');if(sgNew&&AU){AU.pw=true;AU.ver=false;onboard()}}
     catch(err){sgM(sgErr(err))}finally{$('sgn-s').disabled=false}});
   async function finishLink(em){try{const cr=await signInWithEmailLink(auth,em,location.href);history.replaceState(null,'',location.pathname+location.hash);
-      try{localStorage.removeItem('wgmr-em');if(getAdditionalUserInfo(cr)?.isNewUser||!cr.user.providerData.some(x=>x.providerId==='google.com'))localStorage.setItem('wgmr-needpw',cr.user.uid)}catch{}
-      toast('Email confirmed. Now choose your password.');setTimeout(onboard,600)}
+      try{localStorage.removeItem('wgmr-em');if(getAdditionalUserInfo(cr)?.isNewUser)localStorage.setItem('wgmr-needpw',cr.user.uid)}catch{}
+      toast('Signed in.');setTimeout(onboard,600)}
     catch(err){history.replaceState(null,'',location.pathname+location.hash);toast(err.code==='auth/invalid-action-code'||err.code==='auth/expired-action-code'?'That link expired or was already used. Tap Sign in, then Create an account to get a new one.':err.code==='auth/invalid-email'?"That email doesn't match the link. Try again.":'Could not finish: '+(err.code||err.message))}}
   if(!TEST&&isSignInWithEmailLink(auth,location.href)){let em='';try{em=localStorage.getItem('wgmr-em')||''}catch{}
     if(em)finishLink(em);else{const b=$('bdg-in');b.innerHTML=`<h3 style="font-size:28px;margin:0 0 6px">Finish making your account</h3><p class="mut" style="margin:0 0 14px">You opened the link on a different phone or browser. Type the email you used.</p><label for="fl-e" style="display:block;margin:0 0 6px">Email</label><input id="fl-e" type="email" autocomplete="email" autocapitalize="off" style="width:100%"><button type="button" class="go" id="fl-go" style="width:100%;min-height:46px;margin-top:12px">Continue</button>`;
