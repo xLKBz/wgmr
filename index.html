@@ -814,7 +814,7 @@ body.cmhq section[data-v=setup] .chip.on{background:linear-gradient(90deg,#f5c45
 .gt{flex:0 0 calc(42% - 6px);min-width:150px;max-width:260px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;padding:14px 14px 12px;border:1px solid #2a2d36;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(52,224,161,.16),rgba(10,11,14,.2) 65%);transition:border-color .15s}
 .gt-pick5{background:linear-gradient(160deg,rgba(167,139,250,.2),rgba(10,11,14,.2) 65%)}.gt:hover{border-color:#34e0a1}.gt-pick5:hover{border-color:#a78bfa}
 .gt small{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}.gt-pick5 small{color:#a78bfa}
-.gt b{font:800 23px/1 'Saira Condensed',sans-serif;letter-spacing:.02em;white-space:nowrap}.gt>span{font-size:13px;color:#c4c9d4;line-height:1.35;min-height:2.7em}
+.gt b{font:800 23px/1.05 'Saira Condensed',sans-serif;letter-spacing:.02em;white-space:normal;overflow-wrap:anywhere}.gt>span{font-size:13px;color:#c4c9d4;line-height:1.35;min-height:2.7em}
 .gt em{margin-top:auto;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal}#gt-p5.due{color:#fbbf24}#gt-p5.ok{color:#34e0a1}
 .hn{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;text-decoration:none;color:#fff}.hn b{font:800 20px/1.1 'Saira Condensed',sans-serif}.hn span{font-size:14px;color:#c4c9d4;line-height:1.45}.hn em{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal;color:#a78bfa}
 body.home .smack{margin-bottom:14px}.smack.short .cmt-list>.cmt:nth-child(n+4){display:none}.smack .bmore{width:calc(100% - 24px);background:none;cursor:pointer}
@@ -894,7 +894,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#owner" data-s="owner" class="own">Owner</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a><a href="#owner" data-s="owner" class="own">Owner</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -920,7 +920,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
   <section class="wrap smack" id="smack"></section>
-  <nav class="hql" aria-label="More"><a href="#bios">PROFILES ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log">LEAGUE LOG ›</a></nav>
+  <nav class="hql" aria-label="More"><a href="#bios">MY PROFILE ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
 </div>
 
 <div class="page" id="pg-badges">
@@ -1692,6 +1692,7 @@ function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(tn(x.m))} <em>${fmt(x.tot)}</em></span>`));
   else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(tn(slot(ps.length).mgr))}</em> is on the clock</span>`:'<span>Playoff Challenge · draft day is coming</span>');
+  else if(!LG)it.push('<span>Playoff Challenge · draft one player from every playoff team</span>','<span>Pick 5 · five picks against the spread every week</span>','<span>Create a league or join one with its League ID</span>');
   else it.push('<span>Playoff Challenge · league setup in progress</span>');
   const lp=ps[ps.length-1];if(lp)it.push(`<span>Latest pick: <b>${esc(lp.player)}</b> ${tch(lp.team)} → ${esc(tn(lp.m))}</span>`);
   const nd=nextDate();if(nd)it.push(`<span>Next up: <b>${esc(nd.label)}</b> · ${new Date(nd.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>`);
@@ -2212,7 +2213,7 @@ function rCd(){
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 let SIGNED=null,openSign=null;
-function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;{const he=$('hm-edit');if(he)he.closest('.acts').hidden=!LG}$('jlbox').hidden=true;
+function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;{const he=$('hm-edit');if(he)he.closest('.acts').hidden=!LG;const hl=$('hql-log');if(hl)hl.hidden=!LG}$('jlbox').hidden=true;
   rCd();
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
@@ -2473,12 +2474,16 @@ async function saveUn(){const me=myName(),m=t=>{const x=$('un-m');if(x)x.textCon
   if(un===old){UNREQ=false;$('bdg').close();return}
   if(people().some(x=>ckey(x.name)===h&&ckey(x.name)!==ckey(me||'')))return m("That's another member's name. Pick something else.");
   const b=$('un-go');b.disabled=true;const at=Date.now();
+  // The database checks that your email is confirmed using your sign-in pass, which can be out of date right after you confirm.
+  // Get a fresh one first; if the email still isn't confirmed, show that step instead of failing.
+  if(!TEST)try{const cu=getAuth(FBAPP).currentUser;if(cu){await cu.reload();if(!cu.emailVerified){b.disabled=false;UNREQ=false;AU.ver=false;return obShow('verify')}await cu.getIdToken(true);AU.ver=true}}catch{}
+  try{const hd=await FS.getDoc(doc(db,'handles',h));if(hd.exists()&&hd.data().uid!==AU.uid){b.disabled=false;return m('Someone already has that username. Try another.')}}catch{}
   try{const bt=writeBatch(db);if(old&&old.toLowerCase()!==h)bt.delete(doc(db,'handles',old.toLowerCase()));
     bt.set(doc(db,'handles',h),{uid:AU.uid,name:'',at});
     if(ME)bt.update(doc(db,'users',AU.uid),{un,unAt:at});else bt.set(doc(db,'users',AU.uid),{un,unAt:at,email:AU.email||'',status:'new',at});
     bt.set(doc(db,'profiles',AU.uid),{un,at},{merge:true});
     await bt.commit();UNREQ=false;$('bdg').close();toast(`You're ${un} now.`);if(TEST&&!ME)ME={un,status:'new',uid:AU.uid};setTimeout(onboard,300)}
-  catch(e){b.disabled=false;m(e.code==='permission-denied'?'Someone already has that username. Try another.':'Could not save: '+(e.message||e))}}
+  catch(e){b.disabled=false;errPush('saveUn '+(e.code||e.message),'un');m(e.code==='permission-denied'?"Couldn't save that username. Refresh the page and try again. If it keeps happening, tap Report a bug.":'Could not save: '+(e.message||e))}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-un]'))openUn(false);else if(e.target.id==='un-go')saveUn();else if(e.target.id==='un-later')$('bdg').close()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in'){e.preventDefault();saveUn()}});const ckey=n=>String(n||'').trim().toLowerCase();
 function meWatch(u){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;pfUnsub?.();pfUnsub=null;
@@ -2891,6 +2896,8 @@ if(TEST){
   onAuthStateChanged(auth,u=>{SIGNED=!!u;roleUnsub?.();roleUnsub=null;
     const own=!!u&&u.emailVerified!==false&&(CFG.commishEmails||[CFG.commishEmail]).some(e=>e&&e.toLowerCase()===u.email?.toLowerCase());
     isOwner=own;setAuthLabel(u?'Sign out':'Sign in');
+    // A sign-in pass saved before the email was confirmed still says "not confirmed"; swap it for a fresh one
+    if(u&&u.emailVerified)u.getIdTokenResult().then(t=>{if(t.claims.email_verified!==true)return u.getIdToken(true)}).catch(()=>{});
     // Co-commissioners: the owner turns this on in Members (roles/<uid>); it takes effect right away
     // Commish powers come only from the league you have open; the site owner just gets the site tools (bug reports, backups)
     LGU=u;meWatch(u);realC(lgIsC());lgMine();if(P5LG)p5Use(P5LG);
