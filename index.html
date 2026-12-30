@@ -1191,10 +1191,10 @@ const FAKE=(()=>{
     doc:(db,...p)=>({path:p.join('/'),id:p[p.length-1]}),
     collection:(db,...p)=>({path:p.join('/'),coll:true}),
     onSnapshot:(r,cb)=>{subs.push([r,cb]);setTimeout(fire,0);return()=>{}},
-    setDoc:async(r,d)=>{st[r.path]=clone(d);save();fire()},
+    setDoc:async(r,d,o)=>{st[r.path]=o?.merge?{...(st[r.path]||{}),...clone(d)}:clone(d);save();fire()},
     updateDoc:async(r,d)=>{st[r.path]={...(st[r.path]||{}),...clone(d)};save();fire()},
     deleteDoc:async r=>{delete st[r.path];save();fire()},
-    writeBatch:()=>{const ops=[];return{set:(r,d)=>ops.push([r,d]),update:(r,d)=>ops.push([r,{...(st[r.path]||{}),...clone(d)}]),delete:r=>ops.push([r,null]),commit:async()=>{ops.forEach(([r,d])=>{if(d===null)delete st[r.path];else st[r.path]=clone(d)});save();fire()}}},
+    writeBatch:()=>{const ops=[];return{set:(r,d,o)=>ops.push([r,o?.merge?{...(st[r.path]||{}),...clone(d)}:d]),update:(r,d)=>ops.push([r,{...(st[r.path]||{}),...clone(d)}]),delete:r=>ops.push([r,null]),commit:async()=>{ops.forEach(([r,d])=>{if(d===null)delete st[r.path];else st[r.path]=clone(d)});save();fire()}}},
     reset:()=>{st={};save();fire()}
   };
 })();
@@ -1850,7 +1850,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-myt]
 $('clk-set').addEventListener('change',async e=>{const v=+e.target.value;if(await w(()=>setDoc(doc(db,'playoffs',SEASON),{clk:v,dat:Date.now()},{merge:true})))toast(v?`Pick timer: ${v} min. When time runs out, the best player left is picked for them.`:'Pick timer off.')});
 function fmtT(ms){const s=Math.ceil(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
 function drTick(){const n=picks().length,live=!!(M()&&T()&&n<total()),oc=live&&onClock();
-  if(oc&&!ocPrev){toast("You're on the clock in The Gauntlet draft!");try{navigator.vibrate?.([200,100,200])}catch{}if(site==='home')rHome()}
+  if(oc&&!ocPrev){toast("You're on the clock in The Gauntlet draft!");try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.([200,100,200])}catch{}if(site==='home')rHome()}
   if(!oc&&ocPrev&&site==='home')rHome();ocPrev=oc;
   if(oc)document.title="🟢 Your pick · WGMR";else if(document.title.startsWith('🟢'))document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
   const cs=$('clk-set');if(cs&&document.activeElement!==cs)cs.value=String(S.clk||0);
