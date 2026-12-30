@@ -1906,7 +1906,7 @@ function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
   document.querySelector('.lgs-act').hidden=false;const L=myLeagues();if(!fromInfo)lgInfo(L);
   el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid),I=TINFO[x.id]||{};
-    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||'Loading…')}</b><small>${esc(x.name)} · ${own?'Commish':co?'Co-commish':'Member'}${I.test?' · test round':''}</small><span class="lgs-st">${esc(I.st||'')}</span><em>OPEN ›</em></button>${own||co?`<button type="button" class="lgs-t" data-lgo="${esc(x.id)}" data-lgt="1">★ Commish tools</button>`:''}</div>`}).join('')
+    return`<div class="lgs-w"><button type="button" class="lgs-c${x.id===LG?' on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||'Loading…')}</b><small>${esc(x.name)} · ${own?'Commish':co?'Co-commish':'Member'}${I.test?' · test round':''}</small><span class="lgs-st">${esc(I.st||'')}</span><em>OPEN ›</em></button></div>`}).join('')
     :'<div class="card"><p style="margin:0">You don\'t have a team yet. Join a league with the ID and password from its commish, or start your own.</p></div>'}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
