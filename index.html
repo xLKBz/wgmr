@@ -883,7 +883,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">Profiles</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a></div></nav>
 </header>
 <div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
@@ -979,7 +979,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <div class="page" id="pg-bios">
   <section class="wrap" style="padding-top:24px;padding-bottom:60px">
-    <div class="news-h" id="bios-h"><h2>Profiles</h2>
+    <div class="news-h" id="bios-h"><h2>My profile</h2>
       <div class="acts cm own" style="margin:0"><button class="go" id="bi-new">Add a member</button><button id="bi-seed">Add everyone from the league</button></div></div>
     <form id="bi" class="card cm own" hidden>
       <div class="bi-form">
@@ -1211,7 +1211,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
 <button type="button" class="linkbtn sgn-bug" data-bug>Having trouble signing in? Report a bug</button></form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">Profiles</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">My profile</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -1887,7 +1887,7 @@ function route(){
   const h=location.hash.slice(1);prof=null;
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
-  else if(h.startsWith('bios-')&&CFG.showBios){site='bios';prof=decodeURIComponent(h.slice(5))}
+  else if(h.startsWith('bios')&&CFG.showBios){site='bios';prof='me'}
   else if(h.startsWith('leagues')){site='leagues';LGAME=GAMES[h.split('-')[1]]?h.split('-')[1]:'gauntlet'}
   else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
   else site='home';
@@ -2068,13 +2068,14 @@ function rBios(){
 function rProfile(){
   const name=prof==='me'?myName():prof;
   const m=name&&people().find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(!m){$('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a><div class="empty">${prof==='me'?(AU?'Join a league to get your profile.<button type="button" class="go" data-jl="1" style="margin-top:10px">Join a league</button>':'Sign in to see your profile.'):'No profile found.'}</div></div>`;return}
+  if(!m&&AU&&prof==='me'){const un=ME?.un||CLUN[ckey(ME?.name||'')]||'';$('bios').innerHTML=`<div class="pf"><div class="pf-top">${avatar({name:un||'?'},'xl')}<h2>${esc(un||'Your profile')}</h2>${un?`<div class="pf-un">@${esc(un)}</div>`:''}<button type="button" class="linkbtn pf-unb" data-un="1">${un?'Change username':'Pick a username'}</button></div><div class="pf-box"><h3>Bio</h3><p class="mut">Your photo, bio and badges show up here once you're in a league.</p><button type="button" class="go" data-jl="1" style="margin-top:6px">Join a league</button></div></div>`;return}
+  if(!m){$('bios').innerHTML=`<div class="pf"><div class="empty">${prof==='me'?(AU?'Join a league to get your profile.<button type="button" class="go" data-jl="1" style="margin-top:10px">Join a league</button>':'Sign in to see your profile.'):'No profile found.'}</div></div>`;return}
   const br=beefRec(m.name);
   const f=[br.w+br.l+br.t?`Showdown record ${br.w}-${br.l}${br.t?'-'+br.t:''}`:'',m.team&&TEAMS[m.team]?`${TEAMS[m.team]} fan`:'',m.since?`In the league since ${esc(m.since)}`:'',m.titles?esc(m.titles):''].filter(Boolean);
   const B=badgesOf(m.name),cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...BK,...WK].filter(k=>cnt(k)),miss=[...SK,...(BK.slice(0,5).some(k=>cnt(k))?[]:['beef1']),...WK].filter(k=>!cnt(k));
   const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(m.name)}" aria-label="${BM[k].n}${off?' (not won yet)':`, won ${cnt(k)} time${cnt(k)>1?'s':''}`}">${hexB(k,{size:72,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
   const ed=isMe(m.name)?`<button class="edit" data-mine="1">Edit profile</button>`:isOwner&&m.id?`<button class="edit" data-bi="${esc(m.id)}">Edit profile</button>`:'';
-  $('bios').innerHTML=`<div class="pf"><a class="pf-back" href="#bios">← All profiles</a>
+  $('bios').innerHTML=`<div class="pf">
   <div class="pf-top"${m.team&&TC[m.team]?` style="--t1:${TC[m.team][0]};--t2:${TC[m.team][1]}"`:''}>${ed}${avatar(m,'xl')}<h2>${esc(m.name)}</h2>${CLUN[ckey(m.name)]?`<div class="pf-un">@${esc(CLUN[ckey(m.name)])}</div>`:''}${CLTM[ckey(m.name)]?`<div class="pf-tm">${esc(CLTM[ckey(m.name)])}</div>`:''}${isMe(m.name)?`<button type="button" class="linkbtn pf-unb" data-un="1">${CLUN[ckey(m.name)]?'Change username':'Pick a username'}</button> <button type="button" class="linkbtn pf-unb" data-tmb="1">${CLTM[ckey(m.name)]?'Change team name':'Add a team name'}</button>`:''}${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}${isMe(m.name)?' · <span class="you-tag">You</span>':''}</div>${(()=>{const st=stand(),i=st.findIndex(x=>x.m.toLowerCase()===m.name.toLowerCase());if(i<0||!picks().length)return'';const x=st[i];return`<div class="pf-stats"><div><b>#${i+1}</b><small>of ${st.length}</small></div><div><b>${fmt(x.tot)}</b><small>points</small></div><div><b>${B.length}</b><small>badges</small></div><div><b>${br.w}-${br.l}${br.t?'-'+br.t:''}</b><small>showdowns</small></div></div>`})()}</div>
   <div class="pf-box"><h3>Bio</h3>${f.length?`<div class="facts">${f.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${m.bio?`<p>${esc(m.bio)}</p>`:`<p class="mut">${isMe(m.name)?'No bio yet. Tap Edit profile to add one.':'No bio yet.'}</p>`}</div>
   <div class="pf-box pf-bd"><h3>Badges · ${won.length} of ${SK.length+WK.length} collected</h3><div class="tc-g">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div></div></div>`;
@@ -2181,7 +2182,7 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;$('jlbox').hidden=
   const badges=m=>{const B=badgesOf(m),ks=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));if(!ks.length)return'';
     return ks.slice(0,6).map(k=>{const c=B.filter(b=>b.k===k).length;return`<button type="button" class="bbd" data-bk="${k}" data-who="${esc(m)}" aria-label="${BM[k].n}${c>1?', won '+c+' times':''}. Show details">${hexB(k,{size:22})}${c>1?`<i>${c}</i>`:''}</button>`}).join('')+(ks.length>6?`<span class="bnone">+${ks.length-6}</span>`:'')};
   const mv=x=>{if(!(x.m in prevRank))return'';const d=prevRank[x.m]-rows.indexOf(x);return d>0?`<span class="up">▲${d}</span>`:d<0?`<span class="dn">▼${-d}</span>`:'<span class="eq">–</span>'};
-  const go=m=>CFG.showBios?`#bios-${encodeURIComponent(m)}`:'#playoffs-rosters';
+  const go=m=>'#playoffs-rosters';
   const TR=rows.map((x,i)=>`<tr class="${i===0&&drafted?'lead':''}${i===rows.length-1&&drafted&&lastR>=0&&rows.length>1?' last':''}${x.m.toLowerCase()===me?' me':''}"><td class="brk">${drafted?i+1:'–'}</td><td class="bnm"><a href="${go(x.m)}"><b>${esc(tn(x.m)).toUpperCase()}</b>${x.m.toLowerCase()===me?'<em>YOU</em>':''}</a>${drafted?`<div class="brd">${x.per.map((v,j)=>`<span${lvMgr(x.m,j+1)?' class="lvs"':''}>${RS[j]} <b>${fmt(v)}</b></span>`).join('')}</div>`:''}${x.tb?`<div class="btb">${x.tb}</div>`:''}<div class="bbds">${badges(x.m)}</div></td><td class="bpt">${drafted?fmt(x.tot):'—'}</td><td class="bmv">${mv(x)}</td></tr>`).join('');
   // Live game-day box: shows while any drafted player's game is in progress
   let live='';{const R=LV.r,on=R?picks().filter(p=>lvOn(R,p.team)&&plays(p.team,R)):[];
@@ -2782,7 +2783,7 @@ async function simRound(r){const b=writeBatch(db);
   await updateDoc(doc(db,'playoffs',GK),{out})}
 $('sim-pts').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');await simRound(1);toast('Wild Card points and stats added. 6 random teams lost.');location.hash='playoffs-awards'});
 $('sim-rest').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');
-  if(!Object.keys(PT).length)await simRound(1);for(const r of [2,3,4])await simRound(r);toast('Playoffs played out. Check the Season awards and Profiles.');location.hash='playoffs-awards'});
+  if(!Object.keys(PT).length)await simRound(1);for(const r of [2,3,4])await simRound(r);toast('Playoffs played out. Check the Season awards and your profile.');location.hash='playoffs-awards'});
 $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Practice league cleared.')});
 
 /* ---------- start ---------- */
