@@ -1264,14 +1264,14 @@ const CFG=window.LEAGUE_CONFIG,SEASON=String(CFG.sleeperSeason);
 let LG='wgmr';try{const q=new URLSearchParams(location.search).get('lg');if(q)localStorage.setItem('wgmr-lg',q.toLowerCase());LG=(q||localStorage.getItem('wgmr-lg')||'wgmr').toLowerCase().replace(/[^a-z0-9]/g,'')||'wgmr'}catch{}
 if(/[?&]practice|[?&]test/.test(location.search))LG='wgmr';
 const GK=LG==='wgmr'?SEASON:LG,isLG=()=>LG!=='wgmr';let LGD=null,LMB=[],LGU=null,MYLG=[];
+if(!CFG.showBios)document.getElementById('ft-bios').hidden=true;
+if(!CFG.showMemoriam)document.getElementById('ft-rip').hidden=true;
+const $=i=>document.getElementById(i);
 // Loading screen: covers the page until the league's data arrives, so nobody sees placeholder text
 const BOOT={p:0,l:!isLG(),m:!isLG()};
 function bootDone(k){if(k)BOOT[k]=1;if(!(BOOT.p&&BOOT.l&&BOOT.m))return;const b=$('boot');if(b&&!b.classList.contains('off')){b.classList.add('off');setTimeout(()=>b.remove(),300)}}
 {const t=$('boot-t');let n='';try{n=isLG()?localStorage.getItem('wgmr-lgn-'+LG)||'':''}catch{}if(t)t.textContent=isLG()?(n?`Loading ${n}…`:'Loading your league…'):'Loading…'}
 if(TEST)BOOT.p=BOOT.l=BOOT.m=1;setTimeout(()=>{BOOT.p=BOOT.l=BOOT.m=1;bootDone()},TEST?0:7000);
-if(!CFG.showBios)document.getElementById('ft-bios').hidden=true;
-if(!CFG.showMemoriam)document.getElementById('ft-rip').hidden=true;
-const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RN=['Wild Card','Divisional','Conference','Super Bowl'],RS=['WC','DIV','CONF','SB'];
 // Team colors for the little team chips (colors and letters only, no logos)
