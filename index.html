@@ -1897,11 +1897,12 @@ async function syncMgrs(){if(TEST||!isC||mgSyncing||!CLOK||!db||picks().length||
 var TINFO={};
 async function lgInfo(L){if(!AU||TEST)return;await Promise.all(L.map(async x=>{try{const gk=x.w?SEASON:x.id,[g,m]=await Promise.all([FS.getDoc(doc(db,'playoffs',gk)),x.w?Promise.resolve(null):FS.getDoc(doc(db,'leagues',x.id,'members',AU.uid))]);
   const d=g.exists()?g.data():{},nm=x.w?(ME?.name||ME?.un||''):(m?.exists()?m.data().name:''),tm=x.w?(CLTM[ckey(nm)]||''):(m?.exists()?m.data().tm||'':''),ord=d.order||[],tot=(ord.length||0)*((d.teams||[]).length||0),dn=d.dn||0;
-  let st,hot=false;if(!tot)st=`Setting up · ${ord.length} manager${ord.length===1?'':'s'}`;else if(dn>=tot)st='Draft done';else if(!dn)st=`Draft not started · ${ord.length} managers`;
-  else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?"You're on the clock!":`Drafting · pick ${dn+1} of ${tot} · ${up} is up`}
+  const mg=`${ord.length} manager${ord.length===1?'':'s'}`;let st,hot=false;if(!tot)st=`Setting up · ${mg}`;else if(dn>=tot)st='Draft done';
+  else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?`You're on the clock! (pick ${dn+1} of ${tot})`:dn?`Drafting · pick ${dn+1} of ${tot} · ${up} is up`:`Ready to draft · ${mg} · ${up} picks first`}
   TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
 function myLeagues(){const inW=ME?.status==='approved'||isOwner;return[...(inW?[{id:'wgmr',name:'WGMR',code:'WGMR',w:1}]:[]),...MYLG.filter(x=>x.id!=='wgmr')]}
 function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;
+  if(!AU&&SIGNED==null&&!TEST){el.innerHTML='<p class="mut">Loading your teams…</p>';document.querySelector('.lgs-act').hidden=true;return}
   if(!AU){el.innerHTML='<div class="card"><p style="margin:0 0 12px">Sign in to see your teams.</p><button type="button" class="go" data-join="0">Sign in</button> <button type="button" data-join="1">Create account</button></div>';document.querySelector('.lgs-act').hidden=true;return}
   document.querySelector('.lgs-act').hidden=false;const L=myLeagues();if(!fromInfo)lgInfo(L);
   el.innerHTML=L.length?L.map(x=>{const own=x.w?isOwner:x.owner===AU.uid,co=!x.w&&(x.cc||[]).includes(AU.uid),I=TINFO[x.id]||{};
