@@ -9,7 +9,7 @@ const SEASON = process.env.SEASON || '2026';
 const LOCK_MINUTES = 15;
 const ESPN_WEEK = { 1: 1, 2: 2, 3: 3, 4: 5 }; // ESPN postseason weeks: 4 is the Pro Bowl, 5 the Super Bowl
 const ESPN_FIX = { WSH: 'WAS' };
-let TW = 0; // test round: the commish can score a regular-season week as round 1 (playoffs doc: test.wk)
+let TW = 0, TWS = []; // test rounds: the commish can score regular-season weeks as round 1 and round 2 (playoffs doc: test.wk, test.wks)
 
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
 const db = admin.firestore();
@@ -78,8 +78,9 @@ async function runLeague(GK) {
   const lgRef = db.doc(`playoffs/${GK}`);
   lg = (await lgRef.get()).data();
   if (!lg) { console.log(`${GK}: no league set up yet.`); return; }
-  TW = +(lg.test?.wk) || 0;
-  if (TW) console.log(`Test round: scoring regular-season week ${TW} as round 1`);
+  TWS = (Array.isArray(lg.test?.wks) && lg.test.wks.length ? lg.test.wks : (lg.test?.wk ? [lg.test.wk] : [])).map(Number).filter(Boolean);
+  TW = TWS[0] || 0;
+  if (TWS.length) console.log(`Test round: scoring regular-season week(s) ${TWS.join(', ')} as round(s) ${TWS.map((_, i) => i + 1).join(', ')}`);
   // League scoring: points are worked out from Sleeper's raw stats. With no custom scoring saved, Sleeper's PPR total is used.
   SCV = lg.scoring?.v || null;
   score = st => { if (!st) return null; if (!SCV) return st.pts_ppr != null ? round2(st.pts_ppr) : null; let a = 0; for (const k in SCV) if (st[k]) a += st[k] * SCV[k]; return round2(a); };
@@ -88,7 +89,8 @@ async function runLeague(GK) {
   out = { ...(lg.out || {}) };
   outChanged = false;
 
-  for (const r of TW ? [1] : [1, 2, 3, 4]) {
+  for (const r of TWS.length ? TWS.map((_, i) => i + 1) : [1, 2, 3, 4]) {
+    TW = TWS[r - 1] || 0;
     const evs = await games(r);
     if (!evs.length) continue;
     // Skip rounds that ended more than 3 days ago
