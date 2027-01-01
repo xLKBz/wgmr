@@ -2,13 +2,12 @@ name: WGMR robot
 
 on:
   schedule:
-    # Every 10 minutes on playoff game days only (times are UTC; 16:00 UTC = 11am Eastern).
-    # January: Saturday, Sunday and Monday, 11am Eastern until 1am the next night.
-    - cron: '*/10 16-23 * 1 0,1,6'
-    - cron: '*/10 0-5 * 1 0,1,2'
-    # February: Super Bowl Sunday.
-    - cron: '*/10 16-23 * 2 0'
-    - cron: '*/10 0-5 * 2 1'
+    # Every 10 minutes from 11am to 1am Eastern, every day December through February
+    # (times are UTC; 16:00 UTC = 11am Eastern). Covers test rounds (regular-season weeks),
+    # Thursday/Saturday/Christmas games and the whole playoffs. The gate step quits in seconds
+    # when no game is on, about to start or just ended, so the extra runs cost nothing.
+    - cron: '*/10 16-23 * 12,1,2 *'
+    - cron: '*/10 0-5 * 12,1,2 *'
   workflow_dispatch: {}   # lets you press "Run workflow" by hand to test
 
 jobs:
