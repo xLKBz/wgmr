@@ -884,6 +884,23 @@ label[hidden]{display:none!important}
 .bf-call{border-color:#fbbf24}.bf-call .bh{background:linear-gradient(90deg,#fbbf24,#f97316)!important;color:#0b0c10}.bf-cr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px}.bf-ca{display:flex;gap:12px;align-items:center}.bf-ca a{color:#fbbf24;font-weight:700;text-decoration:none}
 .pw-w{position:relative;display:block;flex:1;min-width:0}.pw-w input{width:100%;padding-right:68px!important}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;min-width:54px;padding:0 10px;border-radius:8px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c4c9d4}
+
+/* --- home audit Jan 2027 --- */
+body.sout .si-only{display:none!important}body:not(.sout) .so-only{display:none!important}
+.hh-cta{margin-top:16px}.hh-cta[hidden]{display:none!important}
+.tk-live:not(.on) i{display:none}.tk-live:not(.on){opacity:.9}
+@media(max-width:700px){.site .brand.bug .bug-n{display:none!important}
+ .bnav-in{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.bnav-in.end{-webkit-mask-image:none;mask-image:none}}
+.gt .gst{font-style:normal;font-size:12px;font-weight:600;color:#9aa1ae;line-height:1.3}.gt>span{min-height:0}
+.hiw{display:grid;gap:14px;margin-top:18px}.hiw .bboard{margin:0}
+.hiw-s{list-style:none;margin:0;padding:6px 16px 14px;display:grid;gap:12px}.hiw-s li{display:flex;gap:12px;align-items:flex-start}
+.hiw-s b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#34e0a1,#a78bfa);color:#0b0c10;font:800 16px 'Saira Condensed',sans-serif}
+.hiw-s span{font-size:14px;color:#c4c9d4;line-height:1.4}.hiw-s strong{display:block;color:#fff;font:700 17px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hiw-t{width:100%;border-collapse:collapse}.hiw-t td{padding:10px 16px;border-bottom:1px solid #23262e;vertical-align:middle}
+.hiw-t td:nth-child(2){text-align:start}.hiw-t td:first-child{width:28px;font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0}.hiw-t tr.lead td:first-child{color:#34e0a1}
+.hiw-t b{display:block;font:800 17px 'Saira Condensed',sans-serif;letter-spacing:.04em}.hiw-t small{color:#8a90a0;font-size:12px}
+.hiw-t td:last-child{text-align:end;font:800 22px 'Saira Condensed',sans-serif}.hiw-n{margin:0;padding:10px 16px 14px;font-size:13px;color:#8a90a0}
+.hiw-ex .bh span{font-size:11px;letter-spacing:.14em;opacity:.8}
 </style>
 </head>
 <body class="ro nown">
@@ -897,10 +914,10 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <a href="#home" class="brand bug" aria-label="We Get Mad Respect home"><span class="bug-k"><b>WGMR</b></span><span class="bug-n"><b>WE GET MAD RESPECT</b></span></a>
     <div class="tr"><a href="#playoffs-setup" class="hq-tag" id="hq-tag" role="switch" aria-checked="true" title="Turn commish mode off or on">&#9733;<em id="hq-tag-t"> COMMISH ON</em></a><button class="auth" id="auth">Sign in</button></div>
   </div>
-  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter">News</a><a href="#bios" data-s="bios">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a><a href="#owner" data-s="owner" class="own">Owner</a></div></nav>
+  <nav class="bnav" id="mainnav" aria-label="Site"><div class="bnav-in" id="bnav-in"><a href="#home" data-s="home">Home</a><a href="#leagues" data-s="playoffs">Playoff Challenge</a><a href="#leagues-p5" data-s="pick5">Pick 5</a><a href="#newsletter" data-s="newsletter" class="si-only">News</a><a href="#bios" data-s="bios" class="si-only">My profile</a><a href="#rules" data-s="rules">Rules</a><a href="#badges" data-s="badges">Badges</a><a href="#owner" data-s="owner" class="own">Owner</a></div></nav>
 </header>
 <a class="dl-bar" id="dl-bar" href="#playoffs-draft" hidden><i class="dl-dot"></i><span id="dl-t"></span><em>GO TO DRAFT ›</em></a>
-<div class="ticker" aria-label="League ticker"><div class="tk-live"><i></i>LIVE</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
+<div class="ticker" aria-label="League ticker"><div class="tk-live" id="tk-l"><i></i><span id="tk-lt">LIVE</span></div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
 <div id="banner"></div>
 <div id="toast" role="status"></div>
 
@@ -910,7 +927,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="hero"><div class="wrap">
     <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <div class="join-box" id="jlbox" hidden><div><b>You're not in a league yet</b><span>Got a league ID and password from your commish? Join and you're in right away.</span></div><div class="join-btns"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" class="join-si" id="lg-new">Create a league</button></div></div>
-    <div class="bhero"><small id="hh-k">PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p></div>
+    <div class="bhero"><small id="hh-k">PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p><div class="join-btns hh-cta" id="hh-cta" hidden><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <div class="bstrip" id="hh-s"></div>
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
@@ -923,8 +940,9 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     </form>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
+  <section class="wrap hiw so-only" id="hiw" aria-label="How it works"><div class="bboard"><div class="bh">HOW IT WORKS</div><ol class="hiw-s"><li><b>1</b><span><strong>Make an account</strong>Free, takes a minute.</span></li><li><b>2</b><span><strong>Join or create a league</strong>Get the league ID and password from your commish, or start your own.</span></li><li><b>3</b><span><strong>Draft and talk smack</strong>Points, badges and bragging rights update all playoffs long.</span></li></ol></div><div class="bboard hiw-ex"><div class="bh">SAMPLE STANDINGS</div><table class="hiw-t"><tbody><tr class="lead"><td>1</td><td><b>BIG MIKE</b><small>WC 48.2 · DIV 61.0</small></td><td>109.2</td></tr><tr><td>2</td><td><b>THE COMMISH</b><small>WC 52.6 · DIV 44.8</small></td><td>97.4</td></tr><tr><td>3</td><td><b>SUNDAY SCARIES</b><small>WC 39.1 · DIV 50.2</small></td><td>89.3</td></tr></tbody></table><p class="hiw-n">Sample league. Yours fills in live on game day.</p></div></section>
   <section class="wrap smack" id="smack"></section>
-  <nav class="hql" aria-label="More"><a href="#bios">MY PROFILE ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
+  <nav class="hql" aria-label="More"><a href="#bios" class="si-only">MY PROFILE ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
 </div>
 
 <div class="page" id="pg-badges">
@@ -1230,7 +1248,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="sgn-l"><button type="button" class="linkbtn" id="sgn-t">New here? Create an account</button><button type="button" class="linkbtn" id="sgn-r">Forgot password?</button></div>
 <button type="button" class="linkbtn sgn-bug" data-bug>Having trouble signing in? Report a bug</button></form></dialog>
 <dialog id="bdg" aria-label="Badge details"><div class="bdg-in" id="bdg-in"></div></dialog>
-<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios">My profile</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn" id="auth2">Sign in</button></div></div></footer>
+<footer class="foot"><div class="wrap"><span>We Get Mad Respect · WGMR</span><div class="flinks"><a href="#bios" id="ft-bios" class="si-only">My profile</a><a href="#memoriam" id="ft-rip">In Memoriam</a><a href="#rules">Rules</a><a href="#log" class="si-only">League log</a><button type="button" class="linkbtn" data-bug>Report a bug</button><button class="linkbtn si-only" id="auth2">Sign in</button></div></div></footer>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -1709,13 +1727,17 @@ function rTicker(){
   const it=[],st=stand(),ps=picks();
   if(st.length&&ps.length>=total()&&total())st.forEach((x,i)=>it.push(`<span><b>${i+1}</b> ${esc(tn(x.m))} <em>${fmt(x.tot)}</em></span>`));
   else if(M()&&T())it.push(ps.length?`<span>Draft is live · <em>${esc(tn(slot(ps.length).mgr))}</em> is on the clock</span>`:'<span>Playoff Challenge · draft day is coming</span>');
-  else if(!LG)it.push('<span>Playoff Challenge · draft one player from every playoff team</span>','<span>Pick 5 · five picks against the spread every week</span>','<span>Create a league or join one with its League ID</span>');
+  else if(!LG)it.push(...PO_DATES.filter(d=>Date.now()<d[1]).slice(0,2).map(d=>`<span>${d[0]} · <b>${d[2]}</b></span>`),'<span>Playoff Challenge · draft one player from every playoff team</span>','<span>Pick 5 · five picks against the spread every week</span>');
   else it.push('<span>Playoff Challenge · league setup in progress</span>');
   const lp=ps[ps.length-1];if(lp)it.push(`<span>Latest pick: <b>${esc(lp.player)}</b> ${tch(lp.team)} → ${esc(tn(lp.m))}</span>`);
   const nd=nextDate();if(nd)it.push(`<span>Next up: <b>${esc(nd.label)}</b> · ${new Date(nd.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>`);
   if(POSTS[0])it.push(`<span>Newsletter: <b>${esc(POSTS[0].title)}</b></span>`);
   const h=it.join('<i class="sep">•</i>')+'<i class="sep">•</i>';$('tk').innerHTML=h+h;
+  const lv=!!(LV.r&&Object.values(LV.st||{}).some(v=>v==='in'));$('tk-l').classList.toggle('on',lv);$('tk-lt').textContent=lv?'LIVE':'WGMR';
 }
+// 2026 season playoff dates (NFL schedule: Wild Card Jan 16-18, Divisional Jan 23-24, Conference Jan 31, Super Bowl LXI Feb 14, 2027)
+const PO_DATES=[['Wild Card weekend',Date.parse('2027-01-19T05:00:00Z'),'Jan 16–18'],['Divisional round',Date.parse('2027-01-25T05:00:00Z'),'Jan 23–24'],['Conference championships',Date.parse('2027-02-01T05:00:00Z'),'Jan 31'],['Super Bowl LXI',Date.parse('2027-02-15T05:00:00Z'),'Feb 14']];
+function sOut(){try{return TEST?!AU:SIGNED===false}catch(e){return false}}
 function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.querySelectorAll('.page.on .tot[data-v]').forEach(el=>{const v=+el.dataset.v,t0=performance.now();if(!v)return;
     const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(v*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -1756,7 +1778,7 @@ async function lvSeed(){
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
-  rTicker();rDlBar();setTimeout(autoArch,1500);
+  document.body.classList.toggle('sout',sOut());rTicker();rDlBar();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?(LGAME==='p5'?'pick5':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
@@ -2230,7 +2252,7 @@ function rCd(){
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 let SIGNED=null,openSign=null;
-function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;{const he=$('hm-edit');if(he)he.closest('.acts').hidden=!LG;const hl=$('hql-log');if(hl)hl.hidden=!LG}$('jlbox').hidden=true;
+function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$('hm-edit');if(he)he.closest('.acts').hidden=!LG;const hl=$('hql-log');if(hl)hl.hidden=!LG}$('jlbox').hidden=true;
   rCd();
   const st=stand(),n=picks().length,me=(myName()||'').toLowerCase();
   const set=M()&&T(),drafted=set&&n>=total();
@@ -2264,20 +2286,20 @@ function rHome(){$('joinbox').hidden=TEST?!!AU:SIGNED!==false;{const he=$('hm-ed
     if(on.length){const ms=S.order.map(m=>({m,v:picks().filter(p=>p.m===m).reduce((a,p)=>a+rp(p.id,R),0)})).sort((a,b)=>b.v-a.v);
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
-  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:LG?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'PLAYOFF CHALLENGE',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":LG?gs:'Draft one player from every playoff team'},{k:'pick5',h:'#leagues-p5',kk:'WEEKLY CHALLENGE',n:'PICK 5',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LAST MAN STANDING',n:'THE GAUNTLET',st:'A new kind of league. Details soon.',soon:1}];
+  const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:LG?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'PLAYOFF CHALLENGE',d:'One player from every playoff team.',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":LG?gs:sOut()?'Sign up to play':'Join or create a league'},{k:'pick5',h:'#leagues-p5',kk:'WEEKLY CHALLENGE',n:'PICK 5',d:'Five picks against the spread, every week.',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LAST MAN STANDING',n:'THE GAUNTLET',st:'A new kind of league. Details soon.',soon:1}];
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   // Showdown call-outs waiting on you: front and center on Home, with the Accept button right there
   const bme=myName(),binc=bme?BEEF.filter(b=>b.status==='pending'&&b.to===bme&&!beefRes(b)&&!isOn(b.season,b.r,bme)):[];
   const bnote=binc.length?`<section class="bboard bf-call" aria-label="Showdown"><div class="bh">SHOWDOWN · YOU'VE BEEN CALLED OUT</div>${binc.map(b=>`<div class="bf-cr"><span><b>${esc(tn(b.from))}</b> wants a showdown with you in the ${RN[b.r-1]} round. Whoever scores more that round wins.</span><span class="bf-ca"><button type="button" class="go" data-bf-ok="${esc(b.id)}">Accept the showdown</button><a href="#playoffs">See it ›</a></span></div>`).join('')}</section>`:'';
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
-  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>PLAY ›</em></a>`).join('')}</div></section>`+(LG?news:'');
+  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>PLAY ›</em></a>`).join('')}</div></section>`+(LG?news:'');
   hmP5();rSmack();
 }
 function hmP5(){const el=$('gt-p5');if(!el)return;
   if(P5CUR==null){el.textContent='Pick 5 teams against the spread';p5Init().then(()=>{if(site==='home')hmP5()});return}
   const w=P5CUR,B=P5SB[w];if(!B){el.textContent=`Week ${w} · pick 5 against the spread`;p5Board(w).then(()=>{if(site==='home')hmP5()});return}
-  const me=p5Me();if(!me){el.textContent=AU?`Week ${w} · join a league to play`:`Week ${w} · sign in to play`;el.className='';return}
+  const me=p5Me();if(!me){el.textContent=AU?`Week ${w} · join a league to play`:`Week ${w} · sign up to play`;el.className='';return}
   if(B.g.length)p5Watch(w,B.g);const c=(p5Docs(w).find(d=>d.uid===me.uid)?.picks||[]).length,lk=B.g.length&&B.g.every(p5Started);
   el.textContent=c>=5?`Week ${w} · all 5 picks in ✓`:lk?`Week ${w} · picks are locked`:`Week ${w} · ${c} of 5 picked`;el.className=c>=5?'ok':lk?'':'due'}
 /* ---------- beef ---------- */
@@ -2846,6 +2868,7 @@ $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Pra
 /* ---------- start ---------- */
 route();
 $('auth2').addEventListener('click',()=>$('auth').click());
+{const bn=$('bnav-in'),ck=()=>bn.classList.toggle('end',bn.scrollLeft+bn.clientWidth>=bn.scrollWidth-4);bn.addEventListener('scroll',ck,{passive:true});addEventListener('resize',ck);setTimeout(ck,500)}
 const setAuthLabel=t=>{$('auth').textContent=t;$('auth2').textContent=t};
 const commish=on=>{isC=on;if(TEST)isOwner=on;if(!on){drUnsub?.();drUnsub=null;DRAFTS=[];hlUnsub?.();hlUnsub=null;HEALTH={}}else if(isOwner&&!hlUnsub)hlUnsub=onSnapshot(collection(db,'status'),s=>{HEALTH={};s.docs.forEach(x=>HEALTH[x.id]=x.data());if(site==='playoffs'&&view==='setup')rHQ()},()=>{hlUnsub=null});document.body.classList.toggle('ro',!isC);document.body.classList.toggle('nown',!isOwner);$('hq-tag').setAttribute('aria-checked',isC);$('hq-tag-t').textContent=isC?' COMMISH ON':' COMMISH OFF';route()};
 // The gold star switches commish mode off (see the site like everyone else) and back on. It's remembered on this device.
