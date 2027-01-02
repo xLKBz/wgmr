@@ -856,7 +856,9 @@ label[hidden]{display:none!important}
 [hidden]{display:none!important}
 #sc-grid{max-width:680px}
 .lgs-c .lgs-st{grid-column:1;color:#c4c9d4;font-size:14px}.lgs-c.hot{outline:2px solid #34e0a1;background:#12251d}.lgs-c.hot .lgs-st{color:#34e0a1;font-weight:700}
-.lg-strip{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding-bottom:4px;scrollbar-width:none}.lg-strip::-webkit-scrollbar{display:none}
+.lg-strip{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding-bottom:4px;scrollbar-width:none}
+#lg-sw{align-items:center;gap:14px;flex-wrap:wrap;overflow:visible}.lg-back{font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.08em;color:#9aa0ad;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.lg-back:hover{color:#fff}
+.lg-me{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:#fff;padding:8px 14px;border-radius:12px;background:rgba(52,224,161,.1);border:1px solid rgba(52,224,161,.35)}.lg-me b{font:800 17px 'Saira Condensed',sans-serif;letter-spacing:.04em}.lg-me span{font-size:13px;color:#34e0a1;font-weight:600}.lg-strip::-webkit-scrollbar{display:none}
 .lg-strip button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(11,12,16,.55);text-align:left}
 .lg-strip button b{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#fff}.lg-strip button small{font-size:11px;color:#9aa0ad}.lg-strip button.on{border-color:#34e0a1;box-shadow:inset 0 -3px 0 #34e0a1}.lg-strip button.hot{border-color:#34e0a1;background:#12251d}.lg-strip .lg-add b{color:#f5c451}
 #hq-tag{display:none!important}
@@ -1836,7 +1838,7 @@ async function lvSeed(){
     toast(`Live test: practice picks swapped for real players. The DIV column follows this week's NFL games live.`)}
   lvTick()}
 function render(){
-  document.body.classList.toggle('sout',sOut());rTicker();rDlBar();setTimeout(autoArch,1500);
+  document.body.classList.toggle('sout',sOut());if(site==='playoffs')try{lgBtn()}catch{}rTicker();rDlBar();setTimeout(autoArch,1500);
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+site));document.body.classList.toggle('home',site==='home');
   {const key=site==='playoffs'?(view==='setup'?'':'playoffs'):site==='leagues'?(LGAME==='p5'?'pick5':'playoffs'):site==='badge-rules'?'badges':site;document.querySelectorAll('#mainnav a').forEach(a=>{const on=a.dataset.s===key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.title=site==='playoffs'?lgName()+' · We Get Mad Respect':'We Get Mad Respect';
@@ -2064,6 +2066,7 @@ async function lgInfo(L,game){if(!AU||TEST)return;if(game==='p5'){await Promise.
   const rk=!PK.length?(tot?`${mg}`:`Setting up · ${mg}`):started&&mi>=0?`${nth(mi+1)} of ${rows.length} · ${fmt(rows[mi].tot)} pts`:`${mg} · waiting on game day`;
   TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,rk,pl:started&&mi>=0?nth(mi+1):'',of:rows.length,pts:started&&mi>=0?fmt(rows[mi].tot):'',hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
 // My teams: tap a league for its standings page, or your team for your team page
+document.addEventListener('click',e=>{if(e.target.closest('[data-lgme]'))roM=null});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-lgst],[data-lgtm]');if(!a)return;const id=a.dataset.lgst||a.dataset.lgtm,h=a.dataset.lgst?'playoffs-standings':'playoffs-rosters';if(a.dataset.lgtm)roM=null;if(id===LG)location.hash=h;else goLg(id,h)});
 function myLeagues(g){g=g||'gauntlet';return MYLG.filter(x=>(x.game||'gauntlet')===g)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;const r=$('gt-row');if(!r)return;const t=r.querySelector('.gt');r.scrollBy({left:(+b.dataset.gts)*((t?.offsetWidth||200)+10),behavior:'smooth'})});
@@ -2126,8 +2129,11 @@ function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){if(!id){try{localStorage.removeItem('wgmr-lg')}catch{}location.href=location.pathname+'#'+(h||'leagues');return}try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
 async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();p5Strip();if(site==='leagues')rLeagues()}
-function lgBtn(){const b=$('lg-sw');if(!b)return;const L=myLeagues();b.hidden=TEST||!AU||!L.length;if(b.hidden)return;if(L.some(x=>!TINFO[x.id])&&!lgBtn.busy){lgBtn.busy=1;lgInfo(L).finally(()=>lgBtn.busy=0)}
-  b.innerHTML=L.map(x=>{const I=TINFO[x.id]||{};return`<button type="button" class="${x.id===LG?'on':''}${I.hot?' hot':''}" data-lgo="${esc(x.id)}"><b>${esc(I.tm||x.name)}</b><small>${esc(x.name)}</small></button>`}).join('')+'<button type="button" class="lg-add" data-go="leagues"><b>+ Join or create</b><small>a league</small></button>'}
+function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST||!AU||!LG;if(b.hidden)return;
+  // league page header: back to My teams + where you stand in this league (switching and join/create live on My teams)
+  const me=myName(),st=S.order.length?stand():[],i=me?st.findIndex(x=>ckey(x.m)===ckey(me)):-1,on=picks().length&&Object.keys(PT).length;
+  const nth=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
+  b.innerHTML=`<a href="#leagues" class="lg-back">‹ My teams</a>${i>=0?`<a href="#playoffs-rosters" class="lg-me" data-lgme="1"><b>${esc(tn(me))}</b><span>${on?`${nth(i+1)} of ${st.length} · ${fmt(st[i].tot)} pts`:`${st.length} teams · waiting on game day`}</span></a>`:''}`}
 function lgWatch(){if(TEST||!isLG())return;
   onSnapshot(doc(db,'leagues',LG),d=>{LGD=d.exists()?d.data():null;if(!LGD){bootDone('l');toast("That league doesn't exist anymore.");setTimeout(()=>goLg(''),1200);return}try{localStorage.setItem('wgmr-lgn-'+LG,LGD.name||'')}catch{}lgBtn();if(LGU)realC(lgIsC());render();bootDone('l')},()=>bootDone('l'));
   onSnapshot(collection(db,'leagues',LG,'members'),q=>{LMB=q.docs.map(x=>({...x.data(),uid:x.id})).sort((a,b)=>(a.at||0)-(b.at||0));CLAIMS={};CLTM={};LMB.forEach(m=>{CLAIMS[ckey(m.name)]=m.uid;if(m.tm)CLTM[ckey(m.name)]=m.tm});CLOK=true;pfWatch();mbBuild();setTimeout(syncMgrs,400);render();bootDone('m')},()=>bootDone('m'))}
