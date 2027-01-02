@@ -233,7 +233,7 @@ table.ro{border-collapse:collapse;width:100%;font-size:15px}
 .ro th:first-child,.ro td:first-child{text-align:start;white-space:normal}
 .ro th{font-size:13px;color:var(--mut);font-weight:600}
 .ro td.t{font-weight:800;font-family:var(--hf);font-size:20px}
-.ro tr.out td{opacity:.5}
+.ro tr.out td{opacity:.5}#py tr.out td{opacity:1;color:#5d6270}#py tr.out td *{color:#5d6270!important}
 .py th[data-k]{cursor:pointer;user-select:none}.py th.on{color:var(--turf)}.py td.mg{text-align:start;color:var(--mut)}
 .ro tfoot td{font-weight:800;font-family:var(--hf);font-size:22px;border:0}
 
@@ -876,6 +876,11 @@ label[hidden]{display:none!important}
 .boot-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#34d399;animation:bootsp .8s linear infinite}#boot-t{font:700 15px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4c9d4;text-align:center}
 .boot-bars{display:grid;gap:8px;width:100%}.boot-bars i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:bootsh 1.2s ease-in-out infinite}.boot-bars i:nth-child(2){width:80%}.boot-bars i:nth-child(3){width:60%}
 @keyframes bootsp{to{transform:rotate(360deg)}}@keyframes bootsh{0%{background-position:100% 0}100%{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.boot-sp,.boot-bars i{animation:none}}
+.plo{all:unset;cursor:pointer;font:inherit;color:inherit}.plo:hover,.plo:focus-visible{color:var(--turf);text-decoration:underline;outline:none}
+.pp-h{margin:0 48px 12px 0}.pp-h b{display:block;font:800 26px 'Saira Condensed',sans-serif;letter-spacing:.03em;line-height:1.1}.pp-h span{font-size:14px;color:#9aa0ad}
+.pp-tot{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.pp-tot b{font:800 34px 'Saira Condensed',sans-serif;color:#34e0a1}.pp-tot small{font-size:12px;letter-spacing:.1em;color:#9aa0ad}
+.pp-rs{display:grid;gap:6px}.pp-r{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04)}.pp-r.out{opacity:.5}.pp-rn{font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.06em}.pp-rn i{font-style:normal;color:#9aa0ad}.pp-r b{justify-self:end;font:800 18px 'Saira Condensed',sans-serif}.pp-r small{grid-column:1/-1;font-size:13px;color:#9aa0ad}
+.ro-who{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 10px}.ro-who b{font:800 22px 'Saira Condensed',sans-serif;letter-spacing:.04em}.ro-who a{font-size:14px;color:#34e0a1}
 .tmo{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;border-bottom:1px dashed rgba(255,255,255,.25)}.tmo:hover,.tmo:focus-visible{color:var(--turf);outline:none}
 .tp-h{display:flex;align-items:center;gap:12px;padding-right:44px;margin-bottom:12px}.tp-av{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:14px;padding:4px 10px 4px 4px;border:1px solid rgba(255,255,255,.12)}.tp-av:hover,.tp-av:focus-visible{border-color:var(--turf)}.tp-av .av{width:44px;height:44px;font-size:16px}.tp-av b{display:block;font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}.tp-av small{display:block;color:#9aa1ae;font-size:12px}
 .tp-t{width:100%;border-collapse:collapse;font-size:14px}.tp-t th,.tp-t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:right}.tp-t th:first-child,.tp-t td:first-child{text-align:left}.tp-t tr.out td{opacity:.45}.tp-t tfoot td{font-weight:800}.tp-s{overflow-x:auto;max-height:60vh}#bdg .facts{display:flex;flex-wrap:wrap;gap:6px}#bdg .facts span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}#bdg .nick{color:var(--turf);font-weight:600}
@@ -1155,7 +1160,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <section data-v="rosters">
   <h2>Rosters</h2>
-  <div class="chips" id="ro-m"></div>
+  <div id="ro-m"></div>
   <div class="py-dr ro-so" id="ro-so"></div>
   <div class="scroll"><table class="ro" id="ro"></table></div>
   <p class="mut">Points shown already include the round multiplier. Faded rows are players whose team is out.</p>
@@ -1163,7 +1168,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <section data-v="players">
   <h2>Players</h2>
-  <div class="chips py-md" id="py-md"><button class="chip on" data-md="pts">Points</button><button class="chip" data-md="st">Stats</button></div>
+  <div class="py-dr ro-so py-md" id="py-md"></div>
   <div class="py-dr" id="py-dr"><button type="button" class="on" data-dr="all">All players</button><button type="button" data-dr="d">Drafted</button><button type="button" data-dr="u">Undrafted</button></div>
   <div class="chips" id="py-pos"></div>
   <div class="scroll"><table class="ro py" id="py"></table></div>
@@ -1444,6 +1449,21 @@ function stand(){
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
 /* ---------- awards & badges ---------- */
 const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td'],['fgm','fgm'],['fgl','fgm_lng'],['sk','sack'],['dint','int'],['frec','fum_rec'],['dtd','def_td'],['sttd','def_st_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});if(st.pts_allow!=null)o.pa=st.pts_allow;return o};
+// Tap any team name → that team's roster; tap any player → his stats in a bubble
+const tmB=m=>m?`<button type="button" class="tmo" data-tmo="${esc(m)}">${esc(tn(m))}</button>`:'';
+const plB=(p,txt)=>`<button type="button" class="plo" data-plo="${esc(p.id)}">${txt==null?esc(p.player):txt}</button>`;
+const plU=(q,t,txt)=>`<button type="button" class="plo" data-pls="${esc(q.id||'')}" data-plt="${esc(t)}" data-pln="${esc(q.name)}" data-plp="${esc(q.pos||'')}">${txt==null?esc(q.name):txt}</button>`;
+function openPlPop(b){const pk=b.dataset.plo?picks().find(p=>p.id===b.dataset.plo):null;
+  const nm=pk?pk.player:b.dataset.pln,t=pk?pk.team:b.dataset.plt,pos=pk?pk.pos:b.dataset.plp,sid=pk?pk.sid:b.dataset.pls;
+  if(!pk)for(const r of[1,2,3,4])if(rStarted(r))udLoad(r);
+  const R=[1,2,3,4].map(r=>{let v=0,st=null;if(pk){v=rp(pk.id,r);st=(PT[pk.id]||{})['s'+r]}else{const x=(UDS[r]||{})[sid];if(x){st=STK(x);if(plays(t,r))v=(scoreOf(x)||0)*r}}
+    const gone=S.out[t]&&S.out[t]<r,tx=stTxt(st);return{r,v,tx,note:gone?'Season over':!plays(t,r)&&!v?(rStarted(r)?'Did not play':'Not played yet'):''}});
+  const tot=R.reduce((a,x)=>a+x.v,0);
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="pp-h"><b>${esc(nm)}</b><span>${tch(t)} ${esc(pos==='DEF'?'D/ST':pos)} · ${pk?`drafted by ${tmB(pk.m)}`:'Undrafted'}</span></div>
+  <div class="pp-tot"><b>${fmt(tot)}</b><small>TOTAL POINTS</small></div>
+  <div class="pp-rs">${R.map(x=>`<div class="pp-r${x.note==='Season over'?' out':''}"><span class="pp-rn">${RN[x.r-1]} <i>${x.r}x</i></span><b>${x.note&&!x.v?'–':fmt(x.v)}</b><small>${x.tx?esc(x.tx):x.note||'No stats yet'}</small></div>`).join('')}</div>
+  <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier.</p>`;
+  if(!$('bdg').open)$('bdg').showModal()}
 const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD',fgm:'FG',sk:'sacks',dint:'INT',frec:'fum rec',dtd:'D TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
 const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.',tb:'The player drafted later wins.'},
   crown:{n:'King of the Hill',i:'crown',c:'w',d:'Highest total score of the round.',tb:'Whoever had the round\'s highest-scoring single player.'},
@@ -1496,7 +1516,7 @@ function awards(r){
   const raw=p=>+PT[p.id]['r'+r],sx=p=>(PT[p.id]||{})['s'+r]||null,S0=p=>sx(p)||{},A=[],rn=RN[r-1];
   // Jackpot: top player. Tie: the player drafted later.
   for(const top of tieW(got,[[raw,1],[p=>+p.n||0,1]])){const ts=stTxt(sx(top));
-    A.push({k:'baller',m:top.m,w:top.player,sub:`${esc(tn(top.m))}'s pick · ${esc(top.team)} ${esc(top.pos)}${ts?' · '+ts:''}`,b:`${fmt(raw(top))} pts`,det:`${top.player} (${top.team} ${top.pos}) · ${fmt(raw(top))} pts${ts?' · '+ts:''}`})}
+    A.push({k:'baller',m:top.m,w:top.player,sub:`${tmB((top.m))}'s pick · ${esc(top.team)} ${esc(top.pos)}${ts?' · '+ts:''}`,b:`${fmt(raw(top))} pts`,det:`${top.player} (${top.team} ${top.pos}) · ${fmt(raw(top))} pts${ts?' · '+ts:''}`})}
   // King of the Hill / Flushed. Tie: the round's best single player (higher for King, lower for Flushed).
   const mine=m=>ps.filter(p=>p.m===m),ms=S.order.map(m=>({m,v:mine(m).reduce((s,p)=>s+rp(p.id,r),0),hi:Math.max(0,...mine(m).map(p=>rp(p.id,r)))}));
   if(ms.length>1)for(const t of tieW(ms,[[x=>x.v,1],[x=>x.hi,1]]))A.push({k:'crown',m:t.m,w:t.m,sub:`Best ${rn} score`,b:`${fmt(t.v)} pts`,det:`${fmt(t.v)} pts in the ${rn} round`});
@@ -1517,19 +1537,19 @@ function awards(r){
         A.push({k,m:t.m,w:t.m,sub:t.best&&t.best.v?`Led by ${esc(t.best.p.player)} (${fmt(t.best.v)})`:'',b:`${fmt(t.v)} ${u}`,det:`${fmt(t.v)} ${u}${t.best&&t.best.v?` · led by ${t.best.p.player} (${fmt(t.best.v)})`:''}`})}
     // Moonshot: longest FG. Tie: most FGs by that kicker.
     for(const lk of tieW(got.filter(p=>p.pos==='K'&&S0(p).fgl),[[p=>S0(p).fgl,1],[p=>S0(p).fgm||0,1]]))
-      A.push({k:'moon',m:lk.m,w:lk.player,sub:`${esc(tn(lk.m))}'s pick · ${esc(lk.team)} K`,b:`${fmt(S0(lk).fgl)}-yd FG`,det:`${lk.player} (${lk.team} K) · ${fmt(S0(lk).fgl)}-yard field goal`});
+      A.push({k:'moon',m:lk.m,w:lk.player,sub:`${tmB((lk.m))}'s pick · ${esc(lk.team)} K`,b:`${fmt(S0(lk).fgl)}-yd FG`,det:`${lk.player} (${lk.team} K) · ${fmt(S0(lk).fgl)}-yard field goal`});
     // Lockdown: top fantasy defense. Tie: fewest points allowed.
     for(const td of tieW(got.filter(p=>p.pos==='DEF'&&raw(p)>0),[[raw,1],[p=>S0(p).pa??999,-1]]))
-      A.push({k:'lock',m:td.m,w:td.player,sub:`${esc(tn(td.m))}'s pick`,b:`${fmt(raw(td))} pts`,det:`${td.player} · ${fmt(raw(td))} fantasy pts, top defense of the ${rn} round`});
+      A.push({k:'lock',m:td.m,w:td.player,sub:`${tmB((td.m))}'s pick`,b:`${fmt(raw(td))} pts`,det:`${td.player} · ${fmt(raw(td))} fantasy pts, top defense of the ${rn} round`});
     // Brick Wall: fewest points allowed. Tie: most fantasy points.
     for(const wd of tieW(got.filter(p=>p.pos==='DEF'&&S0(p).pa!=null),[[p=>S0(p).pa,-1],[raw,1]]))
-      A.push({k:'wall',m:wd.m,w:wd.player,sub:`${esc(tn(wd.m))}'s pick`,b:`${fmt(S0(wd).pa)} pts allowed`,det:`${wd.player} allowed ${fmt(S0(wd).pa)} pts`});}
+      A.push({k:'wall',m:wd.m,w:wd.player,sub:`${tmB((wd.m))}'s pick`,b:`${fmt(S0(wd).pa)} pts allowed`,det:`${wd.player} allowed ${fmt(S0(wd).pa)} pts`});}
   // Overachiever (tie: higher actual score) / No-Show (tie: higher projection)
   const wp=got.filter(p=>pj(p.id,r)!=null).map(p=>({p,d:raw(p)-pj(p.id,r)}));
   for(const u of tieW(wp.filter(x=>x.d>0),[[x=>x.d,1],[x=>raw(x.p),1]]))
-    A.push({k:'up',m:u.p.m,w:u.p.player,sub:`${esc(tn(u.p.m))}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} vs proj`,det:`${u.p.player} (${u.p.team} ${u.p.pos}) · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`});
+    A.push({k:'up',m:u.p.m,w:u.p.player,sub:`${tmB((u.p.m))}'s pick · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`,b:`+${fmt(u.d)} vs proj`,det:`${u.p.player} (${u.p.team} ${u.p.pos}) · projected ${fmt(pj(u.p.id,r))}, scored ${fmt(raw(u.p))}`});
   for(const d of tieW(wp.filter(x=>x.d<0&&pj(x.p.id,r)>=8),[[x=>x.d,-1],[x=>pj(x.p.id,r),1]]))
-    A.push({k:'down',m:d.p.m,w:d.p.player,sub:`${esc(tn(d.p.m))}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} vs proj`,det:`${d.p.player} (${d.p.team} ${d.p.pos}) · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`});
+    A.push({k:'down',m:d.p.m,w:d.p.player,sub:`${tmB((d.p.m))}'s pick · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`,b:`${fmt(d.d)} vs proj`,det:`${d.p.player} (${d.p.team} ${d.p.pos}) · projected ${fmt(pj(d.p.id,r))}, scored ${fmt(raw(d.p))}`});
   if(ms.length>1)for(const lo of tieW(ms,[[x=>x.v,-1],[x=>x.hi,-1]]))A.push({k:'flush',m:lo.m,w:lo.m,sub:`Lowest ${rn} score`,b:`${fmt(lo.v)} pts`,det:`${fmt(lo.v)} pts in the ${rn} round`});
   return A;
 }
@@ -1540,15 +1560,15 @@ function seasonAwards(){
   const tot=p=>[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0),rw=(p,r)=>+((PT[p.id]||{})['r'+r])||0,best1=p=>Math.max(0,...[1,2,3,4].map(r=>rw(p,r))),SL=(p,r)=>(PT[p.id]||{})['s'+r]||{};
   // Braveheart: top player. Tie: best single-round score.
   for(const mv of tieW(ps.filter(p=>tot(p)>0),[[tot,1],[best1,1]]))
-    A.push({k:'mvp',m:mv.m,w:mv.player,sub:`${esc(tn(mv.m))}'s pick · ${esc(mv.team)} ${esc(mv.pos)}`,b:`${fmt(tot(mv))} pts`,det:`${mv.player} (${mv.team} ${mv.pos}) · ${fmt(tot(mv))} pts with multipliers`});
+    A.push({k:'mvp',m:mv.m,w:mv.player,sub:`${tmB((mv.m))}'s pick · ${esc(mv.team)} ${esc(mv.pos)}`,b:`${fmt(tot(mv))} pts`,det:`${mv.player} (${mv.team} ${mv.pos}) · ${fmt(tot(mv))} pts with multipliers`});
   // Breakout: rookie with the best single-round score (before multipliers). Tie: the player drafted later.
   const RB=ps.filter(p=>p.rk).map(p=>{let br=0,v=-1;for(const r of[1,2,3,4]){const x=(PT[p.id]||{})['r'+r];if(x!=null&&x!==''&&+x>v){v=+x;br=r}}return{p,v,br}}).filter(x=>x.br&&x.v>0);
   for(const rb of tieW(RB,[[x=>x.v,1],[x=>+x.p.n||0,1]]))
-    A.push({k:'brk',m:rb.p.m,w:rb.p.player,sub:`${esc(tn(rb.p.m))}'s pick · rookie ${esc(rb.p.team)} ${esc(rb.p.pos)}`,b:`${fmt(rb.v)} pts`,det:`${rb.p.player} (rookie, ${rb.p.team} ${rb.p.pos}) · ${fmt(rb.v)} pts in the ${RN[rb.br-1]} round, before multipliers`});
+    A.push({k:'brk',m:rb.p.m,w:rb.p.player,sub:`${tmB((rb.p.m))}'s pick · rookie ${esc(rb.p.team)} ${esc(rb.p.pos)}`,b:`${fmt(rb.v)} pts`,det:`${rb.p.player} (rookie, ${rb.p.team} ${rb.p.pos}) · ${fmt(rb.v)} pts in the ${RN[rb.br-1]} round, before multipliers`});
   // Golden Boot (tie: longest FG) / Steel Curtain (tie: fewest total points allowed)
   for(const [k,pos,lab,tb,td] of [['boot','K','kicker',p=>Math.max(0,...[1,2,3,4].map(r=>SL(p,r).fgl||0)),1],['curtain','DEF','defense',p=>[1,2,3,4].reduce((a,r)=>a+(SL(p,r).pa||0),0),-1]])
     for(const b of tieW(ps.filter(p=>p.pos===pos&&tot(p)>0),[[tot,1],[tb,td]]))
-      A.push({k,m:b.m,w:b.player,sub:`${esc(tn(b.m))}'s pick · ${esc(b.team)} ${pos}`,b:`${fmt(tot(b))} pts`,det:`${b.player} (${b.team} ${pos}) · ${fmt(tot(b))} pts with multipliers, top ${lab} of the playoffs`});
+      A.push({k,m:b.m,w:b.player,sub:`${tmB((b.m))}'s pick · ${esc(b.team)} ${pos}`,b:`${fmt(tot(b))} pts`,det:`${b.player} (${b.team} ${pos}) · ${fmt(tot(b))} pts with multipliers, top ${lab} of the playoffs`});
   // Season stat badges, each with its own tiebreaker
   const msum=(m,f)=>ps.filter(p=>p.m===m).reduce((a,p)=>a+[1,2,3,4].reduce((b,r)=>b+f(SL(p,r)),0),0);
   for(const [k,f,u,g] of [['srush',o=>o.ryd||0,'rush yds',o=>o.rtd||0],['sair',o=>o.cyd||0,'rec yds',o=>o.rec||0],['sgun',o=>o.ptd||0,'pass TD',o=>o.pyd||0],['spay',o=>(o.rtd||0)+(o.ctd||0),'rush + rec TD',o=>(o.ryd||0)+(o.cyd||0)]])
@@ -1565,7 +1585,7 @@ function rAwards(){
   if(!rs.length){$('aw').innerHTML='<div class="aw-empty">'+hexB('baller',{size:72,faded:true})+'<h3>No awards yet</h3><p class="mut">Awards and badges show up here once the first round\'s points are in.</p></div>';return}
   if(awR!==5&&!rs.includes(awR))awR=rs[rs.length-1];
   const chips=`<div class="chips aw-rounds">${[1,2,3,4].map(r=>`<button class="chip${r===awR?' on':''}" data-awr="${r}" ${rs.includes(r)?'':'disabled'}>${RN[r-1]} · ${r}x</button>`).join('')}<button class="chip${awR===5?' on':''}" data-awr="5">Season</button></div>`;
-  const card=(a,tag)=>`<div class="awc ${BM[a.k].c==='bad'?'bad':a.k==='crown'?'mgr':BM[a.k].c==='s'?'gold':'good'}">${hexB(a.k,{size:58})}<div class="awc-b"><div class="lbl">${BM[a.k].n}</div><div class="who">${esc(tn(a.w))}</div><div class="sm">${a.sub}${a.w!==a.m?'':''}</div></div><div class="stat">${a.b}</div>${rxBar(`aw-${SEASON}-${awR===5?0:awR}-${a.k}`)}</div>`;
+  const card=(a,tag)=>`<div class="awc ${BM[a.k].c==='bad'?'bad':a.k==='crown'?'mgr':BM[a.k].c==='s'?'gold':'good'}">${hexB(a.k,{size:58})}<div class="awc-b"><div class="lbl">${BM[a.k].n}</div><div class="who">${(()=>{const p=picks().find(q=>q.player===a.w&&q.m===a.m);return p?plB(p):S.order.includes(a.w)?tmB(a.w):esc(tn(a.w))})()}</div><div class="sm">${a.sub}${a.w!==a.m?'':''}</div></div><div class="stat">${a.b}</div>${rxBar(`aw-${SEASON}-${awR===5?0:awR}-${a.k}`)}</div>`;
   if(awR===5){const sa=seasonAwards();
     $('aw').innerHTML=chips+`<p class="mut" style="margin:0 0 14px">${sa.fin?`Final ${SEASON} season awards. These badges are in everyone's trophy case.`:`Season leaders so far. The badges are handed out after the Super Bowl.`}</p><div class="aw-grid">${sa.A.map(a=>card(a)).join('')}</div>`;return}
   const A=awards(awR),top=A[0],rest=A.slice(1),hasProj=A.some(a=>a.k==='up'||a.k==='down'),hasSt=A.some(a=>['rush','air','gun','pay'].includes(a.k));
@@ -1634,7 +1654,7 @@ function rTeam(){if(myT&&!myL.length&&PL&&!$('mydr').hidden)setTimeout(rMy,0);
     h+=`<div class="pc${tb?' taken':''}${sel?' sel':''}" data-i="${i}"><span>${esc(p.name)}</span><small>${tb?esc(tn(tb)):p.pos}</small></div>`});
   $('pl').innerHTML=h||'<p class="mut">No players match.</p>';
 }
-var pyMd='pts',pyDr='all';
+var pyRd=0,pyDr='all';
 const PY_ST={All:[['pyd','Pass yds'],['ptd','Pass TD'],['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
   QB:[['pyd','Pass yds'],['ptd','Pass TD'],['int','INT'],['ryd','Rush yds'],['rtd','Rush TD']],RB:[['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
   WR:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['ryd','Rush yds']],TE:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],K:[['fgm','FG'],['fgl','Long']],
@@ -1647,37 +1667,40 @@ const rStarted=r=>Object.values((RD['r'+r]||{}).kick||{}).some(t=>t<=Date.now())
 let pyMax=100;
 function rPlay(){
   const POS=['All','QB','RB','WR','TE','K','DEF'];
-  $('py-md').querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===pyMd));$('py-dr').querySelectorAll('[data-dr]').forEach(b=>b.classList.toggle('on',b.dataset.dr===pyDr));
+  $('py-md').innerHTML=[0,1,2,3,4].map(r=>`<button type="button" data-rd="${r}" class="${pyRd===r?'on':''}">${r?`${RS[r-1]} ${r}x`:'All rounds'}</button>`).join('');$('py-dr').querySelectorAll('[data-dr]').forEach(b=>b.classList.toggle('on',b.dataset.dr===pyDr));
   $('py-pos').innerHTML=POS.map(x=>`<button class="chip${x===pyPos?' on':''}" data-pos="${x}">${x==='DEF'?'D/ST':x}</button>`).join('');
   if(!PL&&!plLoading)loadPlayers();for(const r of[1,2,3,4])if(rStarted(r)&&!S.teams.every(t=>S.out[t]&&S.out[t]<r))udLoad(r);
   const SC=PY_ST[pyPos]||PY_ST.All;
   const stv=(L,k)=>{let t=0;for(const o of L){const v=+((o||{})[k])||0;t=k==='fgl'?Math.max(t,v):t+v}return Math.round(t*10)/10};
   // drafted players: official league points and stat lines
   const pk=picks(),bySid={},byNm={};pk.forEach(p=>{if(p.sid)bySid[p.sid]=p;byNm[p.team+'|'+norm(p.player)]=p});
-  const rows=pk.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),L=[1,2,3,4].map(r=>(PT[p.id]||{})['s'+r]);return{nm:p.player,team:p.team,pos:p.pos,m:p.m,v,L}});
+  const rows=pk.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),L=[1,2,3,4].map(r=>(PT[p.id]||{})['s'+r]);return{nm:p.player,team:p.team,pos:p.pos,m:p.m,v,L,p}});
   // undrafted players on every playoff team
   for(const t of S.teams)for(const q of teamList(t)){if((q.id&&bySid[q.id])||byNm[t+'|'+norm(q.name)])continue;
     const v=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x&&plays(t,r)?(scoreOf(x)||0)*r:0}),L=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x?STK(x):null});
-    rows.push({nm:q.name,team:t,pos:q.pos,m:'',v,L})}
-  let R=rows.filter(x=>(pyPos==='All'||x.pos===pyPos)&&(pyDr==='all'||(pyDr==='d')===!!x.m)).map(x=>{const o={...x,r1:x.v[0],r2:x.v[1],r3:x.v[2],r4:x.v[3],tot:x.v.reduce((a,b)=>a+b,0),dr:x.m?0:1};SC.forEach(([k])=>o['s_'+k]=stv(x.L,k));return o});
-  if(pyMd==='st'&&/^r\d$/.test(pyK))pyK='tot';if(pyMd==='pts'&&pyK.startsWith('s_'))pyK='tot';if(pyK.startsWith('s_')&&!SC.some(([k])=>'s_'+k===pyK))pyK='tot';if(pyK==='m')pyK='tot';
+    rows.push({nm:q.name,team:t,pos:q.pos,m:'',v,L,q})}
+  // one table: points and the stat line side by side, for all rounds or one round
+  const rd=pyRd,pick=(a,x)=>rd?[a[rd-1]]:a;
+  let R=rows.filter(x=>(pyPos==='All'||x.pos===pyPos)&&(pyDr==='all'||(pyDr==='d')===!!x.m)&&(!rd||plays(x.team,rd)||x.v[rd-1]))
+    .map(x=>{const o={...x,pts:pick(x.v).reduce((a,b)=>a+b,0),dr:x.m?0:1};SC.forEach(([k])=>o['s_'+k]=stv(pick(x.L),k));return o});
+  if(!['player','pts'].includes(pyK)&&!SC.some(([k])=>'s_'+k===pyK))pyK='pts';
   const k=pyK,d=pyDir;
-  R.sort((a,b)=>k==='player'?d*a.nm.localeCompare(b.nm):d*(a[k]-b[k])||a.dr-b.dr||b.tot-a.tot||a.nm.localeCompare(b.nm));
+  R.sort((a,b)=>k==='player'?d*a.nm.localeCompare(b.nm):d*(a[k]-b[k])||a.dr-b.dr||b.pts-a.pts||a.nm.localeCompare(b.nm));
   const n=R.length,V=R.slice(0,pyMax);
   const th=(key,label,cls='')=>`<th data-k="${key}" class="${cls}${pyK===key?' on':''}">${label}${pyK===key?(pyDir<0?' ▼':' ▲'):''}</th>`;
-  const nm=x=>`<td>${esc(x.nm)} <span class="mut">${esc(x.team)} · ${esc(x.pos==='DEF'?'D/ST':x.pos)}</span><small class="py-by${x.m?'':' ud'}">${x.m?esc(tn(x.m)):'Undrafted'}</small></td>`;
-  const none=`<tr><td class="mut" colspan="9">${S.teams.length?(PL?'No players match.':'Loading players…'):'Players show up once the playoff teams are set.'}</td></tr>`;
+  const nm=x=>`<td>${x.p?plB(x.p):plU(x.q,x.team)} <span class="mut">${esc(x.team)} · ${esc(x.pos==='DEF'?'D/ST':x.pos)}</span><small class="py-by${x.m?'':' ud'}">${x.m?tmB(x.m):'Undrafted'}</small></td>`;
+  const none=`<tr><td class="mut" colspan="9">${S.teams.length?(PL?(rd?'No players from teams in this round.':'No players match.'):'Loading players…'):'Players show up once the playoff teams are set.'}</td></tr>`;
   const more=n>V.length?`<tr><td colspan="9" class="py-more"><button type="button" id="py-more">Show more (${n-V.length} left)</button></td></tr>`:'';
-  if(pyMd==='st'){$('py').innerHTML=`<thead><tr>${th('player','Player')}${SC.map(([k,l])=>th('s_'+k,l)).join('')}${th('tot','Pts')}</tr></thead><tbody>${
-    V.map(x=>`<tr class="${S.out[x.team]?'out':''}${x.m?'':' udr'}">${nm(x)}${SC.map(([k])=>`<td>${x['s_'+k]?fmt(x['s_'+k]):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}${more}</tbody>`;return}
-  $('py').innerHTML=`<thead><tr>${th('player','Player')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${
-    V.map(x=>`<tr class="${S.out[x.team]?'out':''}${x.m?'':' udr'}">${nm(x)}${x.v.map((y,i)=>`<td>${plays(x.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}${more}</tbody>`;
+  $('py').innerHTML=`<thead><tr>${th('player','Player')}${th('pts',rd?'Pts':'Total','pt')}${SC.map(([k,l])=>th('s_'+k,l)).join('')}</tr></thead><tbody>${
+    V.map(x=>`<tr class="${S.out[x.team]&&(!rd||S.out[x.team]<rd)?'out':''}${x.m?'':' udr'}">${nm(x)}<td class="t">${fmt(x.pts)}</td>${SC.map(([k])=>`<td>${x['s_'+k]?fmt(x['s_'+k]):'–'}</td>`).join('')}</tr>`).join('')||none}${more}</tbody>`;
 }
 let roK='dr',roDir=-1;
 function rRost(){
   if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML=`<tr><td class="empty">${(S.managers||[]).length?'Rosters fill in as the draft happens.':'No managers yet.'}</td></tr>`;return}
-  if(!S.order.includes(roM)){const me=myName();roM=me&&S.order.find(o=>o.toLowerCase()===me.toLowerCase())||S.order[0]}
-  $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(tn(o))}</button>`).join('');
+  const me=myName(),mine0=me&&S.order.find(o=>o.toLowerCase()===me.toLowerCase());
+  if(!S.order.includes(roM))roM=mine0||S.order[0];
+  {const st=stand(),i=st.findIndex(x=>x.m===roM),on=picks().length&&Object.keys(PT).length;
+   $('ro-m').innerHTML=`<div class="ro-who"><b>${roM===mine0?'Your team · ':''}${esc(tn(roM))}</b>${on&&i>=0?`<span class="mut">${i+1}${['st','nd','rd'][i]||'th'} of ${st.length}</span>`:''}${roM!==mine0&&mine0?'<a href="#playoffs-rosters" data-romine="1">‹ My team</a>':''}<a href="#playoffs-standings">All teams in Standings ›</a></div>`}
   // sort: draft order (alive first), total, a round, or name — tap again to flip
   const SO=[['dr','Draft'],['tot','Total'],['r1',RS[0]],['r2',RS[1]],['r3',RS[2]],['r4',RS[3]],['nm','Name']];
   $('ro-so').innerHTML=SO.map(([k,l])=>`<button type="button" data-so="${k}" class="${roK===k?'on':''}">${esc(l)}${roK===k&&k!=='dr'?(roDir<0?' ▼':' ▲'):''}</button>`).join('');
@@ -1690,7 +1713,7 @@ function rRost(){
   const th=(k,l)=>`<th data-so="${k}" class="${roK===k?'on':''}" style="cursor:pointer">${l}${roK===k?(roDir<0?' ▼':' ▲'):''}</th>`;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
     const SL=[1,2,3,4].map(r=>[r,stTxt((PT[p.id]||{})['s'+r])]).filter(x=>x[1]);
-    return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${tch(p.team)} ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}<div class="ro-pr">${v.map((x,i)=>`<span${lvOn(i+1,p.team)?' class="lvc"':''}>${RS[i]} <b>${plays(p.team,i+1)||x?fmt(x):'–'}</b></span>`).join('')}</div>${SL.length?`<div class="ro-sl">${SL.map(([r,t])=>`<span><b>${RS[r-1]}</b> ${esc(t)}</span>`).join('')}</div>`:''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
+    return`<tr class="${S.out[p.team]?'out':''}"><td>${plB(p)} <span class="mut">${tch(p.team)} ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}<div class="ro-pr">${v.map((x,i)=>`<span${lvOn(i+1,p.team)?' class="lvc"':''}>${RS[i]} <b>${plays(p.team,i+1)||x?fmt(x):'–'}</b></span>`).join('')}</div>${SL.length?`<div class="ro-sl">${SL.map(([r,t])=>`<span><b>${RS[r-1]}</b> ${esc(t)}</span>`).join('')}</div>`:''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
   $('ro').innerHTML=`<thead><tr>${th('nm','Player')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
 }
 function rPts(){
@@ -2078,7 +2101,7 @@ async function lgInfo(L,game){if(!AU||TEST)return;if(game==='p5'){await Promise.
   const rk=!PK.length?(tot?`${mg}`:`Setting up · ${mg}`):started&&mi>=0?`${nth(mi+1)} of ${rows.length} · ${fmt(rows[mi].tot)} pts`:`${mg} · waiting on game day`;
   TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,rk,pl:started&&mi>=0?nth(mi+1):'',of:rows.length,pts:started&&mi>=0?fmt(rows[mi].tot):'',hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
 // My teams: tap a league for its standings page, or your team for your team page
-document.addEventListener('click',e=>{if(e.target.closest('[data-lgme]'))roM=null});
+document.addEventListener('click',e=>{if(e.target.closest('[data-lgme],a[data-n="rosters"]'))roM=null});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-lgst],[data-lgtm]');if(!a)return;const id=a.dataset.lgst||a.dataset.lgtm,h=a.dataset.lgst?'playoffs-standings':'playoffs-rosters';if(a.dataset.lgtm)roM=null;if(id===LG)location.hash=h;else goLg(id,h)});
 function myLeagues(g){g=g||'gauntlet';return MYLG.filter(x=>(x.game||'gauntlet')===g)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;const r=$('gt-row');if(!r)return;const t=r.querySelector('.gt');r.scrollBy({left:(+b.dataset.gts)*((t?.offsetWidth||200)+10),behavior:'smooth'})});
@@ -2110,12 +2133,12 @@ function openTeamPop(m){const P=mgrPerson(m);const mine=picks().filter(p=>p.m===
   if(!$('bdg').open)$('bdg').showModal()}
 function openProfPop(m){const P=mgrPerson(m),B=badgesOf(m),won=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));
   const f=[P.team&&TEAMS[P.team]?`${TEAMS[P.team]} fan`:'',P.since?`In the league since ${esc(P.since)}`:'',P.titles?esc(P.titles):''].filter(Boolean);
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="tp-h"><button type="button" class="tp-av" data-tmo="${esc(m)}" aria-label="Back to ${esc(tn(m))}'s team">${avatar(P,'big')}<span><b>${esc(m)}</b><small>${P.un?'@'+esc(P.un)+' · ':''}${P.tm?esc(P.tm)+' · ':''}← Back to team</small></span></button></div>
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="tp-h"><button type="button" class="tp-av" data-tmo="${esc(m)}" aria-label="${esc(tn(m))}'s roster">${avatar(P,'big')}<span><b>${esc(m)}</b><small>${P.un?'@'+esc(P.un)+' · ':''}${P.tm?esc(P.tm)+' · ':''}View roster ›</small></span></button></div>
   ${P.nick?`<p class="nick" style="margin:0 0 8px">"${esc(P.nick)}"</p>`:''}${f.length?`<div class="facts" style="margin-bottom:10px">${f.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
   <p style="margin:0 0 12px">${P.bio?esc(P.bio):'<span class="mut">No bio yet.</span>'}</p>
   <div class="mut" style="font-size:14px;margin-bottom:8px">${B.length} badge${B.length===1?'':'s'}</div>${won.length?`<div class="mini" style="display:flex;gap:6px;flex-wrap:wrap">${won.slice(0,10).map(k=>hexB(k,{size:40,count:B.filter(b=>b.k===k).length})).join('')}</div>`:''}`;
   if(!$('bdg').open)$('bdg').showModal()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tmo]');if(t){e.preventDefault();openTeamPop(t.dataset.tmo);return}const p=e.target.closest('[data-pfo]');if(p){e.preventDefault();openProfPop(p.dataset.pfo)}});
+document.addEventListener('click',e=>{const pl=e.target.closest('[data-plo],[data-pls]');if(pl){e.preventDefault();e.stopPropagation();openPlPop(pl);return}const t=e.target.closest('[data-tmo]');if(t){e.preventDefault();e.stopPropagation();if($('bdg').open)$('bdg').close();roM=t.dataset.tmo;if(location.hash==='#playoffs-rosters')rRost();else location.hash='playoffs-rosters';scrollTo(0,0);return}const p=e.target.closest('[data-pfo]');if(p){e.preventDefault();openProfPop(p.dataset.pfo)}});
 // Delete a league (owner only, tap twice): its draft data first, then members and password, then the league itself
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-lgdel]');if(!b||!b.dataset.lgdel)return;const id=b.dataset.lgdel;
   if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete for good';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete league'},5000);return}
@@ -2776,8 +2799,8 @@ function rReview(ps){const done=M()&&T()&&ps.length>=total();if(!done){editPick=
   const pub=S.published;$('drev-sub').textContent=pub?` · Published ${new Date(pub).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:' · Check every roster, then publish';
   $('drev-edit').textContent=drEdit?'Done editing':'Edit rosters';$('drev-edit').classList.toggle('on',drEdit);
   $('drev-pub').disabled=!!pub;$('drev-pub').textContent=pub?'Published ✓':'Publish rosters';
-  $('drev-grid').innerHTML=S.order.map(o=>{const mine=ps.filter(p=>p.m===o);return`<div class="drev-c"><div class="drev-n">${esc(tn(o))}<small>${mine.length} players</small></div>${mine.map((p,i)=>
-    `<${drEdit?'button type="button" data-ep="'+p.id+'"':'div'} class="drev-r"><i>R${i+1}</i><b>${esc(p.player)}</b>${tch(p.team)}<small>${esc(p.pos)}</small>${drEdit?'<em>Change</em>':''}</${drEdit?'button':'div'}>`).join('')}</div>`}).join('')}
+  $('drev-grid').innerHTML=S.order.map(o=>{const mine=ps.filter(p=>p.m===o);return`<div class="drev-c"><div class="drev-n">${drEdit?esc(tn(o)):tmB(o)}<small>${mine.length} players</small></div>${mine.map((p,i)=>
+    `<${drEdit?'button type="button" data-ep="'+p.id+'"':'div'} class="drev-r"><i>R${i+1}</i><b>${drEdit?esc(p.player):plB(p)}</b>${tch(p.team)}<small>${esc(p.pos)}</small>${drEdit?'<em>Change</em>':''}</${drEdit?'button':'div'}>`).join('')}</div>`}).join('')}
 $('drev-edit').addEventListener('click',()=>{drEdit=!drEdit;rReview(picks());if(!drEdit)toast('Rosters saved. Every change saves as you make it.')});
 $('drev-grid').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(!b)return;editPick=picks().find(p=>p.id===b.dataset.ep)||null;if(!editPick)return;curTeam=null;selM=null;rDraft();scrollTo({top:$('drep').getBoundingClientRect().top+scrollY-90,behavior:'smooth'})});
 $('drep-x').addEventListener('click',()=>{editPick=null;rDraft()});
@@ -2817,11 +2840,11 @@ $('undo').addEventListener('click',async()=>{
   if(!undoArm){undoArm=true;$('undo').textContent=`Tap again to remove ${last.player}`;setTimeout(()=>{undoArm=false;if(view==='draft')rDraft()},4000);return}
   undoArm=false;if(await w(async()=>{await deleteDoc(doc(db,'playoffs',GK,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',GK,'points',last.id))}))logIt('draft',`Undid pick ${last.n+1}: ${last.player} (${last.m}).`);
 });
-$('ro-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){roM=b.dataset.m;rRost()}});
+$('ro-m').addEventListener('click',e=>{if(e.target.closest('[data-romine]')){e.preventDefault();roM=null;rRost()}});
 {const so=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(roK===k&&k!=='dr')roDir=-roDir;else{roK=k;roDir=k==='nm'?1:-1}rRost()};$('ro-so').addEventListener('click',so);$('ro').addEventListener('click',so)}
 $('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;pyMax=100;rPlay()}});
 $('py-dr').addEventListener('click',e=>{const g=e.target.closest('[data-dr]');if(g){pyDr=g.dataset.dr;pyMax=100;rPlay()}});
-$('py-md').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b){pyMd=b.dataset.md;pyK='tot';pyDir=-1;pyMax=100;rPlay()}});
+$('py-md').addEventListener('click',e=>{const b=e.target.closest('[data-rd]');if(b){pyRd=+b.dataset.rd;pyMax=100;rPlay()}});
 $('py').addEventListener('click',e=>{if(e.target.closest('#py-more')){pyMax+=100;rPlay()}});
 $('py').addEventListener('click',e=>{const h=e.target.closest('th[data-k]');if(!h)return;const k=h.dataset.k;if(pyK===k)pyDir=-pyDir;else{pyK=k;pyDir=(k==='player'||k==='m')?1:-1}rPlay()});
 $('pt-r').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){ptRound=+b.dataset.r;$('pull-msg').textContent='';rPts()}});
