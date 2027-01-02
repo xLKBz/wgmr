@@ -16,8 +16,8 @@ const db = admin.firestore();
 const now = Date.now();
 const round2 = x => Math.round(x * 100) / 100;
 // The stat lines the site uses for badges (Ground Game, Air Raid, Gunslinger, Paydirt) and badge details
-const STATS = [['pyd', 'pass_yd'], ['ptd', 'pass_td'], ['int', 'pass_int'], ['ryd', 'rush_yd'], ['rtd', 'rush_td'], ['rec', 'rec'], ['cyd', 'rec_yd'], ['ctd', 'rec_td'],
-  ['fgm', 'fgm'], ['fgl', 'fgm_lng'], ['sk', 'sack'], ['dint', 'int'], ['frec', 'fum_rec'], ['dtd', 'def_td'], ['sttd', 'def_st_td']]; // kicker + defense lines for their badges
+// every stat the scoring uses, saved with the same short codes the site reads (keep in step with STX in index.html)
+const STATS = [['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['pitd','pass_int_td'],['p2','pass_2pt'],['ryd','rush_yd'],['rtd','rush_td'],['r2','rush_2pt'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td'],['c2','rec_2pt'],['fl','fum_lost'],['frtd','fum_rec_td'],['rttd','st_td'],['pstfr','st_fum_rec'],['pstff','st_ff'],['b300','bonus_pass_yd_300'],['b100r','bonus_rush_yd_100'],['b100c','bonus_rec_yd_100'],['b200c','bonus_rec_yd_200'],['bte','bonus_rec_te'],['xp','xpm'],['xpx','xpmiss'],['fgm','fgm'],['fgl','fgm_lng'],['f40','fgm_40_49'],['f50','fgm_50_59'],['f60','fgm_60p'],['fgx','fgmiss'],['sk','sack'],['dint','int'],['frec','fum_rec'],['ff','ff'],['saf','safe'],['blk','blk_kick'],['dtd','def_td'],['sttd','def_st_td'],['stfr','def_st_fum_rec'],['stff','def_st_ff']];
 const statLine = st => { const o = {}; if (!st) return o; for (const [a, b] of STATS) if (st[b]) o[a] = Math.round(st[b] * 10) / 10; if (st.pts_allow != null) o.pa = st.pts_allow; return o; };
 
 async function getJSON(url) {
