@@ -924,7 +924,7 @@ body.sout .si-only{display:none!important}body:not(.sout) .so-only{display:none!
 
 /* roster stat lines */
 .ro-pr{display:none}
-#py th:first-child,#py td:first-child{position:sticky;left:0;background:#121419;z-index:1;min-width:140px}#py th{cursor:pointer;white-space:nowrap}.py-md{margin-bottom:6px}.py-by{display:block;font-size:12px;color:#34e0a1;font-weight:600;margin-top:2px}.py-by.ud{color:#8a90a0;font-weight:400}.py-more{text-align:center!important;padding:14px!important}.py-more button{min-height:44px;padding:0 18px}
+#py th:first-child,#py td:first-child{position:sticky;left:0;background:#121419;z-index:1;min-width:140px}#py th{cursor:pointer;white-space:nowrap}.py-md{margin-bottom:6px}.py-dr{display:inline-flex;margin:0 0 10px;border:1px solid rgba(255,255,255,.16);border-radius:10px;overflow:hidden}.py-dr button{min-height:36px;padding:0 14px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9aa0ad;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.12)}.py-dr button:last-child{border-right:0}.py-dr button.on{background:rgba(52,224,161,.16);color:#34e0a1}.ro-so{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}.ro-so button{flex:none;padding:0 12px}.py-by{display:block;font-size:12px;color:#34e0a1;font-weight:600;margin-top:2px}.py-by.ud{color:#8a90a0;font-weight:400}.py-more{text-align:center!important;padding:14px!important}.py-more button{min-height:44px;padding:0 18px}
 @media(max-width:640px){#ro,#ro tbody{display:block;width:100%}}
 @media(max-width:640px){#ro thead{display:none}#ro tbody tr{display:grid;grid-template-columns:1fr auto;align-items:start}#ro tbody td{border:0}#ro tbody tr{border-bottom:1px solid var(--line);padding:6px 0}
  #ro tbody td:not(:first-child):not(.t){display:none}#ro tbody td.t{grid-column:2;grid-row:1;padding-top:10px}
@@ -1156,6 +1156,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <section data-v="rosters">
   <h2>Rosters</h2>
   <div class="chips" id="ro-m"></div>
+  <div class="py-dr ro-so" id="ro-so"></div>
   <div class="scroll"><table class="ro" id="ro"></table></div>
   <p class="mut">Points shown already include the round multiplier. Faded rows are players whose team is out.</p>
 </section>
@@ -1163,6 +1164,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <section data-v="players">
   <h2>Players</h2>
   <div class="chips py-md" id="py-md"><button class="chip on" data-md="pts">Points</button><button class="chip" data-md="st">Stats</button></div>
+  <div class="py-dr" id="py-dr"><button type="button" class="on" data-dr="all">All players</button><button type="button" data-dr="d">Drafted</button><button type="button" data-dr="u">Undrafted</button></div>
   <div class="chips" id="py-pos"></div>
   <div class="scroll"><table class="ro py" id="py"></table></div>
   <p class="mut">Tap a column to sort. Points include the round multiplier. Faded players' teams are done for the season.</p>
@@ -1632,7 +1634,7 @@ function rTeam(){if(myT&&!myL.length&&PL&&!$('mydr').hidden)setTimeout(rMy,0);
     h+=`<div class="pc${tb?' taken':''}${sel?' sel':''}" data-i="${i}"><span>${esc(p.name)}</span><small>${tb?esc(tn(tb)):p.pos}</small></div>`});
   $('pl').innerHTML=h||'<p class="mut">No players match.</p>';
 }
-var pyMd='pts';
+var pyMd='pts',pyDr='all';
 const PY_ST={All:[['pyd','Pass yds'],['ptd','Pass TD'],['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
   QB:[['pyd','Pass yds'],['ptd','Pass TD'],['int','INT'],['ryd','Rush yds'],['rtd','Rush TD']],RB:[['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
   WR:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['ryd','Rush yds']],TE:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],K:[['fgm','FG'],['fgl','Long']],
@@ -1645,7 +1647,7 @@ const rStarted=r=>Object.values((RD['r'+r]||{}).kick||{}).some(t=>t<=Date.now())
 let pyMax=100;
 function rPlay(){
   const POS=['All','QB','RB','WR','TE','K','DEF'];
-  $('py-md').querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===pyMd));
+  $('py-md').querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===pyMd));$('py-dr').querySelectorAll('[data-dr]').forEach(b=>b.classList.toggle('on',b.dataset.dr===pyDr));
   $('py-pos').innerHTML=POS.map(x=>`<button class="chip${x===pyPos?' on':''}" data-pos="${x}">${x==='DEF'?'D/ST':x}</button>`).join('');
   if(!PL&&!plLoading)loadPlayers();for(const r of[1,2,3,4])if(rStarted(r)&&!S.teams.every(t=>S.out[t]&&S.out[t]<r))udLoad(r);
   const SC=PY_ST[pyPos]||PY_ST.All;
@@ -1657,7 +1659,7 @@ function rPlay(){
   for(const t of S.teams)for(const q of teamList(t)){if((q.id&&bySid[q.id])||byNm[t+'|'+norm(q.name)])continue;
     const v=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x&&plays(t,r)?(scoreOf(x)||0)*r:0}),L=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x?STK(x):null});
     rows.push({nm:q.name,team:t,pos:q.pos,m:'',v,L})}
-  let R=rows.filter(x=>pyPos==='All'||x.pos===pyPos).map(x=>{const o={...x,r1:x.v[0],r2:x.v[1],r3:x.v[2],r4:x.v[3],tot:x.v.reduce((a,b)=>a+b,0),dr:x.m?0:1};SC.forEach(([k])=>o['s_'+k]=stv(x.L,k));return o});
+  let R=rows.filter(x=>(pyPos==='All'||x.pos===pyPos)&&(pyDr==='all'||(pyDr==='d')===!!x.m)).map(x=>{const o={...x,r1:x.v[0],r2:x.v[1],r3:x.v[2],r4:x.v[3],tot:x.v.reduce((a,b)=>a+b,0),dr:x.m?0:1};SC.forEach(([k])=>o['s_'+k]=stv(x.L,k));return o});
   if(pyMd==='st'&&/^r\d$/.test(pyK))pyK='tot';if(pyMd==='pts'&&pyK.startsWith('s_'))pyK='tot';if(pyK.startsWith('s_')&&!SC.some(([k])=>'s_'+k===pyK))pyK='tot';if(pyK==='m')pyK='tot';
   const k=pyK,d=pyDir;
   R.sort((a,b)=>k==='player'?d*a.nm.localeCompare(b.nm):d*(a[k]-b[k])||a.dr-b.dr||b.tot-a.tot||a.nm.localeCompare(b.nm));
@@ -1671,15 +1673,25 @@ function rPlay(){
   $('py').innerHTML=`<thead><tr>${th('player','Player')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${
     V.map(x=>`<tr class="${S.out[x.team]?'out':''}${x.m?'':' udr'}">${nm(x)}${x.v.map((y,i)=>`<td>${plays(x.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}${more}</tbody>`;
 }
+let roK='dr',roDir=-1;
 function rRost(){
   if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML=`<tr><td class="empty">${(S.managers||[]).length?'Rosters fill in as the draft happens.':'No managers yet.'}</td></tr>`;return}
   if(!S.order.includes(roM)){const me=myName();roM=me&&S.order.find(o=>o.toLowerCase()===me.toLowerCase())||S.order[0]}
   $('ro-m').innerHTML=S.order.map(o=>`<button class="chip${o===roM?' on':''}" data-m="${esc(o)}">${esc(tn(o))}</button>`).join('');
-  const mine=picks().filter(p=>p.m===roM).map((p,i)=>[p,i]).sort((a,b)=>(!!S.out[a[0].team]-!!S.out[b[0].team])||a[1]-b[1]).map(x=>x[0]);let tot=0; // players still alive first, knocked-out ones at the bottom
+  // sort: draft order (alive first), total, a round, or name — tap again to flip
+  const SO=[['dr','Draft'],['tot','Total'],['r1',RS[0]],['r2',RS[1]],['r3',RS[2]],['r4',RS[3]],['nm','Name']];
+  $('ro-so').innerHTML=SO.map(([k,l])=>`<button type="button" data-so="${k}" class="${roK===k?'on':''}">${esc(l)}${roK===k&&k!=='dr'?(roDir<0?' ▼':' ▲'):''}</button>`).join('');
+  const pv=p=>{const v=[1,2,3,4].map(r=>rp(p.id,r));return{v,tot:v.reduce((a,b)=>a+b,0)}};
+  let mine=picks().filter(p=>p.m===roM).map((p,i)=>[p,i]);
+  mine.sort((a,b)=>{if(roK==='dr')return(!!S.out[a[0].team]-!!S.out[b[0].team])||a[1]-b[1]; // players still alive first, knocked-out ones at the bottom
+    if(roK==='nm')return roDir*a[0].player.localeCompare(b[0].player);
+    const A=pv(a[0]),B=pv(b[0]),x=roK==='tot'?A.tot:A.v[+roK[1]-1],y=roK==='tot'?B.tot:B.v[+roK[1]-1];return roDir*(x-y)||a[1]-b[1]});
+  mine=mine.map(x=>x[0]);let tot=0;
+  const th=(k,l)=>`<th data-so="${k}" class="${roK===k?'on':''}" style="cursor:pointer">${l}${roK===k?(roDir<0?' ▼':' ▲'):''}</th>`;
   const rows=mine.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),s=v.reduce((a,b)=>a+b,0);tot+=s;
     const SL=[1,2,3,4].map(r=>[r,stTxt((PT[p.id]||{})['s'+r])]).filter(x=>x[1]);
     return`<tr class="${S.out[p.team]?'out':''}"><td>${esc(p.player)} <span class="mut">${tch(p.team)} ${esc(p.pos)}</span>${lvOn(LV.r,p.team)&&plays(p.team,LV.r)?'<em class="lvt">LIVE</em>':''}<div class="ro-pr">${v.map((x,i)=>`<span${lvOn(i+1,p.team)?' class="lvc"':''}>${RS[i]} <b>${plays(p.team,i+1)||x?fmt(x):'–'}</b></span>`).join('')}</div>${SL.length?`<div class="ro-sl">${SL.map(([r,t])=>`<span><b>${RS[r-1]}</b> ${esc(t)}</span>`).join('')}</div>`:''}</td>${v.map((x,i)=>`<td${lvOn(i+1,p.team)?' class="lvc"':''}>${plays(p.team,i+1)||x?fmt(x):'–'}</td>`).join('')}<td class="t">${fmt(s)}</td></tr>`}).join('');
-  $('ro').innerHTML=`<thead><tr><th>Player</th>${RS.map((r,i)=>`<th>${r} ${i+1}x</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
+  $('ro').innerHTML=`<thead><tr>${th('nm','Player')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${rows||'<tr><td class="mut" colspan="6">No picks yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td colspan="5">${fmt(tot)}</td></tr></tfoot>`;
 }
 function rPts(){
   $('pt-r').innerHTML=RN.map((r,i)=>`<button class="chip${i+1==ptRound?' on':''}" data-r="${i+1}">${r} · ${i+1}x</button>`).join('');
@@ -2806,7 +2818,9 @@ $('undo').addEventListener('click',async()=>{
   undoArm=false;if(await w(async()=>{await deleteDoc(doc(db,'playoffs',GK,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',GK,'points',last.id))}))logIt('draft',`Undid pick ${last.n+1}: ${last.player} (${last.m}).`);
 });
 $('ro-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){roM=b.dataset.m;rRost()}});
+{const so=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(roK===k&&k!=='dr')roDir=-roDir;else{roK=k;roDir=k==='nm'?1:-1}rRost()};$('ro-so').addEventListener('click',so);$('ro').addEventListener('click',so)}
 $('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;pyMax=100;rPlay()}});
+$('py-dr').addEventListener('click',e=>{const g=e.target.closest('[data-dr]');if(g){pyDr=g.dataset.dr;pyMax=100;rPlay()}});
 $('py-md').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b){pyMd=b.dataset.md;pyK='tot';pyDir=-1;pyMax=100;rPlay()}});
 $('py').addEventListener('click',e=>{if(e.target.closest('#py-more')){pyMax+=100;rPlay()}});
 $('py').addEventListener('click',e=>{const h=e.target.closest('th[data-k]');if(!h)return;const k=h.dataset.k;if(pyK===k)pyDir=-pyDir;else{pyK=k;pyDir=(k==='player'||k==='m')?1:-1}rPlay()});
