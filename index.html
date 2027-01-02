@@ -906,6 +906,15 @@ body.home .feedb .fd-h a{font-size:12px}.fd-row{display:flex;gap:8px;overflow-x:
 body.has-dlab{padding-bottom:120px}.dl-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.dl-h b{font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa}.dl-h span{font-size:12px;color:#9aa0ad;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl-t{min-height:32px;padding:0 10px;font-size:12px;border-radius:999px}.dl-t.on{border-color:#fbbf24;color:#fbbf24}.dl-s{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.dl-s::-webkit-scrollbar{display:none}
 .dl-s button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}.dl-s button.on{background:rgba(167,139,250,.22);border-color:#a78bfa;color:#fff}
+.hq-top{position:relative;margin:18px 0 12px;padding:16px;border-radius:16px;border:1px solid rgba(245,196,81,.35);background:linear-gradient(160deg,rgba(245,196,81,.12),rgba(10,11,14,.85) 60%)}
+.hq-top .hq-k{margin-bottom:2px}.hq-lg{font:800 26px/1.1 'Saira Condensed',sans-serif;letter-spacing:.02em;margin:6px 0 12px;color:#fff}
+.hq-steps{display:flex;align-items:center;gap:6px;margin-bottom:12px}.hq-steps>b{flex:1;height:2px;background:rgba(255,255,255,.12);min-width:8px}
+.hq-sp{display:flex;align-items:center;gap:5px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9aa0ad;white-space:nowrap}.hq-sp i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a3e4a;font-size:11px}
+.hq-sp.ok{color:#34e0a1}.hq-sp.ok i{background:#34e0a1;border-color:#34e0a1;color:#0b0c10}.hq-sp.on{color:#fff}.hq-sp.on i{border-color:#f5c451;background:rgba(245,196,81,.2);color:#fff}
+.hq-top #todo .td{flex-direction:row!important;align-items:center!important;padding:8px 0;font-size:14px;border-color:rgba(255,255,255,.08)}.hq-top #todo .td button{width:auto!important;min-height:36px!important;padding:0 12px;font-size:13px}#cn-in{min-height:84px}
+.hq-c{margin:0 0 12px}.hq-ch{font:800 22px 'Saira Condensed',sans-serif;letter-spacing:.03em;margin:0 0 4px;color:#fff}.hq-ch::after{display:none}.hq-cnt{color:#f5c451;font-size:16px;margin-left:6px}
+.hq-hint{margin:0 0 10px;font-size:13px;color:#9aa0ad}
+.hq-rows{display:grid;gap:2px}.hq-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.hq-row:last-child{border:0}.hq-row b{display:block}.hq-row small{color:#9aa0ad;font-size:13px}.hq-row button{flex:none;min-height:40px}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -1242,61 +1251,55 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <section data-v="setup">
   <h2>Setup</h2>
-  <div class="hq-hero">
-    <div class="hq-k"><i>&#9733;</i>COMMISH ONLY</div>
-    <h2 class="hq-h">Commissioner Tools</h2>
-    <p class="hq-sub">League controls. Only commissioners can see this page.</p>
-    <div class="hq-stats" id="hq-stats"></div>
-    <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Commissioner sections"><button type="button" data-s="home">Home</button><button type="button" data-s="league">League</button><button type="button" data-s="members" data-own>Members</button><button type="button" data-s="draft">Draft</button><button type="button" data-s="scoring">Scoring</button><button type="button" data-s="fixes">Fixes</button><button type="button" data-s="pick5" data-own>Pick 5</button><button type="button" data-s="safety" data-own>Safety</button><button type="button" data-s="practice" id="hq-s-sim">Practice</button></div>
-    <div class="hq-jump" id="hq-jump" role="tablist" hidden><button type="button" data-t="pick5">This week</button><button type="button" data-t="league">League</button><button type="button" data-t="draft">Draft</button><button type="button" data-t="scoring">Scoring</button><button type="button" data-t="members">Members</button><button type="button" data-t="badges">Badge history</button><button type="button" data-t="safety">Safety</button><button type="button" data-t="bugs">Bug reports</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
+  <div class="hq-top">
+    <div class="hq-k"><i>&#9733;</i>COMMISH TOOLS</div>
+    <div class="hq-lg" id="hq-lg"></div>
+    <div class="hq-steps" id="hq-steps"></div>
+    <div id="todo"></div>
+    <div class="hq-stats" id="hq-stats" hidden></div>
   </div>
-  <div class="card" data-hq="home"><h3 class="cond" style="font-size:24px">Needs your attention</h3><div id="todo"></div></div>
-  <div class="card" data-hq="home"><h3 class="cond" style="font-size:24px">Commissioner's note</h3><p class="mut" style="margin:6px 0 10px">Shows at the top of the Home page for everyone. Leave it empty to hide it.</p><label for="cn-in" class="sr-only">Commissioner's note</label><textarea id="cn-in" maxlength="500" rows="3" style="width:100%" placeholder="e.g. Mock draft tonight at 8. Be on time!"></textarea><div class="acts"><button type="button" class="go" id="cn-save">Post note</button></div></div>
-  <div class="two" id="hq-league" data-hq="league">
-    <div class="card">
-      <label for="lg-name">League name</label>
-      <input id="lg-name" placeholder="Playoff Challenge">
-      <p></p>
-      <label>Managers (up to 14) <span class="mut" id="mg-count"></span></label>
-      <div id="mg-boxes" class="mgb"></div>
-      <button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button><p class="mut" id="mg-auto" hidden style="margin:6px 0 0;font-size:14px"></p>
-      <textarea id="mgrs" hidden aria-hidden="true"></textarea>
-      <div class="trc"><label class="trc-l"><input type="checkbox" id="tr-on"> <span><b>Test round</b>: score a regular-season week</span></label>
-        <div id="tr-box" hidden><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><div><label for="tr-wk">Week for round 1 (1x)</label><input id="tr-wk" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div><div><label for="tr-wk2">Week for round 2 (2x, optional)</label><input id="tr-wk2" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div></div>
-        <p class="mut" style="font-size:14px;margin:6px 0 0">Pick any 14 teams that play those weeks, save, then run the draft. Points come from those weeks' real games, doubled in round 2. When you're done, end the test to wipe the test draft and points.</p></div>
-        <button type="button" id="tr-end" hidden style="margin-top:10px">End test round and wipe test data</button></div>
-    </div>
-    <div class="card">
-      <label>Playoff teams</label>
-      <p class="mut" style="margin:0 0 8px">Tap a team to add it to the playoffs, tap again to remove it. <b id="tm-count"></b></p>
-      <div class="acts" style="margin:0 0 10px"><button type="button" class="go" id="tm-load">Load playoff teams</button></div>
-      <p class="mut" id="tm-msg" style="margin:0 0 8px;font-size:14px"></p>
-      <div id="tm-pick"></div>
-    </div>
-  </div>
-  <div class="err" id="set-err" data-hq="league"></div>
-  <div class="acts" data-hq="league"><button class="go" id="save">Save setup</button></div>
-  <div class="card lg-danger" id="lgdel-card" data-hq="league" hidden><h3 class="cond" style="font-size:22px;margin:0 0 6px">Delete this league</h3><p class="mut" style="margin:0 0 10px">Removes the league for everyone: members, draft, picks and points. This can't be undone.</p><button type="button" class="lgdel" data-lgdel="">Delete league</button><p class="sgn-msg" id="lgdel-m" role="status" aria-live="polite"></p></div>
-  <div class="card" id="hq-draft" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
-    <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize draft order</button></div>
-    <p class="mut" style="margin:10px 0 0;font-size:13px">Run the draft in the draft room: tap the NFL team, then tap the player. He goes to the highlighted manager, who is whoever is on the clock. Undo last pick and Full screen (for the TV) are there too. Randomize works until the first pick is made.</p></div>
-  <div class="card" id="hq-dset" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft settings</h3>
-    <label class="trc-l"><input type="checkbox" id="dl-lock"> <span><b>Lock the team list.</b> New people can still join the league, but they aren't added to this draft.</span></label>
-    <label for="hq-clk" style="margin-top:14px">Pick timer</label><select id="hq-clk" class="clk-sel"><option value="0">No pick timer</option><option value="1">1 min per pick</option><option value="2">2 min per pick</option><option value="3">3 min per pick</option><option value="5">5 min per pick</option><option value="10">10 min per pick</option></select>
-    <p class="mut" style="margin:6px 0 0;font-size:13px">When time runs out, the best player left (by Sleeper rank) is picked for them.</p>
-    <div class="acts" style="margin-top:14px"><button type="button" id="dl-pause">Pause the draft</button><button type="button" id="dl-reset">Reset the draft</button></div><p class="mut" id="dl-m" style="margin:6px 0 0;font-size:13px"></p></div>
-  <div class="card" id="hq-order" data-hq="draft"><h3 class="cond" style="font-size:24px">Draft order</h3><p class="mut" id="ord-note" style="margin:4px 0 8px;font-size:13px"></p><ol class="order" id="order"></ol></div>
-  <div class="card" id="sc-card" data-hq="scoring"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="cond" style="font-size:24px;margin:0">Scoring</h3><button type="button" class="go" id="sc-save">Save scoring</button></div><p class="mut" id="sc-note" style="margin:6px 0 10px"></p>
-    <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div></div>
-  <div class="card" id="acct-card" data-hq="members"><h3 class="cond" style="font-size:24px">Member accounts</h3><p style="margin:8px 0"><button type="button" class="go" data-invite>Invite your league</button></p>
+  <div class="hq-sec" id="hq-sec" role="tablist" aria-label="Commissioner sections"><button type="button" data-s="league">League</button><button type="button" data-s="members" data-own>Members</button><button type="button" data-s="draft">Draft</button><button type="button" data-s="scoring">Scoring</button><button type="button" data-s="fixes">Points &amp; fixes</button><button type="button" data-s="test">Test round</button><button type="button" data-s="pick5" data-own>Pick 5</button><button type="button" data-s="safety" data-own>Safety</button><button type="button" data-s="practice" id="hq-s-sim">Practice</button></div>
+  <div class="hq-jump" id="hq-jump" role="tablist" hidden><button type="button" data-t="league">League</button><button type="button" data-t="practice" id="hq-j-sim">Practice tools</button></div>
+  <div class="err" id="set-err"></div>
+  <!-- LEAGUE -->
+  <div class="card hq-c" data-hq="league"><h3 class="hq-ch">League</h3>
+    <label for="lg-name">League name</label><input id="lg-name" placeholder="Playoff Challenge">
+    <div class="acts"><button class="go" id="save">Save</button></div></div>
+  <div class="card hq-c" id="acct-card" data-hq="league"><h3 class="hq-ch">Invite people</h3><p class="hq-hint">People join with the league ID and password.</p>
     <div class="jpw"><label for="jlid">League ID</label><div class="jpw-r"><input id="jlid" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="WGMR"></div><label for="jpw" style="margin-top:10px">League password</label><div class="jpw-r"><input id="jpw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. madrespect26"><button type="button" class="go" id="jpw-save">Save</button></div>
-    <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><p class="mut" style="margin:6px 0 10px">New members join on their own with the league ID and password, and show up here. The owner can make one of them a co-commish: he gets Commissioner Tools only, never the website itself.</p><div id="accts"></div></div>
-  <div class="card" data-hq="fixes"><h3 class="cond" style="font-size:24px">Fix things</h3><ul class="fx">
-    <li><span><b>Change a score.</b> Type a player's points on the Points page. Typed points are never overwritten by the robot.</span><button type="button" data-go="playoffs-points">Open Points</button></li>
-    <li><span><b>Change a pick.</b> During the draft, use Undo last pick. After it, tap Edit rosters in the draft room to swap any player.</span><button type="button" data-go="playoffs-draft">Open the draft room</button></li>
-    <li><span><b>Rename someone's team or remove them.</b> In Members, next to their name.</span><button type="button" data-hqt="members" data-own>Open Members</button></li>
-    <li><span><b>See every change.</b> The League log shows who changed what, and when.</span><button type="button" data-go="log">Open League log</button></li></ul></div>
-  <div class="card" id="hq-hist" data-hq="badges"><h3 class="cond" style="font-size:24px">Badge history</h3><p class="mut" style="margin:6px 0 0">This season's badges save to everyone's trophy case on their own once the Super Bowl is final, and update if you fix any points after that.</p><div class="acts"><button type="button" id="arch">Save now</button></div><div id="arch-msg" class="mut"></div></div>
+    <p class="mut" id="jpw-m" style="margin:6px 0 0;font-size:13px"></p></div><div class="acts"><button type="button" class="go" data-invite>Send the invite</button></div></div>
+  <div class="card hq-c" data-hq="league"><h3 class="hq-ch">Home page note</h3><p class="hq-hint">Shows at the top of Home for everyone. Leave empty to hide it.</p><label for="cn-in" class="sr-only">Commissioner's note</label><textarea id="cn-in" maxlength="500" rows="3" style="width:100%" placeholder="e.g. Mock draft tonight at 8. Be on time!"></textarea><div class="acts"><button type="button" class="go" id="cn-save">Post note</button></div></div>
+  <div class="card lg-danger" id="lgdel-card" data-hq="league" hidden><h3 class="hq-ch">Danger zone</h3><p class="hq-hint">Deleting the league removes it for everyone: members, draft, picks and points. This can't be undone.</p><button type="button" class="lgdel" data-lgdel="">Delete league</button><p class="sgn-msg" id="lgdel-m" role="status" aria-live="polite"></p></div>
+  <!-- MEMBERS -->
+  <div class="card hq-c" data-hq="members"><h3 class="hq-ch">Members <span class="mut" id="mg-count"></span></h3><p class="hq-hint">Rename a team, remove someone, or make them co-commish (these tools only, never the website).</p>
+    <div id="mg-boxes" class="mgb"></div><button type="button" id="mg-add" style="margin-top:8px">+ Add a manager</button><p class="mut" id="mg-auto" hidden style="margin:0 0 10px;font-size:14px"></p><textarea id="mgrs" hidden aria-hidden="true"></textarea>
+    <div id="accts"></div></div>
+  <!-- DRAFT -->
+  <div class="card hq-c" id="hq-draft" data-hq="draft"><h3 class="hq-ch">Draft room</h3><p class="hq-dstat" id="hq-dstat"></p>
+    <div class="acts"><button type="button" class="go" data-go="playoffs-draft">Open the draft room</button><button class="y" id="shuffle">Randomize order</button></div></div>
+  <div class="card hq-c" id="hq-teams" data-hq="draft"><h3 class="hq-ch">Playoff teams <b id="tm-count" class="hq-cnt"></b></h3><p class="hq-hint">Tap a team to add or remove it. One draft round per team.</p>
+    <div class="acts" style="margin:0 0 10px"><button type="button" id="tm-load">Load this year's playoff teams</button></div><p class="mut" id="tm-msg" style="margin:0 0 8px;font-size:14px"></p><div id="tm-pick"></div>
+    <div class="acts"><button type="button" class="go" data-save>Save teams</button></div></div>
+  <div class="card hq-c" id="hq-order" data-hq="draft"><h3 class="hq-ch">Draft order</h3><p class="hq-hint" id="ord-note"></p><ol class="order" id="order"></ol></div>
+  <div class="card hq-c" id="hq-dset" data-hq="draft"><h3 class="hq-ch">Draft settings</h3>
+    <label for="hq-clk">Pick timer</label><select id="hq-clk" class="clk-sel"><option value="0">No pick timer</option><option value="1">1 min per pick</option><option value="2">2 min per pick</option><option value="3">3 min per pick</option><option value="5">5 min per pick</option><option value="10">10 min per pick</option></select>
+    <p class="hq-hint" style="margin-top:6px">If time runs out, the best player left is picked for them.</p>
+    <label class="trc-l" style="margin-top:12px"><input type="checkbox" id="dl-lock"> <span><b>Lock the team list</b> · people who join later aren't added to this draft</span></label>
+    <div class="acts" style="margin-top:14px"><button type="button" id="dl-pause">Pause the draft</button><button type="button" id="dl-reset">Reset the draft</button></div><p class="mut" id="dl-m" style="margin:6px 0 0;font-size:13px"></p></div>
+  <!-- SCORING -->
+  <div class="card hq-c" id="sc-card" data-hq="scoring"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 class="hq-ch" style="margin:0">Scoring</h3><button type="button" class="go" id="sc-save">Save scoring</button></div><p class="hq-hint" id="sc-note" style="margin:6px 0 10px"></p>
+    <div class="acts" id="sc-pre" style="margin:0 0 10px"></div><div id="sc-grid"></div><div class="err" id="sc-err"></div></div>
+  <!-- POINTS & FIXES -->
+  <div class="card hq-c" data-hq="fixes"><h3 class="hq-ch">Points &amp; fixes</h3><div class="hq-rows">
+    <div class="hq-row"><span><b>Fix a player's points</b><small>Typed points are never overwritten by the robot.</small></span><button type="button" data-go="playoffs-points">Points page</button></div>
+    <div class="hq-row"><span><b>Change a pick</b><small>Undo during the draft, or Edit rosters after it.</small></span><button type="button" data-go="playoffs-draft">Draft room</button></div>
+    <div class="hq-row"><span><b>See every change</b><small>Who changed what, and when.</small></span><button type="button" data-go="log">League log</button></div></div></div>
+  <!-- TEST ROUND -->
+  <div class="card hq-c" data-hq="test"><h3 class="hq-ch">Test round</h3><p class="hq-hint">Run a practice draft scored with real regular-season games, then wipe it before the playoffs.</p>
+    <div class="trc"><label class="trc-l"><input type="checkbox" id="tr-on"> <span><b>Test round on</b></span></label>
+      <div id="tr-box" hidden><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><div><label for="tr-wk">Round 1 week (1x)</label><input id="tr-wk" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div><div><label for="tr-wk2">Round 2 week (2x, optional)</label><input id="tr-wk2" type="number" min="1" max="18" inputmode="numeric" style="width:110px"></div></div></div>
+      <div class="acts"><button type="button" class="go" data-save>Save</button><button type="button" id="tr-end" hidden>End test round and wipe test data</button></div></div></div>
+  <div class="card hq-c" id="hq-hist" data-hq="badges"><h3 class="hq-ch">Badge history</h3><p class="hq-hint">Badges save to trophy cases on their own once the Super Bowl is final.</p><div class="acts"><button type="button" id="arch">Save now</button></div><div id="arch-msg" class="mut"></div></div>
   <div class="card" id="hq-p5" data-hq="pick5"><h3 class="cond" style="font-size:24px">Pick 5 this week</h3><p class="p5c-wk" id="p5c-stat">Loading&hellip;</p>
     <div class="acts"><button type="button" class="go" data-go="pick5">Open Pick 5</button><button type="button" id="p5c-lock">Lock lines now</button><button type="button" data-invite>Invite</button></div>
     <p class="mut" style="margin:10px 0 0;font-size:13px">The robot locks DraftKings lines and kickoff times every morning at 10 AM. "Lock lines now" does the same thing right away for any game that doesn't have a line yet. Locked lines never change. Pick 5 is yours alone: co-commishes can't see this section.</p></div>
@@ -1789,25 +1792,30 @@ let JP=null,jpUnsub=null;
 function jpNote(){$('jpw-m').textContent=JP?`On: anyone who makes an account and types League ID ${JLID} with this password joins right away. Your Invite text includes both.`:`Off: nobody new can join until you set a password (4 characters or more).`}
 function rHQ(){const el=$('hq-stats');if(!el)return;if(LG&&isC&&!TEST&&!jpUnsub)jpUnsub=onSnapshot(doc(db,'leagues',LG,'secret','join'),s=>{JP=s.exists()?(s.data().code||''):'';JLID=LGD?.code||LG.toUpperCase();$('jlid').disabled=true;if(document.activeElement?.id!=='jpw')$('jpw').value=JP;if(document.activeElement?.id!=='jlid')$('jlid').value=JLID;jpNote()},()=>{jpUnsub=null});jpNote();if(isOwner&&!bugUnsub)bugUnsub=onSnapshot(collection(db,'bugs'),s=>{BUGS=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.at-a.at);if(site==='playoffs'&&view==='setup')rHQ()},()=>{bugUnsub=null});rBugs();const mg=S.order.length||(S.managers||[]).length,tot=total();
   const st=(v,l,w)=>`<div class="hq-st${w?' warn':''}"><b>${v}</b>${l}</div>`;
-  let t=(location.hash.split('-')[2]||'home');if(!HQT[t])t=Object.keys(HQT).find(k=>HQT[k].includes(t))||'home';if(t==='practice'&&$('sim').hidden)t='home';if(HQGONE.includes(t))t='home';
+  let t=(location.hash.split('-')[2]||'league');if(!HQT[t])t=Object.keys(HQT).find(k=>HQT[k].includes(t))||'league';if(t==='practice'&&$('sim').hidden)t='league';if(HQGONE.includes(t))t='league';
   const sec=t==='pick5'?'pick5':t==='safety'?'site':'playoffs';
   el.innerHTML=sec==='pick5'?st(P5CUR?'Week '+P5CUR:'—','current week')+st(P5HQ.lk??'—','lines locked')+st(Object.keys(P5RES).length,'weeks final')
     :sec==='site'?st(bugNew(),bugNew()===1?'new bug report':'new bug reports',bugNew()>0)+(Object.keys(HEALTH).length?st(hlProblems()||'✓',hlProblems()?'robot problems':'robot health',hlProblems()>0):'')
     :st(mg+'/14','managers')+st(T()||'—','playoff teams')+st(tot?picks().length+'/'+tot:'—','draft picks')+st(esc(scName()),'scoring');rHealth();
   document.querySelectorAll('#hq-sec [data-s]').forEach(b=>{const on=b.dataset.s===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.hidden=HQGONE.includes(b.dataset.s)||(b.dataset.s==='practice'&&$('sim').hidden)});
-  document.querySelectorAll('[data-hqt][data-own]').forEach(b=>b.hidden=!isOwner);if(t==='home')rTodo();if(t==='draft')rDset();
+  document.querySelectorAll('[data-hqt][data-own]').forEach(b=>b.hidden=!isOwner);rTodo();hqSteps();if(t==='draft')rDset();
   if(sec==='pick5')rP5c();
   $('hq-j-sim').hidden=$('sim').hidden;
   {const h=HIST[SEASON],am=$('arch-msg');if(am&&!archBusy)am.textContent=h?.badges?.length?`Saved ${h.badges.length} badges${h.auto?' automatically':''} on ${new Date(h.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:done()?'Saving now…':'Not saved yet. It saves on its own when the Super Bowl is final.'}
-  const n=picks().length;$('hq-dstat').innerHTML=!M()?'Add managers in League first.':!T()?'Load the playoff teams in League first.':n>=tot?`<b>Draft complete</b> · ${n} of ${tot} picks`:n?`<b>Draft in progress</b> · ${n} of ${tot} picks · ${esc(S.order[n%M()]||'')} is up`:`<b>Ready to draft</b> · ${tot} picks · ${M()} managers × ${T()} rounds`;
+  const n=picks().length;$('hq-dstat').innerHTML=!M()?'Waiting on managers: people are added as they join.':!T()?'Pick the playoff teams below first.':n>=tot?`<b>Draft complete</b> · ${n} of ${tot} picks`:n?`<b>Draft in progress</b> · ${n} of ${tot} picks · ${esc(S.order[n%M()]||'')} is up`:`<b>Ready to draft</b> · ${tot} picks · ${M()} managers × ${T()} rounds`;
   document.querySelectorAll('section[data-v=setup] [data-hq]').forEach(el=>el.classList.toggle('hq-off',!HQT[t].includes(el.dataset.hq)));
   document.querySelectorAll('#hq-jump [data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 $('jpw-save').addEventListener('click',async()=>{const v=$('jpw').value.trim(),lid=(LGD?.code||LG).toUpperCase();if(v&&v.length<4)return toast('Make the password at least 4 characters.');if(!/^[A-Z0-9]{3,12}$/.test(lid))return toast('League ID: 3 to 12 letters or numbers, no spaces.');
   if(await w(()=>setDoc(doc(db,'leagues',LG,'secret','join'),{code:v||('x'+Math.random().toString(36).slice(2)),at:Date.now()})))logIt('members',v?`Set the league ID to ${lid} and changed the league password.`:'Turned off the league password (nobody new can join).'),toast(v?`Saved. Anyone with ID ${lid} and this password can join.`:'League password removed. Nobody new can join until you set one.')});
 // Commissioner Tools sections: one per game mode, plus Site for what covers every mode. A new game mode = a new key here.
 // Commissioner tabs, Yahoo/Sleeper style: each tab shows its own cards (data-hq). Owner-only tabs are hidden from co-commishes.
-const HQT={home:['home'],league:['league'],members:['members'],draft:['draft'],scoring:['scoring'],fixes:['fixes','badges'],pick5:['pick5'],safety:['safety','bugs'],practice:['practice']},HQOWN=['pick5','safety'],HQGONE=['pick5','safety'];let P5HQ={};
+const HQT={league:['league'],members:['members'],draft:['draft'],scoring:['scoring'],fixes:['fixes','badges'],test:['test'],pick5:['pick5'],safety:['safety','bugs'],practice:['practice']},HQOWN=['pick5','safety'],HQGONE=['pick5','safety'];let P5HQ={};
+function hqSteps(){const el=$('hq-steps');if(!el)return;const n=picks().length,tot=total(),fin=typeof done==='function'&&done();
+  const at=!M()||!T()?0:n<tot?1:fin?3:2,L=['Setup','Draft','Playoffs','Final'];
+  $('hq-lg').textContent=(LGD?.name||S.name||'Playoff Challenge')+' · '+(S.season||SEASON);
+  el.innerHTML=L.map((x,i)=>`<span class="hq-sp${i<at?' ok':i===at?' on':''}"><i>${i<at?'✓':i+1}</i>${x}</span>`).join('<b></b>')}
 function hqGo(t){try{history.replaceState(null,'',location.pathname+location.search+'#playoffs-setup-'+t)}catch{}rHQ();$('hq-sec').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-save]'))$('save').click()});
 $('hq-sec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)hqGo(b.dataset.s)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hqt]');if(b)hqGo(b.dataset.hqt)});
 /* ---------- commish home: what needs attention ---------- */
@@ -1815,11 +1823,11 @@ function rTodo(){const el=$('todo');if(!el)return;const L=[],add=(l,t,b,g)=>L.pu
   const n=picks().length,tot=total(),jn=Math.max(0,LMB.length-1),bn=isOwner?bugNew():0;
   if(S.pause&&n<tot)add('w','The draft is paused. Nobody can pick until you resume it.','Open Draft','draft');
   if(n&&n<tot)add('g',`Draft in progress: ${esc(tn(slot(n).mgr))} is on the clock (pick ${n+1} of ${tot}).`,'Open the draft room','#playoffs-draft');
-  if(isC&&!JP)add('w','Set a league password so people can join.','Open Members','members');
-  if(isC&&!jn)add('w','Nobody has joined the league yet. Send the invite.','Open Members','members');
-  if(S.test?.wk)add('i',`Test round is on (${tTxt()}). End it before the real playoffs start.`,'Open League','league');
-  if(!n&&T()!==14)add('w',`${T()} of 14 teams picked for the Playoff Challenge.`,'Open League','league');
-  if(!n&&M()<2)add('w',`${M()} manager${M()===1?'':'s'} so far. People are added as they join the league.`,'Open Members','members');
+  if(isC&&!JP)add('w','Set a league password so people can join.','Set it','league');
+  if(isC&&!jn)add('w','Nobody has joined yet. Send the invite.','Invite','league');
+  if(S.test?.wk)add('i',`Test round is on (${tTxt()}). End it before the real playoffs start.`,'Test round','test');
+  if(!n&&T()!==14)add('w',`${T()} of 14 playoff teams picked.`,'Pick teams','draft');
+  if(!n&&M()<2)add('w',`${M()} manager${M()===1?'':'s'} so far. People are added as they join.`,'Members','members');
   if(!n&&M()>=2&&T())add('g',`Ready to draft: ${M()} managers × ${T()} rounds.${S.lockM?'':' Lock the team list first if everyone is in.'}`,'Open Draft','draft');
   if(tot&&n>=tot&&!S.published)add('w','The draft is done. Review and publish the rosters.','Open the draft room','#playoffs-draft');
   if(bn)add('w',`${bn} new bug report${bn>1?'s':''}.`,'Open Owner','#owner');
@@ -2246,7 +2254,7 @@ function openNewLg(){if(!AU)return openSign?.(true);if(!ME?.un)return openUn(tru
   <p class="sgn-msg" id="nl-m" role="status" aria-live="polite"></p><button type="button" class="go" id="nl-go" style="width:100%;min-height:48px">Create league</button>`;
   if(!$('bdg').open)$('bdg').showModal();setTimeout(()=>$('nl-name')?.focus(),50)}
 document.addEventListener('click',async e=>{
-  const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();const t=o.dataset.lgt?'playoffs-setup-home':'playoffs';if(o.dataset.lgo!==LG)goLg(o.dataset.lgo,t);else location.hash=t;return}
+  const o=e.target.closest('[data-lgo]');if(o){if($('bdg').open)$('bdg').close();const t=o.dataset.lgt?'playoffs-setup':'playoffs';if(o.dataset.lgo!==LG)goLg(o.dataset.lgo,t);else location.hash=t;return}
   if(e.target.id==='lg-new'){NLGAME=site==='leagues'?LGAME:'gauntlet';openNewLg();return}
   if(e.target.id!=='nl-go')return;const m=t=>{$('nl-m').textContent=t},nm=$('nl-name').value.trim().slice(0,40),code=$('nl-id').value.trim().toUpperCase(),lid=code.toLowerCase(),pw=$('nl-pw').value.trim(),tm=$('nl-tm').value.trim().slice(0,30),un=ME?.un;
   if(!nm)return m('Give your league a name.');if(!/^[A-Z0-9]{3,12}$/.test(code))return m('League ID: 3 to 12 letters or numbers, no spaces.');if(/^[0-9]+$/.test(lid))return m('Use at least one letter in the league ID.');if(pw.length<4)return m('Make the password at least 4 characters.');if(!un)return openUn(true);
