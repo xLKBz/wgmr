@@ -958,6 +958,10 @@ section[data-v=draft] .clockbar,section[data-v=draft] #cmd-bar,section[data-v=dr
 .dr-ann.go .dra-c{animation:drin .5s cubic-bezier(.2,1.4,.4,1)}@keyframes drin{from{transform:scale(.6) translateY(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.dr-ann.go .dra-c{animation:none}}
 .dra-c small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:var(--pc)}.dra-c b{display:block;font:800 38px/1.02 'Saira Condensed',sans-serif;margin:8px 0 6px;text-transform:uppercase}.dra-c span{display:block;color:#c4c9d4}.dra-c em{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#fff}
 .ddn{text-align:center;padding:10px 8px 4px}.ddn-t{font-size:64px;line-height:1;margin-bottom:6px;animation:drin .6s cubic-bezier(.2,1.4,.4,1)}@media(prefers-reduced-motion:reduce){.ddn-t{animation:none}}.ddn small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:#fbbf24;text-transform:uppercase}.ddn b{display:block;font:800 40px/1 'Saira Condensed',sans-serif;text-transform:uppercase;margin:6px 0 8px}.ddn span{color:#c4c9d4}
+.inj{display:inline-flex;margin-left:6px;color:#ef4444;font-style:normal;vertical-align:-1px}.inj svg{display:block}.sc-inj .inj{margin:0 7px 0 0;vertical-align:-1px}
+.sc-inj{margin:12px 0 0;padding:10px 12px;border-radius:10px;border-left:4px solid}.sc-inj b{display:block}.sc-inj span{display:block;font-size:13px;color:#c4c9d4;margin-top:2px}.sc-inj.inj-q{background:rgba(251,191,36,.12);border-color:#fbbf24;color:#fde68a}.sc-inj.inj-d{background:rgba(251,146,60,.12);border-color:#fb923c;color:#fed7aa}.sc-inj.inj-o{background:rgba(239,68,68,.14);border-color:#ef4444;color:#fecaca}.sc-ok{margin:12px 0 0;color:#4ade80;font-size:13px;font-weight:600}
+.sc-k{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.14em;color:#9aa0ad;margin:14px 0 8px}.sc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sc-g div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 4px;text-align:center}.sc-g b{display:block;font:800 22px/1.1 'Saira Condensed',sans-serif}.sc-g small{font-size:11px;color:#9aa0ad}
+.sc-l{margin:12px 0 0;color:#c4c9d4;font-size:14px;line-height:1.5}.sc-a{display:grid;gap:8px}.sc-a button{min-height:50px;font-size:16px}.sc-rs{margin:8px 0 0;font-size:13px;color:#c4c9d4}.drq-r .drp-n{background:none;border:0;padding:0;min-height:0;text-align:left;color:inherit;font:inherit}
 .ddn-a{display:grid;gap:8px;margin-top:18px}.ddn-a button{min-height:48px}
 .drfs{position:fixed;inset:0;z-index:9000;background:#0b0c10;display:flex;flex-direction:column}.drfs[hidden]{display:none}body.drfs-on{overflow:hidden}
 .drfs-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid rgba(255,255,255,.08)}.drfs-h small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:#fbbf24;text-transform:uppercase}.drfs-h b{font:800 24px/1.1 'Saira Condensed',sans-serif;text-transform:uppercase}
@@ -1494,11 +1498,31 @@ const curRound=()=>{let c=1;for(const d of Object.values(PT))for(let r=4;r>c;r--
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 
 /* ---------- Sleeper ---------- */
+// Regular-season totals from Sleeper, trimmed to the stats this site can score or show
+function rsKeep(x){if(!x)return undefined;const K=new Set([...STX.map(a=>a[1]),...Object.keys(SC_BASE),'gp','gms_active','pts_ppr','pts_allow']),o={};let n=0;
+  for(const k in x)if(x[k]&&(K.has(k)||k.startsWith('pts_allow')||k.startsWith('yds_allow'))){o[k]=Math.round(x[k]*100)/100;n++}return n?o:undefined}
+const rsGP=s=>s?(s.gp||s.gms_active||0):0,rsPts=s=>{if(!s)return 0;if(scV()||s.pts_ppr!=null)return scoreOf(s)||0;let a=0;for(const k in SC_BASE)if(s[k])a+=s[k]*SC_BASE[k];return Math.round(a*100)/100};
+let RSRK=null;const rsRank=p=>{if(!PL)return 0;if(!RSRK){RSRK={};const by={};PL.forEach(x=>{if(x.s)(by[x.pos]=by[x.pos]||[]).push(x)});for(const k in by)by[k].sort((a,b)=>rsPts(b.s)-rsPts(a.s)).forEach((x,i)=>RSRK[x.id]=i+1)}return RSRK[p.id]||0};
+const INJ={Questionable:['Q','q','Questionable'],Doubtful:['D','d','Doubtful'],Out:['OUT','o','Out'],IR:['IR','o','Injured reserve'],PUP:['PUP','o','PUP list'],Sus:['SUS','o','Suspended'],NA:['NA','o','Not active'],DNR:['DNR','o','Did not report']};
+const injOf=p=>{if(!p)return null;const q=p.inj!=null?p:(PL&&p.id?PL.find(x=>x.id===p.id):null);return q?.inj?{k:q.inj,b:q.ib,n:q.inn}:null};
+const injB=p=>{const j=injOf(p);if(!j)return'';const m=INJ[j.k]||[j.k.slice(0,3).toUpperCase(),'q',j.k];return`<i class="inj" role="img" aria-label="${esc(m[2]+(j.b?', '+j.b:''))}" title="${esc(m[2]+(j.b?' · '+j.b:''))}">${INJX}</i>`};
+const INJX='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 0h4v4h4v4H8v4H4V8H0V4h4z" fill="currentColor"/></svg>';
+const rsOf=p=>p?.s||(PL&&p?.id?PL.find(x=>x.id===p.id)?.s:null)||null;
+// Scouting card: tap a player in the draft room to see his regular season before you pick him
+function drScout(p){if(!p)return;const st=rsOf(p),gp=rsGP(st),pts=rsPts(st),rk=rsRank(p),gone=takenBy(p),can=drCan()&&!gone&&!drHas(drFor()).has(p.team),inQ=qGet().some(q=>pk(q)===pk(p)),line=stTxt(STK(st));
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="pp-h"><b>${esc(p.name)}</b><span>${tch(p.team)} ${esc(posL(p.pos))} · ${esc(TEAMS[p.team]||p.team)}${gone?` · drafted by ${tmB(gone)}`:''}</span></div>
+  ${(()=>{const j=injOf(p);if(!j)return'<p class="sc-ok">✓ No injury listed</p>';const m=INJ[j.k]||[j.k,'q',j.k];return`<div class="sc-inj inj-${m[1]}"><b><i class="inj">${INJX}</i>${esc(m[2])}${j.b?' · '+esc(j.b):''}</b>${j.n&&j.n!==j.b?`<span>${esc(j.n)}</span>`:''}</div>`})()}
+  <p class="sc-k">${esc(SEASON)} REGULAR SEASON</p>
+  ${st?`<div class="sc-g"><div><b>${fmt(pts)}</b><small>Fantasy pts</small></div><div><b>${gp?fmt(Math.round(pts/gp*10)/10):'–'}</b><small>Per game</small></div><div><b>${gp||'–'}</b><small>Games</small></div><div><b>${rk?'#'+rk:'–'}</b><small>${esc(posL(p.pos))} rank</small></div></div>
+  <p class="sc-l">${line?esc(line):'No stats recorded.'}</p>`:`<p class="sc-l">${p.ry?'Rookie with no stats yet.':'No regular-season stats for this player.'}</p>`}
+  <p class="mut" style="font-size:12px;margin:6px 0 14px">Points use this league's scoring, no playoff multiplier. Stats from Sleeper.</p>
+  <div class="sc-a">${can?`<button type="button" class="go" data-drd="${esc(pk(p))}">Draft ${esc(p.name)}</button>`:''}${gone?'':`<button type="button" data-drqa="${esc(pk(p))}">${inQ?'★ In your queue':'☆ Add to queue'}</button>`}</div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
 async function loadPlayers(){
   if(PL||plLoading)return;
   if(PRACTICE){PL=fakePlayers();rTeam();if(site==='playoffs'&&view==='players')rPlay();return}
   plLoading=true;
-  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers4')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();if(site==='playoffs'&&view==='players')rPlay();return}}catch{}
+  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers5')||'null');if(c&&Date.now()-c.at<216e5){PL=c.list;plLoading=false;rTeam();if(site==='playoffs'&&view==='players')rPlay();return}}catch{}
   $('pl-note').textContent='Loading Sleeper players (one time, about 5 MB)…';
   try{
     const [j,st]=await Promise.all([fetch('https://api.sleeper.app/v1/players/nfl').then(r=>r.json()),fetch(`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}`).then(r=>r.json()).catch(()=>null)]);
@@ -1506,8 +1530,8 @@ async function loadPlayers(){
     // Sleeper still lists some retired players on a team. Keep only players who played this season (stats), rookies, and team defenses.
     const played=id=>{const x=st?.[id];return !!x&&((x.gp||0)>0||(x.gms_active||0)>0||(x.pts_ppr||0)!==0)};
     const real=(id,p)=>!st||p.position==='DEF'||p.years_exp===0||played(id);
-    PL=Object.entries(j).filter(([id,p])=>p.team&&keep.has(p.position)&&p.active!==false&&real(id,p)).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,ry:p.years_exp===0,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`)}));
-    try{localStorage.removeItem('sleeperPlayers3');localStorage.setItem('sleeperPlayers4',JSON.stringify({at:Date.now(),list:PL}))}catch{}
+    PL=Object.entries(j).filter(([id,p])=>p.team&&keep.has(p.position)&&p.active!==false&&real(id,p)).map(([id,p])=>({id,team:p.team,pos:p.position,rk:p.search_rank??9e6,ry:p.years_exp===0,name:p.position==='DEF'?`${TEAMS[p.team]||p.team} D/ST`:(p.full_name||`${p.first_name} ${p.last_name}`),s:rsKeep(st?.[id]),...(p.injury_status?{inj:p.injury_status,ib:p.injury_body_part||'',inn:p.injury_notes||''}:{})}));
+    try{localStorage.removeItem('sleeperPlayers3');localStorage.removeItem('sleeperPlayers4');localStorage.setItem('sleeperPlayers5',JSON.stringify({at:Date.now(),list:PL}))}catch{}
     $('pl-note').textContent='';
   }catch(e){PL=[];$('pl-note').textContent="Couldn't reach Sleeper. Use \"Player not listed?\" to add players by name, and enter their points by hand."}
   plLoading=false;rTeam();if(site==='playoffs'&&view==='players')rPlay();
@@ -1563,7 +1587,7 @@ function openPlPop(b){const pk=b.dataset.plo?picks().find(p=>p.id===b.dataset.pl
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="pp-h"><b>${esc(nm)}</b><span>${tch(t)} ${esc(pos==='DEF'?'D/ST':pos)} · ${pk?`drafted by ${tmB(pk.m)}`:'Undrafted'}</span></div>
   <div class="pp-tot"><b>${fmt(tot)}</b><small>TOTAL POINTS</small></div>
   <div class="pp-rs">${R.map(x=>`<div class="pp-r${x.note==='Season over'?' out':''}"><span class="pp-rn">${RN[x.r-1]} <i>${x.r}x</i></span><b>${x.note&&!x.v?'–':fmt(x.v)}</b><small>${x.tx?esc(x.tx):x.note||'No stats yet'}</small></div>`).join('')}</div>
-  <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier.</p>`;
+  <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier.</p>${(()=>{const q=PL&&sid?PL.find(x=>x.id===sid):null,rs=q?.s;return (injB({id:sid})?`<p class="sc-rs">${injB({id:sid}).replace('class="inj"','class="inj" style="margin:0 6px 0 0"')}${esc(((INJ[injOf({id:sid}).k]||[])[2]||injOf({id:sid}).k)+(injOf({id:sid}).b?' · '+injOf({id:sid}).b:''))}</p>`:'')+(rs?`<p class="sc-rs"><b>${esc(SEASON)} regular season</b> ${fmt(rsPts(rs))} pts in ${rsGP(rs)} games${rsRank(q)?` · ${esc(posL(q.pos))} #${rsRank(q)}`:''}</p>`:'')})()}`;
   if(!$('bdg').open)$('bdg').showModal()}
 const STL={pyd:'pass yds',ptd:'pass TD',int:'INT thrown',pitd:'pick-six thrown',p2:'2-pt pass',ryd:'rush yds',rtd:'rush TD',r2:'2-pt rush',rec:'rec',cyd:'rec yds',ctd:'rec TD',c2:'2-pt catch',fl:'fumble lost',frtd:'fumble return TD',rttd:'return TD',pstfr:'ST fum rec',pstff:'ST forced fum',b300:'300+ pass yd bonus',b100r:'100+ rush yd bonus',b100c:'100+ rec yd bonus',b200c:'200+ rec yd bonus',bte:'TE catch bonus',
   xp:'XP',xpx:'missed XP',fgm:'FG',fgl:'long',f40:'FG 40–49',f50:'FG 50–59',f60:'FG 60+',fgx:'missed FG',sk:'sacks',dint:'INT',frec:'fum rec',ff:'forced fum',saf:'safety',blk:'blocked kick',dtd:'D TD',sttd:'return TD',stfr:'ST fum rec',stff:'ST forced fum'};
@@ -1772,17 +1796,17 @@ function drPlayers(){const who=drFor(),has=drHas(who),can=drCan(),inQ=new Set(qG
   <div class="drp-tm">${['',...S.teams].map(t=>t?`<button type="button" data-drtm="${t}" class="${drTm===t?'on':''}${has.has(t)?' used':''}" title="${has.has(t)?esc(tn(who))+' already has a '+TEAMS[t]+' player':left(t)+' left'}">${t}</button>`:`<button type="button" data-drtm="" class="${drTm?'':'on'}">All teams</button>`).join('')}</div>
   <div class="drp-pos">${['All',...PO].map(x=>`<button type="button" data-drpos="${x}" class="${drPos===x?'on':''}">${posL(x)}</button>`).join('')}</div>
   <p class="drp-note">${!PL?'Loading players…':`${who?`For <b>${esc(tn(who))}</b> · ${T()-has.size} teams left to pick from`:''}${has.size?' · teams already used are greyed out':''}`}</p>
-  <div class="drp-l">${V.map(p=>`<div class="drp${p.used?' used':''}"><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><button type="button" class="drp-n" data-dri="${esc(pk(p))}"><b>${esc(p.name)}</b><small>${tch(p.team)} ${esc(TEAMS[p.team]||'')}${p.used?' · already have one':''}</small></button>
+  <div class="drp-l">${V.map(p=>`<div class="drp${p.used?' used':''}"><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><button type="button" class="drp-n" data-dri="${esc(pk(p))}"><b>${esc(p.name)}${injB(p)}</b><small>${tch(p.team)} ${esc(TEAMS[p.team]||'')}${p.s?` · ${fmt(rsPts(p.s))} pts`:''}${p.used?' · already have one':''}</small></button>
     <button type="button" class="drp-q${inQ.has(pk(p))?' on':''}" data-drqa="${esc(pk(p))}" aria-label="${inQ.has(pk(p))?'Remove from':'Add to'} queue">${inQ.has(pk(p))?'★':'☆'}</button>${can&&!p.used?`<button type="button" class="go drp-d" data-drd="${esc(pk(p))}">Draft</button>`:''}</div>`).join('')||`<p class="mut" style="padding:12px 0">${PL?'No players match.':''}</p>`}
   ${L.length>V.length?`<button type="button" class="bmore" data-drmore>Show more (${L.length-V.length})</button>`:''}</div>
   ${isC?`<details class="cu dr-cu"><summary>Player not listed?</summary><div class="cu-row"><select id="drcu-t">${S.teams.map(t=>`<option>${t}</option>`).join('')}</select><input id="drcu-n" placeholder="Player name" autocomplete="off"><select id="drcu-p"><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>K</option></select><button type="button" id="drcu-go">Add</button></div></details>`:''}`}
 function drTeam(){const mine0=myName()&&drInD()?S.order.find(o=>ckey(o)===ckey(myName())):null,who=drTW&&S.order.includes(drTW)?drTW:(mine0||S.order[0]);const mine=picks().filter(p=>ckey(p.m)===ckey(who)),by={};mine.forEach(p=>by[p.team]=p);
   const opts=S.order.map(o=>`<option${ckey(o)===ckey(who)?' selected':''}>${esc(o)}</option>`).join('');
   return`<div class="drm-h"><select id="dr-tmw" aria-label="Whose team">${opts}</select><span>${mine.length} of ${T()} picked</span>${mine0&&who!==mine0?'<button type="button" data-drtab="team" class="drm-back">‹ My team</button>':''}</div>
-  <div class="drm">${[...S.teams].sort((a,b)=>(!!by[b]-!!by[a])||a.localeCompare(b)).map(t=>{const p=by[t];return`<div class="drm-r${p?'':' open'}">${tch(t)}<span>${p?`<button type="button" class="plo" data-plo="${esc(p.id)}">${esc(p.player)}</button> <i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i>`:'<em>Still open</em>'}</span><small>${p?'R'+(Math.floor(p.n/M())+1):''}</small></div>`}).join('')}</div>`}
+  <div class="drm">${[...S.teams].sort((a,b)=>(!!by[b]-!!by[a])||a.localeCompare(b)).map(t=>{const p=by[t];return`<div class="drm-r${p?'':' open'}">${tch(t)}<span>${p?`<button type="button" class="plo" data-plo="${esc(p.id)}">${esc(p.player)}</button>${injB({id:p.sid})} <i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i>`:'<em>Still open</em>'}</span><small>${p?'R'+(Math.floor(p.n/M())+1):''}</small></div>`}).join('')}</div>`}
 function drQueue(){const who=myName(),has=drHas(who),can=drCan()&&onClock(),Q=qGet();
   if(!Q.length)return'<div class="sp-empty"><b>Your queue is empty</b><span class="mut">Tap ☆ on any player to line him up. If your timer runs out, the first player in your queue who fits is picked for you.</span></div>';
-  return`<div class="drq">${Q.map((p,i)=>{const gone=takenBy(p),used=has.has(p.team);return`<div class="drq-r${gone||used?' x':''}"><b class="drq-i">${i+1}</b><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><span><b>${esc(p.name)}</b><small>${tch(p.team)}${gone?' · drafted by '+esc(tn(gone)):used?' · you already have this team':''}</small></span>
+  return`<div class="drq">${Q.map((p,i)=>{const gone=takenBy(p),used=has.has(p.team);return`<div class="drq-r${gone||used?' x':''}"><b class="drq-i">${i+1}</b><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><span><button type="button" class="drp-n" data-dri="${esc(pk(p))}"><b>${esc(p.name)}${injB(p)}</b></button><small>${tch(p.team)}${gone?' · drafted by '+esc(tn(gone)):used?' · you already have this team':''}</small></span>
     <button type="button" data-drqu="${i}" ${i?'':'disabled'} aria-label="Move up">▲</button><button type="button" data-drqx="${esc(pk(p))}" aria-label="Remove">✕</button>${can&&!gone&&!used?`<button type="button" class="go" data-drd="${esc(pk(p))}">Draft</button>`:''}</div>`}).join('')}</div>`}
 const drFind=k=>drPool().find(p=>pk(p)===k)||qGet().find(p=>pk(p)===k)||S.teams.flatMap(t=>teamList(t)).find(p=>pk(p)===k);
 function drConfirm(p){const who=drFor(),n=picks().length;if(!p)return;
@@ -1794,11 +1818,11 @@ document.addEventListener('click',async e=>{const t=e.target;let b;if(!t.closest
   if((b=t.closest('[data-drtm]'))){if(b.classList.contains('used')&&drCan())return toast(`${tn(drFor())} already has a ${TEAMS[b.dataset.drtm]} player.`);drTm=b.dataset.drtm;drMax=60;rDR();return}
   if((b=t.closest('[data-drpos]'))){drPos=b.dataset.drpos;drMax=60;rDR();return}
   if(t.closest('[data-drmore]')){drMax+=80;rDR();return}
-  if((b=t.closest('[data-drqa]'))){const p=drFind(b.dataset.drqa);if(!p)return;const Q=qGet(),i=Q.findIndex(q=>pk(q)===pk(p));if(i>=0)Q.splice(i,1);else Q.push({id:p.id,team:p.team,name:p.name,pos:p.pos,rk:p.rk,ry:p.ry});qSet(Q);rDR();return}
+  if((b=t.closest('[data-drqa]'))){const p=drFind(b.dataset.drqa);if(!p)return;const Q=qGet(),i=Q.findIndex(q=>pk(q)===pk(p));if(i>=0)Q.splice(i,1);else Q.push({id:p.id,team:p.team,name:p.name,pos:p.pos,rk:p.rk,ry:p.ry});qSet(Q);rDR();if(t.closest('#bdg'))drScout(p);return}
   if((b=t.closest('[data-drqx]'))){qSet(qGet().filter(q=>pk(q)!==b.dataset.drqx));rDR();return}
   if((b=t.closest('[data-drqu]'))){const Q=qGet(),i=+b.dataset.drqu;if(i>0){[Q[i-1],Q[i]]=[Q[i],Q[i-1]];qSet(Q);rDR()}return}
   if((b=t.closest('[data-drd]'))){drConfirm(drFind(b.dataset.drd));return}
-  if((b=t.closest('[data-dri]'))){const p=drFind(b.dataset.dri);if(p&&drCan()&&!drHas(drFor()).has(p.team))drConfirm(p);else if(p)openPlPop({dataset:{pls:p.id||'',plt:p.team,pln:p.name,plp:p.pos}});return}
+  if((b=t.closest('[data-dri]'))){drScout(drFind(b.dataset.dri));return}
   if(t.id==='drc-go'){const p=drFind(t.dataset.k);if(!p)return;t.disabled=true;t.textContent='Drafting…';const who=drFor();
     if(await makePick(p,who)){$('bdg').close();qSet(qGet().filter(q=>pk(q)!==pk(p)));drQ='';drTm='';if(drCM&&isC)drCM=false;toast(ckey(who)===ckey(myName()||'')?`You drafted ${p.name}.`:`${p.name} to ${tn(who)}.`)}else{t.disabled=false;t.textContent='Draft '+p.name}return}
   if(t.closest('[data-drcm]')){drCM=!drCM;drTab='players';rDR();return}
@@ -3348,7 +3372,12 @@ const FN=['Jalen','Marcus','Tyrell','Cody','Bryce','Devonte','Jake','Luke','Isai
 const LN=['Walker','Brooks','Hayes','Coleman','Price','Bishop','Mercer','Vaughn','Dawson','Fletcher','Graves','Holloway','Kendrick','Lockett','Monroe','Nash','Pryor','Ramsey','Sutton','Tate','Upshaw','Whitlock','Yates','Barrow','Carver','Dunlap','Ellison','Fowler','Gentry','Hollins'];
 function fakePlayers(){const out=[];let k=0;
   for(const t of Object.keys(TEAMS)){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296};
-    ['QB','QB','RB','RB','RB','WR','WR','WR','WR','WR','TE','TE','TE','K'].forEach((pos,i)=>out.push({id:'fake-'+t+'-'+i,team:t,pos,rk:i,name:FN[Math.floor(r()*FN.length)]+' '+LN[Math.floor(r()*LN.length)]}))}
+    ['QB','QB','RB','RB','RB','WR','WR','WR','WR','WR','TE','TE','TE','K'].forEach((pos,i)=>{const g=10+Math.floor(r()*7),q=(1-i/16)*(0.5+r()),S={gp:g};
+      if(pos==='QB'){S.pass_att=Math.round(g*34*q);S.pass_cmp=Math.round(S.pass_att*.66);S.pass_yd=Math.round(g*250*q);S.pass_td=Math.round(g*1.8*q);S.pass_int=Math.round(g*.7);S.rush_yd=Math.round(g*18*r())}
+      else if(pos==='RB'){S.rush_yd=Math.round(g*70*q);S.rush_td=Math.round(g*.6*q);S.rec=Math.round(g*3*q);S.rec_yd=Math.round(g*22*q)}
+      else if(pos==='WR'||pos==='TE'){S.rec=Math.round(g*(pos==='TE'?4:5.5)*q);S.rec_yd=Math.round(S.rec*12);S.rec_td=Math.round(g*.5*q)}
+      else{S.fgm=Math.round(g*1.8);S.xpm=Math.round(g*2.5);S.fgm_lng=44+Math.floor(r()*14)}
+      const ir=r(),inj=ir<.06?{inj:'Questionable',ib:'Ankle'}:ir<.09?{inj:'Doubtful',ib:'Hamstring'}:ir<.12?{inj:'Out',ib:'Knee'}:ir<.13?{inj:'IR',ib:'ACL'}:{};out.push({id:'fake-'+t+'-'+i,team:t,pos,rk:i,name:FN[Math.floor(r()*FN.length)]+' '+LN[Math.floor(r()*LN.length)],s:S,...inj})})}
   return out}
 $('sim-setup').addEventListener('click',async()=>{
   const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2)return toast('Add managers first.');
