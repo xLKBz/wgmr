@@ -919,16 +919,6 @@ body.sout .si-only{display:none!important}body:not(.sout) .so-only{display:none!
 .lgs-c2 .lgs-tm strong b{font:800 26px 'Saira Condensed',sans-serif}.lgs-c2 .lgs-tm strong em{font-style:normal;font-size:10px;letter-spacing:.14em;color:#9aa0ad;margin-top:4px}
 .lgs-c2 .lgs-pl b{color:#34e0a1}
 .lgs-c2.on{outline:2px solid #34e0a1}.lgs-c2.hot{outline:2px solid #34e0a1;background:#12251d}
-.lgp-rd{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px}.lgp-rd i{font-style:normal;font-size:12px;color:#9aa0ad}.lgp-rd em{font-style:normal;color:#e6e8ee;font-weight:700}
-.lgp-h{font-size:28px;margin:0 40px 12px 0}
-.lgp-t{width:100%;border-collapse:collapse}.lgp-t td,.lgp-t th{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:end;white-space:nowrap}
-.lgp-t td:first-child,.lgp-t th:first-child,.lgp-t td:nth-child(2):not(.lgp-p){text-align:start}.lgp-ro td:first-child{white-space:normal}
-.lgp-t th{font-size:12px;color:#9aa0ad;font-weight:700}
-.lgp-t b{display:block;font:800 17px 'Saira Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase}.lgp-t small{color:#9aa0ad;font-size:12px}
-.lgp-r{width:28px;font:800 20px 'Saira Condensed',sans-serif;color:#8a90a0}.lgp-p{font:800 20px 'Saira Condensed',sans-serif}
-.lgp-t tr.me td{background:rgba(52,224,161,.08)}.lgp-t tr.me .lgp-r{color:#34e0a1}.lgp-t tr.out td{opacity:.45}
-.lgp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.lgp-sum span{display:grid;text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05);font-size:11px;letter-spacing:.12em;color:#9aa0ad}
-.lgp-sum b{font:800 26px 'Saira Condensed',sans-serif;color:#fff;letter-spacing:0}
 </style>
 </head>
 <body class="ro nown">
@@ -2028,20 +2018,13 @@ async function lgInfo(L,game){if(!AU||TEST)return;if(game==='p5'){await Promise.
   const mg=`${ord.length} manager${ord.length===1?'':'s'}`;let st,hot=false;if(!tot)st=`Setting up · ${mg}`;else if(dn>=tot)st='Draft done';
   else{const rr=Math.floor(dn/ord.length),ii=dn%ord.length,up=ord[rr%2?ord.length-1-ii:ii];hot=ckey(up)===ckey(nm);st=hot?`You're on the clock! (pick ${dn+1} of ${tot})`:dn?`Drafting · pick ${dn+1} of ${tot} · ${up} is up`:`Ready to draft · ${mg} · ${up} picks first`}
   const PK=pq?pq.docs.map(z=>({...z.data(),id:z.id})).sort((a,b)=>a.n-b.n):[],PTS={};if(tq)tq.docs.forEach(z=>PTS[z.id]=z.data());
-  const tw=d.test?.wk?(Array.isArray(d.test.wks)&&d.test.wks.length?d.test.wks:[d.test.wk]).map(Number):[],LB=[tw[0]?'WK'+tw[0]:'WC',tw[1]?'WK'+tw[1]:'DIV','CONF','SB'];
   const pp=(id,r)=>{const o=(PTS[id]||{})['r'+r];return(o!=null&&o!==''?+o||0:0)*r};
   const rows=ord.map(mg=>{const mine=PK.filter(p=>p.m===mg),per=[1,2,3,4].map(r=>mine.reduce((a,p)=>a+pp(p.id,r),0));return{m:mg,tm:MTM[ckey(mg)]||'',per,tot:per.reduce((a,b)=>a+b,0),n:mine.length}}).sort((a,b)=>b.tot-a.tot||b.per[3]-a.per[3]);
   const started=PK.length&&Object.keys(PTS).length,mi=rows.findIndex(r=>ckey(r.m)===ckey(nm)),nth=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
   const rk=!PK.length?(tot?`${mg}`:`Setting up · ${mg}`):started&&mi>=0?`${nth(mi+1)} of ${rows.length} · ${fmt(rows[mi].tot)} pts`:`${mg} · waiting on game day`;
-  TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,rk,pl:started&&mi>=0?nth(mi+1):'',of:rows.length,pts:started&&mi>=0?fmt(rows[mi].tot):'',hot,test:!!d.test?.wk,D:{name:x.name,rows,me:nm,LB,out:d.out||{},started,mine:PK.filter(p=>ckey(p.m)===ckey(nm)).map(p=>({...p,per:[1,2,3,4].map(r=>pp(p.id,r))}))}}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
-// My teams pop-ups: a league's standings, or my team's stats
-function lgPop(id,kind){const I=TINFO[id],D=I?.D;if(!D)return toast('Still loading. Try again in a second.');
-  let h;if(kind==='st'){h=`<div class="hq-k" style="margin:0 0 4px">STANDINGS</div><h3 class="lgp-h">${esc(D.name)}</h3>`+(D.rows.length?`<table class="lgp-t"><tbody>${D.rows.map((r,i)=>`<tr class="${ckey(r.m)===ckey(D.me)?'me':''}"><td class="lgp-r">${D.started?i+1:'–'}</td><td><b>${esc(r.tm||r.m)}</b><small>${esc(r.tm?r.m:'')}${ckey(r.m)===ckey(D.me)?' · YOU':''}</small></td><td class="lgp-p">${D.started?fmt(r.tot):'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">No managers yet.</p>')+(D.started?'':'<p class="mut" style="font-size:13px;margin:10px 0 0">Points show up here once games start.</p>')}
-  else{const tot=D.mine.reduce((a,p)=>a+p.per.reduce((x,y)=>x+y,0),0),mi=D.rows.findIndex(r=>ckey(r.m)===ckey(D.me));
-    h=`<div class="hq-k" style="margin:0 0 4px">${esc(D.name.toUpperCase())}</div><h3 class="lgp-h">${esc(I.tm)}</h3><div class="lgp-sum"><span><b>${D.started?fmt(tot):'—'}</b>POINTS</span><span><b>${D.started&&mi>=0?(I.pl||mi+1):'–'}</b>PLACE</span><span><b>${D.mine.filter(p=>!D.out[p.team]).length}/${D.mine.length}</b>ALIVE</span></div>`+
-    (D.mine.length?`<table class="lgp-t lgp-ro"><tbody>${D.mine.map(p=>`<tr class="${D.out[p.team]?'out':''}"><td><b>${esc(p.player||'—')}</b><small>${esc(p.pos||'')} · ${esc(p.team||'')}</small><span class="lgp-rd">${p.per.map((v,j)=>`<i>${D.LB[j]} <em>${v?fmt(v):'–'}</em></i>`).join('')}</span></td><td class="lgp-p">${fmt(p.per.reduce((a,b)=>a+b,0))}</td></tr>`).join('')}</tbody></table><p class="mut" style="font-size:13px;margin:10px 0 0">Points include the round multiplier. Faded players' teams are out.</p>`:'<p class="mut">You haven\'t drafted anyone yet.</p>')}
-  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button>${h}<div class="acts" style="margin-top:16px"><button type="button" class="go" data-lgo="${esc(id)}">Open league ›</button></div>`;if(!$('bdg').open)$('bdg').showModal()}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-lgst],[data-lgtm]');if(!a)return;lgPop(a.dataset.lgst||a.dataset.lgtm,a.dataset.lgst?'st':'tm')});
+  TINFO[x.id]={tm:tm||nm||'My team',un:nm,st,rk,pl:started&&mi>=0?nth(mi+1):'',of:rows.length,pts:started&&mi>=0?fmt(rows[mi].tot):'',hot,test:!!d.test?.wk}}catch{TINFO[x.id]=TINFO[x.id]||{tm:'',st:''}}}));if(site==='leagues')rLeagues(true);lgBtn()}
+// My teams: tap a league for its standings page, or your team for your team page
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lgst],[data-lgtm]');if(!a)return;const id=a.dataset.lgst||a.dataset.lgtm,h=a.dataset.lgst?'playoffs-standings':'playoffs-rosters';if(a.dataset.lgtm)roM=null;if(id===LG)location.hash=h;else goLg(id,h)});
 function myLeagues(g){g=g||'gauntlet';return MYLG.filter(x=>(x.game||'gauntlet')===g)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gts]');if(!b)return;const r=$('gt-row');if(!r)return;const t=r.querySelector('.gt');r.scrollBy({left:(+b.dataset.gts)*((t?.offsetWidth||200)+10),behavior:'smooth'})});
 async function p5Admin(id){const L=MYLG.find(x=>x.id===id);if(!L)return;const own=L.owner===AU?.uid;let pw='';try{const d=await FS.getDoc(doc(db,'leagues',id,'secret','join'));pw=d.exists()?d.data().code||'':''}catch{}
