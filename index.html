@@ -959,6 +959,9 @@ section[data-v=draft] .clockbar,section[data-v=draft] #cmd-bar,section[data-v=dr
 .dra-c small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:var(--pc)}.dra-c b{display:block;font:800 38px/1.02 'Saira Condensed',sans-serif;margin:8px 0 6px;text-transform:uppercase}.dra-c span{display:block;color:#c4c9d4}.dra-c em{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#fff}
 .ddn{text-align:center;padding:10px 8px 4px}.ddn-t{font-size:64px;line-height:1;margin-bottom:6px;animation:drin .6s cubic-bezier(.2,1.4,.4,1)}@media(prefers-reduced-motion:reduce){.ddn-t{animation:none}}.ddn small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:#fbbf24;text-transform:uppercase}.ddn b{display:block;font:800 40px/1 'Saira Condensed',sans-serif;text-transform:uppercase;margin:6px 0 8px}.ddn span{color:#c4c9d4}
 .ddn-a{display:grid;gap:8px;margin-top:18px}.ddn-a button{min-height:48px}
+.drfs{position:fixed;inset:0;z-index:9000;background:#0b0c10;display:flex;flex-direction:column}.drfs[hidden]{display:none}body.drfs-on{overflow:hidden}
+.drfs-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid rgba(255,255,255,.08)}.drfs-h small{display:block;font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:#fbbf24;text-transform:uppercase}.drfs-h b{font:800 24px/1.1 'Saira Condensed',sans-serif;text-transform:uppercase}
+#drfs-x{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:18px;flex:none}.drfs-b{flex:1;overflow:auto;padding:12px 12px max(12px,env(safe-area-inset-bottom))}.drfs-b .board{margin:0}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -1741,13 +1744,21 @@ function rDR(){const el=$('dr');if(!el)return;const ps=picks(),n=ps.length,m=M()
   if(drTab==='players')b=drPlayers();else if(drTab==='team')b=drTeam();else if(drTab==='queue')b=drQueue();else b='<div class="drb-a"><span class="mut">Tap a pick to see the player.</span><button type="button" data-drfs>Full screen (TV)</button></div><div id="dr-bslot"></div>';
   $('dr-body').innerHTML=b;if(drTab==='board'){$('dr-bslot').replaceWith($('bd-wrap'));const now=$('board').querySelector('td.now');if(now)setTimeout(()=>now.scrollIntoView({block:'nearest',inline:'center'}),50)}
   // big "pick is in" moment when a new pick lands
-  if(drLastN>=0&&n===drLastN+1&&ps[n-1]&&Date.now()-(ps[n-1].at||0)<20000)drAnn(ps[n-1]);drLastN=n;drDoneCheck()}
+  if(drLastN>=0&&n===drLastN+1&&ps[n-1]&&Date.now()-(ps[n-1].at||0)<20000)drAnn(ps[n-1]);drLastN=n;drDoneCheck();drFsFill()}
 function drDoneCheck(){const ps=picks(),tot=total();if(!tot||ps.length<tot||!LG)return;const last=Math.max(...ps.map(p=>p.at||0));if(Date.now()-last>3*864e5)return;
   const k='wgmr-drdone-'+GK+'-'+last;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch{return}
   const me=myName(),mine=me?ps.filter(p=>ckey(p.m)===ckey(me)):[];setTimeout(()=>{if($('bdg').open)return;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="ddn"><div class="ddn-t">🏆</div><small>${esc(LGD?.name||lgName())}</small><b>The draft is over</b><span>All ${tot} picks are in. Rosters are set${mine.length?`, and you've got ${mine.length} players ready for Wild Card weekend`:''}.</span></div>
-  <div class="ddn-a"><button type="button" class="go" data-ddn="team">See my team</button><button type="button" data-ddn="board">Full board</button><button type="button" data-ddn="st">Standings</button></div>`;$('bdg').showModal()},site==='playoffs'&&view==='draft'?3400:300)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ddn]');if(!b)return;$('bdg').close();const k=b.dataset.ddn;if(k==='st'){location.hash='playoffs-standings';return}drTab=k;drTabU=true;drTW=null;if(location.hash!=='#playoffs-draft')location.hash='playoffs-draft';else rDR()});
+  <div class="ddn-a"><button type="button" class="go" data-ddn="board">See the draft board</button></div>`;$('bdg').showModal();$('bdg').addEventListener('close',drFsOpen,{once:true})},site==='playoffs'&&view==='draft'?3400:300)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ddn]'))$('bdg').close()});
+// After the pop-up: nothing on screen but the final board. The X takes you to your team.
+function drFsFill(){const f=$('drfs');if(!f||f.hidden)return;f.querySelector('.board').innerHTML=$('board').innerHTML}
+function drFsOpen(){let f=$('drfs');if(!f){f=document.createElement('div');f.id='drfs';f.className='drfs';f.setAttribute('role','dialog');f.setAttribute('aria-label','Final draft board');
+  f.innerHTML=`<div class="drfs-h"><div><small>${esc(LGD?.name||lgName())}</small><b>Final draft board</b></div><button type="button" id="drfs-x" aria-label="Close the board and see my team">✕</button></div><div class="drfs-b scroll"><table class="board"></table></div>`;document.body.appendChild(f);
+  f.querySelector('#drfs-x').addEventListener('click',drFsClose)}
+  f.hidden=false;document.body.classList.add('drfs-on');drFsFill();if(!$('board').innerHTML.trim()){drTab='board';rDR();drFsFill()}}
+function drFsClose(){const f=$('drfs');if(f)f.hidden=true;document.body.classList.remove('drfs-on');drTab='team';drTabU=true;drTW=null;if(location.hash!=='#playoffs-draft')location.hash='playoffs-draft';else rDR();setTimeout(()=>$('dr-tabs')?.scrollIntoView({block:'start'}),120)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drfs')&&!$('drfs').hidden)drFsClose()});
 function drAnn(p){const a=$('dr-ann');if(!a||site!=='playoffs'||view!=='draft')return;
   a.innerHTML=`<div class="dra-c p-${POSC[p.pos]||'def'}"><small>THE PICK IS IN · #${p.n+1}</small><b>${esc(p.player)}</b><span>${esc(posL(p.pos))} · ${esc(p.team)} ${esc(TEAMS[p.team]||'')}</span><em>${esc(tn(p.m))}</em></div>`;
   a.hidden=false;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(drAnnT);drAnnT=setTimeout(()=>{a.hidden=true},3200)}
