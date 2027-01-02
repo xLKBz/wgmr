@@ -1470,7 +1470,9 @@ function stand(){
 }
 const pj=(id,r)=>{const v=((RD['r'+r]||{}).proj||{})[id];return v==null?null:+v};
 /* ---------- awards & badges ---------- */
-const STK=st=>{const o={};if(!st)return o;[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['ryd','rush_yd'],['rtd','rush_td'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td'],['fgm','fgm'],['fgl','fgm_lng'],['sk','sack'],['dint','int'],['frec','fum_rec'],['dtd','def_td'],['sttd','def_st_td']].forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});if(st.pts_allow!=null)o.pa=st.pts_allow;return o};
+// every stat the scoring uses (short code, Sleeper key) — the robot saves the same codes
+const STX=[['pyd','pass_yd'],['ptd','pass_td'],['int','pass_int'],['pitd','pass_int_td'],['p2','pass_2pt'],['ryd','rush_yd'],['rtd','rush_td'],['r2','rush_2pt'],['rec','rec'],['cyd','rec_yd'],['ctd','rec_td'],['c2','rec_2pt'],['fl','fum_lost'],['frtd','fum_rec_td'],['rttd','st_td'],['pstfr','st_fum_rec'],['pstff','st_ff'],['b300','bonus_pass_yd_300'],['b100r','bonus_rush_yd_100'],['b100c','bonus_rec_yd_100'],['b200c','bonus_rec_yd_200'],['bte','bonus_rec_te'],['xp','xpm'],['xpx','xpmiss'],['fgm','fgm'],['fgl','fgm_lng'],['f40','fgm_40_49'],['f50','fgm_50_59'],['f60','fgm_60p'],['fgx','fgmiss'],['sk','sack'],['dint','int'],['frec','fum_rec'],['ff','ff'],['saf','safe'],['blk','blk_kick'],['dtd','def_td'],['sttd','def_st_td'],['stfr','def_st_fum_rec'],['stff','def_st_ff']];
+const STK=st=>{const o={};if(!st)return o;STX.forEach(([a,b])=>{if(st[b])o[a]=Math.round(st[b]*10)/10});if(st.pts_allow!=null)o.pa=st.pts_allow;return o};
 // Tap any team name → that team's roster; tap any player → his stats in a bubble
 const tmB=m=>m?`<button type="button" class="tmo" data-tmo="${esc(m)}">${esc(tn(m))}</button>`:'';
 const plB=(p,txt)=>`<button type="button" class="plo" data-plo="${esc(p.id)}">${txt==null?esc(p.player):txt}</button>`;
@@ -1486,7 +1488,10 @@ function openPlPop(b){const pk=b.dataset.plo?picks().find(p=>p.id===b.dataset.pl
   <div class="pp-rs">${R.map(x=>`<div class="pp-r${x.note==='Season over'?' out':''}"><span class="pp-rn">${RN[x.r-1]} <i>${x.r}x</i></span><b>${x.note&&!x.v?'–':fmt(x.v)}</b><small>${x.tx?esc(x.tx):x.note||'No stats yet'}</small></div>`).join('')}</div>
   <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier.</p>`;
   if(!$('bdg').open)$('bdg').showModal()}
-const stTxt=o=>{if(!o)return'';const L={pyd:'pass yds',ptd:'pass TD',int:'INT',ryd:'rush yds',rtd:'rush TD',rec:'rec',cyd:'rec yds',ctd:'rec TD',fgm:'FG',sk:'sacks',dint:'INT',frec:'fum rec',dtd:'D TD'};return Object.keys(L).filter(k=>o[k]).map(k=>`${fmt(o[k])} ${L[k]}`).join(' · ')};
+const STL={pyd:'pass yds',ptd:'pass TD',int:'INT thrown',pitd:'pick-six thrown',p2:'2-pt pass',ryd:'rush yds',rtd:'rush TD',r2:'2-pt rush',rec:'rec',cyd:'rec yds',ctd:'rec TD',c2:'2-pt catch',fl:'fumble lost',frtd:'fumble return TD',rttd:'return TD',pstfr:'ST fum rec',pstff:'ST forced fum',b300:'300+ pass yd bonus',b100r:'100+ rush yd bonus',b100c:'100+ rec yd bonus',b200c:'200+ rec yd bonus',bte:'TE catch bonus',
+  xp:'XP',xpx:'missed XP',fgm:'FG',fgl:'long',f40:'FG 40–49',f50:'FG 50–59',f60:'FG 60+',fgx:'missed FG',sk:'sacks',dint:'INT',frec:'fum rec',ff:'forced fum',saf:'safety',blk:'blocked kick',dtd:'D TD',sttd:'return TD',stfr:'ST fum rec',stff:'ST forced fum'};
+// shows every stat that counts under this league's scoring (a stat worth 0 points is left out, except plain counts like FG long)
+const stTxt=o=>{if(!o)return'';const W=scV()||SC_BASE,K=Object.fromEntries(STX);const L=Object.keys(STL).filter(k=>o[k]&&!(K[k] in W&&!W[K[k]])).map(k=>k==='fgl'?`long ${fmt(o[k])}`:`${fmt(o[k])} ${STL[k]}`);if(o.pa!=null)L.push(`${fmt(o.pa)} pts allowed`);return L.join(' · ')};
 const BM={baller:{n:'Jackpot',i:'baller',c:'w',d:'Drafted the highest-scoring player of the round.',tb:'The player drafted later wins.'},
   crown:{n:'King of the Hill',i:'crown',c:'w',d:'Highest total score of the round.',tb:'Whoever had the round\'s highest-scoring single player.'},
   rush:{n:'Bulldozer',i:'rush',c:'w',d:'Roster with the most rushing yards in the round.',tb:'Most rushing TDs.'},
@@ -1678,9 +1683,9 @@ function rTeam(){if(myT&&!myL.length&&PL&&!$('mydr').hidden)setTimeout(rMy,0);
 }
 var pyRd=0,pyDr='all';
 const PY_ST={All:[['pyd','Pass yds'],['ptd','Pass TD'],['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
-  QB:[['pyd','Pass yds'],['ptd','Pass TD'],['int','INT'],['ryd','Rush yds'],['rtd','Rush TD']],RB:[['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
-  WR:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['ryd','Rush yds']],TE:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],K:[['fgm','FG'],['fgl','Long']],
-  DEF:[['sk','Sacks'],['dint','INT'],['frec','Fum rec'],['dtd','D TD'],['pa','Pts allowed']]};
+  QB:[['pyd','Pass yds'],['ptd','Pass TD'],['int','INT'],['ryd','Rush yds'],['rtd','Rush TD'],['fl','Fum lost']],RB:[['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['fl','Fum lost']],
+  WR:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['ryd','Rush yds'],['fl','Fum lost']],TE:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['fl','Fum lost']],K:[['fgm','FG'],['fgl','Long'],['xp','XP'],['fgx','Missed FG'],['xpx','Missed XP']],
+  DEF:[['sk','Sacks'],['dint','INT'],['frec','Fum rec'],['saf','Safety'],['dtd','D TD'],['sttd','Return TD'],['pa','Pts allowed']]};
 // Stats for every player who could have been drafted (undrafted ones come straight from Sleeper, the same place the robot reads)
 let UDS={},udBusy={};
 async function udLoad(r){if(UDS[r]||udBusy[r]||PRACTICE)return;udBusy[r]=1;const w=tWk(r),u=w?`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}/${w}`:`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`;
