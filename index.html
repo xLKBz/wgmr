@@ -1770,12 +1770,12 @@ function rDR(){const el=$('dr');if(!el)return;const ps=picks(),n=ps.length,m=M()
   if(drTab==='players')b=drPlayers();else if(drTab==='team')b=drTeam();else if(drTab==='queue')b=drQueue();else b='<div class="drb-a"><span class="mut">Tap a pick to see the player.</span><button type="button" data-drfs>Full screen (TV)</button></div><div id="dr-bslot"></div>';
   $('dr-body').innerHTML=b;if(drTab==='board'){$('dr-bslot').replaceWith($('bd-wrap'));const now=$('board').querySelector('td.now');if(now)setTimeout(()=>now.scrollIntoView({block:'nearest',inline:'center'}),50)}
   // big "pick is in" moment when a new pick lands
-  if(drLastN>=0&&n===drLastN+1&&ps[n-1]&&Date.now()-(ps[n-1].at||0)<20000)drAnn(ps[n-1]);drLastN=n;drDoneCheck();drFsFill()}
+  drLastN=n;drDoneCheck();drFsFill()}
 function drDoneCheck(){const ps=picks(),tot=total();if(!tot||ps.length<tot||!LG)return;const last=Math.max(...ps.map(p=>p.at||0));if(Date.now()-last>3*864e5)return;
   const k='wgmr-drdone-'+GK+'-'+last;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch{return}
   const me=myName(),mine=me?ps.filter(p=>ckey(p.m)===ckey(me)):[];setTimeout(()=>{if($('bdg').open)return;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="ddn"><div class="ddn-t">🏆</div><small>${esc(LGD?.name||lgName())}</small><b>The draft is over</b><span>All ${tot} picks are in. Rosters are set${mine.length?`, and you've got ${mine.length} players ready for Wild Card weekend`:''}.</span></div>
-  <div class="ddn-a"><button type="button" class="go" data-ddn="board">See the draft board</button></div>`;$('bdg').showModal();$('bdg').addEventListener('close',drFsOpen,{once:true})},site==='playoffs'&&view==='draft'?3400:300)}
+  <div class="ddn-a"><button type="button" class="go" data-ddn="board">See the draft board</button></div>`;$('bdg').showModal();$('bdg').addEventListener('close',drFsOpen,{once:true})},site==='playoffs'&&view==='draft'?900:300)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-ddn]'))$('bdg').close()});
 // After the pop-up: nothing on screen but the final board. The X takes you to your team.
 function drFsFill(){const f=$('drfs');if(!f||f.hidden)return;f.querySelector('.board').innerHTML=$('board').innerHTML}
