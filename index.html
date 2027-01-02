@@ -1704,7 +1704,7 @@ function rStand(){
 }
 const lgName=()=>!S.name||/^(WGMR )?Playoff Challenge$|^The Gauntlet$/i.test(S.name)?'Playoff Challenge':S.name;
 /* ---------- Draft room v2: on-the-clock hero, pick ticker, Players / Board / My team / Queue tabs ---------- */
-let drTab='',drPos='All',drTm='',drQ='',drCM=false,drLastN=-1,drAnnT=null,drMax=60;
+let drTab='',drTabU=false,drPos='All',drTm='',drQ='',drCM=false,drLastN=-1,drAnnT=null,drMax=60;
 const POSC={QB:'qb',RB:'rb',WR:'wr',TE:'te',K:'k',DEF:'def'},posL=p=>p==='DEF'?'D/ST':p;
 const drInD=()=>{const me=myName();return!!me&&S.order.some(o=>ckey(o)===ckey(me))};
 // who the Players list is for: you on your turn, the manager on the clock when the commish picks for them, otherwise you
@@ -1712,7 +1712,7 @@ function drFor(){const n=picks().length,live=M()&&T()&&n<total();if(!live)return
 function drCan(){const n=picks().length;if(!(M()&&T()&&n<total()))return false;if(S.pause&&!isC)return false;return onClock()||isC&&(drCM||!drInD())}
 function drHas(m){return new Set(picks().filter(p=>ckey(p.m)===ckey(m||'')).map(p=>p.team))}
 function rDR(){const el=$('dr');if(!el)return;const ps=picks(),n=ps.length,m=M(),tot=total(),live=!!(m&&T()&&n<tot),x=live?slot(n):null,me=myName(),oc=live&&onClock();
-  if(!drTab)drTab=live||!n?'players':'board';
+  if(!drTabU)drTab=live||!n?'players':'board';
   // hero
   let hero;
   if(!m||!T())hero=`<div class="drh-k">DRAFT ROOM</div><div class="drh-n">Not set up yet</div><p class="drh-s">${isC?'Add the playoff teams and draft order in Commish Tools.':'The commish is still setting up the draft.'}</p>${isC?'<button type="button" class="go" data-go="playoffs-setup-draft">Open draft settings</button>':''}`;
@@ -1771,7 +1771,7 @@ function drConfirm(p){const who=drFor(),n=picks().length;if(!p)return;
   <p class="mut" style="margin:12px 0">${ckey(who)===ckey(myName()||'')?'He goes on your team.':`Commish pick: he goes to <b>${esc(tn(who))}</b>.`}</p><button type="button" class="go" id="drc-go" data-k="${esc(pk(p))}" style="width:100%;min-height:54px;font-size:18px">Draft ${esc(p.name)}</button>`;
   if(!$('bdg').open)$('bdg').showModal()}
 document.addEventListener('click',async e=>{const t=e.target;let b;if(!t.closest('#dr')&&!t.closest('#bdg'))return;
-  if((b=t.closest('[data-drtab]'))){drTab=b.dataset.drtab;drMax=60;rDR();return}
+  if((b=t.closest('[data-drtab]'))){drTab=b.dataset.drtab;drTabU=true;drMax=60;rDR();return}
   if((b=t.closest('[data-drtm]'))){if(b.classList.contains('used')&&drCan())return toast(`${tn(drFor())} already has a ${TEAMS[b.dataset.drtm]} player.`);drTm=b.dataset.drtm;drMax=60;rDR();return}
   if((b=t.closest('[data-drpos]'))){drPos=b.dataset.drpos;drMax=60;rDR();return}
   if(t.closest('[data-drmore]')){drMax+=80;rDR();return}
