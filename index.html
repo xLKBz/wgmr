@@ -140,6 +140,7 @@ body.drafting .half{max-height:calc(100vh - 150px)}
 .site .mainnav{display:none;flex-direction:column;padding-bottom:10px}.site .mainnav.open{display:flex}.site .mainnav a{border-bottom:0;border-left:4px solid transparent;padding:12px 14px}.site .mainnav a.on{border-left-color:var(--turf);background:#0f1114}}
 .hero{background:radial-gradient(1200px 400px at 80% -10%,#0f2a3a,transparent),linear-gradient(#111317,#0b0c0f);border-bottom:1px solid var(--line);padding:34px 0 30px}
 .hero h1{font-size:clamp(38px,8vw,64px);color:#fff}.hero h1 b{color:var(--turf);font-weight:800}
+.cdbox .cdb-in{padding:14px 16px 16px}.cdbox .cd{margin-top:0;justify-content:flex-start!important;padding:0!important}.cdbox .acts{justify-content:flex-start!important;padding:0!important}.cd-off{all:unset;cursor:pointer;font-size:12px;letter-spacing:.08em;opacity:.8;padding:6px 4px}.cd-opt{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 16px;cursor:pointer}.cd-opt input{width:22px;height:22px;accent-color:#34e0a1}.cd-opt b{display:block}.cd-opt small{color:var(--mut)}
 .cd{margin-top:20px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
 .cd .what{flex-basis:100%;font-weight:600;color:var(--mut)}.cd .what b{color:var(--ink)}
 .cd .u{display:flex;flex-direction:column;align-items:center;background:var(--chalk);border:1px solid var(--line);border-radius:12px;min-width:78px;padding:8px 10px}
@@ -537,6 +538,7 @@ body.home .hero{padding:0 0 4px}body.home .hero .wrap{display:block;text-align:l
 .bhero{padding:26px 16px 22px;background:linear-gradient(180deg,rgba(167,139,250,.16),transparent),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 10px)}
 .bhero small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#34e0a1}
 .bhero h1{font:800 clamp(44px,12vw,72px)/.94 'Saira Condensed',sans-serif;margin:8px 0 12px;letter-spacing:.005em;color:#fff}
+.bhero.sm h1{font-size:clamp(28px,7.5vw,40px);margin:4px 0 0;line-height:1}.bhero.sm .hh-wb{display:block;font:600 15px 'Inter',system-ui,sans-serif;letter-spacing:0;color:#c4c9d4;text-transform:none;margin-bottom:2px}#pg-home .hero:has(.bhero.sm){padding-bottom:0}
 .bhero h1::after{display:none}.bhero p{margin:0;font-size:15px;color:#c4c9d4;line-height:1.5;max-width:52ch}
 .bstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid #23262e;border-bottom:1px solid #23262e;background:rgba(10,11,14,.6)}
 .bstrip>div{padding:12px 14px;border-right:1px solid #23262e;min-width:0}.bstrip>div:last-child{border-right:0}
@@ -963,6 +965,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <div class="join-box" id="jlbox" hidden><div><b>You're not in a league yet</b><span>Got a league ID and password from your commish? Join and you're in right away.</span></div><div class="join-btns"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" class="join-si" id="lg-new">Create a league</button></div></div>
     <div class="bhero"><small id="hh-k">PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p><div class="join-btns hh-cta" id="hh-cta" hidden><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <div class="bstrip" id="hh-s"></div>
+    <div id="cdhold" hidden><section class="bboard cdbox" id="cdbox" aria-label="Countdown"><div class="bh">COUNTDOWN<span><button type="button" class="cd-off" id="cd-off">Hide</button></span></div><div class="cdb-in">
     <div class="cd" id="cd"></div>
     <div class="acts cm" style="margin-top:14px"><button id="hm-edit">Set the next big date</button></div>
     <form id="hm" class="card cm" hidden style="margin-top:12px;max-width:560px">
@@ -972,6 +975,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
       </div>
       <div class="acts"><button class="go">Save</button><button type="button" id="hm-clear">Clear date</button><button type="button" id="hm-cancel">Cancel</button></div>
     </form>
+    </div></section></div>
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
   <section class="wrap hiw so-only" id="hiw" aria-label="How it works"><div class="bboard"><div class="bh">HOW IT WORKS</div><ol class="hiw-s"><li><b>1</b><span><strong>Make an account</strong>Free, takes a minute.</span></li><li><b>2</b><span><strong>Join or create a league</strong>Get the league ID and password from your commish, or start your own.</span></li><li><b>3</b><span><strong>Draft and talk smack</strong>Points, badges and bragging rights update all playoffs long.</span></li></ol></div><div class="bboard hiw-ex"><div class="bh">SAMPLE STANDINGS</div><table class="hiw-t"><tbody><tr class="lead"><td>1</td><td><b>BIG MIKE</b><small>WC 48.2 · DIV 61.0</small></td><td>109.2</td></tr><tr><td>2</td><td><b>THE COMMISH</b><small>WC 52.6 · DIV 44.8</small></td><td>97.4</td></tr><tr><td>3</td><td><b>SUNDAY SCARIES</b><small>WC 39.1 · DIV 50.2</small></td><td>89.3</td></tr></tbody></table><p class="hiw-n">Sample league. Yours fills in live on game day.</p></div></section>
@@ -1049,6 +1053,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <div class="page" id="pg-bios">
   <section class="wrap" style="padding-top:24px;padding-bottom:60px">
+    <label class="card cd-opt si-only" for="cd-opt"><input type="checkbox" id="cd-opt"><span><b>Countdown on my home screen</b><small>Shows the time until the next big date, between Games and Latest news.</small></span></label>
     <div class="news-h" id="bios-h"><h2>My profile</h2>
       <div class="acts" hidden><button class="go" id="bi-new">Add a member</button><button id="bi-seed">Add everyone from the league</button></div></div>
     <form id="bi" class="card" hidden>
@@ -2264,7 +2269,7 @@ $('tr-end').addEventListener('click',async()=>{const b=$('tr-end');
     logIt('setup',`Ended the test round (${tTxt()}). Deleted the test draft and points.`);toast('Test round ended. The league is ready for the real playoffs.')}
   catch(e){toast('Could not finish: '+(e.message||e))}b.disabled=false});
 const isMe=n=>!!myName()&&myName().toLowerCase()===(n||'').toLowerCase();
-function rBios(){
+function rBios(){{const o=$('cd-opt');if(o)o.checked=cdOn()}
   $('bios-h').hidden=!!prof;$('bios').classList.toggle('one',!!prof);
   if(prof)return rProfile();
   const L=people();
@@ -2308,6 +2313,8 @@ function badgePop(btn){let p=$('bpop');if(!p){p=document.createElement('div');p.
   p.innerHTML=`<b class="bp-n">${m.n}${B.length>1?` <i>×${B.length}</i>`:''}</b><span class="bp-d">${m.d}</span>${B.slice(0,4).map(b=>`<span class="bp-w"><em>${b.r?`${RS[b.r-1]} ${b.season}`:b.season}</em>${esc(b.det)}</span>`).join('')}${B.length>4?`<span class="bp-d">+${B.length-4} more</span>`:''}`;
   p.dataset.for=k+who;p.hidden=false;const r=btn.getBoundingClientRect(),w=Math.min(260,innerWidth-24);p.style.width=w+'px';
   p.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12))+scrollX+'px';p.style.top=r.bottom+scrollY+8+'px'}
+$('cd-opt').addEventListener('change',e=>{cdSet(e.target.checked);toast(e.target.checked?'Countdown is on. It shows on your home screen.':'Countdown is off.')});
+$('cd-off').addEventListener('click',()=>{cdSet(false);toast('Countdown hidden. Turn it back on in My profile.')});
 $('hgrid').addEventListener('click',e=>{const b=e.target.closest('.bbd[data-bk]');if(b){e.stopPropagation();badgePop(b)}});
 document.addEventListener('click',e=>{const p=$('bpop');if(p&&!p.hidden&&!e.target.closest('#bpop'))p.hidden=true});
 addEventListener('hashchange',()=>{const p=$('bpop');if(p)p.hidden=true});
@@ -2355,9 +2362,13 @@ const nextDate=()=>{const now=Date.now(),c=[];
   const k={};for(const rd of Object.values(RD))for(const[t,at]of Object.entries(rd.kick||{}))if(at>now&&S.teams.includes(t))(k[at]=k[at]||[]).push(t);
   const ks=Object.keys(k).map(Number).sort((a,b)=>a-b)[0];if(ks)c.push({at:ks,label:`Kickoff: ${k[ks].join(' vs ')}`});
   return c.sort((a,b)=>a.at-b.at)[0]};
+// the countdown is opt-in: each person turns it on in My profile (saved on this device)
+const cdKey=()=>'wgmr-cd-'+(AU?.uid||'guest');
+const cdOn=()=>{try{return localStorage.getItem(cdKey())==='1'}catch{return false}};
+function cdSet(v){try{localStorage.setItem(cdKey(),v?'1':'0')}catch{}const b=$('cdbox');if(b)b.hidden=!v;const o=$('cd-opt');if(o)o.checked=v}
 function rCd(){
   const n=nextDate();
-  if(!n){$('cd').innerHTML='';return}
+  if(!n){$('cd').innerHTML='<div class="what">No big date on the calendar right now. It shows up here when the commish sets one.</div>';return}
   let d=Math.max(0,n.at-Date.now());const u=[['days',864e5],['hours',36e5],['min',6e4],['sec',1e3]].map(([l,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return[l,v]});
   $('cd').innerHTML=`<div class="what">Next up: <b>${esc(n.label)}</b> · ${new Date(n.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`+u.map(([l,v])=>`<div class="u"><b>${v}</b><span>${l}</span></div>`).join('');
 }
@@ -2378,7 +2389,7 @@ function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$
   else{k+=' · AFTER '+rn.toUpperCase();t=`${esc(tn(L.m)).toUpperCase()} HOLDS<br>THE TOP SPOT`;pp=`${fmt(L.tot)} points${L2?`, ${fmt(L.tot-L2.tot)} clear of ${esc(tn(L2.m))}`:''} after the ${rn} round.`}
   const meRow=me&&drafted?rows.findIndex(x=>x.m.toLowerCase()===me):-1;
   const gs=!set?'League setup in progress':!drafted?(n?`Draft is live · ${esc(tn(slot(n).mgr))} is on the clock`:'Draft day is coming'):done()?`${esc(tn(L.m))} is your champion`:lastR<0?'Rosters locked · Wild Card is next':meRow>=0?`You're #${meRow+1} · ${fmt(rows[meRow].tot)} pts`:`${esc(tn(L.m))} leads · ${fmt(L.tot)} pts`;
-  {const nm=myName()||ME?.un;$('hh-k').textContent=(LGD?.name?LGD.name.toUpperCase()+' · ':'')+(S.season||SEASON)+' SEASON';$('hh-t').innerHTML=nm?`WELCOME BACK,<br>${esc(dn(nm)).toUpperCase()}`:'WE GET<br>MAD RESPECT';$('hh-p').textContent=nm?'Pick a game. Talk your trash.':'Fantasy games with your friends. Make an account, then create a league or join one.'}
+  {const nm=myName()||ME?.un;$('hh-k').textContent=(LGD?.name?LGD.name.toUpperCase()+' · ':'')+(S.season||SEASON)+' SEASON';$('hh-t').innerHTML=nm?`<span class="hh-wb">Welcome back,</span>${esc(dn(nm)).toUpperCase()}`:'WE GET<br>MAD RESPECT';document.querySelector('#pg-home .bhero').classList.toggle('sm',!!nm);$('hh-p').hidden=!!nm;$('hh-p').textContent=nm?'':'Fantasy games with your friends. Make an account, then create a league or join one.'}
   const cell=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`;
   // Jackpot (top player), then a ticker of every badge earned in the latest round
   const cell2=(nm,lb,v)=>`<div class="nf"><span>${nm}</span><small>${lb}</small><b>${v}</b></div>`;
@@ -2403,7 +2414,9 @@ function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$
   const bme=myName(),binc=bme?BEEF.filter(b=>b.status==='pending'&&b.to===bme&&!beefRes(b)&&!isOn(b.season,b.r,bme)):[];
   const bnote=binc.length?`<section class="bboard bf-call" aria-label="Showdown"><div class="bh">SHOWDOWN · YOU'VE BEEN CALLED OUT</div>${binc.map(b=>`<div class="bf-cr"><span><b>${esc(tn(b.from))}</b> wants a showdown with you in the ${RN[b.r-1]} round. Whoever scores more that round wins.</span><span class="bf-ca"><button type="button" class="go" data-bf-ok="${esc(b.id)}">Accept the showdown</button><a href="#playoffs">See it ›</a></span></div>`).join('')}</section>`:'';
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
-  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>PLAY ›</em></a>`).join('')}</div></section>`+(LG?news:'');
+  $('cdhold').append($('cdbox'));
+  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>PLAY ›</em></a>`).join('')}</div></section>`+`<div id="cd-slot"></div>`+(LG?news:'');
+  {const sl=$('cd-slot');if(sl){sl.replaceWith($('cdbox'));$('cdbox').hidden=!cdOn()}}
   hmP5();rSmack();
 }
 function hmP5(){const el=$('gt-p5');if(!el)return;
