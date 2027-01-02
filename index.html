@@ -992,6 +992,7 @@ section[data-v=draft] .clockbar,section[data-v=draft] #cmd-bar,section[data-v=dr
 @keyframes bootsp{to{transform:rotate(360deg)}}@keyframes bootsh{0%{background-position:100% 0}100%{background-position:-100% 0}}@media (prefers-reduced-motion:reduce){.boot-sp,.boot-bars i{animation:none}}
 .plo{all:unset;cursor:pointer;font:inherit;color:inherit}.plo:hover,.plo:focus-visible{color:var(--turf);text-decoration:underline;outline:none}
 .pp-h{margin:0 48px 12px 0}.pp-h b{display:block;font:800 26px 'Saira Condensed',sans-serif;letter-spacing:.03em;line-height:1.1}.pp-h span{font-size:14px;color:#9aa0ad}
+.pp-c{gap:4px;margin-top:12px}.pp-c .pp-r{padding:6px 10px}.pp-c .pp-r b{font-size:16px}.pp-c .pp-r small{font-size:12px}.sc-g .pp-g{color:#34e0a1}
 .pp-tot{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.pp-tot b{font:800 34px 'Saira Condensed',sans-serif;color:#34e0a1}.pp-tot small{font-size:12px;letter-spacing:.1em;color:#9aa0ad}
 .pp-rs{display:grid;gap:6px}.pp-r{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04)}.pp-r.out{opacity:.5}.pp-rn{font:800 14px 'Saira Condensed',sans-serif;letter-spacing:.06em}.pp-rn i{font-style:normal;color:#9aa0ad}.pp-r b{justify-self:end;font:800 18px 'Saira Condensed',sans-serif}.pp-r small{grid-column:1/-1;font-size:13px;color:#9aa0ad}
 .ro-who{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 10px}.ro-who b{font:800 22px 'Saira Condensed',sans-serif;letter-spacing:.04em}.ro-who a{font-size:14px;color:#34e0a1}
@@ -1590,16 +1591,29 @@ const STK=st=>{const o={};if(!st)return o;STX.forEach(([a,b])=>{if(st[b])o[a]=Ma
 const tmB=m=>m?`<button type="button" class="tmo" data-tmo="${esc(m)}">${esc(tn(m))}</button>`:'';
 const plB=(p,txt)=>`<button type="button" class="plo" data-plo="${esc(p.id)}">${txt==null?esc(p.player):txt}</button>`;
 const plU=(q,t,txt)=>`<button type="button" class="plo" data-pls="${esc(q.id||'')}" data-plt="${esc(t)}" data-pln="${esc(q.name)}" data-plp="${esc(q.pos||'')}">${txt==null?esc(q.name):txt}</button>`;
-function openPlPop(b){const pk=b.dataset.plo?picks().find(p=>p.id===b.dataset.plo):null;
+// playoff stat lines added up across rounds (FG long keeps the best)
+const stSum=L=>{const o={};for(const x of L)if(x)for(const k in x){const v=+x[k]||0;o[k]=k==='fgl'?Math.max(o[k]||0,v):Math.round(((o[k]||0)+v)*10)/10}return Object.keys(o).length?o:null};
+// where a playoff point total ranks at a position, among every drafted and undrafted player on a playoff team
+function poRank(pos,tot){const pk=picks(),seen=new Set();let better=0;
+  pk.forEach(p=>{if(p.sid)seen.add(p.sid);seen.add(p.team+'|'+norm(p.player));if(p.pos!==pos)return;const v=[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0);if(v>tot+1e-9)better++});
+  for(const t of S.teams)for(const q of teamList(t)){if(q.pos!==pos||(q.id&&seen.has(q.id))||seen.has(t+'|'+norm(q.name)))continue;
+    const v=[1,2,3,4].reduce((a,r)=>{const x=(UDS[r]||{})[q.id];return a+(x&&plays(t,r)?(scoreOf(x)||0)*r:0)},0);if(v>tot+1e-9)better++}
+  return better+1}
+let plPopB=null;
+function openPlPop(b){plPopB=b;const pk=b.dataset.plo?picks().find(p=>p.id===b.dataset.plo):null;
   const nm=pk?pk.player:b.dataset.pln,t=pk?pk.team:b.dataset.plt,pos=pk?pk.pos:b.dataset.plp,sid=pk?pk.sid:b.dataset.pls;
-  if(!pk)for(const r of[1,2,3,4])if(rStarted(r))udLoad(r);
+  for(const r of[1,2,3,4])if(rStarted(r))udLoad(r);
   const R=[1,2,3,4].map(r=>{let v=0,st=null;if(pk){v=rp(pk.id,r);st=(PT[pk.id]||{})['s'+r]}else{const x=(UDS[r]||{})[sid];if(x){st=STK(x);if(plays(t,r))v=(scoreOf(x)||0)*r}}
-    const gone=S.out[t]&&S.out[t]<r,tx=stTxt(st);return{r,v,tx,note:gone?'Season over':!plays(t,r)&&!v?(rStarted(r)?'Did not play':'Not played yet'):''}});
-  const tot=R.reduce((a,x)=>a+x.v,0);
+    const gone=S.out[t]&&S.out[t]<r,tx=stTxt(st);return{r,v,tx,st,note:gone?'Season over':!plays(t,r)&&!v?(rStarted(r)?'Did not play':'Not played yet'):''}});
+  const tot=R.reduce((a,x)=>a+x.v,0),gp=R.filter(x=>x.tx||x.v).length,agg=stSum(R.map(x=>x.st)),line=stTxt(agg),rk=tot>0?poRank(pos,tot):0,pl=posL(pos==='DEF'?'DEF':pos);
+  const q=PL&&sid?PL.find(x=>x.id===sid):null,rs=q?.s,j=injOf({id:sid}),jm=j?(INJ[j.k]||[j.k,'q',j.k]):null;
   $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="pp-h"><b>${esc(nm)}</b><span>${tch(t)} ${esc(pos==='DEF'?'D/ST':pos)} · ${pk?`drafted by ${tmB(pk.m)}`:'Undrafted'}</span></div>
-  <div class="pp-tot"><b>${fmt(tot)}</b><small>TOTAL POINTS</small></div>
-  <div class="pp-rs">${R.map(x=>`<div class="pp-r${x.note==='Season over'?' out':''}"><span class="pp-rn">${RN[x.r-1]} <i>${x.r}x</i></span><b>${x.note&&!x.v?'–':fmt(x.v)}</b><small>${x.tx?esc(x.tx):x.note||'No stats yet'}</small></div>`).join('')}</div>
-  <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier.</p>${(()=>{const q=PL&&sid?PL.find(x=>x.id===sid):null,rs=q?.s;return (injB({id:sid})?`<p class="sc-rs">${injB({id:sid}).replace('class="inj"','class="inj" style="margin:0 6px 0 0"')}${esc(((INJ[injOf({id:sid}).k]||[])[2]||injOf({id:sid}).k)+(injOf({id:sid}).b?' · '+injOf({id:sid}).b:''))}</p>`:'')+(rs?`<p class="sc-rs"><b>${esc(SEASON)} regular season</b> ${fmt(rsPts(rs))} pts in ${rsGP(rs)} games${rsRank(q)?` · ${esc(posL(q.pos))} #${rsRank(q)}`:''}</p>`:'')})()}`;
+  ${j?`<div class="sc-inj inj-${jm[1]}"><b><i class="inj">${INJX}</i>${esc(jm[2])}${j.b?' · '+esc(j.b):''}</b>${j.n&&j.n!==j.b?`<span>${esc(j.n)}</span>`:''}</div>`:PL?'<p class="sc-ok">✓ No injury listed</p>':''}
+  <p class="sc-k">${esc(S.season||SEASON)} PLAYOFFS</p>
+  <div class="sc-g"><div><b class="pp-g">${fmt(tot)}</b><small>Total pts</small></div><div><b>${gp?fmt(Math.round(tot/gp*10)/10):'–'}</b><small>Per game</small></div><div><b>${gp||'–'}</b><small>Games</small></div><div><b>${rk?esc(pl)+rk:'–'}</b><small>${esc(pl)} rank</small></div></div>
+  <p class="sc-l">${line?esc(line):gp?'No stats recorded.':'No playoff games yet.'}</p>
+  <div class="pp-rs pp-c">${R.map(x=>`<div class="pp-r${x.note==='Season over'?' out':''}"><span class="pp-rn">${RN[x.r-1]} <i>${x.r}x</i></span><b>${x.note&&!x.v?'–':fmt(x.v)}</b><small>${x.tx?esc(x.tx):x.note||'No stats yet'}</small></div>`).join('')}</div>
+  <p class="mut" style="font-size:12px;margin:10px 0 0">Points include the round multiplier. Rank is among every player on a playoff team.</p>${rs?`<p class="sc-rs"><b>${esc(SEASON)} regular season</b> ${fmt(rsPts(rs))} pts in ${rsGP(rs)} games${rsRank(q)?` · ${esc(posL(q.pos))} #${rsRank(q)}`:''}</p>`:''}`;
   if(!$('bdg').open)$('bdg').showModal()}
 const STL={pyd:'pass yds',ptd:'pass TD',int:'INT thrown',pitd:'pick-six thrown',p2:'2-pt pass',ryd:'rush yds',rtd:'rush TD',r2:'2-pt rush',rec:'rec',cyd:'rec yds',ctd:'rec TD',c2:'2-pt catch',fl:'fumble lost',frtd:'fumble return TD',rttd:'return TD',pstfr:'ST fum rec',pstff:'ST forced fum',b300:'300+ pass yd bonus',b100r:'100+ rush yd bonus',b100c:'100+ rec yd bonus',b200c:'200+ rec yd bonus',bte:'TE catch bonus',
   xp:'XP',xpx:'missed XP',fgm:'FG',fgl:'long',f40:'FG 40–49',f50:'FG 50–59',f60:'FG 60+',fgx:'missed FG',sk:'sacks',dint:'INT',frec:'fum rec',ff:'forced fum',saf:'safety',blk:'blocked kick',dtd:'D TD',sttd:'return TD',stfr:'ST fum rec',stff:'ST forced fum'};
@@ -1903,7 +1917,7 @@ const PY_ST={All:[['pyd','Pass yds'],['ptd','Pass TD'],['ryd','Rush yds'],['rtd'
 // Stats for every player who could have been drafted (undrafted ones come straight from Sleeper, the same place the robot reads)
 let UDS={},udBusy={};
 async function udLoad(r){if(UDS[r]||udBusy[r]||PRACTICE)return;udBusy[r]=1;const w=tWk(r),u=w?`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}/${w}`:`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`;
-  try{let j=await(await fetch(u)).json();if(Array.isArray(j)){const o={};j.forEach(x=>{if(x&&x.player_id)o[x.player_id]=x.stats||x});j=o}UDS[r]=j||{}}catch{UDS[r]={}}udBusy[r]=0;if(site==='playoffs'&&view==='players')rPlay()}
+  try{let j=await(await fetch(u)).json();if(Array.isArray(j)){const o={};j.forEach(x=>{if(x&&x.player_id)o[x.player_id]=x.stats||x});j=o}UDS[r]=j||{}}catch{UDS[r]={}}udBusy[r]=0;if(site==='playoffs'&&view==='players')rPlay();if(plPopB&&$('bdg').open&&$('bdg-in').querySelector('.pp-c'))openPlPop(plPopB)}
 const rStarted=r=>Object.values((RD['r'+r]||{}).kick||{}).some(t=>t<=Date.now());
 let pyMax=100;
 function rPlay(){
