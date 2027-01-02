@@ -922,7 +922,7 @@ body.sout .si-only{display:none!important}body:not(.sout) .so-only{display:none!
 
 /* roster stat lines */
 .ro-pr{display:none}
-#py th:first-child,#py td:first-child{position:sticky;left:0;background:#121419;z-index:1;min-width:140px}#py th{cursor:pointer;white-space:nowrap}.py-md{margin-bottom:6px}
+#py th:first-child,#py td:first-child{position:sticky;left:0;background:#121419;z-index:1;min-width:140px}#py th{cursor:pointer;white-space:nowrap}.py-md{margin-bottom:6px}.py-by{display:block;font-size:12px;color:#34e0a1;font-weight:600;margin-top:2px}.py-by.ud{color:#8a90a0;font-weight:400}.py-more{text-align:center!important;padding:14px!important}.py-more button{min-height:44px;padding:0 18px}
 @media(max-width:640px){#ro,#ro tbody{display:block;width:100%}}
 @media(max-width:640px){#ro thead{display:none}#ro tbody tr{display:grid;grid-template-columns:1fr auto;align-items:start}#ro tbody td{border:0}#ro tbody tr{border-bottom:1px solid var(--line);padding:6px 0}
  #ro tbody td:not(:first-child):not(.t){display:none}#ro tbody td.t{grid-column:2;grid-row:1;padding-top:10px}
@@ -1099,12 +1099,12 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 
 <nav><div class="wrap">
   <a href="#playoffs" data-n="standings">Standings</a>
-  <a href="#playoffs-draft" data-n="draft">Draft</a>
   <a href="#playoffs-rosters" data-n="rosters">Rosters</a>
   <a href="#playoffs-players" data-n="players">Players</a>
-  <a href="#playoffs-points" data-n="points" class="cm">Points</a>
   <a href="#playoffs-awards" data-n="awards">Awards</a>
-  <a href="#playoffs-setup" data-n="setup" class="cm">★ Commissioner Tools</a>
+  <a href="#playoffs-draft" data-n="draft">Draft</a>
+  <a href="#playoffs-points" data-n="points" class="cm">Points</a>
+  <a href="#playoffs-setup" data-n="setup" class="cm">★ Commish Tools</a>
 </div></nav>
 
 <main class="wrap">
@@ -1388,9 +1388,9 @@ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 /* ---------- Sleeper ---------- */
 async function loadPlayers(){
   if(PL||plLoading)return;
-  if(PRACTICE){PL=fakePlayers();rTeam();return}
+  if(PRACTICE){PL=fakePlayers();rTeam();if(site==='playoffs'&&view==='players')rPlay();return}
   plLoading=true;
-  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers4')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();return}}catch{}
+  try{const c=JSON.parse(localStorage.getItem('sleeperPlayers4')||'null');if(c&&Date.now()-c.at<864e5){PL=c.list;plLoading=false;rTeam();if(site==='playoffs'&&view==='players')rPlay();return}}catch{}
   $('pl-note').textContent='Loading Sleeper players (one time, about 5 MB)…';
   try{
     const [j,st]=await Promise.all([fetch('https://api.sleeper.app/v1/players/nfl').then(r=>r.json()),fetch(`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}`).then(r=>r.json()).catch(()=>null)]);
@@ -1402,7 +1402,7 @@ async function loadPlayers(){
     try{localStorage.removeItem('sleeperPlayers3');localStorage.setItem('sleeperPlayers4',JSON.stringify({at:Date.now(),list:PL}))}catch{}
     $('pl-note').textContent='';
   }catch(e){PL=[];$('pl-note').textContent="Couldn't reach Sleeper. Use \"Player not listed?\" to add players by name, and enter their points by hand."}
-  plLoading=false;rTeam();
+  plLoading=false;rTeam();if(site==='playoffs'&&view==='players')rPlay();
 }
 async function fetchStats(r){
   const s=CFG.sleeperSeason;
@@ -1635,24 +1635,39 @@ const PY_ST={All:[['pyd','Pass yds'],['ptd','Pass TD'],['ryd','Rush yds'],['rtd'
   QB:[['pyd','Pass yds'],['ptd','Pass TD'],['int','INT'],['ryd','Rush yds'],['rtd','Rush TD']],RB:[['ryd','Rush yds'],['rtd','Rush TD'],['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],
   WR:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD'],['ryd','Rush yds']],TE:[['rec','Rec'],['cyd','Rec yds'],['ctd','Rec TD']],K:[['fgm','FG'],['fgl','Long']],
   DEF:[['sk','Sacks'],['dint','INT'],['frec','Fum rec'],['dtd','D TD'],['pa','Pts allowed']]};
+// Stats for every player who could have been drafted (undrafted ones come straight from Sleeper, the same place the robot reads)
+let UDS={},udBusy={};
+async function udLoad(r){if(UDS[r]||udBusy[r]||PRACTICE)return;udBusy[r]=1;const w=tWk(r),u=w?`https://api.sleeper.app/v1/stats/nfl/regular/${SEASON}/${w}`:`https://api.sleeper.app/v1/stats/nfl/post/${SEASON}/${r}`;
+  try{let j=await(await fetch(u)).json();if(Array.isArray(j)){const o={};j.forEach(x=>{if(x&&x.player_id)o[x.player_id]=x.stats||x});j=o}UDS[r]=j||{}}catch{UDS[r]={}}udBusy[r]=0;if(site==='playoffs'&&view==='players')rPlay()}
+const rStarted=r=>Object.values((RD['r'+r]||{}).kick||{}).some(t=>t<=Date.now());
+let pyMax=100;
 function rPlay(){
   const POS=['All','QB','RB','WR','TE','K','DEF'];
   $('py-md').querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md===pyMd));
   $('py-pos').innerHTML=POS.map(x=>`<button class="chip${x===pyPos?' on':''}" data-pos="${x}">${x==='DEF'?'D/ST':x}</button>`).join('');
+  if(!PL&&!plLoading)loadPlayers();for(const r of[1,2,3,4])if(rStarted(r)&&!S.teams.every(t=>S.out[t]&&S.out[t]<r))udLoad(r);
   const SC=PY_ST[pyPos]||PY_ST.All;
-  // stat totals across every round played (field goal long = best single round)
-  const stv=(id,k)=>{let t=0;for(let r=1;r<=4;r++){const v=+((((PT[id]||{})['s'+r])||{})[k])||0;t=k==='fgl'?Math.max(t,v):t+v}return Math.round(t*10)/10};
-  let rows=picks().filter(p=>pyPos==='All'||p.pos===pyPos).map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),o={p,v,r1:v[0],r2:v[1],r3:v[2],r4:v[3],tot:v.reduce((a,b)=>a+b,0)};SC.forEach(([k])=>o['s_'+k]=stv(p.id,k));return o});
-  if(pyMd==='st'&&/^r\d$/.test(pyK))pyK='tot';if(pyMd==='pts'&&pyK.startsWith('s_'))pyK='tot';if(pyK.startsWith('s_')&&!SC.some(([k])=>'s_'+k===pyK))pyK='tot';
+  const stv=(L,k)=>{let t=0;for(const o of L){const v=+((o||{})[k])||0;t=k==='fgl'?Math.max(t,v):t+v}return Math.round(t*10)/10};
+  // drafted players: official league points and stat lines
+  const pk=picks(),bySid={},byNm={};pk.forEach(p=>{if(p.sid)bySid[p.sid]=p;byNm[p.team+'|'+norm(p.player)]=p});
+  const rows=pk.map(p=>{const v=[1,2,3,4].map(r=>rp(p.id,r)),L=[1,2,3,4].map(r=>(PT[p.id]||{})['s'+r]);return{nm:p.player,team:p.team,pos:p.pos,m:p.m,v,L}});
+  // undrafted players on every playoff team
+  for(const t of S.teams)for(const q of teamList(t)){if((q.id&&bySid[q.id])||byNm[t+'|'+norm(q.name)])continue;
+    const v=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x&&plays(t,r)?(scoreOf(x)||0)*r:0}),L=[1,2,3,4].map(r=>{const x=(UDS[r]||{})[q.id];return x?STK(x):null});
+    rows.push({nm:q.name,team:t,pos:q.pos,m:'',v,L})}
+  let R=rows.filter(x=>pyPos==='All'||x.pos===pyPos).map(x=>{const o={...x,r1:x.v[0],r2:x.v[1],r3:x.v[2],r4:x.v[3],tot:x.v.reduce((a,b)=>a+b,0),dr:x.m?0:1};SC.forEach(([k])=>o['s_'+k]=stv(x.L,k));return o});
+  if(pyMd==='st'&&/^r\d$/.test(pyK))pyK='tot';if(pyMd==='pts'&&pyK.startsWith('s_'))pyK='tot';if(pyK.startsWith('s_')&&!SC.some(([k])=>'s_'+k===pyK))pyK='tot';if(pyK==='m')pyK='tot';
   const k=pyK,d=pyDir;
-  rows.sort((a,b)=>k==='player'?d*a.p.player.localeCompare(b.p.player):k==='m'?d*a.p.m.localeCompare(b.p.m)||b.tot-a.tot:d*(a[k]-b[k])||b.tot-a.tot);
+  R.sort((a,b)=>k==='player'?d*a.nm.localeCompare(b.nm):d*(a[k]-b[k])||a.dr-b.dr||b.tot-a.tot||a.nm.localeCompare(b.nm));
+  const n=R.length,V=R.slice(0,pyMax);
   const th=(key,label,cls='')=>`<th data-k="${key}" class="${cls}${pyK===key?' on':''}">${label}${pyK===key?(pyDir<0?' ▼':' ▲'):''}</th>`;
-  const nm=x=>`<td>${esc(x.p.player)} <span class="mut">${esc(x.p.team)} · ${esc(x.p.pos)}</span></td><td class="mg">${esc(tn(x.p.m))}</td>`;
-  const none=`<tr><td class="mut" colspan="${pyMd==='st'?SC.length+3:7}">No players drafted yet.</td></tr>`;
-  if(pyMd==='st'){$('py').innerHTML=`<thead><tr>${th('player','Player')}${th('m','Manager')}${SC.map(([k,l])=>th('s_'+k,l)).join('')}${th('tot','Pts')}</tr></thead><tbody>${
-    rows.map(x=>`<tr class="${S.out[x.p.team]?'out':''}">${nm(x)}${SC.map(([k])=>`<td>${x['s_'+k]?fmt(x['s_'+k]):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}</tbody>`;return}
-  $('py').innerHTML=`<thead><tr>${th('player','Player')}${th('m','Manager')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${
-    rows.map(x=>`<tr class="${S.out[x.p.team]?'out':''}">${nm(x)}${x.v.map((y,i)=>`<td>${plays(x.p.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}</tbody>`;
+  const nm=x=>`<td>${esc(x.nm)} <span class="mut">${esc(x.team)} · ${esc(x.pos==='DEF'?'D/ST':x.pos)}</span><small class="py-by${x.m?'':' ud'}">${x.m?esc(tn(x.m)):'Undrafted'}</small></td>`;
+  const none=`<tr><td class="mut" colspan="9">${S.teams.length?(PL?'No players match.':'Loading players…'):'Players show up once the playoff teams are set.'}</td></tr>`;
+  const more=n>V.length?`<tr><td colspan="9" class="py-more"><button type="button" id="py-more">Show more (${n-V.length} left)</button></td></tr>`:'';
+  if(pyMd==='st'){$('py').innerHTML=`<thead><tr>${th('player','Player')}${SC.map(([k,l])=>th('s_'+k,l)).join('')}${th('tot','Pts')}</tr></thead><tbody>${
+    V.map(x=>`<tr class="${S.out[x.team]?'out':''}${x.m?'':' udr'}">${nm(x)}${SC.map(([k])=>`<td>${x['s_'+k]?fmt(x['s_'+k]):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}${more}</tbody>`;return}
+  $('py').innerHTML=`<thead><tr>${th('player','Player')}${RS.map((r,i)=>th('r'+(i+1),`${r} ${i+1}x`)).join('')}${th('tot','Total')}</tr></thead><tbody>${
+    V.map(x=>`<tr class="${S.out[x.team]?'out':''}${x.m?'':' udr'}">${nm(x)}${x.v.map((y,i)=>`<td>${plays(x.team,i+1)||y?fmt(y):'–'}</td>`).join('')}<td class="t">${fmt(x.tot)}</td></tr>`).join('')||none}${more}</tbody>`;
 }
 function rRost(){
   if(!S.order.length){$('ro-m').innerHTML='';$('ro').innerHTML=`<tr><td class="empty">${(S.managers||[]).length?'Rosters fill in as the draft happens.':'No managers yet.'}</td></tr>`;return}
@@ -2785,8 +2800,9 @@ $('undo').addEventListener('click',async()=>{
   undoArm=false;if(await w(async()=>{await deleteDoc(doc(db,'playoffs',GK,'picks',last.id));if(PT[last.id])await deleteDoc(doc(db,'playoffs',GK,'points',last.id))}))logIt('draft',`Undid pick ${last.n+1}: ${last.player} (${last.m}).`);
 });
 $('ro-m').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){roM=b.dataset.m;rRost()}});
-$('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;rPlay()}});
-$('py-md').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b){pyMd=b.dataset.md;pyK='tot';pyDir=-1;rPlay()}});
+$('py-pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){pyPos=b.dataset.pos;pyMax=100;rPlay()}});
+$('py-md').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b){pyMd=b.dataset.md;pyK='tot';pyDir=-1;pyMax=100;rPlay()}});
+$('py').addEventListener('click',e=>{if(e.target.closest('#py-more')){pyMax+=100;rPlay()}});
 $('py').addEventListener('click',e=>{const h=e.target.closest('th[data-k]');if(!h)return;const k=h.dataset.k;if(pyK===k)pyDir=-pyDir;else{pyK=k;pyDir=(k==='player'||k==='m')?1:-1}rPlay()});
 $('pt-r').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){ptRound=+b.dataset.r;$('pull-msg').textContent='';rPts()}});
 $('pt').addEventListener('change',e=>{const i=e.target.closest('input[data-id]');if(!i||!isC)return;
