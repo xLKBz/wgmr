@@ -875,6 +875,12 @@ label[hidden]{display:none!important}
 .pfb .av{width:56px;height:56px;font-size:20px}.pfb-t{display:flex;flex-direction:column;min-width:0;flex:1}.pfb-t small{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa}.pfb-t span{font-size:14px;color:#c4c9d4;margin-top:2px}
 .pfb-t b{font:800 clamp(22px,6.4vw,30px)/1.05 'Saira Condensed',sans-serif;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfb em{flex:none;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal;color:#fff}
 @media(max-width:420px){.pfb em{font-size:0}.pfb em::after{content:'›';font-size:26px;color:#c4c9d4}}
+/* home: smack talk styled like the bubbles (dark card, thin border, small kicker + big title) */
+body.home .smack{border:1px solid #2a2d36!important;border-top:1px solid #2a2d36!important;border-radius:16px!important;background:linear-gradient(160deg,rgba(251,191,36,.13),rgba(10,11,14,.88) 55%)!important;box-shadow:none!important;padding:18px 16px 16px!important;margin-top:4px!important}
+body.home .smack .smack-h{background:none!important;padding:0!important;margin:0 0 14px!important;border-radius:0!important;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px}
+body.home .smack .smack-h h2{background:none!important;color:#fff!important;font:800 28px/1.05 'Saira Condensed',sans-serif!important;letter-spacing:.02em!important;padding:0!important;text-transform:uppercase}
+body.home .smack .smack-h .mut{color:#fbbf24!important;font:700 12px 'Saira Condensed',sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
+body.home .smack>*:not(.smack-h){margin-left:0!important;margin-right:0!important}body.home .smack .bmore{width:100%}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
