@@ -389,7 +389,7 @@ body.enter .page.on .row:nth-child(5){animation-delay:.28s}body.enter .page.on .
 .bdg-r{font-size:12px;font-weight:700;color:var(--turf);text-transform:uppercase;letter-spacing:.06em}
 /* ===== accounts & social ===== */
 .smack{padding-bottom:40px}.smack-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.smack-h h2{margin:0}
-.cmf{display:flex;gap:8px;margin:0 0 14px}.cmf input{flex:1}
+.cmf{display:flex;gap:8px;margin:0 0 14px}.cmf input{flex:1}.spf{display:flex;gap:8px;margin:8px 0 0}.spf input{flex:1;min-width:0}
 .cmt-list{display:flex;flex-direction:column;gap:8px}
 .cmt{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
 .av.sm{width:36px;height:36px;font-size:14px;box-shadow:0 0 0 2px var(--gold)}
@@ -881,6 +881,27 @@ body.home .smack .smack-h{background:none!important;padding:0!important;margin:0
 body.home .smack .smack-h h2{background:none!important;color:#fff!important;font:800 17px/1.1 'Saira Condensed',sans-serif!important;letter-spacing:.02em!important;padding:0!important;text-transform:uppercase}
 body.home .smack .smack-h .mut{color:#9aa0ad!important;font:700 12px 'Saira Condensed',sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
 body.home .smack>*:not(.smack-h){margin-left:0!important;margin-right:0!important}body.home .smack .bmore{width:100%}body.home .smack.sm-mini{padding:8px 10px 8px 14px!important}body.home .smack.sm-mini .smack-h{margin:0!important;align-items:center}.sm-open{min-height:36px;padding:0 14px;border-radius:999px;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer}body.home .smack .smack-h .sm-open{color:#fff!important}body.home .smack.short .cmt-list>.cmt:nth-child(n+3){display:none}body.home .smack .cmf input,body.home .smack .cmf textarea{min-height:40px;font-size:14px}body.home .smack .cmf button{min-height:40px;padding:0 14px}
+.sp{gap:14px}.sp-h{padding:18px 16px;border:1px solid #2a2d36;border-radius:16px;background:linear-gradient(160deg,rgba(167,139,250,.16),rgba(10,11,14,.6) 60%)}
+.sp-row{display:flex;align-items:center;gap:10px}.sp-row .av.sp-av{width:86px;height:86px;font-size:30px;margin-right:auto}.sp-cnt{all:unset;flex:1;display:flex;flex-direction:column;align-items:center;max-width:84px;cursor:pointer}div.sp-cnt{cursor:default}.sp-cnt b{font:800 24px/1 'Saira Condensed',sans-serif}.sp-cnt small{font-size:12px;color:#9aa0ad;margin-top:3px}
+.sp-who h2{margin:12px 0 0;font:800 26px/1.05 'Saira Condensed',sans-serif;letter-spacing:.02em}.sp-who h2::after{display:none}.sp-who p{margin:6px 0 0;white-space:pre-line;font-size:15px;color:#d6d9e0}.sp-who .pf-tm{color:#a78bfa;font-size:14px;margin-top:2px}.sp-lnk{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.sp-lnk .linkbtn{font-size:13px}
+.sp-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sp-act button{min-height:40px;padding:0 10px;font-size:14px}.sp-dot{font-style:normal;background:#f43f5e;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
+.sp-req{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(244,63,94,.45);background:rgba(244,63,94,.1)}.sp-req span{color:#c4c9d4;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-tabs{display:flex;width:100%;margin:0}.sp-tabs button{flex:1}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.sp-t{all:unset;cursor:pointer;position:relative;aspect-ratio:1;background:#1a1c24;overflow:hidden;border-radius:4px}.sp-t img{width:100%;height:100%;object-fit:cover;display:block}.sp-t:hover img{opacity:.85}.sp-lk{position:absolute;right:5px;top:4px;font-style:normal;font-size:13px;filter:drop-shadow(0 1px 2px #000)}
+.sp-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:34px 16px;border:1px dashed #2a2d36;border-radius:14px}.sp-empty b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.03em}
+.sp-hg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.sp-hc{display:flex;flex-direction:column;gap:4px;padding:16px 14px;min-height:118px;border:1px solid #2a2d36;border-radius:16px;background:linear-gradient(160deg,var(--hc,rgba(52,224,161,.16)),rgba(10,11,14,.85) 65%)}
+.sp-hc small{font:700 11px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:var(--hk,#34e0a1)}.sp-hc b{font:800 30px/1.05 'Saira Condensed',sans-serif;overflow-wrap:anywhere}.sp-hc b i{font-style:normal;font-size:16px;color:#9aa0ad}.sp-hc span{font-size:13px;color:#c4c9d4;margin-top:auto}
+.sp-hc.b{--hc:rgba(96,165,250,.2);--hk:#60a5fa}.sp-hc.p{--hc:rgba(167,139,250,.22);--hk:#a78bfa}.sp-hc.o{--hc:rgba(251,146,60,.2);--hk:#fb923c}.sp-hc.y{--hc:rgba(251,191,36,.18);--hk:#fbbf24}
+.sp-ti{padding:12px 14px;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);margin-bottom:12px;font-weight:600}.sp-tc{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:16px 8px}
+.sp-dh{font:800 26px 'Saira Condensed',sans-serif;margin:0 48px 12px 0}.sp-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:190px;margin-bottom:12px;border:1px dashed #3a3e4a;border-radius:14px;cursor:pointer;background:#111318 center/cover no-repeat;text-align:center;padding:12px}.sp-pick input{display:none}.sp-pick span{font-weight:700}.sp-pick.has span,.sp-pick.has small{display:none}.sp-pick.has{min-height:260px;background-size:contain}
+.sp-help{display:block;margin:-4px 0 8px;font-size:12px}
+.sp-ph{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin:0 48px 10px 0}.sp-ph small{display:block;color:#9aa0ad;font-size:12px}.av.sp-avs{width:40px;height:40px;font-size:15px;border-width:2px}
+.sp-big{margin:0 -24px;background:#000;display:flex;justify-content:center}.sp-big img{max-width:100%;max-height:68vh;display:block}
+.sp-rx{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.sp-rx button{min-height:38px;padding:0 10px;border-radius:999px;font-size:18px;background:transparent;border:1px solid #2a2d36}.sp-rx button.on{border-color:#34e0a1;background:rgba(52,224,161,.14)}.sp-rx i{font-style:normal;font-size:13px;margin-left:4px;color:#c4c9d4}
+.sp-cap{margin:6px 0;white-space:pre-line}.sp-cms{display:grid;gap:6px;margin:8px 0;font-size:14px}.sp-cm .linkbtn{font-size:12px;margin-left:6px}.sp-vis2{display:flex;align-items:center;gap:8px;font-size:13px}.sp-vis2 select{min-height:36px;width:auto}
+.sp-fh{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#9aa0ad;text-transform:uppercase;margin:12px 0 6px}.sp-fr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}.sp-fr a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}.sp-fr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-fr button{min-height:36px;padding:0 12px;font-size:13px}.sp-fb{display:flex;gap:6px}
+body.home .feedb .fd-h a{font-size:12px}.fd-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fd-row::-webkit-scrollbar{display:none}.fd-t{all:unset;cursor:pointer;flex:0 0 104px;display:flex;flex-direction:column;gap:4px}.fd-t img{width:104px;height:104px;object-fit:cover;border-radius:10px;display:block;background:#1a1c24}.fd-t span{font-size:12px;color:#c4c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfb.has-req em::before{content:attr(data-n);display:inline-block;background:#f43f5e;color:#fff;border-radius:999px;padding:1px 7px;margin-right:6px;font-size:12px}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -996,6 +1017,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   </div></div>
   <div class="wrap hgrid" id="hgrid"></div>
   <section class="wrap hiw so-only" id="hiw" aria-label="How it works"><div class="bboard"><div class="bh">HOW IT WORKS</div><ol class="hiw-s"><li><b>1</b><span><strong>Make an account</strong>Free, takes a minute.</span></li><li><b>2</b><span><strong>Join or create a league</strong>Get the league ID and password from your commish, or start your own.</span></li><li><b>3</b><span><strong>Draft and talk smack</strong>Points, badges and bragging rights update all playoffs long.</span></li></ol></div><div class="bboard hiw-ex"><div class="bh">SAMPLE STANDINGS</div><table class="hiw-t"><tbody><tr class="lead"><td>1</td><td><b>BIG MIKE</b><small>WC 48.2 · DIV 61.0</small></td><td>109.2</td></tr><tr><td>2</td><td><b>THE COMMISH</b><small>WC 52.6 · DIV 44.8</small></td><td>97.4</td></tr><tr><td>3</td><td><b>SUNDAY SCARIES</b><small>WC 39.1 · DIV 50.2</small></td><td>89.3</td></tr></tbody></table><p class="hiw-n">Sample league. Yours fills in live on game day.</p></div></section>
+  <section class="wrap smack feedb" id="feedb" hidden></section>
   <section class="wrap smack" id="smack"></section>
   <nav class="hql" aria-label="More"><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
 </div>
@@ -2074,6 +2096,7 @@ function route(){
   const h=location.hash.slice(1);prof=null;
   if(h.startsWith('playoffs')){site='playoffs';const v=h.split('-')[1]||'standings';
     view=['standings','draft','rosters','players','awards'].includes(v)||((v==='setup'||v==='points')&&isC)?v:'standings';if(view==='setup')dirty=false}
+  else if(h.startsWith('u-')&&h.length>3){site='bios';prof=decodeURIComponent(h.slice(2));if(AU&&prof===AU.uid)prof='me'}
   else if(h.startsWith('bios')&&CFG.showBios){site='bios';prof='me'}
   else if(h.startsWith('leagues')){site='leagues';LGAME=GAMES[h.split('-')[1]]?h.split('-')[1]:'gauntlet'}
   else if(['newsletter','bios','memoriam','rules','badges','badge-rules','pick5','log','owner'].includes(h)&&!(h==='bios'&&!CFG.showBios)&&!(h==='memoriam'&&!CFG.showMemoriam))site=h;
@@ -2165,7 +2188,7 @@ function openProfPop(m){const P=mgrPerson(m),B=badgesOf(m),won=[...SK,...BK,...W
   <p style="margin:0 0 12px">${P.bio?esc(P.bio):'<span class="mut">No bio yet.</span>'}</p>
   <div class="mut" style="font-size:14px;margin-bottom:8px">${B.length} badge${B.length===1?'':'s'}</div>${won.length?`<div class="mini" style="display:flex;gap:6px;flex-wrap:wrap">${won.slice(0,10).map(k=>hexB(k,{size:40,count:B.filter(b=>b.k===k).length})).join('')}</div>`:''}`;
   if(!$('bdg').open)$('bdg').showModal()}
-document.addEventListener('click',e=>{const pl=e.target.closest('[data-plo],[data-pls]');if(pl){e.preventDefault();e.stopPropagation();openPlPop(pl);return}const t=e.target.closest('[data-tmo]');if(t){e.preventDefault();e.stopPropagation();if($('bdg').open)$('bdg').close();roM=t.dataset.tmo;if(location.hash==='#playoffs-rosters')rRost();else location.hash='playoffs-rosters';scrollTo(0,0);return}const p=e.target.closest('[data-pfo]');if(p){e.preventDefault();openProfPop(p.dataset.pfo)}});
+document.addEventListener('click',e=>{const pl=e.target.closest('[data-plo],[data-pls]');if(pl){e.preventDefault();e.stopPropagation();openPlPop(pl);return}const t=e.target.closest('[data-tmo]');if(t){e.preventDefault();e.stopPropagation();if($('bdg').open)$('bdg').close();roM=t.dataset.tmo;if(location.hash==='#playoffs-rosters')rRost();else location.hash='playoffs-rosters';scrollTo(0,0);return}const p=e.target.closest('[data-pfo]');if(p){e.preventDefault();const u=uidOf(p.dataset.pfo);if(u&&AU&&!TEST){if($('bdg').open)$('bdg').close();location.hash='u-'+u}else openProfPop(p.dataset.pfo)}});
 // Delete a league (owner only, tap twice): its draft data first, then members and password, then the league itself
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-lgdel]');if(!b||!b.dataset.lgdel)return;const id=b.dataset.lgdel;
   if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete for good';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete league'},5000);return}
@@ -2190,7 +2213,7 @@ function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[
     :`<div class="card"><p style="margin:0">You're not in a ${esc(GM.k==='PICK 5'?'Pick 5':'Playoff Challenge')} league yet. Join one with the ID and password from its commish, or start your own.</p></div>`}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){if(!id){try{localStorage.removeItem('wgmr-lg')}catch{}location.href=location.pathname+'#'+(h||'leagues');return}try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
-async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}
+async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}socLgm();
   // a device that never picked a league (e.g. a new phone) opens your first one, so home shows smack talk
   if(!LG&&MYLG.length&&(site==='home'||site==='newsletter')&&/^#?(home)?$/.test(location.hash)){goLg(MYLG[0].id,'home');return}lgBtn();p5Strip();if(site==='leagues')rLeagues()}
 function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST||!AU||!LG;if(b.hidden)return;
@@ -2294,12 +2317,12 @@ $('tr-end').addEventListener('click',async()=>{const b=$('tr-end');
   catch(e){toast('Could not finish: '+(e.message||e))}b.disabled=false});
 const isMe=n=>!!myName()&&myName().toLowerCase()===(n||'').toLowerCase();
 function rBios(){{const o=$('cd-opt');if(o)o.checked=cdOn()}
-  $('bios-h').hidden=!!prof;$('bios').classList.toggle('one',!!prof);
-  if(prof)return rProfile();
+  $('bios-h').hidden=!!prof;{const co=document.querySelector('label.cd-opt[for="cd-opt"]');if(co)co.hidden=!!(prof&&AU&&!TEST)}$('bios').classList.toggle('one',!!prof);
+  if(prof){if(AU&&!TEST)return rSocial(prof==='me'?AU.uid:prof);return rProfile()}
   const L=people();
   if(!L.length){$('bios').innerHTML=`<div class="empty">No profiles yet.${isOwner?' Tap "Add everyone from the league" to start.':''}</div>`;return}
   $('bios').innerHTML=L.map(m=>{const B=badgesOf(m.name),won=[...SK,...BK,...WK].filter(k=>B.some(b=>b.k===k));
-    return`<a class="bio" href="#bios-${encodeURIComponent(m.name)}"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${CLUN[ckey(m.name)]?`<div class="pf-un">@${esc(CLUN[ckey(m.name)])}</div>`:''}${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}${isMe(m.name)?' · <span class="you-tag">You</span>':''}</div></div></div>
+    return`<a class="bio" href="${m.uid?`#u-${encodeURIComponent(m.uid)}`:`#bios-${encodeURIComponent(m.name)}`}"><div class="bio-top">${avatar(m)}<div><h3>${esc(m.name)}</h3>${CLUN[ckey(m.name)]?`<div class="pf-un">@${esc(CLUN[ckey(m.name)])}</div>`:''}${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}<div class="mut" style="font-size:14px">${B.length} badge${B.length===1?'':'s'}${isMe(m.name)?' · <span class="you-tag">You</span>':''}</div></div></div>
     ${won.length?`<div class="mini">${won.slice(0,6).map(k=>hexB(k,{size:34,count:B.filter(b=>b.k===k).length})).join('')}</div>`:''}</a>`}).join('');
 }
 function rProfile(){
@@ -2322,6 +2345,188 @@ function openBadge(k,who){lastBadge=[k,who];const B=badgesOf(who).filter(b=>b.k=
   ${B.length?`<ol class="bdg-list">${B.map(b=>`<li><span class="bdg-r">${b.r?`${RN[b.r-1]} ${b.season}`:`${b.season} season`}</span><span>${esc(b.det)}</span>${rxBar(`aw-${b.season}-${b.r}-${b.k}`)}</li>`).join('')}</ol>`:'<p class="mut">Keep grinding.</p>'}`;
   if(!$('bdg').open)$('bdg').showModal()}
 $('bios').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b)openBadge(b.dataset.bk,b.dataset.who)});
+/* ---------- Social profiles: photo posts, friends, privacy (Instagram-style "My profile") ----------
+   circle/<uid>   fr (friends), lgm (league-mates), p (privacy). The database rules read it to decide who sees what.
+   freq/<a>_<b>   friend requests. pposts/<uid>/items/<id> posts (thumbnail + caption), .../img/full the big photo,
+   .../cm comments, .../rx reactions. */
+const PVL={me:'Only me',fr:'Friends',lg:'Friends + league-mates',all:'Everyone on WGMR'};
+const PDEF={posts:'lg',hl:'lg',req:'any',cm:'view',feed:true};
+const SPRX=[['fire','🔥'],['lol','😂'],['clap','👏'],['goat','🐐'],['dead','💀']];
+let CIRC={},circUnsub=null,REQIN=[],REQOUT=[],reqUnsubs=[],PP={},PPbusy={},spTab='posts',FEED=[],feedAt=0,feedBusy=false,pvUnsubs=[],PVCUR=null,spLoaded={};
+const socOn=()=>!!AU&&!TEST&&typeof FS.getDocs==='function';
+const myCirc=()=>CIRC[AU?.uid]||{};
+const privOf=u=>({...PDEF,...((CIRC[u]||{}).p||{})});
+const myFr=()=>myCirc().fr||[];
+const relOf=o=>{if(!AU)return'none';if(o===AU.uid)return'me';const c=CIRC[o]||{};return(c.fr||[]).includes(AU.uid)?'fr':(c.lgm||[]).includes(AU.uid)?'lg':'none'};
+const canView=(o,v)=>{const r=relOf(o);return r==='me'||v==='all'&&!!AU||v==='fr'&&r==='fr'||v==='lg'&&(r==='fr'||r==='lg')};
+const unOf=u=>(PROF[u]||{}).un||'';
+const nmOf=u=>{const m=LMB.find(x=>x.uid===u);return unOf(u)||(m?dn(m.name):'')||'WGMR member'};
+const uidOf=name=>CLAIMS[ckey(name||'')]||LMB.find(x=>ckey(x.name)===ckey(name||''))?.uid||null;
+const ago2=t=>{const s=(Date.now()-t)/1e3;return s<60?'just now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':s<604800?Math.floor(s/86400)+'d':new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+function circSet(patch){if(!socOn())return Promise.resolve();return FS.setDoc(FS.doc(db,'circle',AU.uid),{...patch,at:Date.now()},{merge:true})}
+function socWatch(){socStop();if(!socOn())return;
+  circUnsub=onSnapshot(doc(db,'circle',AU.uid),s=>{const was=JSON.stringify([myCirc().fr,myCirc().lgm]);CIRC[AU.uid]=s.exists()?s.data():{};if(JSON.stringify([myCirc().fr,myCirc().lgm])!==was)feedAt=0;socLgm();reqSync();socRender()},()=>{});
+  reqUnsubs=[onSnapshot(FS.query(FS.collection(db,'freq'),FS.where('to','==',AU.uid)),q=>{REQIN=q.docs.map(d=>({id:d.id,...d.data()}));reqSync();socRender()},()=>{}),
+    onSnapshot(FS.query(FS.collection(db,'freq'),FS.where('from','==',AU.uid)),q=>{REQOUT=q.docs.map(d=>({id:d.id,...d.data()}));reqSync();socRender()},()=>{})]}
+function socStop(){circUnsub?.();circUnsub=null;reqUnsubs.forEach(f=>f());reqUnsubs=[];REQIN=[];REQOUT=[]}
+// league-mates: everyone in any of your leagues (kept on your circle so the rules can check it)
+function socLgm(){if(!socOn()||!(AU.uid in CIRC)||!MYLG.length)return;const s=new Set();MYLG.forEach(x=>(x.mem||[]).forEach(u=>{if(u&&u!==AU.uid)s.add(u)}));
+  const L=[...s].sort(),cur=(myCirc().lgm||[]).slice().sort();if(JSON.stringify(L)!==JSON.stringify(cur))circSet({lgm:L}).catch(()=>{})}
+// friend requests finish on both sides: the person who sent it adds the friend once it's accepted
+let reqBusy=false;
+async function reqSync(){if(!socOn()||reqBusy||!(AU.uid in CIRC))return;reqBusy=true;const fr=new Set(myFr());
+  try{for(const r of REQOUT){if(r.st==='a'){if(!fr.has(r.to))await circSet({fr:FS.arrayUnion(r.to)});await FS.deleteDoc(FS.doc(db,'freq',r.id))}else if(r.st==='d')await FS.deleteDoc(FS.doc(db,'freq',r.id))}
+    for(const r of REQIN){if(r.st==='x'){if(fr.has(r.from))await circSet({fr:FS.arrayRemove(r.from)});await FS.deleteDoc(FS.doc(db,'freq',r.id))}
+      else if(r.st==='p'&&fr.has(r.from)){await FS.updateDoc(FS.doc(db,'freq',r.id),{st:'a'})}}}catch(e){}
+  reqBusy=false}
+async function frAdd(u){if(!socOn())return toast('Sign in first.');if(REQIN.some(r=>r.from===u&&r.st==='p'))return frAccept(u);
+  try{await FS.deleteDoc(FS.doc(db,'freq',AU.uid+'_'+u)).catch(()=>{});await FS.setDoc(FS.doc(db,'freq',AU.uid+'_'+u),{from:AU.uid,to:u,at:Date.now(),st:'p'});toast('Friend request sent.')}
+  catch(e){toast(e.code==='permission-denied'?"They're not taking friend requests from you right now.":'Could not send: '+(e.message||e))}}
+async function frAccept(u){const r=REQIN.find(x=>x.from===u);try{await circSet({fr:FS.arrayUnion(u)});if(r)await FS.updateDoc(FS.doc(db,'freq',r.id),{st:'a'});toast(`You and ${nmOf(u)} are friends now.`)}catch(e){toast('Could not accept: '+(e.message||e))}}
+async function frDecline(u){const r=REQIN.find(x=>x.from===u);try{if(r)await FS.updateDoc(FS.doc(db,'freq',r.id),{st:'d'})}catch(e){}}
+async function frCancel(u){try{await FS.deleteDoc(FS.doc(db,'freq',AU.uid+'_'+u))}catch(e){}}
+async function frRemove(u){try{await circSet({fr:FS.arrayRemove(u)});await FS.deleteDoc(FS.doc(db,'freq',AU.uid+'_'+u)).catch(()=>{});await FS.setDoc(FS.doc(db,'freq',AU.uid+'_'+u),{from:AU.uid,to:u,at:Date.now(),st:'x'});toast('Removed from friends.')}catch(e){toast('Could not remove: '+(e.message||e))}}
+// someone else's profile + circle, loaded when you open their page
+function pfGet(u){if(!u||PROF[u]||pfSubs[u]||!socOn())return;pfSubs[u]=onSnapshot(doc(db,'profiles',u),s=>{PROF[u]=s.exists()?s.data():{};if(site==='bios')rBios()},()=>{})}
+async function circGet(u){if(!socOn()||u===AU.uid)return;try{const s=await FS.getDoc(FS.doc(db,'circle',u));CIRC[u]=s.exists()?s.data():{}}catch{CIRC[u]={}}}
+// posts you're allowed to see (one query per audience, so the rules can check each)
+async function ppLoad(o){if(!socOn()||PPbusy[o])return;PPbusy[o]=1;if(o!==AU.uid&&!(o in CIRC))await circGet(o);
+  const r=relOf(o),V=r==='me'?null:r==='fr'?['all','lg','fr']:r==='lg'?['all','lg']:['all'];let L=[];
+  try{const col=FS.collection(db,'pposts',o,'items');if(!V)L=(await FS.getDocs(col)).docs.map(d=>({id:d.id,o,...d.data()}));
+    else for(const v of V){try{L.push(...(await FS.getDocs(FS.query(col,FS.where('vis','==',v)))).docs.map(d=>({id:d.id,o,...d.data()})))}catch{}}}catch{}
+  PP[o]=L.sort((a,b)=>(b.at||0)-(a.at||0));PPbusy[o]=0;spLoaded[o]=1;if(site==='bios')rBios();else if(site==='home')rFeed()}
+// ---------- the profile page ----------
+function rSocial(uid){const me=uid===AU?.uid,P=PROF[uid]||{};pfGet(uid);if(!spLoaded[uid]&&!PPbusy[uid])ppLoad(uid);
+  const lgn=me?myName():(LMB.find(x=>x.uid===uid)?.name||''),un=P.un||(me?ME?.un:'')||'',nm=un||(lgn?dn(lgn):'')||'WGMR member';
+  const m={...P,name:nm},B=lgn?badgesOf(lgn):[],posts=PP[uid]||[],c=me?myCirc():(CIRC[uid]||{}),nFr=(c.fr||[]).length,pr=privOf(uid),rel=relOf(uid);
+  const inc=REQIN.filter(r=>r.st==='p'),sent=REQOUT.some(r=>r.to===uid&&r.st==='p'),asked=REQIN.some(r=>r.from===uid&&r.st==='p'),isF=myFr().includes(uid);
+  const act=me?`<button type="button" class="go" data-spnew="1">+ New post</button><button type="button" data-mine="1">Edit profile</button><button type="button" data-spfr="1">Friends${inc.length?` <i class="sp-dot">${inc.length}</i>`:''}</button><button type="button" data-sppriv="1">Settings</button>`
+    :!AU?'':isF?`<button type="button" data-spun="${esc(uid)}">Friends ✓</button>`:asked?`<button type="button" class="go" data-spacc="${esc(uid)}">Accept request</button><button type="button" data-spdec="${esc(uid)}">Decline</button>`:sent?`<button type="button" data-spcan="${esc(uid)}">Requested</button>`:`<button type="button" class="go" data-spadd="${esc(uid)}">+ Add friend</button>`;
+  const hlOK=me||canView(uid,pr.hl),tabs=[['posts','Posts'],['hl','Highlights'],['tc','Trophies']];
+  let body='';
+  if(spTab==='posts')body=!AU?'<p class="mut sp-empty">Sign in to see posts.</p>':!spLoaded[uid]?'<p class="mut sp-empty">Loading…</p>':posts.length?`<div class="sp-grid">${posts.map(p=>`<button type="button" class="sp-t" data-spo="${esc(uid)}" data-spp="${esc(p.id)}" aria-label="Open post">${p.th?`<img src="${p.th}" alt="" loading="lazy">`:''}${p.vis!=='all'&&me?`<i class="sp-lk" title="${esc(PVL[p.vis])}">${p.vis==='me'?'🔒':'👥'}</i>`:''}</button>`).join('')}</div>`
+    :`<div class="sp-empty"><b>${me?'Share your first post':'No posts yet'}</b><span class="mut">${me?'Trophy pics, screenshots of a monster week, whatever you want to flex.':rel==='none'&&!me?'Some posts may only be visible to their friends.':''}</span>${me?'<button type="button" class="go" data-spnew="1">+ New post</button>':''}</div>`;
+  else if(spTab==='hl')body=hlOK?spHighlights(lgn,m):'<p class="mut sp-empty">Their highlights are private.</p>';
+  else body=hlOK?spTrophy(lgn,m,B):'<p class="mut sp-empty">Their trophy case is private.</p>';
+  $('bios').innerHTML=`<div class="pf sp">
+  <div class="sp-h"${m.team&&TC[m.team]?` style="--t1:${TC[m.team][0]};--t2:${TC[m.team][1]}"`:''}>
+    <div class="sp-row">${avatar(m,'sp-av')}<div class="sp-cnt"><b>${posts.length}</b><small>posts</small></div><button type="button" class="sp-cnt"${me?' data-spfr="1"':''}><b>${nFr}</b><small>friends</small></button><button type="button" class="sp-cnt" data-sptab="tc"><b>${B.length}</b><small>badges</small></button></div>
+    <div class="sp-who"><h2>${esc(nm)}</h2>${lgn&&CLTM[ckey(lgn)]?`<div class="pf-tm">${esc(CLTM[ckey(lgn)])}${LGD?.name?' · '+esc(LGD.name):''}</div>`:''}${m.nick?`<div class="nick">"${esc(m.nick)}"</div>`:''}${m.bio?`<p>${esc(m.bio)}</p>`:me?'<p class="mut">No bio yet. Tap Edit profile to add one.</p>':''}
+    ${me?`<div class="sp-lnk"><button type="button" class="linkbtn" data-un="1">${un?'Change username':'Pick a username'}</button>${lgn?`<button type="button" class="linkbtn" data-tmb="1">${CLTM[ckey(lgn)]?'Change team name':'Add a team name'}</button>`:''}</div>`:''}</div>
+    <div class="sp-act">${act}</div></div>
+  ${me&&inc.length?`<button type="button" class="sp-req" data-spfr="1"><b>${inc.length} friend request${inc.length>1?'s':''}</b><span>${inc.slice(0,3).map(r=>esc(nmOf(r.from))).join(', ')} ›</span></button>`:''}
+  <div class="py-dr sp-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-sptab="${k}" class="${spTab===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="sp-body">${body}</div>
+  ${me&&!lgn?`<div class="pf-box"><h3>Your leagues</h3>${MYLG.length?`<div class="lgl">${MYLG.map(x=>`<button type="button" ${x.game==='p5'?`data-p5o="${esc(x.id)}"`:`data-lgo="${esc(x.id)}"`}><b>${esc(x.name)}</b><small>${x.game==='p5'?'Pick 5':'Playoff Challenge'} · League ID ${esc((x.code||x.id).toUpperCase())}</small></button>`).join('')}</div>`:'<p class="mut">You\'re not in a league yet.</p>'}</div>`:''}
+  </div>`}
+// auto highlight cards, made from this league's standings, picks, badges and showdowns
+function spHighlights(lgn,m){const C=[];const card=(k,big,sub,cls='')=>C.push(`<div class="sp-hc ${cls}"><small>${k}</small><b>${big}</b><span>${sub}</span></div>`);
+  if(lgn){const st=stand(),i=st.findIndex(x=>ckey(x.m)===ckey(lgn));if(i>=0&&picks().length){const x=st[i];card('STANDING',`#${i+1} <i>of ${st.length}</i>`,`${fmt(x.tot)} pts · ${esc(LGD?.name||'Playoff Challenge')}`,'g');
+      const br=x.per.map((v,j)=>[v,j]).filter(y=>y[0]).sort((a,b)=>b[0]-a[0])[0];if(br)card('BEST ROUND',fmt(br[0]),`${RN[br[1]]} · ${br[1]+1}x multiplier`,'b');
+      const mine=picks().filter(p=>p.m===x.m).map(p=>({p,t:[1,2,3,4].reduce((a,r)=>a+rp(p.id,r),0)})).sort((a,b)=>b.t-a.t)[0];if(mine&&mine.t)card('TOP PLAYER',esc(mine.p.player),`${fmt(mine.t)} pts · ${esc(mine.p.team)} ${esc(mine.p.pos)}`,'p')}
+    const bx=beefRec(lgn);if(bx.w+bx.l+bx.t)card('SHOWDOWNS',`${bx.w}-${bx.l}${bx.t?'-'+bx.t:''}`,'call-out record','o');
+    const B=badgesOf(lgn);if(B.length)card('BADGES',B.length,`${[...new Set(B.map(b=>BM[b.k]?.n).filter(Boolean))].slice(0,3).join(' · ')}`,'y')}
+  if(m.titles)card('TITLES','🏆',esc(m.titles),'y');
+  return C.length?`<div class="sp-hg">${C.join('')}</div>`:'<p class="mut sp-empty">Highlights show up once games are played.</p>'}
+function spTrophy(lgn,m,B){const cnt=k=>B.filter(b=>b.k===k).length,won=[...SK,...BK,...WK].filter(k=>cnt(k)),miss=[...SK,...WK].filter(k=>!cnt(k));
+  const tile=(k,off)=>`<button class="tc-b" data-bk="${k}" data-who="${esc(lgn)}" aria-label="${BM[k].n}">${hexB(k,{size:64,count:cnt(k),faded:off})}<span>${BM[k].n}</span></button>`;
+  return`${m.titles?`<div class="sp-ti">🏆 ${esc(m.titles)}</div>`:''}${lgn?`<div class="tc-g sp-tc">${won.map(k=>tile(k,false)).join('')}${miss.map(k=>tile(k,true)).join('')}</div>`:'<p class="mut sp-empty">Badges show up for members of this league.</p>'}`}
+// ---------- photos: shrink on the phone before upload ----------
+async function spShrink(file,max,limit){const url=URL.createObjectURL(file);try{const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+  const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+  const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);let q=.82,d;do{d=c.toDataURL('image/jpeg',q);q-=.08}while(d.length>limit&&q>.3);return{d,w:c.width,h:c.height}}finally{URL.revokeObjectURL(url)}}
+function spNew(){if(!socOn())return toast('Sign in first.');const pr=privOf(AU.uid);
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 class="sp-dh">New post</h3>
+  <label class="sp-pick" id="sp-pick"><input type="file" id="sp-file" accept="image/*"><span>Choose a photo</span><small class="mut">Trophy pic, screenshot of your big week…</small></label>
+  <label for="sp-cap">Caption</label><textarea id="sp-cap" maxlength="1000" placeholder="Say something…" style="min-height:80px"></textarea>
+  <label for="sp-vis">Who can see it</label><select id="sp-vis">${Object.entries(PVL).map(([k,l])=>`<option value="${k}"${k===pr.posts?' selected':''}>${l}</option>`).join('')}</select>
+  <div class="err" id="sp-err"></div><div class="acts"><button type="button" class="go" id="sp-go" disabled>Post</button></div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+let spImg=null;
+document.addEventListener('change',async e=>{if(e.target.id!=='sp-file')return;const f=e.target.files?.[0];if(!f)return;$('sp-err').textContent='';
+  try{const full=await spShrink(f,1440,900000),th=await spShrink(f,420,140000);spImg={full,th};$('sp-pick').style.backgroundImage=`url('${th.d}')`;$('sp-pick').classList.add('has');$('sp-go').disabled=false}
+  catch{$('sp-err').textContent="That photo didn't open. Try a JPG or PNG."}});
+document.addEventListener('click',async e=>{if(e.target.id!=='sp-go'||!spImg)return;const b=e.target;b.disabled=true;b.textContent='Posting…';
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),vis=$('sp-vis').value,cap=$('sp-cap').value.trim().slice(0,1000);
+  try{const bt=FS.writeBatch(db);bt.set(FS.doc(db,'pposts',AU.uid,'items',id),{cap,th:spImg.th.d,at:Date.now(),vis,w:spImg.full.w,h:spImg.full.h,fd:privOf(AU.uid).feed!==false});bt.set(FS.doc(db,'pposts',AU.uid,'items',id,'img','full'),{d:spImg.full.d});await bt.commit();
+    spImg=null;$('bdg').close();toast('Posted.');spTab='posts';spLoaded[AU.uid]=0;ppLoad(AU.uid);feedAt=0}
+  catch(err){b.disabled=false;b.textContent='Post';$('sp-err').textContent=err.code==='permission-denied'?'Posting isn\'t switched on yet (the commish needs to update the database rules).':'Could not post: '+(err.message||err)}});
+// ---------- one post, big ----------
+function pvClose(){pvUnsubs.forEach(f=>f());pvUnsubs=[];PVCUR=null}
+function spOpen(o,pid){const p=(PP[o]||[]).find(x=>x.id===pid)||FEED.find(x=>x.o===o&&x.id===pid);if(!p)return;pvClose();PVCUR={o,pid,p,full:null,rx:[],cm:[]};spPost();if(!$('bdg').open)$('bdg').showModal();
+  if(!socOn())return;FS.getDoc(FS.doc(db,'pposts',o,'items',pid,'img','full')).then(s=>{if(PVCUR?.pid===pid&&s.exists()){PVCUR.full=s.data().d;spPost()}}).catch(()=>{});
+  pvUnsubs=[onSnapshot(FS.collection(db,'pposts',o,'items',pid,'rx'),q=>{if(PVCUR?.pid!==pid)return;PVCUR.rx=q.docs.map(d=>({u:d.id,...d.data()}));spPost()},()=>{}),
+    onSnapshot(FS.collection(db,'pposts',o,'items',pid,'cm'),q=>{if(PVCUR?.pid!==pid)return;PVCUR.cm=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at);spPost()},()=>{})]}
+function spPost(){const V=PVCUR;if(!V)return;const {o,p}=V,mine=o===AU?.uid,P=PROF[o]||{},my=V.rx.find(r=>r.u===AU?.uid)?.e;
+  const cmOK=AU&&(mine||privOf(o).cm==='view'||relOf(o)==='fr'),keep=$('sp-cmt')?.value||'';
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button>
+  <a class="sp-ph" href="#u-${esc(o)}" data-spgo="1">${avatar({...P,name:nmOf(o)},'sp-avs')}<span><b>${esc(nmOf(o))}</b><small>${ago2(p.at)}${mine?' · '+esc(PVL[p.vis]):''}</small></span></a>
+  <div class="sp-big"><img src="${V.full||p.th}" alt="${esc(p.cap||'Post photo')}"></div>
+  <div class="sp-rx">${SPRX.map(([k,e])=>{const n=V.rx.filter(r=>r.e===k).length;return`<button type="button" data-sprx="${k}" class="${my===k?'on':''}" aria-label="React ${e}">${e}${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>
+  ${p.cap?`<p class="sp-cap"><b>${esc(nmOf(o))}</b> ${esc(p.cap)}</p>`:''}
+  <div class="sp-cms">${V.cm.map(c=>`<div class="sp-cm"><b>${esc(c.name||nmOf(c.uid))}</b> ${esc(c.t)} <small class="mut">${ago2(c.at)}</small>${c.uid===AU?.uid||mine?`<button type="button" class="linkbtn" data-spcdel="${esc(c.id)}">delete</button>`:''}</div>`).join('')||'<p class="mut" style="margin:0">No comments yet.</p>'}</div>
+  ${cmOK?`<form class="spf" id="sp-cmf"><input id="sp-cmt" maxlength="500" placeholder="Add a comment…" autocomplete="off" value="${esc(keep)}"><button class="go">Post</button></form>`:AU?'<p class="mut" style="font-size:13px">Only their friends can comment.</p>':''}
+  ${mine?`<div class="acts" style="margin-top:10px"><label class="sp-vis2">Who can see it <select id="sp-vis2">${Object.entries(PVL).map(([k,l])=>`<option value="${k}"${k===p.vis?' selected':''}>${l}</option>`).join('')}</select></label><button type="button" id="sp-del" style="margin-left:auto;border-color:var(--red);color:var(--red)">Delete post</button></div>`:''}`}
+document.addEventListener('submit',async e=>{if(e.target.id!=='sp-cmf')return;e.preventDefault();const V=PVCUR,t=$('sp-cmt').value.trim();if(!V||!t)return;
+  try{$('sp-cmt').value='';await FS.addDoc(FS.collection(db,'pposts',V.o,'items',V.pid,'cm'),{uid:AU.uid,name:nmOf(AU.uid).slice(0,40),t:t.slice(0,500),at:Date.now()})}catch(err){toast(err.code==='permission-denied'?"You can't comment on this post.":'Could not post: '+(err.message||err))}});
+document.addEventListener('change',async e=>{if(e.target.id!=='sp-vis2'||!PVCUR)return;const V=PVCUR,v=e.target.value;try{await FS.updateDoc(FS.doc(db,'pposts',V.o,'items',V.pid),{vis:v});V.p.vis=v;toast(`Now visible to: ${PVL[v]}.`);spLoaded[V.o]=0;ppLoad(V.o)}catch(err){toast('Could not change: '+(err.message||err))}});
+$('bdg').addEventListener('close',pvClose);
+// ---------- friends list, requests, add by @username ----------
+async function spFriends(){if(!socOn())return toast('Sign in first.');const fr=myFr(),pend=new Set(REQIN.filter(r=>r.st==='p').map(r=>r.from)),lgm=(myCirc().lgm||[]).filter(u=>!fr.includes(u)&&!pend.has(u));[...fr,...lgm,...REQIN.map(r=>r.from)].forEach(pfGet);
+  const row=(u,btn)=>`<div class="sp-fr"><a href="#u-${esc(u)}" data-spgo="1">${avatar({...(PROF[u]||{}),name:nmOf(u)},'sp-avs')}<b>${esc(nmOf(u))}</b></a>${btn}</div>`;
+  const inc=REQIN.filter(r=>r.st==='p'),out=new Set(REQOUT.filter(r=>r.st==='p').map(r=>r.to));
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 class="sp-dh">Friends</h3>
+  ${inc.length?`<div class="sp-fh">Requests</div>${inc.map(r=>row(r.from,`<span class="sp-fb"><button type="button" class="go" data-spacc="${esc(r.from)}">Accept</button><button type="button" data-spdec="${esc(r.from)}">Decline</button></span>`)).join('')}`:''}
+  <form id="sp-addf" class="spf" style="margin:6px 0 12px"><input id="sp-addu" placeholder="Add by @username" autocomplete="off" autocapitalize="none"><button class="go">Send</button></form>
+  <div class="sp-fh">Your friends · ${fr.length}</div>${fr.map(u=>row(u,`<button type="button" data-spun="${esc(u)}">Remove</button>`)).join('')||'<p class="mut">No friends yet. Add someone from your league below.</p>'}
+  ${lgm.length?`<div class="sp-fh">People in your leagues</div>${lgm.map(u=>row(u,out.has(u)?'<button type="button" disabled>Requested</button>':`<button type="button" class="go" data-spadd="${esc(u)}">+ Add</button>`)).join('')}`:''}`;
+  if(!$('bdg').open)$('bdg').showModal()}
+document.addEventListener('submit',async e=>{if(e.target.id!=='sp-addf')return;e.preventDefault();const h=$('sp-addu').value.trim().replace(/^@/,'').toLowerCase();if(!h)return;
+  try{const s=await FS.getDoc(FS.doc(db,'handles',h));if(!s.exists())return toast(`No one has the username @${h}.`);const u=s.data().uid;if(u===AU.uid)return toast("That's you.");if(myFr().includes(u))return toast("You're already friends.");await frAdd(u);$('sp-addu').value=''}catch(err){toast('Could not look that up: '+(err.message||err))}});
+// ---------- privacy settings ----------
+function spPriv(){if(!socOn())return toast('Sign in first.');const p=privOf(AU.uid),sel=(id,lab,opts,v,help)=>`<label for="${id}">${lab}</label><select id="${id}">${opts.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select>${help?`<small class="mut sp-help">${help}</small>`:''}`;
+  const A=Object.entries(PVL);
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><h3 class="sp-dh">Settings</h3><div class="sp-fh" style="margin-top:0">Privacy</div><p class="mut" style="margin:0 0 12px;font-size:14px">Your photo, name and bio are always visible to members. Everything else is up to you.</p>
+  ${sel('pv-posts','Who can see my posts (new posts start here)',A,p.posts,'You can still change who sees each post.')}
+  ${sel('pv-hl','Who can see my highlights and trophy case',A,p.hl)}
+  ${sel('pv-req','Who can send me friend requests',[['any','Anyone on WGMR'],['lg','Only people in my leagues'],['none','Nobody']],p.req)}
+  ${sel('pv-cm','Who can comment on my posts',[['view','Anyone who can see the post'],['fr','Only friends']],p.cm)}
+  <label class="cd-opt" for="pv-feed" style="margin:12px 0 0"><input type="checkbox" id="pv-feed"${p.feed!==false?' checked':''}><span><b>Show my new posts on other people's home screens</b><small>Only people who are allowed to see the post.</small></span></label>
+  <div class="sp-fh">Home screen</div><label class="cd-opt" for="pv-cd" style="margin:0"><input type="checkbox" id="pv-cd"${cdOn()?' checked':''}><span><b>Countdown on my home screen</b><small>Time until the next big date, under the game bubbles.</small></span></label>
+  <div class="err" id="pv-err"></div><div class="acts"><button type="button" class="go" id="pv-save">Save</button></div>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+document.addEventListener('click',async e=>{if(e.target.id!=='pv-save')return;const p={posts:$('pv-posts').value,hl:$('pv-hl').value,req:$('pv-req').value,cm:$('pv-cm').value,feed:$('pv-feed').checked};
+  cdSet($('pv-cd').checked);try{await circSet({p});$('bdg').close();toast('Settings saved.')}catch(err){$('pv-err').textContent=err.code==='permission-denied'?'Privacy settings aren\'t switched on yet (the database rules need updating).':'Could not save: '+(err.message||err)}});
+// ---------- taps ----------
+document.addEventListener('click',e=>{const t=e.target;let b;
+  if((b=t.closest('[data-sptab]'))){spTab=b.dataset.sptab;rBios();return}
+  if((b=t.closest('[data-spo]'))){spOpen(b.dataset.spo,b.dataset.spp);return}
+  if(t.closest('[data-spnew]')){spNew();return}
+  if(t.closest('[data-spfr]')){spFriends();return}
+  if(t.closest('[data-sppriv]')){spPriv();return}
+  if(t.closest('[data-spgo]')){if($('bdg').open)$('bdg').close();return}
+  if((b=t.closest('[data-spadd]'))){frAdd(b.dataset.spadd).then(()=>$('bdg').open&&$('bdg-in').querySelector('.sp-fh')&&spFriends());return}
+  if((b=t.closest('[data-spacc]'))){frAccept(b.dataset.spacc).then(()=>$('bdg').open&&$('bdg-in').querySelector('.sp-fh')&&setTimeout(spFriends,400));return}
+  if((b=t.closest('[data-spdec]'))){frDecline(b.dataset.spdec);return}
+  if((b=t.closest('[data-spcan]'))){frCancel(b.dataset.spcan);return}
+  if((b=t.closest('[data-spun]'))){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.arm='';b.textContent=b.closest('.sp-fr')?'Remove':'Friends ✓'},3000);return}frRemove(b.dataset.spun).then(()=>$('bdg').open&&spFriends());return}
+  if((b=t.closest('[data-sprx]'))&&PVCUR){const V=PVCUR,k=b.dataset.sprx,d=FS.doc(db,'pposts',V.o,'items',V.pid,'rx',AU?.uid||'x');if(!AU)return toast('Sign in first.');
+    (V.rx.find(r=>r.u===AU.uid)?.e===k?FS.deleteDoc(d):FS.setDoc(d,{e:k,at:Date.now()})).catch(err=>toast(err.code==='permission-denied'?"You can't react to this post.":'Could not react.'));return}
+  if((b=t.closest('[data-spcdel]'))&&PVCUR){FS.deleteDoc(FS.doc(db,'pposts',PVCUR.o,'items',PVCUR.pid,'cm',b.dataset.spcdel)).catch(()=>{});return}
+  if(t.id==='sp-del'&&PVCUR){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Tap again to delete';return}const V=PVCUR;
+    (async()=>{try{await FS.deleteDoc(FS.doc(db,'pposts',V.o,'items',V.pid,'img','full'));await FS.deleteDoc(FS.doc(db,'pposts',V.o,'items',V.pid));$('bdg').close();toast('Post deleted.');PP[V.o]=(PP[V.o]||[]).filter(x=>x.id!==V.pid);FEED=FEED.filter(x=>x.id!==V.pid);rBios()}catch(err){toast('Could not delete: '+(err.message||err))}})();return}});
+function socRender(){if(site==='bios')rBios();else if(site==='home'){rFeed();hmPf()}}
+// ---------- home: new posts from your people ----------
+let feedAgain=false;
+async function feedLoad(){if(!socOn())return;if(feedBusy){if(!feedAt)feedAgain=true;return}if(Date.now()-feedAt<120000)return;feedBusy=true;feedAt=Date.now();
+  const who=[...new Set([AU.uid,...myFr(),...(myCirc().lgm||[])])].slice(0,40),L=[];
+  await Promise.all(who.map(async o=>{try{if(o!==AU.uid&&!(o in CIRC))await circGet(o);const r=relOf(o),V=r==='me'?['me','fr','lg','all']:r==='fr'?['all','lg','fr']:r==='lg'?['all','lg']:['all'];
+    const col=FS.collection(db,'pposts',o,'items');for(const v of V){try{(await FS.getDocs(FS.query(col,FS.where('vis','==',v),FS.limit(6)))).docs.forEach(d=>L.push({id:d.id,o,...d.data()}))}catch{}}pfGet(o)}catch{}}));
+  FEED=L.filter(p=>p.fd!==false||p.o===AU.uid).filter(p=>Date.now()-(p.at||0)<21*864e5).sort((a,b)=>b.at-a.at).slice(0,20);feedBusy=false;if(feedAgain){feedAgain=false;feedAt=0;feedLoad()}else rFeed()}
+function rFeed(){const el=$('feedb');if(!el)return;if(!socOn()){el.hidden=true;return}feedLoad();el.hidden=!FEED.length;if(!FEED.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="smack-h fd-h"><h2>New posts</h2><a href="#bios" class="mut">My profile ›</a></div><div class="fd-row">${FEED.map(p=>`<button type="button" class="fd-t" data-spo="${esc(p.o)}" data-spp="${esc(p.id)}" aria-label="Post by ${esc(nmOf(p.o))}"><img src="${p.th}" alt="" loading="lazy"><span>${esc(nmOf(p.o))}</span></button>`).join('')}</div>`}
+function hmPf(){const pf=$('hh-pf');if(!pf||pf.hidden)return;const n=REQIN.filter(r=>r.st==='p').length,em=pf.querySelector('em');if(em)em.dataset.n=n?String(n):'';pf.classList.toggle('has-req',!!n)}
+
 /* ---------- badges page: every badge, tap for how to earn it ---------- */
 function bgHolders(k){const H={};allBadges().filter(b=>b.k===k).forEach(b=>{if(b.m)H[b.m]=(H[b.m]||0)+1});const L=Object.entries(H).sort((a,b)=>b[1]-a[1]);
   return L.length?`<span class="bp-w"><em>Earned by</em>${L.map(([m,c])=>esc(tn(m))+(c>1?' ×'+c:'')).join(', ')}</span>`:'<span class="bp-d">Nobody has earned this one yet.</span>'}
@@ -2443,7 +2648,7 @@ function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$
   $('cdhold').append($('cdbox'));
   $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="gt-wrap" aria-label="Games"><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>${g.k==='news'?'READ ›':g.k==='info'?'OPEN ›':'PLAY ›'}</em></a>`).join('')}</div><div class="gt-nav2">${GT.length>2?'<button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll right">›</button>':''}</div></section>`+`<div id="cd-slot"></div>`;
   {const sl=$('cd-slot');if(sl){sl.replaceWith($('cdbox'));$('cdbox').hidden=!cdOn()}}
-  hmP5();rSmack();
+  hmP5();rSmack();try{rFeed();hmPf()}catch{}
 }
 function hmP5(){const el=$('gt-p5');if(!el)return;
   if(P5CUR==null){el.textContent='Pick 5 teams against the spread';p5Init().then(()=>{if(site==='home')hmP5()});return}
@@ -2681,7 +2886,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-un]'))openUn(fa
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='un-in'){e.preventDefault();saveUn()}});const ckey=n=>String(n||'').trim().toLowerCase();
 function meWatch(u){unAsked=false;if(UNREQ){UNREQ=false;$('bdg').open&&$('bdg').close()}meUnsub?.();meUnsub=null;pfUnsub?.();pfUnsub=null;
   AU=u?{uid:u.uid,email:u.email,ver:!!u.emailVerified,pw:(u.providerData||[]).some(x=>x.providerId==='password')&&!(u.providerData||[]).some(x=>x.providerId==='google.com')}:null;ME=null;
-  if(!u){MYLG=[];TINFO={};lgBtn();render();return}
+  if(!u){MYLG=[];TINFO={};socStop();CIRC={};PP={};FEED=[];spLoaded={};lgBtn();render();return}
+  socWatch();
   meUnsub=onSnapshot(doc(db,'users',u.uid),s=>{ME=s.exists()?{...s.data(),uid:u.uid}:false;onboard();unCheck();render()},()=>{});
   pfUnsub=onSnapshot(doc(db,'profiles',u.uid),s=>{PROF[u.uid]=s.exists()?s.data():{};mbBuild();if(site==='bios'&&$('bi').hidden)rBios();else if(site==='home')rHome()},()=>{})}
 function rAccts(){const el=$('accts');if(!el)return;
