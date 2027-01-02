@@ -941,6 +941,7 @@ section[data-v=draft] .clockbar,section[data-v=draft] #cmd-bar,section[data-v=dr
 .drp-tm,.drp-pos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.drp-tm::-webkit-scrollbar,.drp-pos::-webkit-scrollbar{display:none}
 .drp-tm button,.drp-pos button{flex:none;min-height:34px;padding:0 11px;border-radius:999px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;background:transparent;border:1px solid #2a2d36;color:#c4c9d4}
 .drp-tm button.on,.drp-pos button.on{background:rgba(167,139,250,.2);border-color:#a78bfa;color:#fff}.drp-tm button.used{opacity:.35;text-decoration:line-through}
+.drp-tm{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;overflow:visible}.drp-tm button{min-width:0;padding:0 2px;min-height:34px;border-radius:9px;font-size:13px;letter-spacing:.03em}@media(min-width:720px){.drp-tm{grid-template-columns:repeat(15,1fr)}}
 .drp-note{margin:8px 0 6px;font-size:12px;color:#9aa0ad}
 .drp-l{display:grid;gap:0}.drp{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}.drp.used{opacity:.4}
 .pb{flex:none;font-style:normal;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 5px;border-radius:6px;font:800 11px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#0b0c10;background:var(--pc,#9ca3af)}
@@ -1789,12 +1790,12 @@ function drAnn(p){const a=$('dr-ann');if(!a||site!=='playoffs'||view!=='draft')r
   a.hidden=false;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(drAnnT);drAnnT=setTimeout(()=>{a.hidden=true},3200)}
 function drPool(){const who=drFor(),has=drHas(who);loadPlayers();const q=norm(drQ);
   let L=S.teams.filter(t=>!drTm||t===drTm).flatMap(t=>teamList(t).map(p=>({...p,used:has.has(t)}))).filter(p=>!takenBy(p));
-  if(drPos!=='All')L=L.filter(p=>p.pos===drPos);if(q)L=L.filter(p=>norm(p.name).includes(q));
+  if(drPos!=='All')L=L.filter(p=>p.pos===drPos);if(q)L=L.filter(p=>norm(p.name).includes(q)||norm(p.team)===q||norm(TEAMS[p.team]||'').includes(q));
   return L.sort((a,b)=>a.used-b.used||(a.rk||9e6)-(b.rk||9e6)||a.name.localeCompare(b.name))}
 function drPlayers(){const who=drFor(),has=drHas(who),can=drCan(),inQ=new Set(qGet().map(pk)),L=drPool(),V=L.slice(0,drMax);
   const left=t=>teamList(t).filter(p=>!takenBy(p)).length;
-  return`<div class="drp-f"><input id="dr-q" placeholder="Search players" value="${esc(drQ)}" autocomplete="off"></div>
-  <div class="drp-tm">${['',...S.teams].map(t=>t?`<button type="button" data-drtm="${t}" class="${drTm===t?'on':''}${has.has(t)?' used':''}" title="${has.has(t)?esc(tn(who))+' already has a '+TEAMS[t]+' player':left(t)+' left'}">${t}</button>`:`<button type="button" data-drtm="" class="${drTm?'':'on'}">All teams</button>`).join('')}</div>
+  return`<div class="drp-f"><input id="dr-q" placeholder="Search players or teams" value="${esc(drQ)}" autocomplete="off"></div>
+  <div class="drp-tm">${['',...S.teams.filter(t=>!has.has(t)),...S.teams.filter(t=>has.has(t))].map(t=>t?`<button type="button" data-drtm="${t}" class="${drTm===t?'on':''}${has.has(t)?' used':''}" title="${has.has(t)?esc(tn(who))+' already has a '+TEAMS[t]+' player':left(t)+' left'}">${t}</button>`:`<button type="button" data-drtm="" class="${drTm?'':'on'}">ALL</button>`).join('')}</div>
   <div class="drp-pos">${['All',...PO].map(x=>`<button type="button" data-drpos="${x}" class="${drPos===x?'on':''}">${posL(x)}</button>`).join('')}</div>
   <p class="drp-note">${!PL?'Loading players…':`${who?`For <b>${esc(tn(who))}</b> · ${T()-has.size} teams left to pick from`:''}${has.size?' · teams already used are greyed out':''}`}</p>
   <div class="drp-l">${V.map(p=>`<div class="drp${p.used?' used':''}"><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><button type="button" class="drp-n" data-dri="${esc(pk(p))}"><b>${esc(p.name)}${injB(p)}</b><small>${tch(p.team)} ${esc(TEAMS[p.team]||'')}${p.s?` · ${fmt(rsPts(p.s))} pts`:''}${p.used?' · already have one':''}</small></button>
