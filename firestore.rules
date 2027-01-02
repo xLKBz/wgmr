@@ -226,5 +226,68 @@ service cloud.firestore {
     match /p5res/{id} { allow read: if true; allow write: if false; }
     // Phones and browsers that asked for reminders: your own only
     match /push/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+
+    // ---------- Social profiles: friends, privacy and photo posts ----------
+    // circle/<uid>: that person's friends, league-mates and privacy choices. Only they can change it.
+    // Rules read it to decide who may see their posts, comment, or send a friend request.
+    function circ(o) { return get(/databases/$(database)/documents/circle/$(o)).data; }
+    function hasC(o) { return exists(/databases/$(database)/documents/circle/$(o)); }
+    function isFr(o) { return signedIn() && hasC(o) && request.auth.uid in circ(o).get('fr', []); }
+    function isLgm(o) { return signedIn() && hasC(o) && request.auth.uid in circ(o).get('lgm', []); }
+    // Post audiences: me = only the owner, fr = friends, lg = friends + league-mates, all = anyone signed in
+    function canSee(o, v) { return signedIn() && (request.auth.uid == o || v == 'all' || (v == 'fr' && isFr(o)) || (v == 'lg' && (isFr(o) || isLgm(o)))); }
+    function reqOk(t) { return !hasC(t) || circ(t).get('p', {}).get('req', 'any') == 'any' || (circ(t).get('p', {}).get('req', 'any') == 'lg' && isLgm(t)); }
+    function cmOk(o) { return !hasC(o) || circ(o).get('p', {}).get('cm', 'view') == 'view' || isFr(o); }
+    function pv(o, pid) { return get(/databases/$(database)/documents/pposts/$(o)/items/$(pid)).data.vis; }
+    match /circle/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['fr', 'lgm', 'p', 'at'])
+        && request.resource.data.get('fr', []) is list && request.resource.data.get('fr', []).size() <= 500
+        && request.resource.data.get('lgm', []) is list && request.resource.data.get('lgm', []).size() <= 2000;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+    // Friend requests: freq/<from>_<to>. st: p = pending, a = accepted, d = declined, x = "we're not friends anymore"
+    match /freq/{id} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.to && request.resource.data.to != request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'to', 'at', 'st'])
+        && ((request.resource.data.st == 'p' && reqOk(request.resource.data.to)) || request.resource.data.st == 'x');
+      allow update: if signedIn() && resource.data.to == request.auth.uid && resource.data.st == 'p'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']) && request.resource.data.st in ['a', 'd'];
+      allow delete: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+    // Posts: pposts/<owner>/items/<id> holds the caption, audience and a small thumbnail; img/full holds the big photo
+    match /pposts/{o}/items/{pid} {
+      allow read: if canSee(o, resource.data.vis);
+      allow create, update: if signedIn() && request.auth.uid == o
+        && request.resource.data.keys().hasOnly(['cap', 'th', 'at', 'vis', 'w', 'h', 'fd'])
+        && request.resource.data.vis in ['me', 'fr', 'lg', 'all']
+        && request.resource.data.get('cap', '') is string && request.resource.data.get('cap', '').size() <= 1000
+        && request.resource.data.th is string && request.resource.data.th.size() < 150000;
+      allow delete: if signedIn() && request.auth.uid == o;
+      match /img/{k} {
+        allow read: if canSee(o, pv(o, pid));
+        allow create, update: if signedIn() && request.auth.uid == o && request.resource.data.keys().hasOnly(['d'])
+          && request.resource.data.d is string && request.resource.data.d.size() < 950000;
+        allow delete: if signedIn() && request.auth.uid == o;
+      }
+      match /cm/{cid} {
+        allow read: if canSee(o, pv(o, pid));
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 'name', 't', 'at'])
+          && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 500
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && canSee(o, pv(o, pid)) && (request.auth.uid == o || cmOk(o));
+        allow delete: if signedIn() && (resource.data.uid == request.auth.uid || request.auth.uid == o);
+      }
+      match /rx/{u} {
+        allow read: if canSee(o, pv(o, pid));
+        allow create, update: if signedIn() && u == request.auth.uid && canSee(o, pv(o, pid))
+          && request.resource.data.keys().hasOnly(['e', 'at']) && request.resource.data.e in ['fire', 'lol', 'clap', 'goat', 'dead'];
+        allow delete: if signedIn() && u == request.auth.uid;
+      }
+    }
   }
 }
