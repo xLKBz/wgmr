@@ -902,6 +902,10 @@ body.home .smack>*:not(.smack-h){margin-left:0!important;margin-right:0!importan
 .sp-fh{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#9aa0ad;text-transform:uppercase;margin:12px 0 6px}.sp-fr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}.sp-fr a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}.sp-fr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-fr button{min-height:36px;padding:0 12px;font-size:13px}.sp-fb{display:flex;gap:6px}
 body.home .feedb .fd-h a{font-size:12px}.fd-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fd-row::-webkit-scrollbar{display:none}.fd-t{all:unset;cursor:pointer;flex:0 0 104px;display:flex;flex-direction:column;gap:4px}.fd-t img{width:104px;height:104px;object-fit:cover;border-radius:10px;display:block;background:#1a1c24}.fd-t span{font-size:12px;color:#c4c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfb.has-req em::before{content:attr(data-n);display:inline-block;background:#f43f5e;color:#fff;border-radius:999px;padding:1px 7px;margin-right:6px;font-size:12px}
+#dlab{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:900;padding:8px 10px 10px;border-radius:16px;background:rgba(14,16,22,.96);border:1px solid #a78bfa;box-shadow:0 12px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+body.has-dlab{padding-bottom:120px}.dl-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.dl-h b{font:800 13px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa}.dl-h span{font-size:12px;color:#9aa0ad;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-t{min-height:32px;padding:0 10px;font-size:12px;border-radius:999px}.dl-t.on{border-color:#fbbf24;color:#fbbf24}.dl-s{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.dl-s::-webkit-scrollbar{display:none}
+.dl-s button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}.dl-s button.on{background:rgba(167,139,250,.22);border-color:#a78bfa;color:#fff}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -3225,6 +3229,34 @@ $('sim-pts').addEventListener('click',async()=>{if(!picks().length)return toast(
 $('sim-rest').addEventListener('click',async()=>{if(!picks().length)return toast('Simulate the draft first.');
   if(!Object.keys(PT).length)await simRound(1);for(const r of [2,3,4])await simRound(r);toast('Playoffs played out. Check the Season awards and your profile.');location.hash='playoffs-awards'});
 $('sim-reset').addEventListener('click',()=>{FAKE.reset();dirty=false;toast('Practice league cleared.')});
+/* ---------- Draft preview: jump straight to any stage of a draft (practice mode only, nothing real is touched) ---------- */
+const DLS=[['pre','Before'],['me','My pick'],['them','Their pick'],['mid','Round 7'],['last','Last pick'],['done','Done']];
+let dlOn=false;try{if(PRACTICE&&new URLSearchParams(location.search).has('lab'))sessionStorage.setItem('wgmr-lab','1');dlOn=PRACTICE&&sessionStorage.getItem('wgmr-lab')==='1'}catch{}
+let dlCur='',dlBusy=false;
+function dlBar(){if(!dlOn)return;let b=$('dlab');if(!b){b=document.createElement('div');b.id='dlab';document.body.appendChild(b);document.body.classList.add('has-dlab')}
+  b.innerHTML=`<div class="dl-h"><b>DRAFT PREVIEW</b><span>${ME?.name?`You: ${esc(tn(ME.name))}`:'Not signed in'} · ${isC?'Commish view':'Member view'}</span><button type="button" data-dlc="1" class="dl-t${isC?' on':''}">${isC?'★ Commish':'Member'}</button></div>
+  <div class="dl-s">${DLS.map(([k,l])=>`<button type="button" data-dls="${k}" class="${dlCur===k?'on':''}"${dlBusy?' disabled':''}>${l}</button>`).join('')}</div>`}
+async function dlStage(k){if(dlBusy)return;dlBusy=true;dlCur=k;dlBar();
+  try{const mgrs=S.managers.length?S.managers:(CFG.members||[]);if(mgrs.length<2){toast('Add managers first.');return}
+    const teams=S.teams.length===14?S.teams:shuf(Object.keys(TEAMS)).slice(0,14),order=S.order.length===mgrs.length?S.order:shuf(mgrs),m=order.length,tot=m*teams.length;
+    if(!PL)PL=fakePlayers();
+    const N={pre:0,me:2*m+3,them:2*m+3,mid:6*m+Math.floor(m/2),last:tot-1,done:tot}[k];
+    const b=writeBatch(db);for(const id of Object.keys(P))b.delete(doc(db,'playoffs',GK,'picks',id));for(const id of Object.keys(PT))b.delete(doc(db,'playoffs',GK,'points',id));
+    const has={},taken=new Set();order.forEach(o=>has[o]=new Set());
+    for(let n=0;n<N;n++){const r=Math.floor(n/m),i=n%m,mgr=order[r%2?m-1-i:i],open=teams.filter(t=>!has[mgr].has(t)),t=open[(n*7+i)%open.length];has[mgr].add(t);
+      const pool=PL.filter(x=>x.team===t&&!taken.has(x.id)),pl=pool[(n*3)%Math.max(1,pool.length)]||{id:'d-'+t,name:`${TEAMS[t]} D/ST`,pos:'DEF'};taken.add(pl.id);
+      b.set(doc(db,'playoffs',GK,'picks','p'+pad(n)),{n,m:mgr,team:t,pos:pl.pos,player:pl.name,sid:pl.id,at:Date.now()-((N-n)*95e3)})}
+    b.set(doc(db,'playoffs',GK),{name:S.name||'Playoff Challenge',managers:[...mgrs],teams,byes:[],order,out:{},...(S.scoring?{scoring:S.scoring}:{}),...(S.clk?{clk:S.clk}:{})});await b.commit();
+    // who you are: on the clock for "My pick", someone else otherwise
+    const clk=N<tot?order[Math.floor(N/m)%2?m-1-N%m:N%m]:order[0],me=k==='me'?clk:k==='them'?order.find(o=>o!==clk):(ME?.name&&mgrs.includes(ME.name)&&ME.name!==clk?ME.name:order.find(o=>o!==clk));
+    AU={uid:'practice-'+me.toLowerCase(),email:''};ME={name:me,status:'approved',uid:AU.uid};
+    if(location.hash!=='#playoffs-draft')location.hash='playoffs-draft';else render();
+    toast({pre:'Before the draft: nobody has picked yet.',me:`You're ${me}, and you're on the clock.`,them:`You're ${me}. ${clk} is picking.`,mid:'Round 7: the board is half full.',last:'One pick left.',done:'Draft complete.'}[k])}
+  catch(e){toast('Could not set that up: '+(e.message||e))}finally{dlBusy=false;dlBar()}}
+document.addEventListener('click',e=>{if(!dlOn)return;const s=e.target.closest('[data-dls]');if(s){dlStage(s.dataset.dls);return}
+  if(e.target.closest('[data-dlc]')){realC(!REALC);setAuthLabel(REALC?'Leave commish mode':'Commish sign in (test)');render();dlBar()}});
+if(dlOn){setTimeout(dlBar,300);addEventListener('hashchange',()=>setTimeout(dlBar,50))}
+
 
 /* ---------- start ---------- */
 route();
