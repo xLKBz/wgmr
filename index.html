@@ -915,6 +915,48 @@ body.has-dlab{padding-bottom:120px}.dl-h{display:flex;align-items:center;gap:8px
 .hq-c{margin:0 0 12px}.hq-ch{font:800 22px 'Saira Condensed',sans-serif;letter-spacing:.03em;margin:0 0 4px;color:#fff}.hq-ch::after{display:none}.hq-cnt{color:#f5c451;font-size:16px;margin-left:6px}
 .hq-hint{margin:0 0 10px;font-size:13px;color:#9aa0ad}
 .hq-rows{display:grid;gap:2px}.hq-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.hq-row:last-child{border:0}.hq-row b{display:block}.hq-row small{color:#9aa0ad;font-size:13px}.hq-row button{flex:none;min-height:40px}
+/* draft room v2 */
+section[data-v=draft] .clockbar,section[data-v=draft] #cmd-bar,section[data-v=draft] #mydr,section[data-v=draft] .bd-h{display:none!important}
+.dr{--qb:#f87171;--rb:#34d399;--wr:#60a5fa;--te:#fb923c;--k:#a78bfa;--def:#9ca3af}
+.p-qb{--pc:#f87171}.p-rb{--pc:#34d399}.p-wr{--pc:#60a5fa}.p-te{--pc:#fb923c}.p-k{--pc:#a78bfa}.p-def{--pc:#9ca3af}
+.dr-hero{position:relative;margin:14px 0 10px;padding:16px;border-radius:18px;border:1px solid #2a2d36;background:linear-gradient(150deg,rgba(167,139,250,.16),rgba(10,11,14,.9) 60%);overflow:hidden}
+.dr-hero.oc{border-color:#34e0a1;background:linear-gradient(150deg,rgba(52,224,161,.28),rgba(10,11,14,.9) 65%);box-shadow:0 0 0 1px #34e0a1,0 0 40px rgba(52,224,161,.25);animation:drglow 2s ease-in-out infinite}
+.dr-hero.paused{border-color:#fbbf24}.dr-hero.late .drh-t b{color:#f87171}
+@keyframes drglow{50%{box-shadow:0 0 0 1px #34e0a1,0 0 60px rgba(52,224,161,.45)}}
+@media(prefers-reduced-motion:reduce){.dr-hero.oc{animation:none}}
+.drh-row{display:flex;align-items:center;gap:12px}.drh-l{flex:1;min-width:0}
+.drh-k{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#a78bfa}.dr-hero.oc .drh-k{color:#34e0a1}
+.drh-n{font:800 clamp(28px,8vw,44px)/1 'Saira Condensed',sans-serif;letter-spacing:.01em;margin:4px 0 2px;text-transform:uppercase;overflow-wrap:anywhere}
+.drh-s{margin:4px 0 0;color:#c4c9d4;font-size:14px}.drh-p{color:#fbbf24}
+.drh-t{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;border:3px solid rgba(255,255,255,.15);background:rgba(0,0,0,.35)}
+.dr-hero.oc .drh-t{border-color:#34e0a1}.drh-t b{font:800 28px/1 'Saira Condensed',sans-serif;font-variant-numeric:tabular-nums}.drh-t small{font-size:9px;letter-spacing:.1em;color:#9aa0ad;margin-top:3px}.drh-t.off b{font-size:30px;color:#9aa0ad}
+.drh-nx{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#9aa0ad}.drh-nx b{color:#fff}
+.dr-tick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}.dr-tick::-webkit-scrollbar{display:none}
+.drt{all:unset;flex:0 0 136px;display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:12px;background:#14161d;border:1px solid #2a2d36;border-left:4px solid var(--pc,#3a3e4a);cursor:pointer}
+.drt small{font-size:11px;color:#9aa0ad}.drt b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drt span{font-size:12px;color:#c4c9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drt.up{cursor:default;border-style:dashed;border-left-style:solid;border-left-color:#3a3e4a;opacity:.75}.drt.up b{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9aa0ad}.drt.up.now{opacity:1;border-left-color:#34e0a1}.drt.up.now b{color:#34e0a1}
+.dr-cm{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:8px;border-radius:12px;border:1px solid rgba(245,196,81,.35);background:rgba(245,196,81,.06)}.dr-cm button,.dr-cm select{min-height:38px;padding:0 12px;font-size:13px;width:auto}.dr-cm button.on{border-color:#f5c451;color:#f5c451}
+.dr-tabs{display:flex;width:100%;margin:0 0 10px;position:sticky;top:0;z-index:5;background:#0b0c10}.dr-tabs button{flex:1;white-space:nowrap;padding:0 8px}
+.drp-f input{width:100%;min-height:44px}
+.drp-tm,.drp-pos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.drp-tm::-webkit-scrollbar,.drp-pos::-webkit-scrollbar{display:none}
+.drp-tm button,.drp-pos button{flex:none;min-height:34px;padding:0 11px;border-radius:999px;font:700 13px 'Saira Condensed',sans-serif;letter-spacing:.06em;background:transparent;border:1px solid #2a2d36;color:#c4c9d4}
+.drp-tm button.on,.drp-pos button.on{background:rgba(167,139,250,.2);border-color:#a78bfa;color:#fff}.drp-tm button.used{opacity:.35;text-decoration:line-through}
+.drp-note{margin:8px 0 6px;font-size:12px;color:#9aa0ad}
+.drp-l{display:grid;gap:0}.drp{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}.drp.used{opacity:.4}
+.pb{flex:none;font-style:normal;display:inline-grid;place-items:center;min-width:36px;height:22px;padding:0 5px;border-radius:6px;font:800 11px 'Saira Condensed',sans-serif;letter-spacing:.04em;color:#0b0c10;background:var(--pc,#9ca3af)}
+.drp-n{all:unset;flex:1;min-width:0;cursor:pointer}.drp-n b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drp-n small{font-size:12px;color:#9aa0ad}
+.drp-q{all:unset;cursor:pointer;font-size:20px;padding:6px;color:#9aa0ad}.drp-q.on{color:#fbbf24}.drp-d{min-height:36px;padding:0 14px;font-size:13px}
+.dr-cu{margin-top:14px}
+.drb-a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.drb-a span{font-size:12px}.drb-a button{min-height:36px;font-size:13px}
+#board td[class*=p-]{background:color-mix(in srgb,var(--pc) 16%,#151821);box-shadow:inset 3px 0 0 var(--pc);cursor:pointer}#board th.up{background:rgba(52,224,161,.2)!important;color:#34e0a1}
+.drm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.drm-h select{width:auto;min-height:38px}.drm-h span{font-size:13px;color:#9aa0ad}
+.drm{display:grid;gap:0}.drm-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}.drm-r>span{flex:1;min-width:0}.drm-r.open em{color:#6b7080;font-size:14px}.drm-r small{color:#9aa0ad;font-size:12px}
+.drq{display:grid;gap:0}.drq-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}.drq-r.x{opacity:.45}.drq-r>span{flex:1;min-width:0}.drq-r>span b{display:block;font-size:15px}.drq-r small{font-size:12px;color:#9aa0ad}.drq-i{width:20px;color:#9aa0ad;font-size:13px}.drq-r button{min-height:34px;padding:0 10px;font-size:13px}
+.drc{padding:18px 16px;margin:0 48px 0 0;border-radius:16px;border:1px solid #2a2d36;border-left:5px solid var(--pc);background:color-mix(in srgb,var(--pc) 12%,#12141a)}.drc small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.12em;color:#9aa0ad}.drc b{display:block;font:800 30px/1.05 'Saira Condensed',sans-serif;margin:6px 0 4px}.drc span{color:#c4c9d4}
+.dr-ann{position:fixed;inset:0;z-index:950;display:grid;place-items:center;pointer-events:none;background:rgba(0,0,0,.35)}.dr-ann[hidden]{display:none}
+.dra-c{min-width:min(86vw,420px);padding:22px 22px 20px;border-radius:20px;border:2px solid var(--pc);background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 30%,#12141a),#0b0c10 75%);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
+.dr-ann.go .dra-c{animation:drin .5s cubic-bezier(.2,1.4,.4,1)}@keyframes drin{from{transform:scale(.6) translateY(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.dr-ann.go .dra-c{animation:none}}
+.dra-c small{font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.16em;color:var(--pc)}.dra-c b{display:block;font:800 38px/1.02 'Saira Condensed',sans-serif;margin:8px 0 6px;text-transform:uppercase}.dra-c span{display:block;color:#c4c9d4}.dra-c em{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#fff}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -1180,6 +1222,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 </section>
 
 <section data-v="draft">
+  <div class="dr" id="dr"><div class="dr-hero" id="dr-hero"></div><div class="dr-tick" id="dr-tick"></div><div class="dr-cm cm" id="dr-cm"></div><div class="py-dr dr-tabs" id="dr-tabs"></div><div id="dr-body"></div></div><div id="dr-hold" hidden></div><div class="dr-ann" id="dr-ann" hidden></div>
   <div class="clockbar card">
     <div><div class="mut" id="clk-pick">—</div><div class="who cond" id="clk-who">—</div></div>
     <div class="clk-r"><span class="clk-t" id="clk-t" aria-live="polite"></span><select id="clk-set" class="cm" aria-label="Pick timer"><option value="0">No pick timer</option><option value="1">1 min per pick</option><option value="2">2 min per pick</option><option value="3">3 min per pick</option><option value="5">5 min per pick</option><option value="10">10 min per pick</option></select>
@@ -1660,22 +1703,110 @@ function rStand(){
   <div class="sub">${x.per.map((v,j)=>`<span>${RS[j]} ${fmt(v)}</span>`).join('')}</div></div>`).join('');
 }
 const lgName=()=>!S.name||/^(WGMR )?Playoff Challenge$|^The Gauntlet$/i.test(S.name)?'Playoff Challenge':S.name;
+/* ---------- Draft room v2: on-the-clock hero, pick ticker, Players / Board / My team / Queue tabs ---------- */
+let drTab='',drPos='All',drTm='',drQ='',drCM=false,drLastN=-1,drAnnT=null,drMax=60;
+const POSC={QB:'qb',RB:'rb',WR:'wr',TE:'te',K:'k',DEF:'def'},posL=p=>p==='DEF'?'D/ST':p;
+const drInD=()=>{const me=myName();return!!me&&S.order.some(o=>ckey(o)===ckey(me))};
+// who the Players list is for: you on your turn, the manager on the clock when the commish picks for them, otherwise you
+function drFor(){const n=picks().length,live=M()&&T()&&n<total();if(!live)return myName();const up=slot(n).mgr;return isC&&(drCM||!drInD())?up:(myName()||up)}
+function drCan(){const n=picks().length;if(!(M()&&T()&&n<total()))return false;if(S.pause&&!isC)return false;return onClock()||isC&&(drCM||!drInD())}
+function drHas(m){return new Set(picks().filter(p=>ckey(p.m)===ckey(m||'')).map(p=>p.team))}
+function rDR(){const el=$('dr');if(!el)return;const ps=picks(),n=ps.length,m=M(),tot=total(),live=!!(m&&T()&&n<tot),x=live?slot(n):null,me=myName(),oc=live&&onClock();
+  if(!drTab)drTab=live||!n?'players':'board';
+  // hero
+  let hero;
+  if(!m||!T())hero=`<div class="drh-k">DRAFT ROOM</div><div class="drh-n">Not set up yet</div><p class="drh-s">${isC?'Add the playoff teams and draft order in Commish Tools.':'The commish is still setting up the draft.'}</p>${isC?'<button type="button" class="go" data-go="playoffs-setup-draft">Open draft settings</button>':''}`;
+  else if(!live)hero=`<div class="drh-k">${tot} PICKS · ${m} MANAGERS</div><div class="drh-n">Draft complete</div><p class="drh-s">${S.published?'Rosters are published. Good luck!':isC?'Review the rosters, then publish them.':'The commish is reviewing the rosters.'}</p>`;
+  else{let k=0;if(me&&drInD()&&!oc)for(let i=n;i<tot&&ckey(slot(i).mgr)!==ckey(me);i++)k++;
+    const nx=[1,2].map(j=>n+j<tot?tn(slot(n+j).mgr):null).filter(Boolean);
+    hero=`<div class="drh-row"><div class="drh-l"><div class="drh-k">ROUND ${x.round} · PICK ${x.pick} · #${n+1} OF ${tot}</div>
+      <div class="drh-n">${oc?"You're on the clock":esc(tn(x.mgr))}</div><p class="drh-s">${S.pause?'<b class="drh-p">Draft paused</b>':oc?'Pick a player from a team you don\'t have yet.':me&&drInD()?`is on the clock · you're up in <b>${k}</b> pick${k===1?'':'s'}`:'is on the clock'}</p></div>
+      <div class="drh-t${S.clk?'':' off'}"><b id="dr-t">${S.clk?'':'∞'}</b><small>${S.clk?'ON THE CLOCK':'NO TIMER'}</small></div></div>
+      ${nx.length?`<div class="drh-nx">On deck <b>${esc(nx[0])}</b>${nx[1]?` · then <b>${esc(nx[1])}</b>`:''}</div>`:''}`}
+  $('dr-hero').innerHTML=hero;$('dr-hero').className='dr-hero'+(oc&&!S.pause?' oc':'')+(S.pause&&live?' paused':'');
+  // ticker: latest picks, newest first, then who's up
+  const last=ps.slice(-12).reverse(),up=live?Array.from({length:Math.min(4,tot-n)},(_,j)=>slot(n+j)):[];
+  $('dr-tick').innerHTML=!m||!T()?'':`${up.map((s,j)=>`<div class="drt up${j===0?' now':''}"><small>#${n+j+1} · R${s.round}</small><b>${j===0?'On the clock':'Up next'}</b><span>${esc(tn(s.mgr))}</span></div>`).join('')}${last.map(p=>`<button type="button" class="drt p-${POSC[p.pos]||'def'}" data-plo="${esc(p.id)}"><small>#${p.n+1} · R${Math.floor(p.n/m)+1}</small><b>${esc(p.player)}</b><span>${esc(posL(p.pos))} · ${esc(p.team)} · ${esc(tn(p.m))}</span></button>`).join('')}`;
+  // commish bar
+  const cm=$('dr-cm');cm.hidden=!isC||!m||!T();if(!cm.hidden)cm.innerHTML=`${live&&drInD()?`<button type="button" data-drcm class="${drCM?'on':''}">${drCM?`★ Picking for ${esc(tn(x.mgr))}`:'Pick for someone else'}</button>`:''}
+    <button type="button" data-drundo ${n?'':'disabled'}>${$('undo').textContent}</button>${live?`<button type="button" data-drpause>${S.pause?'Resume draft':'Pause'}</button>
+    <select data-drclk aria-label="Pick timer">${[0,1,2,3,5,10].map(v=>`<option value="${v}"${(S.clk||0)===v?' selected':''}>${v?v+' min timer':'No timer'}</option>`).join('')}</select>`:''}`;
+  // tabs
+  const Q=qGet();const tabs=[['players','Players'],['board','Board'],['team','My team'],['queue',`Queue${Q.length?' '+Q.length:''}`]];
+  $('dr-tabs').innerHTML=!m||!T()?'':tabs.map(([k,l])=>`<button type="button" data-drtab="${k}" class="${drTab===k?'on':''}">${l}</button>`).join('');
+  const hold=$('dr-hold');hold.appendChild($('bd-wrap'));
+  let b='';if(!m||!T()){$('dr-body').innerHTML='';return}
+  if(drTab==='players')b=drPlayers();else if(drTab==='team')b=drTeam();else if(drTab==='queue')b=drQueue();else b='<div class="drb-a"><span class="mut">Tap a pick to see the player.</span><button type="button" data-drfs>Full screen (TV)</button></div><div id="dr-bslot"></div>';
+  $('dr-body').innerHTML=b;if(drTab==='board'){$('dr-bslot').replaceWith($('bd-wrap'));const now=$('board').querySelector('td.now');if(now)setTimeout(()=>now.scrollIntoView({block:'nearest',inline:'center'}),50)}
+  // big "pick is in" moment when a new pick lands
+  if(drLastN>=0&&n===drLastN+1&&ps[n-1]&&Date.now()-(ps[n-1].at||0)<20000)drAnn(ps[n-1]);drLastN=n}
+function drAnn(p){const a=$('dr-ann');if(!a||site!=='playoffs'||view!=='draft')return;
+  a.innerHTML=`<div class="dra-c p-${POSC[p.pos]||'def'}"><small>THE PICK IS IN · #${p.n+1}</small><b>${esc(p.player)}</b><span>${esc(posL(p.pos))} · ${esc(p.team)} ${esc(TEAMS[p.team]||'')}</span><em>${esc(tn(p.m))}</em></div>`;
+  a.hidden=false;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(drAnnT);drAnnT=setTimeout(()=>{a.hidden=true},3200)}
+function drPool(){const who=drFor(),has=drHas(who);loadPlayers();const q=norm(drQ);
+  let L=S.teams.filter(t=>!drTm||t===drTm).flatMap(t=>teamList(t).map(p=>({...p,used:has.has(t)}))).filter(p=>!takenBy(p));
+  if(drPos!=='All')L=L.filter(p=>p.pos===drPos);if(q)L=L.filter(p=>norm(p.name).includes(q));
+  return L.sort((a,b)=>a.used-b.used||(a.rk||9e6)-(b.rk||9e6)||a.name.localeCompare(b.name))}
+function drPlayers(){const who=drFor(),has=drHas(who),can=drCan(),inQ=new Set(qGet().map(pk)),L=drPool(),V=L.slice(0,drMax);
+  const left=t=>teamList(t).filter(p=>!takenBy(p)).length;
+  return`<div class="drp-f"><input id="dr-q" placeholder="Search players" value="${esc(drQ)}" autocomplete="off"></div>
+  <div class="drp-tm">${['',...S.teams].map(t=>t?`<button type="button" data-drtm="${t}" class="${drTm===t?'on':''}${has.has(t)?' used':''}" title="${has.has(t)?esc(tn(who))+' already has a '+TEAMS[t]+' player':left(t)+' left'}">${t}</button>`:`<button type="button" data-drtm="" class="${drTm?'':'on'}">All teams</button>`).join('')}</div>
+  <div class="drp-pos">${['All',...PO].map(x=>`<button type="button" data-drpos="${x}" class="${drPos===x?'on':''}">${posL(x)}</button>`).join('')}</div>
+  <p class="drp-note">${!PL?'Loading players…':`${who?`For <b>${esc(tn(who))}</b> · ${T()-has.size} teams left to pick from`:''}${has.size?' · teams already used are greyed out':''}`}</p>
+  <div class="drp-l">${V.map(p=>`<div class="drp${p.used?' used':''}"><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><button type="button" class="drp-n" data-dri="${esc(pk(p))}"><b>${esc(p.name)}</b><small>${tch(p.team)} ${esc(TEAMS[p.team]||'')}${p.used?' · already have one':''}</small></button>
+    <button type="button" class="drp-q${inQ.has(pk(p))?' on':''}" data-drqa="${esc(pk(p))}" aria-label="${inQ.has(pk(p))?'Remove from':'Add to'} queue">${inQ.has(pk(p))?'★':'☆'}</button>${can&&!p.used?`<button type="button" class="go drp-d" data-drd="${esc(pk(p))}">Draft</button>`:''}</div>`).join('')||`<p class="mut" style="padding:12px 0">${PL?'No players match.':''}</p>`}
+  ${L.length>V.length?`<button type="button" class="bmore" data-drmore>Show more (${L.length-V.length})</button>`:''}</div>
+  ${isC?`<details class="cu dr-cu"><summary>Player not listed?</summary><div class="cu-row"><select id="drcu-t">${S.teams.map(t=>`<option>${t}</option>`).join('')}</select><input id="drcu-n" placeholder="Player name" autocomplete="off"><select id="drcu-p"><option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>K</option></select><button type="button" id="drcu-go">Add</button></div></details>`:''}`}
+function drTeam(){const who=(isC&&drCM&&picks().length<total())?slot(picks().length).mgr:(myName()&&drInD()?myName():S.order[0]);const mine=picks().filter(p=>ckey(p.m)===ckey(who)),by={};mine.forEach(p=>by[p.team]=p);
+  const opts=S.order.map(o=>`<option${ckey(o)===ckey(who)?' selected':''}>${esc(o)}</option>`).join('');
+  return`<div class="drm-h"><select id="dr-tmw" aria-label="Whose team">${opts}</select><span>${mine.length} of ${T()} picked</span></div>
+  <div class="drm">${[...S.teams].sort((a,b)=>(!!by[b]-!!by[a])||a.localeCompare(b)).map(t=>{const p=by[t];return`<div class="drm-r${p?'':' open'}">${tch(t)}<span>${p?`<button type="button" class="plo" data-plo="${esc(p.id)}">${esc(p.player)}</button> <i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i>`:'<em>Still open</em>'}</span><small>${p?'R'+(Math.floor(p.n/M())+1):''}</small></div>`}).join('')}</div>`}
+function drQueue(){const who=myName(),has=drHas(who),can=drCan()&&onClock(),Q=qGet();
+  if(!Q.length)return'<div class="sp-empty"><b>Your queue is empty</b><span class="mut">Tap ☆ on any player to line him up. If your timer runs out, the first player in your queue who fits is picked for you.</span></div>';
+  return`<div class="drq">${Q.map((p,i)=>{const gone=takenBy(p),used=has.has(p.team);return`<div class="drq-r${gone||used?' x':''}"><b class="drq-i">${i+1}</b><i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i><span><b>${esc(p.name)}</b><small>${tch(p.team)}${gone?' · drafted by '+esc(tn(gone)):used?' · you already have this team':''}</small></span>
+    <button type="button" data-drqu="${i}" ${i?'':'disabled'} aria-label="Move up">▲</button><button type="button" data-drqx="${esc(pk(p))}" aria-label="Remove">✕</button>${can&&!gone&&!used?`<button type="button" class="go" data-drd="${esc(pk(p))}">Draft</button>`:''}</div>`}).join('')}</div>`}
+const drFind=k=>drPool().find(p=>pk(p)===k)||qGet().find(p=>pk(p)===k)||S.teams.flatMap(t=>teamList(t)).find(p=>pk(p)===k);
+function drConfirm(p){const who=drFor(),n=picks().length;if(!p)return;
+  $('bdg-in').innerHTML=`<button class="bdg-x" id="bdg-x" aria-label="Close">✕</button><div class="drc p-${POSC[p.pos]||'def'}"><small>ROUND ${slot(n).round} · PICK #${n+1}</small><b>${esc(p.name)}</b><span>${esc(posL(p.pos))} · ${tch(p.team)} ${esc(TEAMS[p.team]||'')}</span></div>
+  <p class="mut" style="margin:12px 0">${ckey(who)===ckey(myName()||'')?'He goes on your team.':`Commish pick: he goes to <b>${esc(tn(who))}</b>.`}</p><button type="button" class="go" id="drc-go" data-k="${esc(pk(p))}" style="width:100%;min-height:54px;font-size:18px">Draft ${esc(p.name)}</button>`;
+  if(!$('bdg').open)$('bdg').showModal()}
+document.addEventListener('click',async e=>{const t=e.target;let b;if(!t.closest('#dr')&&!t.closest('#bdg'))return;
+  if((b=t.closest('[data-drtab]'))){drTab=b.dataset.drtab;drMax=60;rDR();return}
+  if((b=t.closest('[data-drtm]'))){if(b.classList.contains('used')&&drCan())return toast(`${tn(drFor())} already has a ${TEAMS[b.dataset.drtm]} player.`);drTm=b.dataset.drtm;drMax=60;rDR();return}
+  if((b=t.closest('[data-drpos]'))){drPos=b.dataset.drpos;drMax=60;rDR();return}
+  if(t.closest('[data-drmore]')){drMax+=80;rDR();return}
+  if((b=t.closest('[data-drqa]'))){const p=drFind(b.dataset.drqa);if(!p)return;const Q=qGet(),i=Q.findIndex(q=>pk(q)===pk(p));if(i>=0)Q.splice(i,1);else Q.push({id:p.id,team:p.team,name:p.name,pos:p.pos,rk:p.rk,ry:p.ry});qSet(Q);rDR();return}
+  if((b=t.closest('[data-drqx]'))){qSet(qGet().filter(q=>pk(q)!==b.dataset.drqx));rDR();return}
+  if((b=t.closest('[data-drqu]'))){const Q=qGet(),i=+b.dataset.drqu;if(i>0){[Q[i-1],Q[i]]=[Q[i],Q[i-1]];qSet(Q);rDR()}return}
+  if((b=t.closest('[data-drd]'))){drConfirm(drFind(b.dataset.drd));return}
+  if((b=t.closest('[data-dri]'))){const p=drFind(b.dataset.dri);if(p&&drCan()&&!drHas(drFor()).has(p.team))drConfirm(p);else if(p)openPlPop({dataset:{pls:p.id||'',plt:p.team,pln:p.name,plp:p.pos}});return}
+  if(t.id==='drc-go'){const p=drFind(t.dataset.k);if(!p)return;t.disabled=true;t.textContent='Drafting…';const who=drFor();
+    if(await makePick(p,who)){$('bdg').close();qSet(qGet().filter(q=>pk(q)!==pk(p)));drQ='';drTm='';if(drCM&&isC)drCM=false;toast(ckey(who)===ckey(myName()||'')?`You drafted ${p.name}.`:`${p.name} to ${tn(who)}.`)}else{t.disabled=false;t.textContent='Draft '+p.name}return}
+  if(t.closest('[data-drcm]')){drCM=!drCM;drTab='players';rDR();return}
+  if(t.closest('[data-drundo]')){$('undo').click();setTimeout(rDR,60);return}
+  if(t.closest('[data-drpause]')){$('dl-pause').click();return}
+  if(t.closest('[data-drfs]')){$('bd-fs').click();return}
+  if(t.id==='drcu-go'){const name=$('drcu-n').value.trim(),tm=$('drcu-t').value,pos=$('drcu-p').value;if(!name)return;CU.push({id:'',team:tm,pos,rk:5e6,name});$('drcu-n').value='';drTm=tm;drQ=name;toast(`Added ${name}. Tap Draft next to him.`);rDR();return}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-drclk]')){const s=$('clk-set');s.value=e.target.value;s.dispatchEvent(new Event('change'))}if(e.target.id==='dr-tmw'){const o=e.target.value,mine=picks().filter(p=>p.m===o),by={};mine.forEach(p=>by[p.team]=p);
+  $('dr-body').querySelector('.drm').innerHTML=[...S.teams].sort((a,b)=>(!!by[b]-!!by[a])||a.localeCompare(b)).map(t=>{const p=by[t];return`<div class="drm-r${p?'':' open'}">${tch(t)}<span>${p?`<button type="button" class="plo" data-plo="${esc(p.id)}">${esc(p.player)}</button> <i class="pb p-${POSC[p.pos]||'def'}">${posL(p.pos)}</i>`:'<em>Still open</em>'}</span><small>${p?'R'+(Math.floor(p.n/M())+1):''}</small></div>`}).join('');e.target.nextElementSibling.textContent=`${mine.length} of ${T()} picked`}});
+document.addEventListener('input',e=>{if(e.target.id!=='dr-q')return;drQ=e.target.value;drMax=60;const pos=e.target.selectionStart;rDR();const i=$('dr-q');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch{}}});
+
 function rDraft(){
   const ps=picks(),n=ps.length,m=M(),ok=m&&T()&&n<total();
   $('undo').disabled=!n;if(!undoArm)$('undo').textContent='Undo last pick';
-  if(!m||!T()){$('clk-pick').textContent='Not set up yet';$('clk-who').textContent='—';$('board').innerHTML='';$('mg').innerHTML='';$('tg').innerHTML='';return}
+  if(!m||!T()){$('clk-pick').textContent='Not set up yet';$('clk-who').textContent='—';$('board').innerHTML='';$('mg').innerHTML='';$('tg').innerHTML='';rDR();return}
   const x=ok?slot(n):null;
   $('clk-pick').textContent=ok?`Round ${x.round} · pick ${x.pick} · overall ${n+1} of ${total()}`:'Draft complete';
   $('clk-who').textContent=ok?`${tn(x.mgr)} is on the clock`:'All picks are in';
   if(isC){rMgrs(ps,x);rTeams(ps);rTeam();loadPlayers();rReview(ps);
     const fin=n>=total(),me=myName(),inD=!!me&&S.order.some(o=>ckey(o)===ckey(me));if(fin)CMD=false;
-    $('cm-split').hidden=!(CMD||drEdit||editPick||(!inD&&!fin));$('cmd-bar').hidden=fin||!inD;$('cmd-bar').classList.toggle('on',CMD);
+    $('cm-split').hidden=!(drEdit||editPick);$('cmd-bar').hidden=true;$('cmd-bar').classList.toggle('on',CMD);
     $('cmd-t').innerHTML=CMD?`<b>Commish pick:</b> the next pick goes to <b>${esc(tn(x?.mgr||''))}</b>, who is on the clock.`:'You draft your own team on your turn, like everyone else.';$('cmd-tg').textContent=CMD?'Done':'Pick for someone else'}
   const by={};S.order.forEach(o=>by[o]=ps.filter(p=>p.m===o));
-  let h='<thead><tr><th>Rd</th>'+S.order.map(o=>`<th>${esc(tn(o))}</th>`).join('')+'</tr></thead><tbody>';
+  let h='<thead><tr><th>Rd</th>'+S.order.map(o=>`<th class="${x&&x.mgr===o?'up':''}">${esc(tn(o))}</th>`).join('')+'</tr></thead><tbody>';
   for(let r=0;r<T();r++){h+=`<tr><td class="rd">${r+1}</td>`;S.order.forEach(o=>{const p=by[o][r],now=x&&x.mgr===o&&by[o].length===r;
-    h+=`<td class="${now?'now':''}">${p?`<b>${esc(p.player)}</b><small>${tch(p.team)} ${esc(p.pos)}</small>`:''}</td>`});h+='</tr>'}
-  $('board').innerHTML=h+'</tbody>';rMy();
+    h+=`<td class="${now?'now':''}${p?' p-'+(POSC[p.pos]||'def'):''}"${p?` data-plo="${esc(p.id)}"`:''}>${p?`<b>${esc(p.player)}</b><small>${esc(posL(p.pos))} · ${esc(p.team)}</small>`:now?'<small>On the clock</small>':''}</td>`});h+='</tr>'}
+  $('board').innerHTML=h+'</tbody>';rMy();rDR();
 }
 $('bd-fs').addEventListener('click',()=>{const w=$('bd-wrap');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(()=>toast('Full screen is not available on this device.'));else if(w.webkitRequestFullscreen)w.webkitRequestFullscreen();else toast('Full screen is not available on this device. Turn the phone sideways instead.')});
 let mgClock=null;
@@ -2314,7 +2445,7 @@ function drTick(){const n=picks().length,live=!!(M()&&T()&&n<total()),oc=live&&o
   let txt=live&&S.pause?'Paused':'';const tm=live&&!S.pause&&S.clk&&S.dat&&S.dn===n;
   if(tm){const left=S.dat+S.clk*6e4-Date.now();txt=left>0?fmtT(left):"Time's up";
     if(left<=0&&!apBusy&&!TEST&&(oc||(isC&&left<-8000))){apBusy=true;autoPick().finally(()=>setTimeout(()=>apBusy=false,5000))}}
-  for(const id of ['clk-t','my-t']){const x=$(id);if(x)x.textContent=txt}}
+  for(const id of ['clk-t','my-t']){const x=$(id);if(x)x.textContent=txt}{const d=$('dr-t');if(d&&S.clk)d.textContent=txt||'';const h=$('dr-hero');if(h)h.classList.toggle('late',!!(tm&&S.dat+S.clk*6e4-Date.now()<15e3))}}
 setInterval(drTick,1000);
 /* ---------- test round ---------- */
 var trArm=false;
