@@ -876,11 +876,11 @@ label[hidden]{display:none!important}
 .pfb-t b{font:800 clamp(22px,6.4vw,30px)/1.05 'Saira Condensed',sans-serif;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfb em{flex:none;font:700 12px 'Saira Condensed',sans-serif;letter-spacing:.1em;font-style:normal;color:#fff}
 @media(max-width:420px){.pfb em{font-size:0}.pfb em::after{content:'›';font-size:26px;color:#c4c9d4}}
 /* home: smack talk styled like the bubbles (dark card, thin border, small kicker + big title) */
-body.home .smack{border:1px solid #2a2d36!important;border-top:1px solid #2a2d36!important;border-radius:16px!important;background:linear-gradient(160deg,rgba(251,191,36,.13),rgba(10,11,14,.88) 55%)!important;box-shadow:none!important;padding:18px 16px 16px!important;margin-top:4px!important}
-body.home .smack .smack-h{background:none!important;padding:0!important;margin:0 0 14px!important;border-radius:0!important;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px}
-body.home .smack .smack-h h2{background:none!important;color:#fff!important;font:800 28px/1.05 'Saira Condensed',sans-serif!important;letter-spacing:.02em!important;padding:0!important;text-transform:uppercase}
-body.home .smack .smack-h .mut{color:#fbbf24!important;font:700 12px 'Saira Condensed',sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
-body.home .smack>*:not(.smack-h){margin-left:0!important;margin-right:0!important}body.home .smack .bmore{width:100%}
+body.home .smack{border:1px solid #2a2d36!important;border-top:1px solid #2a2d36!important;border-radius:14px!important;background:rgba(14,16,22,.7)!important;box-shadow:none!important;padding:12px 14px 12px!important;margin-top:4px!important;font-size:14px}
+body.home .smack .smack-h{background:none!important;padding:0!important;margin:0 0 10px!important;border-radius:0!important;display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px}
+body.home .smack .smack-h h2{background:none!important;color:#fff!important;font:800 17px/1.1 'Saira Condensed',sans-serif!important;letter-spacing:.02em!important;padding:0!important;text-transform:uppercase}
+body.home .smack .smack-h .mut{color:#9aa0ad!important;font:700 12px 'Saira Condensed',sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
+body.home .smack>*:not(.smack-h){margin-left:0!important;margin-right:0!important}body.home .smack .bmore{width:100%}body.home .smack.short .cmt-list>.cmt:nth-child(n+3){display:none}body.home .smack .cmf input,body.home .smack .cmf textarea{min-height:40px;font-size:14px}body.home .smack .cmf button{min-height:40px;padding:0 14px}
 .gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
@@ -977,7 +977,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
 <main class="wrap"><div id="lgs-list" class="lgs"></div><div class="lgs-act"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" id="lg-new" data-newg="1">Create a league</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">To join, you need the league ID and password from that league's commish.</p></main></div>
 <div class="page" id="pg-home">
   <div class="hero"><div class="wrap">
-    <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post smack talk, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
+    <div class="join-box" id="joinbox" hidden><div><b>Join the league</b><span>Make your account to play on WGMR, post on the message board, claim your profile and get ready for the action.</span></div><div class="join-btns"><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <div class="join-box" id="jlbox" hidden><div><b>You're not in a league yet</b><span>Got a league ID and password from your commish? Join and you're in right away.</span></div><div class="join-btns"><button type="button" class="go" data-jl="1">Join a league</button><button type="button" class="join-si" id="lg-new">Create a league</button></div></div>
     <div class="bhero"><small id="hh-k">PLAYOFF CHALLENGE</small><h1 id="hh-t">WE GET<br>MAD RESPECT</h1><p id="hh-p"></p><div class="join-btns hh-cta" id="hh-cta" hidden><button type="button" class="go" data-join="1">Create account</button><button type="button" class="join-si" data-join="0">Sign in</button></div></div>
     <a class="pfb" id="hh-pf" href="#bios" hidden></a>
@@ -1288,7 +1288,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
     <h3 class="cond" style="font-size:24px">Practice tools</h3>
     <p class="mut" style="margin:6px 0 0">Only in practice mode. "Set up a practice draft" picks 14 random playoff teams and a random draft order, with made-up players on every team, so you can drag the picks in yourself. "Auto-draft every pick" fills the whole draft for you.</p>
     <div class="acts"><button class="go" type="button" id="sim-setup">Set up a practice draft</button><button type="button" id="sim-draft">Auto-draft every pick</button><button type="button" id="sim-pts">Add random Wild Card points</button><button type="button" id="sim-rest">Play out the rest of the playoffs</button><button type="button" id="sim-reset">Reset practice</button></div>
-    <div style="margin-top:6px"><label for="sim-me">Pretend to be a signed-in member (to try profiles, smack talk and reactions)</label><select id="sim-me"><option value="">Nobody</option></select></div>
+    <div style="margin-top:6px"><label for="sim-me">Pretend to be a signed-in member (to try profiles, the message board and reactions)</label><select id="sim-me"><option value="">Nobody</option></select></div>
   </div>
 </section>
 
@@ -2546,7 +2546,7 @@ function cmtForm(target,ph){return canSocial()?`<form class="cmf" data-target="$
   :AU?`<p class="mut cmt-note">${LG?'Join this league to join in.':'Open one of your leagues to join in.'}</p>`:`<p class="mut cmt-note"><button type="button" class="linkbtn" data-signin>Sign in</button> to join the conversation.</p>`}
 let smAll=false;
 function rSmack(){const el=$('smack');if(!el)return;el.hidden=!LG;if(!LG){el.innerHTML='';return}const n=CMT.filter(c=>c.target==='wall').length;el.classList.toggle('short',!smAll);
-  el.innerHTML=`<div class="smack-h"><h2>Smack talk</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>${n>3?`<button type="button" class="bmore" id="sm-all">${smAll?'SHOW LESS':`SEE ALL ${n} ›`}</button>`:''}`}
+  el.innerHTML=`<div class="smack-h"><h2>Message board</h2><span class="mut">${n} message${n===1?'':'s'}</span></div>${cmtForm('wall','Talk your trash…')}<div class="cmt-list">${cmtList('wall',true).replace(/^$/,'<p class="mut">Quiet in here. Somebody start something.</p>')}</div>${n>2?`<button type="button" class="bmore" id="sm-all">${smAll?'SHOW LESS':`SEE ALL ${n} ›`}</button>`:''}`}
 document.addEventListener('click',e=>{if(e.target.closest('#sm-all')){smAll=!smAll;rSmack()}});
 const RXE=['🔥','😂','🤡','💀'];
 function rxBar(target){return"";const mine=AU&&RX.find(r=>r.target===target&&r.uid===AU.uid);
