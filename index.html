@@ -866,6 +866,12 @@ label[hidden]{display:none!important}
 #hq-tag{display:none!important}
 .gt-row{scroll-padding:0 12px;overscroll-behavior-x:contain}.gt-row:after{content:'';flex:0 0 2px}
 .gt-surv{background:linear-gradient(160deg,rgba(45,212,191,.18),rgba(10,11,14,.2) 65%)}.gt-surv small{color:#2dd4bf}.gt-pickem{background:linear-gradient(160deg,rgba(96,165,250,.2),rgba(10,11,14,.2) 65%)}.gt-pickem small{color:#60a5fa}
+.gt-wrap{margin:0 0 14px;position:relative}.gt-wrap .gt-row{padding:4px 0 8px}
+.gt-wrap .gt{flex:0 0 min(64%,300px);max-width:none;min-height:190px;padding:18px 16px 14px;gap:7px}
+.gt-wrap .gt b{font-size:28px;overflow-wrap:normal;word-break:normal;hyphens:none}.gt-wrap .gt>span{font-size:14px}.gt-wrap .gt small{font-size:12px}
+.gt-wrap .gt-news{flex-basis:min(36%,170px);background:linear-gradient(160deg,rgba(96,165,250,.2),rgba(10,11,14,.9) 70%);border-color:#2b3a52}.gt-wrap .gt-news small{color:#60a5fa}.gt-wrap .gt-news b{font-size:26px}.gt-wrap .gt-news>span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.gt-wrap .gt-info{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.9) 70%)}.gt-wrap .gt-info small{color:#c4c9d4}
+.gt-nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}.gt-nav2:empty{display:none}@media(hover:none){.gt-nav2{display:none}}
 .gt-soon{cursor:default}.gt-soon em{color:#9aa0ad}.gt-soon:hover{border-color:#2a2d36}
 .gt-nav{display:flex;align-items:center;gap:6px}.gt-ar{display:none;min-width:32px;min-height:28px;padding:0;border-radius:8px;font-size:18px;line-height:1}
 @media(hover:hover) and (pointer:fine){.gt-sw{display:none}.gt-ar{display:inline-block}}
@@ -980,7 +986,7 @@ var done=function(){if(!s.isConnected||s.classList.contains('out'))return;s.clas
   <div class="wrap hgrid" id="hgrid"></div>
   <section class="wrap hiw so-only" id="hiw" aria-label="How it works"><div class="bboard"><div class="bh">HOW IT WORKS</div><ol class="hiw-s"><li><b>1</b><span><strong>Make an account</strong>Free, takes a minute.</span></li><li><b>2</b><span><strong>Join or create a league</strong>Get the league ID and password from your commish, or start your own.</span></li><li><b>3</b><span><strong>Draft and talk smack</strong>Points, badges and bragging rights update all playoffs long.</span></li></ol></div><div class="bboard hiw-ex"><div class="bh">SAMPLE STANDINGS</div><table class="hiw-t"><tbody><tr class="lead"><td>1</td><td><b>BIG MIKE</b><small>WC 48.2 · DIV 61.0</small></td><td>109.2</td></tr><tr><td>2</td><td><b>THE COMMISH</b><small>WC 52.6 · DIV 44.8</small></td><td>97.4</td></tr><tr><td>3</td><td><b>SUNDAY SCARIES</b><small>WC 39.1 · DIV 50.2</small></td><td>89.3</td></tr></tbody></table><p class="hiw-n">Sample league. Yours fills in live on game day.</p></div></section>
   <section class="wrap smack" id="smack"></section>
-  <nav class="hql" aria-label="More"><a href="#bios" class="si-only">MY PROFILE ›</a><a href="#badges">BADGES ›</a><a href="#rules">RULES ›</a><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
+  <nav class="hql" aria-label="More"><a href="#log" id="hql-log">LEAGUE LOG ›</a></nav>
 </div>
 
 <div class="page" id="pg-badges">
@@ -2168,7 +2174,9 @@ function rLeagues(fromInfo){const el=$('lgs-list');if(!el)return;const GM=GAMES[
     :`<div class="card"><p style="margin:0">You're not in a ${esc(GM.k==='PICK 5'?'Pick 5':'Playoff Challenge')} league yet. Join one with the ID and password from its commish, or start your own.</p></div>`}
 function lgIsC(){return !!(LGU&&LGD&&(LGD.owner===LGU.uid||(LGD.cc||[]).includes(LGU.uid)))}
 function goLg(id,h){if(!id){try{localStorage.removeItem('wgmr-lg')}catch{}location.href=location.pathname+'#'+(h||'leagues');return}try{localStorage.setItem('wgmr-lg',id)}catch{}location.href=location.pathname+'?lg='+id+'#'+(h||'playoffs')}
-async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}lgBtn();p5Strip();if(site==='leagues')rLeagues()}
+async function lgMine(){if(!LGU||TEST)return;try{const q=await FS.getDocs(FS.query(FS.collection(db,'leagues'),FS.where('mem','array-contains',LGU.uid)));MYLG=q.docs.map(x=>({id:x.id,...x.data()}))}catch{MYLG=[]}
+  // a device that never picked a league (e.g. a new phone) opens your first one, so home shows smack talk
+  if(!LG&&MYLG.length&&(site==='home'||site==='newsletter')&&/^#?(home)?$/.test(location.hash)){goLg(MYLG[0].id,'home');return}lgBtn();p5Strip();if(site==='leagues')rLeagues()}
 function lgBtn(){const b=$('lg-sw');if(!b)return;b.hidden=TEST||!AU||!LG;if(b.hidden)return;
   // league page header: back to My teams + where you stand in this league (switching and join/create live on My teams)
   const me=myName(),st=S.order.length?stand():[],i=me?st.findIndex(x=>ckey(x.m)===ckey(me)):-1,on=picks().length&&Object.keys(PT).length;
@@ -2408,6 +2416,8 @@ function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$
       live=`<section class="lv-box" aria-label="Live"><div class="bh lvh"><span><i class="lv-dot"></i>LIVE · ${RN[R-1].toUpperCase()} ROUND</span></div><div class="lv-in"><div class="lv-col"><small>ROUND SCORE</small>${ms.map((x,i)=>`<div class="lv-r"><b>${i+1}</b><span>${esc(tn(x.m))}</span><em>${fmt(x.v)}</em></div>`).join('')}</div></div></section>`}}
   $('hgrid').classList.add('one');
   const oc=onClock(),GT=[{k:'playoffs',h:oc?'#playoffs-draft':'#leagues',kk:LG?esc((LGD?.name||LG).toUpperCase()):'PLAYOFF FANTASY',n:'PLAYOFF CHALLENGE',d:'One player from every playoff team.',st:oc?"<b class='gt-oc'>You're on the clock! Tap to pick</b>":LG?gs:sOut()?'Sign up to play':'Join or create a league'},{k:'pick5',h:'#leagues-p5',kk:'WEEKLY CHALLENGE',n:'PICK 5',d:'Five picks against the spread, every week.',st:'<span id="gt-p5"></span>'},{k:'surv',kk:'ONE TEAM A WEEK',n:'SURVIVOR',st:'Pick one team a week. Lose and you\'re out.',soon:1},{k:'pickem',kk:'EVERY GAME',n:"PICK 'EM",st:'Pick the winner of every game, every week.',soon:1},{k:'lms',kk:'LAST MAN STANDING',n:'THE GAUNTLET',st:'A new kind of league. Details soon.',soon:1}];
+  {const P0=POSTS[0];if(!sOut())GT.unshift({k:'news',h:'#newsletter',kk:P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():'NEWS',n:'NEWS',st:P0?esc(P0.title):'No issues yet.'});
+   GT.push({k:'info',h:'#rules',kk:'THE FINE PRINT',n:'RULES',st:'How scoring and every game works.'},{k:'info',h:'#badges',kk:'TROPHY CASE',n:'BADGES',st:'Every badge and who has won it.'});if(!sOut())GT.push({k:'info',h:'#bios',kk:'YOU',n:'MY PROFILE',st:'Your photo, bio and settings.'})}
   const P0=POSTS[0],ex=P0?String(P0.body||'').replace(/[#*_>`\[\]]/g,'').replace(/\s+/g,' ').trim():'';
   const news=`<section class="bboard" aria-label="Latest news"><div class="bh">LATEST NEWS<span>${P0?new Date(P0.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase():''}</span></div>${P0?`<a class="hn" href="#newsletter"><b>${esc(P0.title)}</b><span>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</span><em>READ THE ISSUE ›</em></a>`:'<div class="hn"><span>No issues yet. Check back soon.</span></div>'}</section>`;
   // Showdown call-outs waiting on you: front and center on Home, with the Accept button right there
@@ -2415,7 +2425,7 @@ function rHome(){$('joinbox').hidden=true;$('hh-cta').hidden=!sOut();{const he=$
   const bnote=binc.length?`<section class="bboard bf-call" aria-label="Showdown"><div class="bh">SHOWDOWN · YOU'VE BEEN CALLED OUT</div>${binc.map(b=>`<div class="bf-cr"><span><b>${esc(tn(b.from))}</b> wants a showdown with you in the ${RN[b.r-1]} round. Whoever scores more that round wins.</span><span class="bf-ca"><button type="button" class="go" data-bf-ok="${esc(b.id)}">Accept the showdown</button><a href="#playoffs">See it ›</a></span></div>`).join('')}</section>`:'';
   const cnote=S.note?`<section class="bboard cn-b" aria-label="From the commish"><div class="bh">FROM THE COMMISH</div><p>${esc(S.note)}</p></section>`:'';
   $('cdhold').append($('cdbox'));
-  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="bboard" aria-label="Games"><div class="bh">GAMES<span class="gt-nav">${GT.length>2?'<i class="gt-sw">SWIPE FOR MORE ›</i><button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll games left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll games right">›</button>':''}</span></div><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>PLAY ›</em></a>`).join('')}</div></section>`+`<div id="cd-slot"></div>`+(LG?news:'');
+  $('hgrid').innerHTML=(LG?bnote+cnote+live:'')+`<section class="gt-wrap" aria-label="Games"><div class="gt-row" id="gt-row">${GT.map(g=>g.soon?`<div class="gt gt-${g.k} gt-soon" aria-disabled="true"><small>${g.kk}</small><b>${g.n}</b><span>${g.st}</span><em>COMING SOON</em></div>`:`<a class="gt gt-${g.k}" href="${g.h}"><small>${g.kk}</small><b>${g.n}</b>${g.d?`<span>${g.d}</span><i class="gst">${g.st}</i>`:`<span>${g.st}</span>`}<em>${g.k==='news'?'READ ›':g.k==='info'?'OPEN ›':'PLAY ›'}</em></a>`).join('')}</div><div class="gt-nav2">${GT.length>2?'<button type="button" class="gt-ar" data-gts="-1" aria-label="Scroll left">‹</button><button type="button" class="gt-ar" data-gts="1" aria-label="Scroll right">›</button>':''}</div></section>`+`<div id="cd-slot"></div>`;
   {const sl=$('cd-slot');if(sl){sl.replaceWith($('cdbox'));$('cdbox').hidden=!cdOn()}}
   hmP5();rSmack();
 }
